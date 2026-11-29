@@ -60,7 +60,17 @@ type ApiKey struct {
 	// If unset the api key inherits the full permissions of the user it belongs to.
 	// If set, the api key can only call the intersection of these permissions and
 	// the permissions of the user it belongs to, see ApiKeyServiceCreateRequest.permissions.
-	Permissions   []*PermissionsByVisibility `protobuf:"bytes,11,rep,name=permissions,proto3" json:"permissions,omitempty"`
+	Permissions []*PermissionsByVisibility `protobuf:"bytes,11,rep,name=permissions,proto3" json:"permissions,omitempty"`
+	// Email is the email/login handle of the user this api key belongs to.
+	// It is used to resolve the user's realm through the realm-lookup service,
+	// which resolves by the login handle and not by the user id. It is set at
+	// creation and read-only afterwards.
+	Email string `protobuf:"bytes,12,opt,name=email,proto3" json:"email,omitempty"`
+	// Scoped marks the api key as restricted to the intersection of its
+	// permissions and the user's permissions. A scoped api key whose
+	// intersection is empty is rejected on use; it never authenticates with
+	// full user permissions.
+	Scoped        bool `protobuf:"varint,13,opt,name=scoped,proto3" json:"scoped,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -170,6 +180,20 @@ func (x *ApiKey) GetPermissions() []*PermissionsByVisibility {
 		return x.Permissions
 	}
 	return nil
+}
+
+func (x *ApiKey) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *ApiKey) GetScoped() bool {
+	if x != nil {
+		return x.Scoped
+	}
+	return false
 }
 
 // ApiKeyServiceCreateRequest is the request payload to create an api key
@@ -642,7 +666,7 @@ var File_fits_api_v1_apikey_proto protoreflect.FileDescriptor
 
 const file_fits_api_v1_apikey_proto_rawDesc = "" +
 	"\n" +
-	"\x18fits/api/v1/apikey.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x17fits/api/v1/token.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcb\x04\n" +
+	"\x18fits/api/v1/apikey.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x17fits/api/v1/token.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf9\x04\n" +
 	"\x06ApiKey\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x12!\n" +
 	"\auser_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x06userId\x12!\n" +
@@ -659,7 +683,9 @@ const file_fits_api_v1_apikey_proto_rawDesc = "" +
 	"\flast_used_at\x18\n" +
 	" \x01(\v2\x1a.google.protobuf.TimestampH\x02R\n" +
 	"lastUsedAt\x88\x01\x01\x12F\n" +
-	"\vpermissions\x18\v \x03(\v2$.fits.api.v1.PermissionsByVisibilityR\vpermissionsB\r\n" +
+	"\vpermissions\x18\v \x03(\v2$.fits.api.v1.PermissionsByVisibilityR\vpermissions\x12\x14\n" +
+	"\x05email\x18\f \x01(\tR\x05email\x12\x16\n" +
+	"\x06scoped\x18\r \x01(\bR\x06scopedB\r\n" +
 	"\v_expires_atB\r\n" +
 	"\v_revoked_atB\x0f\n" +
 	"\r_last_used_at\"\xd4\x01\n" +
