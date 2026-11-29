@@ -91,6 +91,24 @@ export type ApiKey = Message<"fits.api.v1.ApiKey"> & {
      * @generated from field: repeated fits.api.v1.PermissionsByVisibility permissions = 11;
      */
     permissions: PermissionsByVisibility[];
+    /**
+     * Email is the email/login handle of the user this api key belongs to.
+     * It is used to resolve the user's realm through the realm-lookup service,
+     * which resolves by the login handle and not by the user id. It is set at
+     * creation and read-only afterwards.
+     *
+     * @generated from field: string email = 12;
+     */
+    email: string;
+    /**
+     * Scoped marks the api key as restricted to the intersection of its
+     * permissions and the user's permissions. A scoped api key whose
+     * intersection is empty is rejected on use; it never authenticates with
+     * full user permissions.
+     *
+     * @generated from field: bool scoped = 13;
+     */
+    scoped: boolean;
 };
 /**
  * Describes the message fits.api.v1.ApiKey.

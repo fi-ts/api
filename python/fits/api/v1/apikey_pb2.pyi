@@ -14,7 +14,7 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class ApiKey(_message.Message):
-    __slots__ = ("id", "user_id", "realm", "name", "hash", "prefix", "created_at", "expires_at", "revoked_at", "last_used_at", "permissions")
+    __slots__ = ("id", "user_id", "realm", "name", "hash", "prefix", "created_at", "expires_at", "revoked_at", "last_used_at", "permissions", "email", "scoped")
     ID_FIELD_NUMBER: _ClassVar[int]
     USER_ID_FIELD_NUMBER: _ClassVar[int]
     REALM_FIELD_NUMBER: _ClassVar[int]
@@ -26,6 +26,8 @@ class ApiKey(_message.Message):
     REVOKED_AT_FIELD_NUMBER: _ClassVar[int]
     LAST_USED_AT_FIELD_NUMBER: _ClassVar[int]
     PERMISSIONS_FIELD_NUMBER: _ClassVar[int]
+    EMAIL_FIELD_NUMBER: _ClassVar[int]
+    SCOPED_FIELD_NUMBER: _ClassVar[int]
     id: str
     user_id: str
     realm: str
@@ -37,7 +39,9 @@ class ApiKey(_message.Message):
     revoked_at: _timestamp_pb2.Timestamp
     last_used_at: _timestamp_pb2.Timestamp
     permissions: _containers.RepeatedCompositeFieldContainer[_token_pb2.PermissionsByVisibility]
-    def __init__(self, id: _Optional[str] = ..., user_id: _Optional[str] = ..., realm: _Optional[str] = ..., name: _Optional[str] = ..., hash: _Optional[str] = ..., prefix: _Optional[str] = ..., created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., expires_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., revoked_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., last_used_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., permissions: _Optional[_Iterable[_Union[_token_pb2.PermissionsByVisibility, _Mapping]]] = ...) -> None: ...
+    email: str
+    scoped: bool
+    def __init__(self, id: _Optional[str] = ..., user_id: _Optional[str] = ..., realm: _Optional[str] = ..., name: _Optional[str] = ..., hash: _Optional[str] = ..., prefix: _Optional[str] = ..., created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., expires_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., revoked_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., last_used_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., permissions: _Optional[_Iterable[_Union[_token_pb2.PermissionsByVisibility, _Mapping]]] = ..., email: _Optional[str] = ..., scoped: _Optional[bool] = ...) -> None: ...
 
 class ApiKeyServiceCreateRequest(_message.Message):
     __slots__ = ("name", "expires_at", "permissions")

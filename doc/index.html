@@ -6905,6 +6905,26 @@ If set, the api key can only call the intersection of these permissions and
 the permissions of the user it belongs to, see ApiKeyServiceCreateRequest.permissions. </p></td>
                 </tr>
               
+                <tr>
+                  <td>email</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Email is the email/login handle of the user this api key belongs to.
+It is used to resolve the user&#39;s realm through the realm-lookup service,
+which resolves by the login handle and not by the user id. It is set at
+creation and read-only afterwards. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>scoped</td>
+                  <td><a href="#bool">bool</a></td>
+                  <td></td>
+                  <td><p>Scoped marks the api key as restricted to the intersection of its
+permissions and the user&#39;s permissions. A scoped api key whose
+intersection is empty is rejected on use; it never authenticates with
+full user permissions. </p></td>
+                </tr>
+              
             </tbody>
           </table>
 
