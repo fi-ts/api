@@ -35,7 +35,6 @@ jobs:
 
       - name: Ensure Git is clean
         run: |
-          git diff -- go/fits/api/v1/apiv1mcp/apikey.pb.mcp.go || true
           git diff --exit-code --compact-summary
 
   build:
