@@ -6,7 +6,6 @@ import (
 	"strings"
 
 	"connectrpc.com/connect"
-	"google.golang.org/genproto/googleapis/rpc/errdetails"
 	"google.golang.org/grpc/status"
 
 	"github.com/google/go-cmp/cmp"
@@ -103,6 +102,21 @@ func Unimplemented(format string, args ...any) error {
 	return connect.NewError(connect.CodeUnimplemented, fmt.Errorf(format, args...))
 }
 
+// Unavailable creates a new Unavailable error (Connect Code 14) with a formatted error message.
+func Unavailable(format string, args ...any) error {
+	return connect.NewError(connect.CodeUnavailable, fmt.Errorf(format, args...))
+}
+
+// DeadlineExceeded creates a new Deadline Exceeded error (Connect Code 4) with a formatted error message.
+func DeadlineExceeded(format string, args ...any) error {
+	return connect.NewError(connect.CodeDeadlineExceeded, fmt.Errorf(format, args...))
+}
+
+// Canceled creates a new Canceled error (Connect Code 1) with a formatted error message.
+func Canceled(format string, args ...any) error {
+	return connect.NewError(connect.CodeCanceled, fmt.Errorf(format, args...))
+}
+
 // NewNotFound creates a new Not Found error (Connect Code 5) from an underlying error.
 func NewNotFound(err error) error {
 	return connect.NewError(connect.CodeNotFound, err)
@@ -151,6 +165,21 @@ func NewPermissionDenied(err error) error {
 // NewUnimplemented creates a new Unimplemented error (Connect Code 12) from an underlying error.
 func NewUnimplemented(err error) error {
 	return connect.NewError(connect.CodeUnimplemented, err)
+}
+
+// NewUnavailable creates a new Unavailable error (Connect Code 14) from an underlying error.
+func NewUnavailable(err error) error {
+	return connect.NewError(connect.CodeUnavailable, err)
+}
+
+// NewDeadlineExceeded creates a new Deadline Exceeded error (Connect Code 4) from an underlying error.
+func NewDeadlineExceeded(err error) error {
+	return connect.NewError(connect.CodeDeadlineExceeded, err)
+}
+
+// NewCanceled creates a new Canceled error (Connect Code 1) from an underlying error.
+func NewCanceled(err error) error {
+	return connect.NewError(connect.CodeCanceled, err)
 }
 
 // IsNotFound reports whether the error is a Not Found error (Connect Code 5).
@@ -213,6 +242,24 @@ func IsUnimplemented(err error) bool {
 	return connectErr.Code() == connect.CodeUnimplemented
 }
 
+// IsUnavailable reports whether the error is an Unavailable error (Connect Code 14).
+func IsUnavailable(err error) bool {
+	connectErr := Convert(err)
+	return connectErr.Code() == connect.CodeUnavailable
+}
+
+// IsDeadlineExceeded reports whether the error is a Deadline Exceeded error (Connect Code 4).
+func IsDeadlineExceeded(err error) bool {
+	connectErr := Convert(err)
+	return connectErr.Code() == connect.CodeDeadlineExceeded
+}
+
+// IsCanceled reports whether the error is a Canceled error (Connect Code 1).
+func IsCanceled(err error) bool {
+	connectErr := Convert(err)
+	return connectErr.Code() == connect.CodeCanceled
+}
+
 // WrapConnectErr wraps the error into a connect.Error with the given code if it is not already a connect.Error.
 // If the error is already a *connect.Error, it returns it unchanged.
 func WrapConnectErr(c connect.Code, underlying error) *connect.Error {
@@ -221,56 +268,6 @@ func WrapConnectErr(c connect.Code, underlying error) *connect.Error {
 	}
 
 	return connect.NewError(c, underlying)
-}
-
-// ValidationError describes a single validation problem reported by an
-// upstream API (e.g. an HTTP 422 body from nulink).
-type ValidationError struct {
-	// Loc is the path of the offending field within the upstream request,
-	// e.g. ["body", "serviceclass"].
-	Loc []string
-	// Msg is a human readable description of the problem.
-	Msg string
-	// Type is the upstream error type, e.g. "value_error".
-	Type string
-}
-
-// UpstreamValidation builds an InvalidArgument connect.Error for upstream
-// validation rejections (HTTP 422). It attaches the standard google.rpc error
-// details so clients can render per-field problems uniformly:
-//
-//   - BadRequest with one FieldViolation per error (field = dotted loc path,
-//     description = upstream message)
-//   - ErrorInfo identifying the upstream domain and the error type
-//
-// The top-level message stays generic; the structured content lives in the
-// details. This mirrors how buf.validate failures surface locally, so clients
-// see one uniform shape for "your input was wrong" regardless of which layer
-// rejected it.
-func UpstreamValidation(domain, op string, errs []ValidationError) *connect.Error {
-	err := connect.NewError(connect.CodeInvalidArgument,
-		fmt.Errorf("%s rejected %s with %d validation error(s)", domain, op, len(errs)))
-	if len(errs) == 0 {
-		return err
-	}
-
-	violations := make([]*errdetails.BadRequest_FieldViolation, 0, len(errs))
-	for _, e := range errs {
-		violations = append(violations, &errdetails.BadRequest_FieldViolation{
-			Field:       strings.Join(e.Loc, "."),
-			Description: e.Msg,
-		})
-	}
-	if d, derr := connect.NewErrorDetail(&errdetails.BadRequest{FieldViolations: violations}); derr == nil {
-		err.AddDetail(d)
-	}
-	if d, derr := connect.NewErrorDetail(&errdetails.ErrorInfo{
-		Reason: strings.ToUpper(errs[0].Type),
-		Domain: domain,
-	}); derr == nil {
-		err.AddDetail(d)
-	}
-	return err
 }
 
 // ConnectErrorComparer returns a go-cmp Option for comparing *connect.Error values.
