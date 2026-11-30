@@ -2207,10 +2207,12 @@ type MVMServiceUpdateServiceClassRequest struct {
 	Uuid string `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
 	// UUID of the project the MVM belongs to.
 	ProjectUuid string `protobuf:"bytes,2,opt,name=project_uuid,json=projectUuid,proto3" json:"project_uuid,omitempty"`
+	// Customer reference for this operation, e.g. a ticket ID.
+	OrderReference string `protobuf:"bytes,3,opt,name=order_reference,json=orderReference,proto3" json:"order_reference,omitempty"`
 	// Target service class; unset keeps the current value.
-	ServiceClass *ServiceClass `protobuf:"varint,3,opt,name=service_class,json=serviceClass,proto3,enum=fits.api.mvm.v1.ServiceClass,oneof" json:"service_class,omitempty"`
+	ServiceClass *ServiceClass `protobuf:"varint,4,opt,name=service_class,json=serviceClass,proto3,enum=fits.api.mvm.v1.ServiceClass,oneof" json:"service_class,omitempty"`
 	// Target availability level; unset keeps the current value.
-	Availability  *Availability `protobuf:"varint,4,opt,name=availability,proto3,enum=fits.api.mvm.v1.Availability,oneof" json:"availability,omitempty"`
+	Availability  *Availability `protobuf:"varint,5,opt,name=availability,proto3,enum=fits.api.mvm.v1.Availability,oneof" json:"availability,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2255,6 +2257,13 @@ func (x *MVMServiceUpdateServiceClassRequest) GetUuid() string {
 func (x *MVMServiceUpdateServiceClassRequest) GetProjectUuid() string {
 	if x != nil {
 		return x.ProjectUuid
+	}
+	return ""
+}
+
+func (x *MVMServiceUpdateServiceClassRequest) GetOrderReference() string {
+	if x != nil {
+		return x.OrderReference
 	}
 	return ""
 }
@@ -4175,13 +4184,14 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x18MVMServiceUpdateResponse\"k\n" +
 	"\x1fMVMServiceValidateUpdateRequest\x12H\n" +
 	"\x06update\x18\x01 \x01(\v2(.fits.api.mvm.v1.MVMServiceUpdateRequestB\x06\xbaH\x03\xc8\x01\x01R\x06update\"\"\n" +
-	" MVMServiceValidateUpdateResponse\"\xbc\x02\n" +
+	" MVMServiceValidateUpdateResponse\"\xf2\x02\n" +
 	"#MVMServiceUpdateServiceClassRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12+\n" +
-	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x12S\n" +
-	"\rservice_class\x18\x03 \x01(\x0e2\x1d.fits.api.mvm.v1.ServiceClassB\n" +
+	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
+	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x12S\n" +
+	"\rservice_class\x18\x04 \x01(\x0e2\x1d.fits.api.mvm.v1.ServiceClassB\n" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00H\x00R\fserviceClass\x88\x01\x01\x12R\n" +
-	"\favailability\x18\x04 \x01(\x0e2\x1d.fits.api.mvm.v1.AvailabilityB\n" +
+	"\favailability\x18\x05 \x01(\x0e2\x1d.fits.api.mvm.v1.AvailabilityB\n" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00H\x01R\favailability\x88\x01\x01B\x10\n" +
 	"\x0e_service_classB\x0f\n" +
 	"\r_availability\"&\n" +
