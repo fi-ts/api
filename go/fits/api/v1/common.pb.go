@@ -144,59 +144,6 @@ func (ProjectRole) EnumDescriptor() ([]byte, []int) {
 	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{1}
 }
 
-// OperatorRole specifies what role a logged in user needs to call this operator service
-type OperatorRole int32
-
-const (
-	// OPERATOR_ROLE_UNSPECIFIED is not specified
-	OperatorRole_OPERATOR_ROLE_UNSPECIFIED OperatorRole = 0
-	// OPERATOR_ROLE_EDITOR the logged in user needs at least editor role to call this method
-	OperatorRole_OPERATOR_ROLE_EDITOR OperatorRole = 1
-	// OPERATOR_ROLE_VIEWER the logged in user needs at least viewer role to call this method
-	OperatorRole_OPERATOR_ROLE_VIEWER OperatorRole = 2
-)
-
-// Enum value maps for OperatorRole.
-var (
-	OperatorRole_name = map[int32]string{
-		0: "OPERATOR_ROLE_UNSPECIFIED",
-		1: "OPERATOR_ROLE_EDITOR",
-		2: "OPERATOR_ROLE_VIEWER",
-	}
-	OperatorRole_value = map[string]int32{
-		"OPERATOR_ROLE_UNSPECIFIED": 0,
-		"OPERATOR_ROLE_EDITOR":      1,
-		"OPERATOR_ROLE_VIEWER":      2,
-	}
-)
-
-func (x OperatorRole) Enum() *OperatorRole {
-	p := new(OperatorRole)
-	*p = x
-	return p
-}
-
-func (x OperatorRole) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (OperatorRole) Descriptor() protoreflect.EnumDescriptor {
-	return file_fits_api_v1_common_proto_enumTypes[2].Descriptor()
-}
-
-func (OperatorRole) Type() protoreflect.EnumType {
-	return &file_fits_api_v1_common_proto_enumTypes[2]
-}
-
-func (x OperatorRole) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use OperatorRole.Descriptor instead.
-func (OperatorRole) EnumDescriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{2}
-}
-
 // ResourceType identifies the resource type a resource scoped method acts on.
 // The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.
 type ResourceType int32
@@ -235,11 +182,11 @@ func (x ResourceType) String() string {
 }
 
 func (ResourceType) Descriptor() protoreflect.EnumDescriptor {
-	return file_fits_api_v1_common_proto_enumTypes[3].Descriptor()
+	return file_fits_api_v1_common_proto_enumTypes[2].Descriptor()
 }
 
 func (ResourceType) Type() protoreflect.EnumType {
-	return &file_fits_api_v1_common_proto_enumTypes[3]
+	return &file_fits_api_v1_common_proto_enumTypes[2]
 }
 
 func (x ResourceType) Number() protoreflect.EnumNumber {
@@ -248,7 +195,7 @@ func (x ResourceType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ResourceType.Descriptor instead.
 func (ResourceType) EnumDescriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{3}
+	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{2}
 }
 
 // ResourceRole defines the role required of a logged-in user to invoke this resource-scoped service.
@@ -293,11 +240,11 @@ func (x ResourceRole) String() string {
 }
 
 func (ResourceRole) Descriptor() protoreflect.EnumDescriptor {
-	return file_fits_api_v1_common_proto_enumTypes[4].Descriptor()
+	return file_fits_api_v1_common_proto_enumTypes[3].Descriptor()
 }
 
 func (ResourceRole) Type() protoreflect.EnumType {
-	return &file_fits_api_v1_common_proto_enumTypes[4]
+	return &file_fits_api_v1_common_proto_enumTypes[3]
 }
 
 func (x ResourceRole) Number() protoreflect.EnumNumber {
@@ -306,7 +253,7 @@ func (x ResourceRole) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ResourceRole.Descriptor instead.
 func (ResourceRole) EnumDescriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{4}
+	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{3}
 }
 
 // Visibility of a method
@@ -346,11 +293,11 @@ func (x Visibility) String() string {
 }
 
 func (Visibility) Descriptor() protoreflect.EnumDescriptor {
-	return file_fits_api_v1_common_proto_enumTypes[5].Descriptor()
+	return file_fits_api_v1_common_proto_enumTypes[4].Descriptor()
 }
 
 func (Visibility) Type() protoreflect.EnumType {
-	return &file_fits_api_v1_common_proto_enumTypes[5]
+	return &file_fits_api_v1_common_proto_enumTypes[4]
 }
 
 func (x Visibility) Number() protoreflect.EnumNumber {
@@ -359,7 +306,7 @@ func (x Visibility) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Visibility.Descriptor instead.
 func (Visibility) EnumDescriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{5}
+	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{4}
 }
 
 // Auditing option specified per service method
@@ -401,11 +348,11 @@ func (x Auditing) String() string {
 }
 
 func (Auditing) Descriptor() protoreflect.EnumDescriptor {
-	return file_fits_api_v1_common_proto_enumTypes[6].Descriptor()
+	return file_fits_api_v1_common_proto_enumTypes[5].Descriptor()
 }
 
 func (Auditing) Type() protoreflect.EnumType {
-	return &file_fits_api_v1_common_proto_enumTypes[6]
+	return &file_fits_api_v1_common_proto_enumTypes[5]
 }
 
 func (x Auditing) Number() protoreflect.EnumNumber {
@@ -414,6 +361,59 @@ func (x Auditing) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Auditing.Descriptor instead.
 func (Auditing) EnumDescriptor() ([]byte, []int) {
+	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{5}
+}
+
+// RoleContext declares in which context a method's roles apply; only for provider or on-behalf services.
+type RoleContext int32
+
+const (
+	// ROLE_CONTEXT_UNSPECIFIED is the default and accepts any context.
+	RoleContext_ROLE_CONTEXT_UNSPECIFIED RoleContext = 0
+	// ROLE_CONTEXT_PROVIDER needs the caller to be in the provider tenant.
+	RoleContext_ROLE_CONTEXT_PROVIDER RoleContext = 1
+	// ROLE_CONTEXT_ON_BEHALF lets a provider user act for another tenant.
+	RoleContext_ROLE_CONTEXT_ON_BEHALF RoleContext = 2
+)
+
+// Enum value maps for RoleContext.
+var (
+	RoleContext_name = map[int32]string{
+		0: "ROLE_CONTEXT_UNSPECIFIED",
+		1: "ROLE_CONTEXT_PROVIDER",
+		2: "ROLE_CONTEXT_ON_BEHALF",
+	}
+	RoleContext_value = map[string]int32{
+		"ROLE_CONTEXT_UNSPECIFIED": 0,
+		"ROLE_CONTEXT_PROVIDER":    1,
+		"ROLE_CONTEXT_ON_BEHALF":   2,
+	}
+)
+
+func (x RoleContext) Enum() *RoleContext {
+	p := new(RoleContext)
+	*p = x
+	return p
+}
+
+func (x RoleContext) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RoleContext) Descriptor() protoreflect.EnumDescriptor {
+	return file_fits_api_v1_common_proto_enumTypes[6].Descriptor()
+}
+
+func (RoleContext) Type() protoreflect.EnumType {
+	return &file_fits_api_v1_common_proto_enumTypes[6]
+}
+
+func (x RoleContext) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RoleContext.Descriptor instead.
+func (RoleContext) EnumDescriptor() ([]byte, []int) {
 	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{6}
 }
 
@@ -892,10 +892,10 @@ var file_fits_api_v1_common_proto_extTypes = []protoimpl.ExtensionInfo{
 	},
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
-		ExtensionType: ([]OperatorRole)(nil),
+		ExtensionType: (*RoleContext)(nil),
 		Field:         51002,
-		Name:          "fits.api.v1.operator_roles",
-		Tag:           "varint,51002,rep,packed,name=operator_roles,enum=fits.api.v1.OperatorRole",
+		Name:          "fits.api.v1.role_context",
+		Tag:           "varint,51002,opt,name=role_context,enum=fits.api.v1.RoleContext",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
@@ -950,10 +950,10 @@ var (
 	//
 	// repeated fits.api.v1.ProjectRole project_roles = 51001;
 	E_ProjectRoles = &file_fits_api_v1_common_proto_extTypes[1]
-	// OperatorRoles are used to define which operator role a logged in user must provide to call this method
+	// RoleContext sets the context the roles above apply in; only for provider or on-behalf services.
 	//
-	// repeated fits.api.v1.OperatorRole operator_roles = 51002;
-	E_OperatorRoles = &file_fits_api_v1_common_proto_extTypes[2]
+	// optional fits.api.v1.RoleContext role_context = 51002;
+	E_RoleContext = &file_fits_api_v1_common_proto_extTypes[2]
 	// Visibility defines the visibility of this method, this is used to have public or self visible methods
 	//
 	// optional fits.api.v1.Visibility visibility = 51003;
@@ -1032,11 +1032,7 @@ const file_fits_api_v1_common_proto_rawDesc = "" +
 	"\x18PROJECT_ROLE_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\x12PROJECT_ROLE_ADMIN\x10\x01\x12\x17\n" +
 	"\x13PROJECT_ROLE_EDITOR\x10\x02\x12\x17\n" +
-	"\x13PROJECT_ROLE_VIEWER\x10\x03*a\n" +
-	"\fOperatorRole\x12\x1d\n" +
-	"\x19OPERATOR_ROLE_UNSPECIFIED\x10\x00\x12\x18\n" +
-	"\x14OPERATOR_ROLE_EDITOR\x10\x01\x12\x18\n" +
-	"\x14OPERATOR_ROLE_VIEWER\x10\x02*n\n" +
+	"\x13PROJECT_ROLE_VIEWER\x10\x03*n\n" +
 	"\fResourceType\x12\x1d\n" +
 	"\x19RESOURCE_TYPE_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18RESOURCE_TYPE_MANAGED_VM\x10\x01\x12!\n" +
@@ -1054,14 +1050,18 @@ const file_fits_api_v1_common_proto_rawDesc = "" +
 	"\bAuditing\x12\x18\n" +
 	"\x14AUDITING_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11AUDITING_INCLUDED\x10\x01\x12\x15\n" +
-	"\x11AUDITING_EXCLUDED\x10\x02*\x98\x01\n" +
+	"\x11AUDITING_EXCLUDED\x10\x02*b\n" +
+	"\vRoleContext\x12\x1c\n" +
+	"\x18ROLE_CONTEXT_UNSPECIFIED\x10\x00\x12\x19\n" +
+	"\x15ROLE_CONTEXT_PROVIDER\x10\x01\x12\x1a\n" +
+	"\x16ROLE_CONTEXT_ON_BEHALF\x10\x02*\x98\x01\n" +
 	"\x19OptimisticLockingStrategy\x12+\n" +
 	"'OPTIMISTIC_LOCKING_STRATEGY_UNSPECIFIED\x10\x00\x12&\n" +
 	"\"OPTIMISTIC_LOCKING_STRATEGY_CLIENT\x10\x01\x12&\n" +
 	"\"OPTIMISTIC_LOCKING_STRATEGY_SERVER\x10\x02:\\\n" +
 	"\ftenant_roles\x12\x1e.google.protobuf.MethodOptions\x18\xb8\x8e\x03 \x03(\x0e2\x17.fits.api.v1.TenantRoleR\vtenantRoles:_\n" +
-	"\rproject_roles\x12\x1e.google.protobuf.MethodOptions\x18\xb9\x8e\x03 \x03(\x0e2\x18.fits.api.v1.ProjectRoleR\fprojectRoles:b\n" +
-	"\x0eoperator_roles\x12\x1e.google.protobuf.MethodOptions\x18\xba\x8e\x03 \x03(\x0e2\x19.fits.api.v1.OperatorRoleR\roperatorRoles:Y\n" +
+	"\rproject_roles\x12\x1e.google.protobuf.MethodOptions\x18\xb9\x8e\x03 \x03(\x0e2\x18.fits.api.v1.ProjectRoleR\fprojectRoles:]\n" +
+	"\frole_context\x12\x1e.google.protobuf.MethodOptions\x18\xba\x8e\x03 \x01(\x0e2\x18.fits.api.v1.RoleContextR\vroleContext:Y\n" +
 	"\n" +
 	"visibility\x12\x1e.google.protobuf.MethodOptions\x18\xbb\x8e\x03 \x01(\x0e2\x17.fits.api.v1.VisibilityR\n" +
 	"visibility:S\n" +
@@ -1088,11 +1088,11 @@ var file_fits_api_v1_common_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_fits_api_v1_common_proto_goTypes = []any{
 	(TenantRole)(0),                       // 0: fits.api.v1.TenantRole
 	(ProjectRole)(0),                      // 1: fits.api.v1.ProjectRole
-	(OperatorRole)(0),                     // 2: fits.api.v1.OperatorRole
-	(ResourceType)(0),                     // 3: fits.api.v1.ResourceType
-	(ResourceRole)(0),                     // 4: fits.api.v1.ResourceRole
-	(Visibility)(0),                       // 5: fits.api.v1.Visibility
-	(Auditing)(0),                         // 6: fits.api.v1.Auditing
+	(ResourceType)(0),                     // 2: fits.api.v1.ResourceType
+	(ResourceRole)(0),                     // 3: fits.api.v1.ResourceRole
+	(Visibility)(0),                       // 4: fits.api.v1.Visibility
+	(Auditing)(0),                         // 5: fits.api.v1.Auditing
+	(RoleContext)(0),                      // 6: fits.api.v1.RoleContext
 	(OptimisticLockingStrategy)(0),        // 7: fits.api.v1.OptimisticLockingStrategy
 	(*ResourceRoleAssignment)(nil),        // 8: fits.api.v1.ResourceRoleAssignment
 	(*Paging)(nil),                        // 9: fits.api.v1.Paging
@@ -1106,8 +1106,8 @@ var file_fits_api_v1_common_proto_goTypes = []any{
 	(*descriptorpb.EnumValueOptions)(nil), // 17: google.protobuf.EnumValueOptions
 }
 var file_fits_api_v1_common_proto_depIdxs = []int32{
-	3,  // 0: fits.api.v1.ResourceRoleAssignment.resource_type:type_name -> fits.api.v1.ResourceType
-	4,  // 1: fits.api.v1.ResourceRoleAssignment.role:type_name -> fits.api.v1.ResourceRole
+	2,  // 0: fits.api.v1.ResourceRoleAssignment.resource_type:type_name -> fits.api.v1.ResourceType
+	3,  // 1: fits.api.v1.ResourceRoleAssignment.role:type_name -> fits.api.v1.ResourceRole
 	14, // 2: fits.api.v1.Labels.labels:type_name -> fits.api.v1.Labels.LabelsEntry
 	10, // 3: fits.api.v1.Meta.labels:type_name -> fits.api.v1.Labels
 	15, // 4: fits.api.v1.Meta.created_at:type_name -> google.protobuf.Timestamp
@@ -1117,7 +1117,7 @@ var file_fits_api_v1_common_proto_depIdxs = []int32{
 	7,  // 8: fits.api.v1.UpdateMeta.locking_strategy:type_name -> fits.api.v1.OptimisticLockingStrategy
 	16, // 9: fits.api.v1.tenant_roles:extendee -> google.protobuf.MethodOptions
 	16, // 10: fits.api.v1.project_roles:extendee -> google.protobuf.MethodOptions
-	16, // 11: fits.api.v1.operator_roles:extendee -> google.protobuf.MethodOptions
+	16, // 11: fits.api.v1.role_context:extendee -> google.protobuf.MethodOptions
 	16, // 12: fits.api.v1.visibility:extendee -> google.protobuf.MethodOptions
 	16, // 13: fits.api.v1.auditing:extendee -> google.protobuf.MethodOptions
 	16, // 14: fits.api.v1.resource_roles:extendee -> google.protobuf.MethodOptions
@@ -1125,11 +1125,11 @@ var file_fits_api_v1_common_proto_depIdxs = []int32{
 	17, // 16: fits.api.v1.enum_string_value:extendee -> google.protobuf.EnumValueOptions
 	0,  // 17: fits.api.v1.tenant_roles:type_name -> fits.api.v1.TenantRole
 	1,  // 18: fits.api.v1.project_roles:type_name -> fits.api.v1.ProjectRole
-	2,  // 19: fits.api.v1.operator_roles:type_name -> fits.api.v1.OperatorRole
-	5,  // 20: fits.api.v1.visibility:type_name -> fits.api.v1.Visibility
-	6,  // 21: fits.api.v1.auditing:type_name -> fits.api.v1.Auditing
-	4,  // 22: fits.api.v1.resource_roles:type_name -> fits.api.v1.ResourceRole
-	3,  // 23: fits.api.v1.resource:type_name -> fits.api.v1.ResourceType
+	6,  // 19: fits.api.v1.role_context:type_name -> fits.api.v1.RoleContext
+	4,  // 20: fits.api.v1.visibility:type_name -> fits.api.v1.Visibility
+	5,  // 21: fits.api.v1.auditing:type_name -> fits.api.v1.Auditing
+	3,  // 22: fits.api.v1.resource_roles:type_name -> fits.api.v1.ResourceRole
+	2,  // 23: fits.api.v1.resource:type_name -> fits.api.v1.ResourceType
 	24, // [24:24] is the sub-list for method output_type
 	24, // [24:24] is the sub-list for method input_type
 	17, // [17:24] is the sub-list for extension type_name

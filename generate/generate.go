@@ -111,7 +111,6 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 			return files, err
 		}
 		roles = permissions.Roles{
-			Operator: permissions.Operator{},
 			Tenant:   permissions.Tenant{},
 			Project:  permissions.Project{},
 			Resource: permissions.Resource{},
@@ -128,7 +127,6 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 				serverReflectionInfo:         true,
 			},
 			Self:     map[string]bool{},
-			Operator: map[string]bool{},
 			Tenant:   map[string]bool{},
 			Project:  map[string]bool{},
 			Resource: map[string]bool{},
@@ -180,16 +178,6 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 							visibility.Project[methodName] = true
 						case v1.ProjectRole_PROJECT_ROLE_UNSPECIFIED.String():
 							// noop
-						// Operator
-						case v1.OperatorRole_OPERATOR_ROLE_EDITOR.String(), v1.OperatorRole_OPERATOR_ROLE_VIEWER.String():
-							apirole := v1.OperatorRole(v1.OperatorRole_value[role])
-							if methods := roles.Operator[apirole]; methods == nil {
-								roles.Operator[apirole] = permissions.Methods{}
-							}
-							roles.Operator[apirole][methodName] = struct{}{}
-							visibility.Operator[methodName] = true
-						case v1.OperatorRole_OPERATOR_ROLE_UNSPECIFIED.String():
-							// noop
 						// Resource
 						case v1.ResourceRole_RESOURCE_ROLE_ADMIN.String(), v1.ResourceRole_RESOURCE_ROLE_EDITOR.String(), v1.ResourceRole_RESOURCE_ROLE_VIEWER.String():
 							apirole := v1.ResourceRole(v1.ResourceRole_value[role])
@@ -218,7 +206,11 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 							auditable[methodName] = true
 						case v1.Auditing_AUDITING_UNSPECIFIED.String():
 							auditable[methodName] = true
-						// noop
+						// RoleContext is enforced separately in the authorize interceptor, so it is a noop here.
+						case v1.RoleContext_ROLE_CONTEXT_PROVIDER.String(),
+							v1.RoleContext_ROLE_CONTEXT_ON_BEHALF.String(),
+							v1.RoleContext_ROLE_CONTEXT_UNSPECIFIED.String():
+							// noop
 						default:
 							return nil, fmt.Errorf("unknown method identifier value detected:%s", *methodOpt.IdentifierValue)
 
