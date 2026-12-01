@@ -131,9 +131,10 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 			Project:  map[string]bool{},
 			Resource: map[string]bool{},
 		}
-		auditable = permissions.Auditable{}
-		services  = []string{}
-		resources = permissions.Resources{}
+		auditable        = permissions.Auditable{}
+		services         = []string{}
+		resources        = permissions.Resources{}
+		serviceResources = permissions.Resources{}
 	)
 
 	files, err := walk(root)
@@ -147,7 +148,24 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 			return nil, err
 		}
 		for _, serviceDesc := range fd.GetService() {
-			services = append(services, fmt.Sprintf("%s.%s", *fd.Package, *serviceDesc.Name))
+			serviceName := fmt.Sprintf("%s.%s", *fd.Package, *serviceDesc.Name)
+			services = append(services, serviceName)
+			// Service level options declare which resource type a service belongs to.
+			for _, serviceOpt := range serviceDesc.GetOptions().GetUninterpretedOption() {
+				for _, namePart := range serviceOpt.GetName() {
+					if !namePart.GetIsExtension() {
+						continue
+					}
+					switch rt := serviceOpt.GetIdentifierValue(); rt {
+					case v1.ResourceType_RESOURCE_TYPE_MANAGED_VM.String(), v1.ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM.String():
+						serviceResources[serviceName] = v1.ResourceType(v1.ResourceType_value[rt])
+					case v1.ResourceType_RESOURCE_TYPE_UNSPECIFIED.String():
+						// noop
+					default:
+						return nil, fmt.Errorf("unknown service identifier value detected:%s", rt)
+					}
+				}
+			}
 			for _, method := range serviceDesc.GetMethod() {
 				methodName := fmt.Sprintf("/%s.%s/%s", *fd.Package, *serviceDesc.Name, *method.Name)
 				methodOpts := method.Options.GetUninterpretedOption()
@@ -223,12 +241,13 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 	}
 	slices.Sort(services)
 	sp := &permissions.ServicePermissions{
-		Roles:      roles,
-		Methods:    methods,
-		Visibility: visibility,
-		Auditable:  auditable,
-		Services:   services,
-		Resources:  resources,
+		Roles:            roles,
+		Methods:          methods,
+		Visibility:       visibility,
+		Auditable:        auditable,
+		Services:         services,
+		Resources:        resources,
+		ServiceResources: serviceResources,
 	}
 
 	return sp, nil

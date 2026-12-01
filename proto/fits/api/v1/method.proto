@@ -37,9 +37,9 @@ message MethodServiceTokenScopedListResponse {
   // Permissions contains a list of methods which can be called
   repeated MethodPermission permissions = 1;
   // ProjectRoles associates a project ID with the corresponding role of the token owner
-  map<string, ProjectRole> project_roles = 2;
+  map<string, ProjectRoleAssignment> project_roles = 2;
   // TenantRoles associates a tenant ID with the corresponding role of the token owner
-  map<string, TenantRole> tenant_roles = 3;
+  map<string, TenantRoleAssignment> tenant_roles = 3;
   // ResourceRoles lists the resource roles of the token owner
   repeated ResourceRoleAssignment resource_roles = 4;
 }

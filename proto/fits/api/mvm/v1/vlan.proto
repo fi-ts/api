@@ -9,6 +9,7 @@ import "fits/api/v1/predefined_rules.proto";
 
 // VLANService lists VLANs available for managed VM (MVM) instances.
 service VLANService {
+  option (fits.api.v1.resource_type) = RESOURCE_TYPE_MANAGED_VM;
   // Returns a list of all VLANs available for a tenant.
   rpc List(VLANServiceListRequest) returns (VLANServiceListResponse) {
     option (fits.api.v1.tenant_roles) = TENANT_ROLE_ADMIN;

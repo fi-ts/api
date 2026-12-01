@@ -8,6 +8,7 @@ import "fits/api/v1/predefined_rules.proto";
 
 // LocationService lists datacenter locations available for Managed VM (MVM) instances.
 service LocationService {
+  option (fits.api.v1.resource_type) = RESOURCE_TYPE_MANAGED_VM;
   // Returns a list of all datacenter locations.
   rpc List(LocationServiceListRequest) returns (LocationServiceListResponse) {
     option (fits.api.v1.visibility) = VISIBILITY_SELF;

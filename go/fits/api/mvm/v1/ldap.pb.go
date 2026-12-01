@@ -191,9 +191,9 @@ const file_fits_api_mvm_v1_ldap_proto_rawDesc = "" +
 	"\x16LDAPServiceListRequest\x12#\n" +
 	"\x06tenant\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x06tenant\"F\n" +
 	"\x17LDAPServiceListResponse\x12+\n" +
-	"\x05ldaps\x18\x01 \x03(\v2\x15.fits.api.mvm.v1.LDAPR\x05ldaps2u\n" +
+	"\x05ldaps\x18\x01 \x03(\v2\x15.fits.api.mvm.v1.LDAPR\x05ldaps2{\n" +
 	"\vLDAPService\x12f\n" +
-	"\x04List\x12'.fits.api.mvm.v1.LDAPServiceListRequest\x1a(.fits.api.mvm.v1.LDAPServiceListResponse\"\v\xc2\xf3\x18\x03\x01\x02\x03\xe0\xf3\x18\x02B\xae\x01\n" +
+	"\x04List\x12'.fits.api.mvm.v1.LDAPServiceListRequest\x1a(.fits.api.mvm.v1.LDAPServiceListResponse\"\v\xc2\xf3\x18\x03\x01\x02\x03\xe0\xf3\x18\x02\x1a\x04\xc0\xf0\x19\x01B\xae\x01\n" +
 	"\x13com.fits.api.mvm.v1B\tLdapProtoP\x01Z-github.com/fi-ts/api/go/fits/api/mvm/v1;mvmv1\xa2\x02\x03FAM\xaa\x02\x0fFits.Api.Mvm.V1\xca\x02\x0fFits\\Api\\Mvm\\V1\xe2\x02\x1bFits\\Api\\Mvm\\V1\\GPBMetadata\xea\x02\x12Fits::Api::Mvm::V1b\x06proto3"
 
 var (

@@ -1,5 +1,5 @@
 import type { GenEnum, GenExtension, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import type { EnumValueOptions, MethodOptions, Timestamp } from "@bufbuild/protobuf/wkt";
+import type { EnumValueOptions, MethodOptions, ServiceOptions, Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file fits/api/v1/common.proto.
@@ -272,6 +272,7 @@ export declare const ProjectRoleSchema: GenEnum<ProjectRole>;
 /**
  * ResourceType identifies the resource type a resource scoped method acts on.
  * The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.
+ * The string value is the name of the resource type used in role strings.
  *
  * @generated from enum fits.api.v1.ResourceType
  */
@@ -497,6 +498,13 @@ export declare const resource_roles: GenExtension<MethodOptions, ResourceRole[]>
  * @generated from extension: fits.api.v1.ResourceType resource = 51006;
  */
 export declare const resource: GenExtension<MethodOptions, ResourceType>;
+/**
+ * ResourceType declares the resource type a service belongs to. Tenant and project
+ * roles restricted to this resource type only apply to the methods of this service.
+ *
+ * @generated from extension: fits.api.v1.ResourceType resource_type = 53000;
+ */
+export declare const resource_type: GenExtension<ServiceOptions, ResourceType>;
 /**
  * StringValue which can be set to a enum
  *

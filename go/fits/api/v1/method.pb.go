@@ -147,9 +147,9 @@ type MethodServiceTokenScopedListResponse struct {
 	// Permissions contains a list of methods which can be called
 	Permissions []*MethodPermission `protobuf:"bytes,1,rep,name=permissions,proto3" json:"permissions,omitempty"`
 	// ProjectRoles associates a project ID with the corresponding role of the token owner
-	ProjectRoles map[string]ProjectRole `protobuf:"bytes,2,rep,name=project_roles,json=projectRoles,proto3" json:"project_roles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value,enum=fits.api.v1.ProjectRole"`
+	ProjectRoles map[string]*ProjectRoleAssignment `protobuf:"bytes,2,rep,name=project_roles,json=projectRoles,proto3" json:"project_roles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// TenantRoles associates a tenant ID with the corresponding role of the token owner
-	TenantRoles map[string]TenantRole `protobuf:"bytes,3,rep,name=tenant_roles,json=tenantRoles,proto3" json:"tenant_roles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value,enum=fits.api.v1.TenantRole"`
+	TenantRoles map[string]*TenantRoleAssignment `protobuf:"bytes,3,rep,name=tenant_roles,json=tenantRoles,proto3" json:"tenant_roles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// ResourceRoles lists the resource roles of the token owner
 	ResourceRoles []*ResourceRoleAssignment `protobuf:"bytes,4,rep,name=resource_roles,json=resourceRoles,proto3" json:"resource_roles,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -193,14 +193,14 @@ func (x *MethodServiceTokenScopedListResponse) GetPermissions() []*MethodPermiss
 	return nil
 }
 
-func (x *MethodServiceTokenScopedListResponse) GetProjectRoles() map[string]ProjectRole {
+func (x *MethodServiceTokenScopedListResponse) GetProjectRoles() map[string]*ProjectRoleAssignment {
 	if x != nil {
 		return x.ProjectRoles
 	}
 	return nil
 }
 
-func (x *MethodServiceTokenScopedListResponse) GetTenantRoles() map[string]TenantRole {
+func (x *MethodServiceTokenScopedListResponse) GetTenantRoles() map[string]*TenantRoleAssignment {
 	if x != nil {
 		return x.TenantRoles
 	}
@@ -222,18 +222,18 @@ const file_fits_api_v1_method_proto_rawDesc = "" +
 	"\x18MethodServiceListRequest\"5\n" +
 	"\x19MethodServiceListResponse\x12\x18\n" +
 	"\amethods\x18\x01 \x03(\tR\amethods\"%\n" +
-	"#MethodServiceTokenScopedListRequest\"\xb8\x04\n" +
+	"#MethodServiceTokenScopedListRequest\"\xcc\x04\n" +
 	"$MethodServiceTokenScopedListResponse\x12?\n" +
 	"\vpermissions\x18\x01 \x03(\v2\x1d.fits.api.v1.MethodPermissionR\vpermissions\x12h\n" +
 	"\rproject_roles\x18\x02 \x03(\v2C.fits.api.v1.MethodServiceTokenScopedListResponse.ProjectRolesEntryR\fprojectRoles\x12e\n" +
 	"\ftenant_roles\x18\x03 \x03(\v2B.fits.api.v1.MethodServiceTokenScopedListResponse.TenantRolesEntryR\vtenantRoles\x12J\n" +
-	"\x0eresource_roles\x18\x04 \x03(\v2#.fits.api.v1.ResourceRoleAssignmentR\rresourceRoles\x1aY\n" +
+	"\x0eresource_roles\x18\x04 \x03(\v2#.fits.api.v1.ResourceRoleAssignmentR\rresourceRoles\x1ac\n" +
 	"\x11ProjectRolesEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12.\n" +
-	"\x05value\x18\x02 \x01(\x0e2\x18.fits.api.v1.ProjectRoleR\x05value:\x028\x01\x1aW\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x128\n" +
+	"\x05value\x18\x02 \x01(\v2\".fits.api.v1.ProjectRoleAssignmentR\x05value:\x028\x01\x1aa\n" +
 	"\x10TenantRolesEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
-	"\x05value\x18\x02 \x01(\x0e2\x17.fits.api.v1.TenantRoleR\x05value:\x028\x012\xf3\x01\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x127\n" +
+	"\x05value\x18\x02 \x01(\v2!.fits.api.v1.TenantRoleAssignmentR\x05value:\x028\x012\xf3\x01\n" +
 	"\rMethodService\x12_\n" +
 	"\x04List\x12%.fits.api.v1.MethodServiceListRequest\x1a&.fits.api.v1.MethodServiceListResponse\"\b\xd8\xf3\x18\x01\xe0\xf3\x18\x02\x12\x80\x01\n" +
 	"\x0fTokenScopedList\x120.fits.api.v1.MethodServiceTokenScopedListRequest\x1a1.fits.api.v1.MethodServiceTokenScopedListResponse\"\b\xd8\xf3\x18\x02\xe0\xf3\x18\x02B\x97\x01\n" +
@@ -261,16 +261,16 @@ var file_fits_api_v1_method_proto_goTypes = []any{
 	nil,                            // 5: fits.api.v1.MethodServiceTokenScopedListResponse.TenantRolesEntry
 	(*MethodPermission)(nil),       // 6: fits.api.v1.MethodPermission
 	(*ResourceRoleAssignment)(nil), // 7: fits.api.v1.ResourceRoleAssignment
-	(ProjectRole)(0),               // 8: fits.api.v1.ProjectRole
-	(TenantRole)(0),                // 9: fits.api.v1.TenantRole
+	(*ProjectRoleAssignment)(nil),  // 8: fits.api.v1.ProjectRoleAssignment
+	(*TenantRoleAssignment)(nil),   // 9: fits.api.v1.TenantRoleAssignment
 }
 var file_fits_api_v1_method_proto_depIdxs = []int32{
 	6, // 0: fits.api.v1.MethodServiceTokenScopedListResponse.permissions:type_name -> fits.api.v1.MethodPermission
 	4, // 1: fits.api.v1.MethodServiceTokenScopedListResponse.project_roles:type_name -> fits.api.v1.MethodServiceTokenScopedListResponse.ProjectRolesEntry
 	5, // 2: fits.api.v1.MethodServiceTokenScopedListResponse.tenant_roles:type_name -> fits.api.v1.MethodServiceTokenScopedListResponse.TenantRolesEntry
 	7, // 3: fits.api.v1.MethodServiceTokenScopedListResponse.resource_roles:type_name -> fits.api.v1.ResourceRoleAssignment
-	8, // 4: fits.api.v1.MethodServiceTokenScopedListResponse.ProjectRolesEntry.value:type_name -> fits.api.v1.ProjectRole
-	9, // 5: fits.api.v1.MethodServiceTokenScopedListResponse.TenantRolesEntry.value:type_name -> fits.api.v1.TenantRole
+	8, // 4: fits.api.v1.MethodServiceTokenScopedListResponse.ProjectRolesEntry.value:type_name -> fits.api.v1.ProjectRoleAssignment
+	9, // 5: fits.api.v1.MethodServiceTokenScopedListResponse.TenantRolesEntry.value:type_name -> fits.api.v1.TenantRoleAssignment
 	0, // 6: fits.api.v1.MethodService.List:input_type -> fits.api.v1.MethodServiceListRequest
 	2, // 7: fits.api.v1.MethodService.TokenScopedList:input_type -> fits.api.v1.MethodServiceTokenScopedListRequest
 	1, // 8: fits.api.v1.MethodService.List:output_type -> fits.api.v1.MethodServiceListResponse

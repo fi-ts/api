@@ -128,6 +128,17 @@ These options specify the RBAC of the api-endpoint.
 > Tenant-Requests must have the field **tenant**, which is the tenant id and specifies the tenant on which the service-method is scoped.
 > Project-Requests must have the field **project**, which is the project id and specifies the project on which the service-method is scoped.
 
+### Resource types
+
+Services can declare which resource type they belong to with the service-level option `resource_type`:
+
+| Option          | Description                                     | Values            |
+| --------------- | ----------------------------------------------- | ----------------- |
+| `resource_type` | Declares the resource type a service belongs to | MANAGED\_VM       |
+|                 |                                                 | PUBLIC\_CLOUD\_VM |
+
+Tenant and project roles stored in a token may be restricted to a resource type (`ProjectRoleAssignment.resource_type`, `TenantRoleAssignment.resource_type`). Such a role only applies to methods of services declaring that resource type; e.g. a role restricted to `mvm` never grants access to `pcvm` endpoints. A restriction of `UNSPECIFIED` means the role applies to all resource types.
+
 ### Auditing
 
 For traceability we require to store audit-logs.

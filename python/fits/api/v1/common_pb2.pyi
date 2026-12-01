@@ -106,6 +106,8 @@ RESOURCE_ROLES_FIELD_NUMBER: _ClassVar[int]
 resource_roles: _descriptor.FieldDescriptor
 RESOURCE_FIELD_NUMBER: _ClassVar[int]
 resource: _descriptor.FieldDescriptor
+RESOURCE_TYPE_FIELD_NUMBER: _ClassVar[int]
+resource_type: _descriptor.FieldDescriptor
 ENUM_STRING_VALUE_FIELD_NUMBER: _ClassVar[int]
 enum_string_value: _descriptor.FieldDescriptor
 

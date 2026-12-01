@@ -146,6 +146,7 @@ func (ProjectRole) EnumDescriptor() ([]byte, []int) {
 
 // ResourceType identifies the resource type a resource scoped method acts on.
 // The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.
+// The string value is the name of the resource type used in role strings.
 type ResourceType int32
 
 const (
@@ -931,6 +932,14 @@ var file_fits_api_v1_common_proto_extTypes = []protoimpl.ExtensionInfo{
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
+		ExtendedType:  (*descriptorpb.ServiceOptions)(nil),
+		ExtensionType: (*ResourceType)(nil),
+		Field:         53000,
+		Name:          "fits.api.v1.resource_type",
+		Tag:           "varint,53000,opt,name=resource_type,enum=fits.api.v1.ResourceType",
+		Filename:      "fits/api/v1/common.proto",
+	},
+	{
 		ExtendedType:  (*descriptorpb.EnumValueOptions)(nil),
 		ExtensionType: (*string)(nil),
 		Field:         52000,
@@ -972,12 +981,21 @@ var (
 	E_Resource = &file_fits_api_v1_common_proto_extTypes[6]
 )
 
+// Extension fields to descriptorpb.ServiceOptions.
+var (
+	// ResourceType declares the resource type a service belongs to. Tenant and project
+	// roles restricted to this resource type only apply to the methods of this service.
+	//
+	// optional fits.api.v1.ResourceType resource_type = 53000;
+	E_ResourceType = &file_fits_api_v1_common_proto_extTypes[7]
+)
+
 // Extension fields to descriptorpb.EnumValueOptions.
 var (
 	// StringValue which can be set to a enum
 	//
 	// optional string enum_string_value = 52000;
-	E_EnumStringValue = &file_fits_api_v1_common_proto_extTypes[7]
+	E_EnumStringValue = &file_fits_api_v1_common_proto_extTypes[8]
 )
 
 var File_fits_api_v1_common_proto protoreflect.FileDescriptor
@@ -1032,11 +1050,11 @@ const file_fits_api_v1_common_proto_rawDesc = "" +
 	"\x18PROJECT_ROLE_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\x12PROJECT_ROLE_ADMIN\x10\x01\x12\x17\n" +
 	"\x13PROJECT_ROLE_EDITOR\x10\x02\x12\x17\n" +
-	"\x13PROJECT_ROLE_VIEWER\x10\x03*n\n" +
-	"\fResourceType\x12\x1d\n" +
-	"\x19RESOURCE_TYPE_UNSPECIFIED\x10\x00\x12\x1c\n" +
-	"\x18RESOURCE_TYPE_MANAGED_VM\x10\x01\x12!\n" +
-	"\x1dRESOURCE_TYPE_PUBLIC_CLOUD_VM\x10\x02*z\n" +
+	"\x13PROJECT_ROLE_VIEWER\x10\x03*\x87\x01\n" +
+	"\fResourceType\x12#\n" +
+	"\x19RESOURCE_TYPE_UNSPECIFIED\x10\x00\x1a\x04\x82\xb2\x19\x00\x12%\n" +
+	"\x18RESOURCE_TYPE_MANAGED_VM\x10\x01\x1a\a\x82\xb2\x19\x03mvm\x12+\n" +
+	"\x1dRESOURCE_TYPE_PUBLIC_CLOUD_VM\x10\x02\x1a\b\x82\xb2\x19\x04pcvm*z\n" +
 	"\fResourceRole\x12\x1d\n" +
 	"\x19RESOURCE_ROLE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13RESOURCE_ROLE_ADMIN\x10\x01\x12\x18\n" +
@@ -1067,7 +1085,8 @@ const file_fits_api_v1_common_proto_rawDesc = "" +
 	"visibility:S\n" +
 	"\bauditing\x12\x1e.google.protobuf.MethodOptions\x18\xbc\x8e\x03 \x01(\x0e2\x15.fits.api.v1.AuditingR\bauditing:b\n" +
 	"\x0eresource_roles\x12\x1e.google.protobuf.MethodOptions\x18\xbd\x8e\x03 \x03(\x0e2\x19.fits.api.v1.ResourceRoleR\rresourceRoles:W\n" +
-	"\bresource\x12\x1e.google.protobuf.MethodOptions\x18\xbe\x8e\x03 \x01(\x0e2\x19.fits.api.v1.ResourceTypeR\bresource:O\n" +
+	"\bresource\x12\x1e.google.protobuf.MethodOptions\x18\xbe\x8e\x03 \x01(\x0e2\x19.fits.api.v1.ResourceTypeR\bresource:a\n" +
+	"\rresource_type\x12\x1f.google.protobuf.ServiceOptions\x18\x88\x9e\x03 \x01(\x0e2\x19.fits.api.v1.ResourceTypeR\fresourceType:O\n" +
 	"\x11enum_string_value\x12!.google.protobuf.EnumValueOptions\x18\xa0\x96\x03 \x01(\tR\x0fenumStringValueB\x97\x01\n" +
 	"\x0fcom.fits.api.v1B\vCommonProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
@@ -1103,7 +1122,8 @@ var file_fits_api_v1_common_proto_goTypes = []any{
 	nil,                                   // 14: fits.api.v1.Labels.LabelsEntry
 	(*timestamppb.Timestamp)(nil),         // 15: google.protobuf.Timestamp
 	(*descriptorpb.MethodOptions)(nil),    // 16: google.protobuf.MethodOptions
-	(*descriptorpb.EnumValueOptions)(nil), // 17: google.protobuf.EnumValueOptions
+	(*descriptorpb.ServiceOptions)(nil),   // 17: google.protobuf.ServiceOptions
+	(*descriptorpb.EnumValueOptions)(nil), // 18: google.protobuf.EnumValueOptions
 }
 var file_fits_api_v1_common_proto_depIdxs = []int32{
 	2,  // 0: fits.api.v1.ResourceRoleAssignment.resource_type:type_name -> fits.api.v1.ResourceType
@@ -1122,18 +1142,20 @@ var file_fits_api_v1_common_proto_depIdxs = []int32{
 	16, // 13: fits.api.v1.auditing:extendee -> google.protobuf.MethodOptions
 	16, // 14: fits.api.v1.resource_roles:extendee -> google.protobuf.MethodOptions
 	16, // 15: fits.api.v1.resource:extendee -> google.protobuf.MethodOptions
-	17, // 16: fits.api.v1.enum_string_value:extendee -> google.protobuf.EnumValueOptions
-	0,  // 17: fits.api.v1.tenant_roles:type_name -> fits.api.v1.TenantRole
-	1,  // 18: fits.api.v1.project_roles:type_name -> fits.api.v1.ProjectRole
-	6,  // 19: fits.api.v1.role_context:type_name -> fits.api.v1.RoleContext
-	4,  // 20: fits.api.v1.visibility:type_name -> fits.api.v1.Visibility
-	5,  // 21: fits.api.v1.auditing:type_name -> fits.api.v1.Auditing
-	3,  // 22: fits.api.v1.resource_roles:type_name -> fits.api.v1.ResourceRole
-	2,  // 23: fits.api.v1.resource:type_name -> fits.api.v1.ResourceType
-	24, // [24:24] is the sub-list for method output_type
-	24, // [24:24] is the sub-list for method input_type
-	17, // [17:24] is the sub-list for extension type_name
-	9,  // [9:17] is the sub-list for extension extendee
+	17, // 16: fits.api.v1.resource_type:extendee -> google.protobuf.ServiceOptions
+	18, // 17: fits.api.v1.enum_string_value:extendee -> google.protobuf.EnumValueOptions
+	0,  // 18: fits.api.v1.tenant_roles:type_name -> fits.api.v1.TenantRole
+	1,  // 19: fits.api.v1.project_roles:type_name -> fits.api.v1.ProjectRole
+	6,  // 20: fits.api.v1.role_context:type_name -> fits.api.v1.RoleContext
+	4,  // 21: fits.api.v1.visibility:type_name -> fits.api.v1.Visibility
+	5,  // 22: fits.api.v1.auditing:type_name -> fits.api.v1.Auditing
+	3,  // 23: fits.api.v1.resource_roles:type_name -> fits.api.v1.ResourceRole
+	2,  // 24: fits.api.v1.resource:type_name -> fits.api.v1.ResourceType
+	2,  // 25: fits.api.v1.resource_type:type_name -> fits.api.v1.ResourceType
+	26, // [26:26] is the sub-list for method output_type
+	26, // [26:26] is the sub-list for method input_type
+	18, // [18:26] is the sub-list for extension type_name
+	9,  // [9:18] is the sub-list for extension extendee
 	0,  // [0:9] is the sub-list for field type_name
 }
 
@@ -1156,7 +1178,7 @@ func file_fits_api_v1_common_proto_init() {
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_fits_api_v1_common_proto_rawDesc), len(file_fits_api_v1_common_proto_rawDesc)),
 			NumEnums:      8,
 			NumMessages:   7,
-			NumExtensions: 8,
+			NumExtensions: 9,
 			NumServices:   0,
 		},
 		GoTypes:           file_fits_api_v1_common_proto_goTypes,

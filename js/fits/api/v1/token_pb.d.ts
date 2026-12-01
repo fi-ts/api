@@ -1,5 +1,5 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { Meta, ProjectRole, ResourceRoleAssignment, TenantRole } from "./common_pb.js";
+import type { Meta, ProjectRole, ResourceRoleAssignment, ResourceType, TenantRole } from "./common_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 /**
@@ -74,18 +74,18 @@ export type Token = Message<"fits.api.v1.Token"> & {
     /**
      * ProjectRoles associates a project id with the corresponding role of the token owner
      *
-     * @generated from field: map<string, fits.api.v1.ProjectRole> project_roles = 9;
+     * @generated from field: map<string, fits.api.v1.ProjectRoleAssignment> project_roles = 9;
      */
     projectRoles: {
-        [key: string]: ProjectRole;
+        [key: string]: ProjectRoleAssignment;
     };
     /**
      * TenantRoles associates a tenant id with the corresponding role of the token owner.
      *
-     * @generated from field: map<string, fits.api.v1.TenantRole> tenant_roles = 10;
+     * @generated from field: map<string, fits.api.v1.TenantRoleAssignment> tenant_roles = 10;
      */
     tenantRoles: {
-        [key: string]: TenantRole;
+        [key: string]: TenantRoleAssignment;
     };
     /**
      * RawRoles are the normalized roles transmitted by the OIDC provider.
@@ -129,6 +129,58 @@ export type Token = Message<"fits.api.v1.Token"> & {
  * Use `create(TokenSchema)` to create a new message.
  */
 export declare const TokenSchema: GenMessage<Token>;
+/**
+ * ProjectRoleAssignment is the project role of the token owner in a project,
+ * optionally restricted to a resource type.
+ *
+ * @generated from message fits.api.v1.ProjectRoleAssignment
+ */
+export type ProjectRoleAssignment = Message<"fits.api.v1.ProjectRoleAssignment"> & {
+    /**
+     * Role that the user has in this project.
+     *
+     * @generated from field: fits.api.v1.ProjectRole role = 1;
+     */
+    role: ProjectRole;
+    /**
+     * ResourceType the role is restricted to. UNSPECIFIED means the role applies
+     * to all resource types.
+     *
+     * @generated from field: fits.api.v1.ResourceType resource_type = 2;
+     */
+    resourceType: ResourceType;
+};
+/**
+ * Describes the message fits.api.v1.ProjectRoleAssignment.
+ * Use `create(ProjectRoleAssignmentSchema)` to create a new message.
+ */
+export declare const ProjectRoleAssignmentSchema: GenMessage<ProjectRoleAssignment>;
+/**
+ * TenantRoleAssignment is the tenant role of the token owner in a tenant,
+ * optionally restricted to a resource type.
+ *
+ * @generated from message fits.api.v1.TenantRoleAssignment
+ */
+export type TenantRoleAssignment = Message<"fits.api.v1.TenantRoleAssignment"> & {
+    /**
+     * Role that the user has in this tenant.
+     *
+     * @generated from field: fits.api.v1.TenantRole role = 1;
+     */
+    role: TenantRole;
+    /**
+     * ResourceType the role is restricted to. UNSPECIFIED means the role applies
+     * to all resource types.
+     *
+     * @generated from field: fits.api.v1.ResourceType resource_type = 2;
+     */
+    resourceType: ResourceType;
+};
+/**
+ * Describes the message fits.api.v1.TenantRoleAssignment.
+ * Use `create(TenantRoleAssignmentSchema)` to create a new message.
+ */
+export declare const TenantRoleAssignmentSchema: GenMessage<TenantRoleAssignment>;
 /**
  * MethodPermission is a mapping from a subject/project to a service method
  *

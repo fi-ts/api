@@ -4311,7 +4311,7 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\fDISK_TYPE_OS\x10\x01\x1a\x06\x82\xb2\x19\x02os\x12 \n" +
 	"\x10DISK_TYPE_SYSTEM\x10\x02\x1a\n" +
 	"\x82\xb2\x19\x06system\x12\x1c\n" +
-	"\x0eDISK_TYPE_DATA\x10\x03\x1a\b\x82\xb2\x19\x04data2\x9f\x16\n" +
+	"\x0eDISK_TYPE_DATA\x10\x03\x1a\b\x82\xb2\x19\x04data2\xa5\x16\n" +
 	"\n" +
 	"MVMService\x12i\n" +
 	"\x06Create\x12(.fits.api.mvm.v1.MVMServiceCreateRequest\x1a).fits.api.mvm.v1.MVMServiceCreateResponse\"\n" +
@@ -4353,7 +4353,7 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\xca\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01\x12\x80\x01\n" +
 	"\x0eDeleteSnapshot\x120.fits.api.mvm.v1.MVMServiceDeleteSnapshotRequest\x1a1.fits.api.mvm.v1.MVMServiceDeleteSnapshotResponse\"\t\xca\xf3\x18\x01\x01\xe0\xf3\x18\x01\x12c\n" +
 	"\x04Move\x12&.fits.api.mvm.v1.MVMServiceMoveRequest\x1a'.fits.api.mvm.v1.MVMServiceMoveResponse\"\n" +
-	"\xca\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01B\xad\x01\n" +
+	"\xca\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01\x1a\x04\xc0\xf0\x19\x01B\xad\x01\n" +
 	"\x13com.fits.api.mvm.v1B\bMvmProtoP\x01Z-github.com/fi-ts/api/go/fits/api/mvm/v1;mvmv1\xa2\x02\x03FAM\xaa\x02\x0fFits.Api.Mvm.V1\xca\x02\x0fFits\\Api\\Mvm\\V1\xe2\x02\x1bFits\\Api\\Mvm\\V1\\GPBMetadata\xea\x02\x12Fits::Api::Mvm::V1b\x06proto3"
 
 var (

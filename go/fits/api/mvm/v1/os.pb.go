@@ -248,9 +248,9 @@ const file_fits_api_mvm_v1_os_proto_rawDesc = "" +
 	"\x06OSType\x12\x1d\n" +
 	"\x13OS_TYPE_UNSPECIFIED\x10\x00\x1a\x04\x82\xb2\x19\x00\x12\x1c\n" +
 	"\rOS_TYPE_LINUX\x10\x01\x1a\t\x82\xb2\x19\x05linux\x12 \n" +
-	"\x0fOS_TYPE_WINDOWS\x10\x02\x1a\v\x82\xb2\x19\awindows2o\n" +
+	"\x0fOS_TYPE_WINDOWS\x10\x02\x1a\v\x82\xb2\x19\awindows2u\n" +
 	"\tOSService\x12b\n" +
-	"\x04List\x12%.fits.api.mvm.v1.OSServiceListRequest\x1a&.fits.api.mvm.v1.OSServiceListResponse\"\v\xc2\xf3\x18\x03\x01\x02\x03\xe0\xf3\x18\x02B\xac\x01\n" +
+	"\x04List\x12%.fits.api.mvm.v1.OSServiceListRequest\x1a&.fits.api.mvm.v1.OSServiceListResponse\"\v\xc2\xf3\x18\x03\x01\x02\x03\xe0\xf3\x18\x02\x1a\x04\xc0\xf0\x19\x01B\xac\x01\n" +
 	"\x13com.fits.api.mvm.v1B\aOsProtoP\x01Z-github.com/fi-ts/api/go/fits/api/mvm/v1;mvmv1\xa2\x02\x03FAM\xaa\x02\x0fFits.Api.Mvm.V1\xca\x02\x0fFits\\Api\\Mvm\\V1\xe2\x02\x1bFits\\Api\\Mvm\\V1\\GPBMetadata\xea\x02\x12Fits::Api::Mvm::V1b\x06proto3"
 
 var (

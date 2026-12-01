@@ -1,6 +1,6 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { ProjectRole, ResourceRoleAssignment, TenantRole } from "./common_pb.js";
-import type { MethodPermission } from "./token_pb.js";
+import type { ResourceRoleAssignment } from "./common_pb.js";
+import type { MethodPermission, ProjectRoleAssignment, TenantRoleAssignment } from "./token_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file fits/api/v1/method.proto.
@@ -61,18 +61,18 @@ export type MethodServiceTokenScopedListResponse = Message<"fits.api.v1.MethodSe
     /**
      * ProjectRoles associates a project ID with the corresponding role of the token owner
      *
-     * @generated from field: map<string, fits.api.v1.ProjectRole> project_roles = 2;
+     * @generated from field: map<string, fits.api.v1.ProjectRoleAssignment> project_roles = 2;
      */
     projectRoles: {
-        [key: string]: ProjectRole;
+        [key: string]: ProjectRoleAssignment;
     };
     /**
      * TenantRoles associates a tenant ID with the corresponding role of the token owner
      *
-     * @generated from field: map<string, fits.api.v1.TenantRole> tenant_roles = 3;
+     * @generated from field: map<string, fits.api.v1.TenantRoleAssignment> tenant_roles = 3;
      */
     tenantRoles: {
-        [key: string]: TenantRole;
+        [key: string]: TenantRoleAssignment;
     };
     /**
      * ResourceRoles lists the resource roles of the token owner

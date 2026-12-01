@@ -367,6 +367,10 @@
                   <a href="#fits%2fapi%2fv1%2fcommon.proto-extensions"><span class="badge">X</span>File-level Extensions</a>
                 </li>
               
+                <li>
+                  <a href="#fits%2fapi%2fv1%2fcommon.proto-extensions"><span class="badge">X</span>File-level Extensions</a>
+                </li>
+              
               
             </ul>
           </li>
@@ -1117,6 +1121,10 @@
                 </li>
               
                 <li>
+                  <a href="#fits.api.v1.ProjectRoleAssignment"><span class="badge">M</span>ProjectRoleAssignment</a>
+                </li>
+              
+                <li>
                   <a href="#fits.api.v1.PublicPermissions"><span class="badge">M</span>PublicPermissions</a>
                 </li>
               
@@ -1126,6 +1134,10 @@
               
                 <li>
                   <a href="#fits.api.v1.TenantPermissions"><span class="badge">M</span>TenantPermissions</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.v1.TenantRoleAssignment"><span class="badge">M</span>TenantRoleAssignment</a>
                 </li>
               
                 <li>
@@ -1930,7 +1942,7 @@ and fetches the most recent entity before updating with the given values with th
         </table>
       
         <h3 id="fits.api.v1.ResourceType">ResourceType</h3>
-        <p>ResourceType identifies the resource type a resource scoped method acts on.</p><p>The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.</p>
+        <p>ResourceType identifies the resource type a resource scoped method acts on.</p><p>The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.</p><p>The string value is the name of the resource type used in role strings.</p>
         <table class="enum-table">
           <thead>
             <tr><td>Name</td><td>Number</td><td>Description</td></tr>
@@ -2130,6 +2142,15 @@ having a direct membership within the tenant.</p></td>
                 <td><a href="#google.protobuf.MethodOptions">.google.protobuf.MethodOptions</a></td>
                 <td>51003</td>
                 <td><p>Visibility defines the visibility of this method, this is used to have public or self visible methods</p></td>
+              </tr>
+            
+              <tr>
+                <td>resource_type</td>
+                <td><a href="#fits.api.v1.ResourceType">ResourceType</a></td>
+                <td><a href="#google.protobuf.ServiceOptions">.google.protobuf.ServiceOptions</a></td>
+                <td>53000</td>
+                <td><p>ResourceType declares the resource type a service belongs to. Tenant and project
+roles restricted to this resource type only apply to the methods of this service.</p></td>
               </tr>
             
           </tbody>
@@ -6957,6 +6978,38 @@ Asterisk (*) can be specified to match any subject. </p></td>
 
         
       
+        <h3 id="fits.api.v1.ProjectRoleAssignment">ProjectRoleAssignment</h3>
+        <p>ProjectRoleAssignment is the project role of the token owner in a project,</p><p>optionally restricted to a resource type.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>role</td>
+                  <td><a href="#fits.api.v1.ProjectRole">ProjectRole</a></td>
+                  <td></td>
+                  <td><p>Role that the user has in this project. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>resource_type</td>
+                  <td><a href="#fits.api.v1.ResourceType">ResourceType</a></td>
+                  <td></td>
+                  <td><p>ResourceType the role is restricted to. UNSPECIFIED means the role applies
+to all resource types. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="fits.api.v1.PublicPermissions">PublicPermissions</h3>
         <p>PublicPermissions carries public method permissions.</p>
 
@@ -7028,6 +7081,38 @@ Asterisk (*) can be specified to match any subject. </p></td>
                   <td><a href="#string">string</a></td>
                   <td>repeated</td>
                   <td><p>Methods which should be accessible. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.v1.TenantRoleAssignment">TenantRoleAssignment</h3>
+        <p>TenantRoleAssignment is the tenant role of the token owner in a tenant,</p><p>optionally restricted to a resource type.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>role</td>
+                  <td><a href="#fits.api.v1.TenantRole">TenantRole</a></td>
+                  <td></td>
+                  <td><p>Role that the user has in this tenant. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>resource_type</td>
+                  <td><a href="#fits.api.v1.ResourceType">ResourceType</a></td>
+                  <td></td>
+                  <td><p>ResourceType the role is restricted to. UNSPECIFIED means the role applies
+to all resource types. </p></td>
                 </tr>
               
             </tbody>
@@ -7185,7 +7270,7 @@ Asterisk (*) can be specified to match any subject. </p></td>
               
                 <tr>
                   <td>value</td>
-                  <td><a href="#fits.api.v1.ProjectRole">ProjectRole</a></td>
+                  <td><a href="#fits.api.v1.ProjectRoleAssignment">ProjectRoleAssignment</a></td>
                   <td></td>
                   <td><p> </p></td>
                 </tr>
@@ -7216,7 +7301,7 @@ Asterisk (*) can be specified to match any subject. </p></td>
               
                 <tr>
                   <td>value</td>
-                  <td><a href="#fits.api.v1.TenantRole">TenantRole</a></td>
+                  <td><a href="#fits.api.v1.TenantRoleAssignment">TenantRoleAssignment</a></td>
                   <td></td>
                   <td><p> </p></td>
                 </tr>
@@ -7516,7 +7601,7 @@ Asterisk (*) can be specified to match any subject. </p></td>
               
                 <tr>
                   <td>value</td>
-                  <td><a href="#fits.api.v1.ProjectRole">ProjectRole</a></td>
+                  <td><a href="#fits.api.v1.ProjectRoleAssignment">ProjectRoleAssignment</a></td>
                   <td></td>
                   <td><p> </p></td>
                 </tr>
@@ -7547,7 +7632,7 @@ Asterisk (*) can be specified to match any subject. </p></td>
               
                 <tr>
                   <td>value</td>
-                  <td><a href="#fits.api.v1.TenantRole">TenantRole</a></td>
+                  <td><a href="#fits.api.v1.TenantRoleAssignment">TenantRoleAssignment</a></td>
                   <td></td>
                   <td><p> </p></td>
                 </tr>

@@ -2,6 +2,8 @@
 package permissions
 
 import (
+	"strings"
+
 	"connectrpc.com/connect"
 	v1 "github.com/fi-ts/api/go/fits/api/v1"
 )
@@ -344,6 +346,18 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.v1.VersionService/Get":                        false,
 		},
 		Resources: map[string]v1.ResourceType{},
+		ServiceResources: map[string]v1.ResourceType{
+			"fits.api.mvm.v1.ContactService":        v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"fits.api.mvm.v1.DomainService":         v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"fits.api.mvm.v1.LDAPService":           v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"fits.api.mvm.v1.LocationService":       v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"fits.api.mvm.v1.MVMService":            v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"fits.api.mvm.v1.OSService":             v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"fits.api.mvm.v1.OnBehalfMVMService":    v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"fits.api.mvm.v1.StageService":          v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"fits.api.mvm.v1.VLANService":           v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"fits.api.pcvm.v1.PublicCloudVMService": v1.ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM,
+		},
 	}
 }
 
@@ -376,6 +390,19 @@ func IsResourceScope(req connect.AnyRequest) bool {
 func GetResourceType(req connect.AnyRequest) (v1.ResourceType, bool) {
 	resource, ok := GetServicePermissions().Resources[req.Spec().Procedure]
 	return resource, ok
+}
+
+// GetServiceResourceType returns the resource type a service belongs to, if declared.
+func GetServiceResourceType(req connect.AnyRequest) (v1.ResourceType, bool) {
+	resource, ok := GetServicePermissions().ServiceResources[serviceFromProcedure(req.Spec().Procedure)]
+	return resource, ok
+}
+
+// serviceFromProcedure extracts the service name from a procedure like "/fits.api.mvm.v1.MVMService/Get".
+func serviceFromProcedure(procedure string) string {
+	procedure = strings.TrimPrefix(procedure, "/")
+	service, _, _ := strings.Cut(procedure, "/")
+	return service
 }
 
 func IsAuditable(req connect.AnyRequest) bool {

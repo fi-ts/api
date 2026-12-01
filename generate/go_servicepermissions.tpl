@@ -2,6 +2,8 @@
 package permissions
 
 import (
+	"strings"
+
 	"connectrpc.com/connect"
 	v1 "github.com/fi-ts/api/go/fits/api/v1"
 )
@@ -87,6 +89,11 @@ func GetServicePermissions() *ServicePermissions {
 	"{{ $key }}": v1.ResourceType_{{ $value }} ,
 {{- end }}
 		},
+		ServiceResources: map[string]v1.ResourceType{
+{{- range $key, $value := .ServiceResources }}
+	"{{ $key }}": v1.ResourceType_{{ $value }} ,
+{{- end }}
+		},
 	}
 }
 
@@ -119,6 +126,19 @@ func IsResourceScope(req connect.AnyRequest) bool {
 func GetResourceType(req connect.AnyRequest) (v1.ResourceType, bool) {
 	resource, ok := GetServicePermissions().Resources[req.Spec().Procedure]
 	return resource, ok
+}
+
+// GetServiceResourceType returns the resource type a service belongs to, if declared.
+func GetServiceResourceType(req connect.AnyRequest) (v1.ResourceType, bool) {
+	resource, ok := GetServicePermissions().ServiceResources[serviceFromProcedure(req.Spec().Procedure)]
+	return resource, ok
+}
+
+// serviceFromProcedure extracts the service name from a procedure like "/fits.api.mvm.v1.MVMService/Get".
+func serviceFromProcedure(procedure string) string {
+	procedure = strings.TrimPrefix(procedure, "/")
+	service, _, _ := strings.Cut(procedure, "/")
+	return service
 }
 
 func IsAuditable(req connect.AnyRequest) bool {

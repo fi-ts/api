@@ -8,6 +8,7 @@ import "fits/api/v1/predefined_rules.proto";
 
 // ContactService provides CRUD operations on the contact persons available for managed VM (MVM) instances, scoped per tenant.
 service ContactService {
+  option (fits.api.v1.resource_type) = RESOURCE_TYPE_MANAGED_VM;
   // Returns a list of all contact persons available for a tenant.
   rpc List(ContactServiceListRequest) returns (ContactServiceListResponse) {
     option (fits.api.v1.tenant_roles) = TENANT_ROLE_ADMIN;

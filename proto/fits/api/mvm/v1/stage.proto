@@ -8,6 +8,7 @@ import "fits/api/v1/predefined_rules.proto";
 
 // StageService lists available stages.
 service StageService {
+  option (fits.api.v1.resource_type) = RESOURCE_TYPE_MANAGED_VM;
   // Returns a list of all available stages.
   rpc List(StageServiceListRequest) returns (StageServiceListResponse) {
     option (fits.api.v1.visibility) = VISIBILITY_SELF;

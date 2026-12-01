@@ -9,6 +9,7 @@ import "fits/api/v1/predefined_rules.proto";
 
 // MVMService provides managed VM (MVM) operations.
 service MVMService {
+  option (fits.api.v1.resource_type) = RESOURCE_TYPE_MANAGED_VM;
   // Creates a new MVM.
   rpc Create(MVMServiceCreateRequest) returns (MVMServiceCreateResponse) {
     option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;

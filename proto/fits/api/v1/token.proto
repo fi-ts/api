@@ -65,14 +65,11 @@ message Token {
   // TokenType describes the type of this token
   TokenType token_type = 8 [(buf.validate.field).enum.defined_only = true];
   // ProjectRoles associates a project id with the corresponding role of the token owner
-  map<string, ProjectRole> project_roles = 9;
+  map<string, ProjectRoleAssignment> project_roles = 9;
   // TenantRoles associates a tenant id with the corresponding role of the token owner.
-  map<string, TenantRole> tenant_roles = 10 [
+  map<string, TenantRoleAssignment> tenant_roles = 10 [
     (buf.validate.field).map.(fits.api.v1.tenant_roles_keys_valid) = true,
-    (buf.validate.field).map.(fits.api.v1.keys_trimmed) = true,
-    (buf.validate.field).map.values = {
-      enum: {defined_only: true}
-    }
+    (buf.validate.field).map.(fits.api.v1.keys_trimmed) = true
   ];
   // RawRoles are the normalized roles transmitted by the OIDC provider.
   repeated string raw_roles = 11 [
@@ -90,6 +87,26 @@ message Token {
   string last_name = 15 [(buf.validate.field).string = {max_len: 256}];
   // ResourceRoles lists each resource instance together with its assigned roles.
   repeated ResourceRoleAssignment resource_roles = 16;
+}
+
+// ProjectRoleAssignment is the project role of the token owner in a project,
+// optionally restricted to a resource type.
+message ProjectRoleAssignment {
+  // Role that the user has in this project.
+  ProjectRole role = 1 [(buf.validate.field).enum.defined_only = true];
+  // ResourceType the role is restricted to. UNSPECIFIED means the role applies
+  // to all resource types.
+  ResourceType resource_type = 2 [(buf.validate.field).enum.defined_only = true];
+}
+
+// TenantRoleAssignment is the tenant role of the token owner in a tenant,
+// optionally restricted to a resource type.
+message TenantRoleAssignment {
+  // Role that the user has in this tenant.
+  TenantRole role = 1 [(buf.validate.field).enum.defined_only = true];
+  // ResourceType the role is restricted to. UNSPECIFIED means the role applies
+  // to all resource types.
+  ResourceType resource_type = 2 [(buf.validate.field).enum.defined_only = true];
 }
 
 // TokenType specifies different use cases of tokens

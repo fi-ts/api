@@ -355,6 +355,50 @@ func Test_RoleContext(t *testing.T) {
 	require.NoError(t, err)
 }
 
+// Test_ServiceResource enforces that every service of a resource package declares the matching resource type.
+func Test_ServiceResource(t *testing.T) {
+	err := validateServiceResource("../../proto")
+	require.NoError(t, err)
+}
+
+// serviceResourceByPackage maps each resource package to the resource type its services must declare.
+var serviceResourceByPackage = map[string]string{
+	"fits.api.mvm.v1":  v1.ResourceType_RESOURCE_TYPE_MANAGED_VM.String(),
+	"fits.api.pcvm.v1": v1.ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM.String(),
+}
+
+func validateServiceResource(root string) error {
+	resourceValues := []string{
+		v1.ResourceType_RESOURCE_TYPE_MANAGED_VM.String(),
+		v1.ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM.String(),
+	}
+
+	files, err := getProtos(root)
+	if err != nil {
+		return err
+	}
+
+	var errs []error
+	for _, filename := range files {
+		fd, err := protoparser.Parse(filename)
+		if err != nil {
+			return err
+		}
+		want, ok := serviceResourceByPackage[fd.GetPackage()]
+		if !ok {
+			continue
+		}
+		for _, serviceDesc := range fd.GetService() {
+			serviceName := fmt.Sprintf("%s.%s", fd.GetPackage(), serviceDesc.GetName())
+			declared := getScopes(serviceDesc.GetOptions().GetUninterpretedOption(), resourceValues)
+			if len(declared) != 1 || declared[0] != want {
+				errs = append(errs, fmt.Errorf("api service %q must declare exactly option (fits.api.v1.resource_type) = %s, found %v", serviceName, want, declared))
+			}
+		}
+	}
+	return errors.Join(errs...)
+}
+
 // roleContextFileSuffix maps each role context to the file-name suffix allowed to declare it.
 var roleContextFileSuffix = map[string]string{
 	v1.RoleContext_ROLE_CONTEXT_PROVIDER.String():  "_provider.proto",

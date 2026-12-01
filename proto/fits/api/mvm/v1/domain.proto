@@ -8,6 +8,7 @@ import "fits/api/v1/predefined_rules.proto";
 
 // DomainService lists Windows domains available for managed VM (MVM) instances.
 service DomainService {
+  option (fits.api.v1.resource_type) = RESOURCE_TYPE_MANAGED_VM;
   // Returns a list of all Windows domains available for a tenant in a location.
   rpc List(DomainServiceListRequest) returns (DomainServiceListResponse) {
     option (fits.api.v1.tenant_roles) = TENANT_ROLE_ADMIN;

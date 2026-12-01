@@ -13,7 +13,10 @@ type (
 		Visibility Visibility `json:"visibility"`
 		Auditable  Auditable  `json:"auditable,omitempty"`
 		Services   []string   `json:"services,omitempty"`
-		Resources  Resources  `json:"resources,omitempty"`
+		// Resources maps a method to the resource type it acts on (resource method option).
+		Resources Resources `json:"resources,omitempty"`
+		// ServiceResources maps a service to the resource type it belongs to (resource service option).
+		ServiceResources Resources `json:"service_resources,omitempty"`
 	}
 
 	Methods map[string]struct{}

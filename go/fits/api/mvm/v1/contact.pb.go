@@ -543,13 +543,13 @@ const file_fits_api_mvm_v1_contact_proto_rawDesc = "" +
 	"department\x12!\n" +
 	"\x05phone\x18\a \x01(\tB\v\xbaH\br\x06\x88\xb4\xae\xb1\x02\x01R\x05phone\x12\x1d\n" +
 	"\x05email\x18\b \x01(\tB\a\xbaH\x04r\x02`\x01R\x05email\"\x1e\n" +
-	"\x1cContactServiceUpdateResponse2\xe4\x02\n" +
+	"\x1cContactServiceUpdateResponse2\xea\x02\n" +
 	"\x0eContactService\x12l\n" +
 	"\x04List\x12*.fits.api.mvm.v1.ContactServiceListRequest\x1a+.fits.api.mvm.v1.ContactServiceListResponse\"\v\xc2\xf3\x18\x03\x01\x02\x03\xe0\xf3\x18\x02\x12q\n" +
 	"\x06Create\x12,.fits.api.mvm.v1.ContactServiceCreateRequest\x1a-.fits.api.mvm.v1.ContactServiceCreateResponse\"\n" +
 	"\xc2\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01\x12q\n" +
 	"\x06Update\x12,.fits.api.mvm.v1.ContactServiceUpdateRequest\x1a-.fits.api.mvm.v1.ContactServiceUpdateResponse\"\n" +
-	"\xc2\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01B\xb1\x01\n" +
+	"\xc2\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01\x1a\x04\xc0\xf0\x19\x01B\xb1\x01\n" +
 	"\x13com.fits.api.mvm.v1B\fContactProtoP\x01Z-github.com/fi-ts/api/go/fits/api/mvm/v1;mvmv1\xa2\x02\x03FAM\xaa\x02\x0fFits.Api.Mvm.V1\xca\x02\x0fFits\\Api\\Mvm\\V1\xe2\x02\x1bFits\\Api\\Mvm\\V1\\GPBMetadata\xea\x02\x12Fits::Api::Mvm::V1b\x06proto3"
 
 var (

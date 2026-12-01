@@ -29,21 +29,21 @@ class MethodServiceTokenScopedListResponse(_message.Message):
         KEY_FIELD_NUMBER: _ClassVar[int]
         VALUE_FIELD_NUMBER: _ClassVar[int]
         key: str
-        value: _common_pb2.ProjectRole
-        def __init__(self, key: _Optional[str] = ..., value: _Optional[_Union[_common_pb2.ProjectRole, str]] = ...) -> None: ...
+        value: _token_pb2.ProjectRoleAssignment
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[_Union[_token_pb2.ProjectRoleAssignment, _Mapping]] = ...) -> None: ...
     class TenantRolesEntry(_message.Message):
         __slots__ = ("key", "value")
         KEY_FIELD_NUMBER: _ClassVar[int]
         VALUE_FIELD_NUMBER: _ClassVar[int]
         key: str
-        value: _common_pb2.TenantRole
-        def __init__(self, key: _Optional[str] = ..., value: _Optional[_Union[_common_pb2.TenantRole, str]] = ...) -> None: ...
+        value: _token_pb2.TenantRoleAssignment
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[_Union[_token_pb2.TenantRoleAssignment, _Mapping]] = ...) -> None: ...
     PERMISSIONS_FIELD_NUMBER: _ClassVar[int]
     PROJECT_ROLES_FIELD_NUMBER: _ClassVar[int]
     TENANT_ROLES_FIELD_NUMBER: _ClassVar[int]
     RESOURCE_ROLES_FIELD_NUMBER: _ClassVar[int]
     permissions: _containers.RepeatedCompositeFieldContainer[_token_pb2.MethodPermission]
-    project_roles: _containers.ScalarMap[str, _common_pb2.ProjectRole]
-    tenant_roles: _containers.ScalarMap[str, _common_pb2.TenantRole]
+    project_roles: _containers.MessageMap[str, _token_pb2.ProjectRoleAssignment]
+    tenant_roles: _containers.MessageMap[str, _token_pb2.TenantRoleAssignment]
     resource_roles: _containers.RepeatedCompositeFieldContainer[_common_pb2.ResourceRoleAssignment]
-    def __init__(self, permissions: _Optional[_Iterable[_Union[_token_pb2.MethodPermission, _Mapping]]] = ..., project_roles: _Optional[_Mapping[str, _common_pb2.ProjectRole]] = ..., tenant_roles: _Optional[_Mapping[str, _common_pb2.TenantRole]] = ..., resource_roles: _Optional[_Iterable[_Union[_common_pb2.ResourceRoleAssignment, _Mapping]]] = ...) -> None: ...
+    def __init__(self, permissions: _Optional[_Iterable[_Union[_token_pb2.MethodPermission, _Mapping]]] = ..., project_roles: _Optional[_Mapping[str, _token_pb2.ProjectRoleAssignment]] = ..., tenant_roles: _Optional[_Mapping[str, _token_pb2.TenantRoleAssignment]] = ..., resource_roles: _Optional[_Iterable[_Union[_common_pb2.ResourceRoleAssignment, _Mapping]]] = ...) -> None: ...
