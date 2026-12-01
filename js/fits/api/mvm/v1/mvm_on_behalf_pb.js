@@ -8,17 +8,52 @@ import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 /**
  * Describes the file fits/api/mvm/v1/mvm_on_behalf.proto.
  */
-export const file_fits_api_mvm_v1_mvm_on_behalf = /*@__PURE__*/ fileDesc("CiNmaXRzL2FwaS9tdm0vdjEvbXZtX29uX2JlaGFsZi5wcm90bxIPZml0cy5hcGkubXZtLnYxIrgBCh9PbkJlaGFsZk1WTVNlcnZpY2VDcmVhdGVSZXF1ZXN0EjkKB3JlcXVlc3QYASABKAsyKC5maXRzLmFwaS5tdm0udjEuTVZNU2VydmljZUNyZWF0ZVJlcXVlc3QSEAoIYmlsbGFibGUYAiABKAgSNgoNYmlsbGFibGVfZnJvbRgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAIgBAUIQCg5fYmlsbGFibGVfZnJvbSJfCiBPbkJlaGFsZk1WTVNlcnZpY2VDcmVhdGVSZXNwb25zZRI7CghyZXNwb25zZRgBIAEoCzIpLmZpdHMuYXBpLm12bS52MS5NVk1TZXJ2aWNlQ3JlYXRlUmVzcG9uc2UykwEKEk9uQmVoYWxmTVZNU2VydmljZRJ9CgZDcmVhdGUSMC5maXRzLmFwaS5tdm0udjEuT25CZWhhbGZNVk1TZXJ2aWNlQ3JlYXRlUmVxdWVzdBoxLmZpdHMuYXBpLm12bS52MS5PbkJlaGFsZk1WTVNlcnZpY2VDcmVhdGVSZXNwb25zZSIOyvMYAgEC0PMYAuDzGAFCtQEKE2NvbS5maXRzLmFwaS5tdm0udjFCEE12bU9uQmVoYWxmUHJvdG9QAVotZ2l0aHViLmNvbS9maS10cy9hcGkvZ28vZml0cy9hcGkvbXZtL3YxO212bXYxogIDRkFNqgIPRml0cy5BcGkuTXZtLlYxygIPRml0c1xBcGlcTXZtXFYx4gIbRml0c1xBcGlcTXZtXFYxXEdQQk1ldGFkYXRh6gISRml0czo6QXBpOjpNdm06OlYxYgZwcm90bzM", [file_fits_api_mvm_v1_mvm, file_fits_api_v1_common, file_google_protobuf_timestamp]);
+export const file_fits_api_mvm_v1_mvm_on_behalf = /*@__PURE__*/ fileDesc("CiNmaXRzL2FwaS9tdm0vdjEvbXZtX29uX2JlaGFsZi5wcm90bxIPZml0cy5hcGkubXZtLnYxIpIBCgtPbkJlaGFsZk1WTRInCgNtdm0YASABKAsyGi5maXRzLmFwaS5tdm0udjEuTWFuYWdlZFZNEhAKCGJpbGxhYmxlGAIgASgIEjYKDWJpbGxhYmxlX2Zyb20YAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSACIAQFCEAoOX2JpbGxhYmxlX2Zyb20iVgocT25CZWhhbGZNVk1TZXJ2aWNlR2V0UmVxdWVzdBI2CgdyZXF1ZXN0GAEgASgLMiUuZml0cy5hcGkubXZtLnYxLk1WTVNlcnZpY2VHZXRSZXF1ZXN0IkoKHU9uQmVoYWxmTVZNU2VydmljZUdldFJlc3BvbnNlEikKA212bRgBIAEoCzIcLmZpdHMuYXBpLm12bS52MS5PbkJlaGFsZk1WTSJYCh1PbkJlaGFsZk1WTVNlcnZpY2VMaXN0UmVxdWVzdBI3CgdyZXF1ZXN0GAEgASgLMiYuZml0cy5hcGkubXZtLnYxLk1WTVNlcnZpY2VMaXN0UmVxdWVzdCJMCh5PbkJlaGFsZk1WTVNlcnZpY2VMaXN0UmVzcG9uc2USKgoEbXZtcxgBIAMoCzIcLmZpdHMuYXBpLm12bS52MS5PbkJlaGFsZk1WTSK4AQofT25CZWhhbGZNVk1TZXJ2aWNlQ3JlYXRlUmVxdWVzdBI5CgdyZXF1ZXN0GAEgASgLMiguZml0cy5hcGkubXZtLnYxLk1WTVNlcnZpY2VDcmVhdGVSZXF1ZXN0EhAKCGJpbGxhYmxlGAIgASgIEjYKDWJpbGxhYmxlX2Zyb20YAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSACIAQFCEAoOX2JpbGxhYmxlX2Zyb20iXwogT25CZWhhbGZNVk1TZXJ2aWNlQ3JlYXRlUmVzcG9uc2USOwoIcmVzcG9uc2UYASABKAsyKS5maXRzLmFwaS5tdm0udjEuTVZNU2VydmljZUNyZWF0ZVJlc3BvbnNlIqgBCh9PbkJlaGFsZk1WTVNlcnZpY2VEZWxldGVSZXF1ZXN0EjkKB3JlcXVlc3QYASABKAsyKC5maXRzLmFwaS5tdm0udjEuTVZNU2VydmljZURlbGV0ZVJlcXVlc3QSNwoOZXhlY3V0aW9uX2RhdGUYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSACIAQFCEQoPX2V4ZWN1dGlvbl9kYXRlIl8KIE9uQmVoYWxmTVZNU2VydmljZURlbGV0ZVJlc3BvbnNlEjsKCHJlc3BvbnNlGAEgASgLMikuZml0cy5hcGkubXZtLnYxLk1WTVNlcnZpY2VEZWxldGVSZXNwb25zZTKCBAoST25CZWhhbGZNVk1TZXJ2aWNlEnUKA0dldBItLmZpdHMuYXBpLm12bS52MS5PbkJlaGFsZk1WTVNlcnZpY2VHZXRSZXF1ZXN0Gi4uZml0cy5hcGkubXZtLnYxLk9uQmVoYWxmTVZNU2VydmljZUdldFJlc3BvbnNlIg/K8xgDAQID0PMYAuDzGAISeAoETGlzdBIuLmZpdHMuYXBpLm12bS52MS5PbkJlaGFsZk1WTVNlcnZpY2VMaXN0UmVxdWVzdBovLmZpdHMuYXBpLm12bS52MS5PbkJlaGFsZk1WTVNlcnZpY2VMaXN0UmVzcG9uc2UiD8rzGAMBAgPQ8xgC4PMYAhJ9CgZDcmVhdGUSMC5maXRzLmFwaS5tdm0udjEuT25CZWhhbGZNVk1TZXJ2aWNlQ3JlYXRlUmVxdWVzdBoxLmZpdHMuYXBpLm12bS52MS5PbkJlaGFsZk1WTVNlcnZpY2VDcmVhdGVSZXNwb25zZSIOyvMYAgEC0PMYAuDzGAESfAoGRGVsZXRlEjAuZml0cy5hcGkubXZtLnYxLk9uQmVoYWxmTVZNU2VydmljZURlbGV0ZVJlcXVlc3QaMS5maXRzLmFwaS5tdm0udjEuT25CZWhhbGZNVk1TZXJ2aWNlRGVsZXRlUmVzcG9uc2UiDcrzGAEB0PMYAuDzGAFCtQEKE2NvbS5maXRzLmFwaS5tdm0udjFCEE12bU9uQmVoYWxmUHJvdG9QAVotZ2l0aHViLmNvbS9maS10cy9hcGkvZ28vZml0cy9hcGkvbXZtL3YxO212bXYxogIDRkFNqgIPRml0cy5BcGkuTXZtLlYxygIPRml0c1xBcGlcTXZtXFYx4gIbRml0c1xBcGlcTXZtXFYxXEdQQk1ldGFkYXRh6gISRml0czo6QXBpOjpNdm06OlYxYgZwcm90bzM", [file_fits_api_mvm_v1_mvm, file_fits_api_v1_common, file_google_protobuf_timestamp]);
+/**
+ * Describes the message fits.api.mvm.v1.OnBehalfMVM.
+ * Use `create(OnBehalfMVMSchema)` to create a new message.
+ */
+export const OnBehalfMVMSchema = /*@__PURE__*/ messageDesc(file_fits_api_mvm_v1_mvm_on_behalf, 0);
+/**
+ * Describes the message fits.api.mvm.v1.OnBehalfMVMServiceGetRequest.
+ * Use `create(OnBehalfMVMServiceGetRequestSchema)` to create a new message.
+ */
+export const OnBehalfMVMServiceGetRequestSchema = /*@__PURE__*/ messageDesc(file_fits_api_mvm_v1_mvm_on_behalf, 1);
+/**
+ * Describes the message fits.api.mvm.v1.OnBehalfMVMServiceGetResponse.
+ * Use `create(OnBehalfMVMServiceGetResponseSchema)` to create a new message.
+ */
+export const OnBehalfMVMServiceGetResponseSchema = /*@__PURE__*/ messageDesc(file_fits_api_mvm_v1_mvm_on_behalf, 2);
+/**
+ * Describes the message fits.api.mvm.v1.OnBehalfMVMServiceListRequest.
+ * Use `create(OnBehalfMVMServiceListRequestSchema)` to create a new message.
+ */
+export const OnBehalfMVMServiceListRequestSchema = /*@__PURE__*/ messageDesc(file_fits_api_mvm_v1_mvm_on_behalf, 3);
+/**
+ * Describes the message fits.api.mvm.v1.OnBehalfMVMServiceListResponse.
+ * Use `create(OnBehalfMVMServiceListResponseSchema)` to create a new message.
+ */
+export const OnBehalfMVMServiceListResponseSchema = /*@__PURE__*/ messageDesc(file_fits_api_mvm_v1_mvm_on_behalf, 4);
 /**
  * Describes the message fits.api.mvm.v1.OnBehalfMVMServiceCreateRequest.
  * Use `create(OnBehalfMVMServiceCreateRequestSchema)` to create a new message.
  */
-export const OnBehalfMVMServiceCreateRequestSchema = /*@__PURE__*/ messageDesc(file_fits_api_mvm_v1_mvm_on_behalf, 0);
+export const OnBehalfMVMServiceCreateRequestSchema = /*@__PURE__*/ messageDesc(file_fits_api_mvm_v1_mvm_on_behalf, 5);
 /**
  * Describes the message fits.api.mvm.v1.OnBehalfMVMServiceCreateResponse.
  * Use `create(OnBehalfMVMServiceCreateResponseSchema)` to create a new message.
  */
-export const OnBehalfMVMServiceCreateResponseSchema = /*@__PURE__*/ messageDesc(file_fits_api_mvm_v1_mvm_on_behalf, 1);
+export const OnBehalfMVMServiceCreateResponseSchema = /*@__PURE__*/ messageDesc(file_fits_api_mvm_v1_mvm_on_behalf, 6);
+/**
+ * Describes the message fits.api.mvm.v1.OnBehalfMVMServiceDeleteRequest.
+ * Use `create(OnBehalfMVMServiceDeleteRequestSchema)` to create a new message.
+ */
+export const OnBehalfMVMServiceDeleteRequestSchema = /*@__PURE__*/ messageDesc(file_fits_api_mvm_v1_mvm_on_behalf, 7);
+/**
+ * Describes the message fits.api.mvm.v1.OnBehalfMVMServiceDeleteResponse.
+ * Use `create(OnBehalfMVMServiceDeleteResponseSchema)` to create a new message.
+ */
+export const OnBehalfMVMServiceDeleteResponseSchema = /*@__PURE__*/ messageDesc(file_fits_api_mvm_v1_mvm_on_behalf, 8);
 /**
  * OnBehalfMVMService offers MVM operations on behalf of a customer tenant.
  *

@@ -94,6 +94,9 @@ func GetServicePermissions() *ServicePermissions {
 					"/fits.api.mvm.v1.MVMService/ValidateUpdateDisk":         {},
 					"/fits.api.mvm.v1.MVMService/ValidateUpdateServiceClass": {},
 					"/fits.api.mvm.v1.OnBehalfMVMService/Create":             {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/Delete":             {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/Get":                {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/List":               {},
 					"/fits.api.mvm.v1.ProviderMVMService/Create":             {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Create":          {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Delete":          {},
@@ -125,6 +128,8 @@ func GetServicePermissions() *ServicePermissions {
 					"/fits.api.mvm.v1.MVMService/ValidateUpdateDisk":         {},
 					"/fits.api.mvm.v1.MVMService/ValidateUpdateServiceClass": {},
 					"/fits.api.mvm.v1.OnBehalfMVMService/Create":             {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/Get":                {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/List":               {},
 					"/fits.api.mvm.v1.ProviderMVMService/Create":             {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Create":          {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Delete":          {},
@@ -139,6 +144,8 @@ func GetServicePermissions() *ServicePermissions {
 				v1.ProjectRole_PROJECT_ROLE_VIEWER: map[string]struct{}{
 					"/fits.api.mvm.v1.MVMService/Get":             {},
 					"/fits.api.mvm.v1.MVMService/List":            {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/Get":     {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/List":    {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Get":  {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/List": {},
 					"/fits.api.v1.ProjectService/Get":             {},
@@ -177,6 +184,9 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.mvm.v1.MVMService/ValidateUpdateServiceClass":         {},
 			"/fits.api.mvm.v1.OSService/List":                                {},
 			"/fits.api.mvm.v1.OnBehalfMVMService/Create":                     {},
+			"/fits.api.mvm.v1.OnBehalfMVMService/Delete":                     {},
+			"/fits.api.mvm.v1.OnBehalfMVMService/Get":                        {},
+			"/fits.api.mvm.v1.OnBehalfMVMService/List":                       {},
 			"/fits.api.mvm.v1.ProviderMVMService/Create":                     {},
 			"/fits.api.mvm.v1.StageService/List":                             {},
 			"/fits.api.mvm.v1.VLANService/List":                              {},
@@ -260,6 +270,9 @@ func GetServicePermissions() *ServicePermissions {
 				"/fits.api.mvm.v1.MVMService/ValidateUpdateDisk":         true,
 				"/fits.api.mvm.v1.MVMService/ValidateUpdateServiceClass": true,
 				"/fits.api.mvm.v1.OnBehalfMVMService/Create":             true,
+				"/fits.api.mvm.v1.OnBehalfMVMService/Delete":             true,
+				"/fits.api.mvm.v1.OnBehalfMVMService/Get":                true,
+				"/fits.api.mvm.v1.OnBehalfMVMService/List":               true,
 				"/fits.api.mvm.v1.ProviderMVMService/Create":             true,
 				"/fits.api.pcvm.v1.PublicCloudVMService/Create":          true,
 				"/fits.api.pcvm.v1.PublicCloudVMService/Delete":          true,
@@ -305,6 +318,9 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.mvm.v1.MVMService/ValidateUpdateServiceClass": false,
 			"/fits.api.mvm.v1.OSService/List":                        false,
 			"/fits.api.mvm.v1.OnBehalfMVMService/Create":             true,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Delete":             true,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Get":                true,
+			"/fits.api.mvm.v1.OnBehalfMVMService/List":               true,
 			"/fits.api.mvm.v1.ProviderMVMService/Create":             true,
 			"/fits.api.mvm.v1.StageService/List":                     false,
 			"/fits.api.mvm.v1.VLANService/List":                      false,
@@ -333,6 +349,9 @@ func GetServicePermissions() *ServicePermissions {
 		},
 		RoleContext: map[string]v1.RoleContext{
 			"/fits.api.mvm.v1.OnBehalfMVMService/Create": v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Delete": v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Get":    v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
+			"/fits.api.mvm.v1.OnBehalfMVMService/List":   v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
 			"/fits.api.mvm.v1.ProviderMVMService/Create": v1.RoleContext_ROLE_CONTEXT_PROVIDER,
 		},
 	}
@@ -373,7 +392,15 @@ func GetTenantFromRequest(req connect.AnyRequest) (string, bool) {
 	if !IsTenantScope(req) {
 		return "", false
 	}
-	switch rq := req.Any().(type) {
+	return getTenantFromMessage(req.Any())
+}
+
+// getTenantFromMessage returns the tenant of a request message, or ok=false
+// if the message has no tenant getter. It is the lookup GetTenantFromRequest
+// uses, split out so it can be tested against every request type without a
+// running connect handler.
+func getTenantFromMessage(msg any) (string, bool) {
+	switch rq := msg.(type) {
 	case interface{ GetTenant() string }:
 		return rq.GetTenant(), true
 	}
@@ -384,7 +411,19 @@ func GetProjectFromRequest(req connect.AnyRequest) (string, bool) {
 	if !IsProjectScope(req) {
 		return "", false
 	}
-	switch rq := req.Any().(type) {
+	return getProjectFromMessage(req.Any())
+}
+
+// getProjectFromMessage returns the project of a request message, or ok=false
+// if the message has no project getter. It is the lookup GetProjectFromRequest
+// uses, split out so it can be tested against every request type without a
+// running connect handler.
+//
+// Requests that only wrap another request (e.g. Validate*) have no top-level
+// project field and need a hand-written GetProjectUuid in a *_project_scope.go
+// file next to the generated code.
+func getProjectFromMessage(msg any) (string, bool) {
+	switch rq := msg.(type) {
 	case interface{ GetProjectUuid() string }:
 		return rq.GetProjectUuid(), true
 		// TODO: all services should use project_uuid; drop the GetProject
