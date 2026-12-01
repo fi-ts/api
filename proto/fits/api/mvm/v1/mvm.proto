@@ -580,13 +580,15 @@ message MVMServiceUpdateServiceClassRequest {
   string uuid = 1 [(buf.validate.field).string.uuid = true];
   // UUID of the project the MVM belongs to.
   string project_uuid = 2 [(buf.validate.field).string.uuid = true];
+  // Customer reference for this operation, e.g. a ticket ID.
+  string order_reference = 3 [(buf.validate.field).string.(fits.api.mvm.v1.is_order_reference) = true];
   // Target service class; unset keeps the current value.
-  optional ServiceClass service_class = 3 [(buf.validate.field).enum = {
+  optional ServiceClass service_class = 4 [(buf.validate.field).enum = {
     defined_only: true
     not_in: [0]
   }];
   // Target availability level; unset keeps the current value.
-  optional Availability availability = 4 [(buf.validate.field).enum = {
+  optional Availability availability = 5 [(buf.validate.field).enum = {
     defined_only: true
     not_in: [0]
   }];
