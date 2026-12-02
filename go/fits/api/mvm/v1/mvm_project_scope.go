@@ -97,10 +97,3 @@ func (x *OnBehalfMVMServiceDeleteRequest) GetProjectUuid() string {
 	return x.GetRequest().GetProjectUuid()
 }
 
-// GetProjectUuid returns the project of the wrapped create request.
-func (x *ProviderMVMServiceCreateRequest) GetProjectUuid() string {
-	if x == nil {
-		return ""
-	}
-	return x.GetRequest().GetProjectUuid()
-}
