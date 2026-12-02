@@ -96,4 +96,3 @@ func (x *OnBehalfMVMServiceDeleteRequest) GetProjectUuid() string {
 	}
 	return x.GetRequest().GetProjectUuid()
 }
-
