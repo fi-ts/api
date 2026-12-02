@@ -935,15 +935,21 @@ export type MVMServiceUpdateServiceClassRequest = Message<"fits.api.mvm.v1.MVMSe
      */
     projectUuid: string;
     /**
+     * Customer reference for this operation, e.g. a ticket ID.
+     *
+     * @generated from field: string order_reference = 3;
+     */
+    orderReference: string;
+    /**
      * Target service class; unset keeps the current value.
      *
-     * @generated from field: optional fits.api.mvm.v1.ServiceClass service_class = 3;
+     * @generated from field: optional fits.api.mvm.v1.ServiceClass service_class = 4;
      */
     serviceClass?: ServiceClass | undefined;
     /**
      * Target availability level; unset keeps the current value.
      *
-     * @generated from field: optional fits.api.mvm.v1.Availability availability = 4;
+     * @generated from field: optional fits.api.mvm.v1.Availability availability = 5;
      */
     availability?: Availability | undefined;
 };
