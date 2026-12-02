@@ -7,7 +7,7 @@ import type { JsonObject, Message } from "@bufbuild/protobuf";
 export declare const file_fits_api_v1_tenant_config: GenFile;
 /**
  * TenantConfig holds an arbitrary configuration payload for a tenant, keyed by name.
- * The name identifies the owning service and the config purpose, e.g. "mvm.fits.cloud/accounting".
+ * The name identifies the owning service and the config purpose, e.g. "fce.fits.cloud/settings".
  *
  * @generated from message fits.api.v1.TenantConfig
  */
@@ -39,7 +39,7 @@ export type TenantConfig = Message<"fits.api.v1.TenantConfig"> & {
     key: string;
     /**
      * Name is the name of the config. Usually in the form "{namespace}.fits.cloud/{key}",
-     * e.g. "fce.fits.cloud/accounting". It is read-only and computed by the server.
+     * e.g. "fce.fits.cloud/settings". It is read-only and computed by the server.
      *
      * @generated from field: string name = 5;
      */
@@ -76,7 +76,25 @@ export type TenantConfigServiceListRequest = Message<"fits.api.v1.TenantConfigSe
      */
     tenant: string;
     /**
-     * Namespace optionally filters by namespace, e.g. "mvm".
+     * TenantConfigQuery defines how to further filter the tenant config list.
+     *
+     * @generated from field: fits.api.v1.TenantConfigQuery query = 2;
+     */
+    query?: TenantConfigQuery | undefined;
+};
+/**
+ * Describes the message fits.api.v1.TenantConfigServiceListRequest.
+ * Use `create(TenantConfigServiceListRequestSchema)` to create a new message.
+ */
+export declare const TenantConfigServiceListRequestSchema: GenMessage<TenantConfigServiceListRequest>;
+/**
+ * TenantConfigQuery contains optional fields to filter tenant configs.
+ *
+ * @generated from message fits.api.v1.TenantConfigQuery
+ */
+export type TenantConfigQuery = Message<"fits.api.v1.TenantConfigQuery"> & {
+    /**
+     * Namespace optionally filters by namespace, e.g. "fce".
      *
      * @generated from field: optional string namespace = 2;
      */
@@ -95,10 +113,10 @@ export type TenantConfigServiceListRequest = Message<"fits.api.v1.TenantConfigSe
     labels?: Labels | undefined;
 };
 /**
- * Describes the message fits.api.v1.TenantConfigServiceListRequest.
- * Use `create(TenantConfigServiceListRequestSchema)` to create a new message.
+ * Describes the message fits.api.v1.TenantConfigQuery.
+ * Use `create(TenantConfigQuerySchema)` to create a new message.
  */
-export declare const TenantConfigServiceListRequestSchema: GenMessage<TenantConfigServiceListRequest>;
+export declare const TenantConfigQuerySchema: GenMessage<TenantConfigQuery>;
 /**
  * TenantConfigServiceListResponse is the response payload for listing tenant configs.
  *
@@ -187,6 +205,11 @@ export type TenantConfigServiceCreateRequest = Message<"fits.api.v1.TenantConfig
     key: string;
     /**
      * Data is the configuration payload as a JSON object.
+     *
+     * This follows RFC 8259 guidelines for interoperable JSON: notably this type
+     * cannot represent large Int64 values or `NaN`/`Infinity` numbers,
+     * since the JSON format generally does not support those values in its number
+     * type.
      *
      * @generated from field: google.protobuf.Struct data = 4;
      */
@@ -340,7 +363,7 @@ export declare const TenantConfigService: GenService<{
     };
     /**
      * Create creates a new config for a tenant.
-     * The config name must match the format <subdomain>.fits.cloud/<path>.
+     * The config name must match the format {namespace}.fits.cloud/{key}.
      *
      * @generated from rpc fits.api.v1.TenantConfigService.Create
      */

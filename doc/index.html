@@ -1309,6 +1309,10 @@
                 </li>
               
                 <li>
+                  <a href="#fits.api.v1.TenantConfigQuery"><span class="badge">M</span>TenantConfigQuery</a>
+                </li>
+              
+                <li>
                   <a href="#fits.api.v1.TenantConfigServiceCreateRequest"><span class="badge">M</span>TenantConfigServiceCreateRequest</a>
                 </li>
               
@@ -8222,7 +8226,7 @@ Asterisk (*) can be specified to match any subject. </p></td>
 
       
         <h3 id="fits.api.v1.TenantConfig">TenantConfig</h3>
-        <p>TenantConfig holds an arbitrary configuration payload for a tenant, keyed by name.</p><p>The name identifies the owning service and the config purpose, e.g. "mvm.fits.cloud/accounting".</p>
+        <p>TenantConfig holds an arbitrary configuration payload for a tenant, keyed by name.</p><p>The name identifies the owning service and the config purpose, e.g. "fce.fits.cloud/settings".</p>
 
         
           <table class="field-table">
@@ -8265,7 +8269,7 @@ e.g. &#34;fce&#34;, &#34;fcn&#34;. </p></td>
                   <td><a href="#string">string</a></td>
                   <td></td>
                   <td><p>Name is the name of the config. Usually in the form &#34;{namespace}.fits.cloud/{key}&#34;,
-e.g. &#34;fce.fits.cloud/accounting&#34;. It is read-only and computed by the server. </p></td>
+e.g. &#34;fce.fits.cloud/settings&#34;. It is read-only and computed by the server. </p></td>
                 </tr>
               
                 <tr>
@@ -8281,6 +8285,44 @@ e.g. &#34;fce.fits.cloud/accounting&#34;. It is read-only and computed by the se
                   <td></td>
                   <td><p>Data is the configuration payload as a JSON object.
 The structure is defined by the consuming service. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.v1.TenantConfigQuery">TenantConfigQuery</h3>
+        <p>TenantConfigQuery contains optional fields to filter tenant configs.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>namespace</td>
+                  <td><a href="#string">string</a></td>
+                  <td>optional</td>
+                  <td><p>Namespace optionally filters by namespace, e.g. &#34;fce&#34;. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>key</td>
+                  <td><a href="#string">string</a></td>
+                  <td>optional</td>
+                  <td><p>Key optionally filters by key within the namespace, e.g. &#34;accounting&#34;. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>labels</td>
+                  <td><a href="#fits.api.v1.Labels">Labels</a></td>
+                  <td>optional</td>
+                  <td><p>Labels optionally filters configs that carry all of the given labels. </p></td>
                 </tr>
               
             </tbody>
@@ -8327,7 +8369,12 @@ Must consist of alphanumeric characters only. </p></td>
                   <td>data</td>
                   <td><a href="#google.protobuf.Struct">google.protobuf.Struct</a></td>
                   <td></td>
-                  <td><p>Data is the configuration payload as a JSON object. </p></td>
+                  <td><p>Data is the configuration payload as a JSON object.
+
+This follows RFC 8259 guidelines for interoperable JSON: notably this type
+cannot represent large Int64 values or `NaN`/`Infinity` numbers,
+since the JSON format generally does not support those values in its number
+type. </p></td>
                 </tr>
               
             </tbody>
@@ -8489,24 +8536,10 @@ Must consist of alphanumeric characters only. </p></td>
                 </tr>
               
                 <tr>
-                  <td>namespace</td>
-                  <td><a href="#string">string</a></td>
-                  <td>optional</td>
-                  <td><p>Namespace optionally filters by namespace, e.g. &#34;mvm&#34;. </p></td>
-                </tr>
-              
-                <tr>
-                  <td>key</td>
-                  <td><a href="#string">string</a></td>
-                  <td>optional</td>
-                  <td><p>Key optionally filters by key within the namespace, e.g. &#34;accounting&#34;. </p></td>
-                </tr>
-              
-                <tr>
-                  <td>labels</td>
-                  <td><a href="#fits.api.v1.Labels">Labels</a></td>
-                  <td>optional</td>
-                  <td><p>Labels optionally filters configs that carry all of the given labels. </p></td>
+                  <td>query</td>
+                  <td><a href="#fits.api.v1.TenantConfigQuery">TenantConfigQuery</a></td>
+                  <td></td>
+                  <td><p>TenantConfigQuery defines how to further filter the tenant config list. </p></td>
                 </tr>
               
             </tbody>
@@ -8642,7 +8675,7 @@ Must consist of alphanumeric characters only. </p></td>
                 <td><a href="#fits.api.v1.TenantConfigServiceCreateRequest">TenantConfigServiceCreateRequest</a></td>
                 <td><a href="#fits.api.v1.TenantConfigServiceCreateResponse">TenantConfigServiceCreateResponse</a></td>
                 <td><p>Create creates a new config for a tenant.
-The config name must match the format &lt;subdomain&gt;.fits.cloud/&lt;path&gt;.</p></td>
+The config name must match the format {namespace}.fits.cloud/{key}.</p></td>
               </tr>
             
               <tr>

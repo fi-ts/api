@@ -56,7 +56,7 @@ type TenantConfigServiceClient interface {
 	// Get returns a single tenant config by uuid.
 	Get(context.Context, *v1.TenantConfigServiceGetRequest) (*v1.TenantConfigServiceGetResponse, error)
 	// Create creates a new config for a tenant.
-	// The config name must match the format <subdomain>.fits.cloud/<path>.
+	// The config name must match the format {namespace}.fits.cloud/{key}.
 	Create(context.Context, *v1.TenantConfigServiceCreateRequest) (*v1.TenantConfigServiceCreateResponse, error)
 	// Update replaces the data of an existing tenant config.
 	Update(context.Context, *v1.TenantConfigServiceUpdateRequest) (*v1.TenantConfigServiceUpdateResponse, error)
@@ -169,7 +169,7 @@ type TenantConfigServiceHandler interface {
 	// Get returns a single tenant config by uuid.
 	Get(context.Context, *v1.TenantConfigServiceGetRequest) (*v1.TenantConfigServiceGetResponse, error)
 	// Create creates a new config for a tenant.
-	// The config name must match the format <subdomain>.fits.cloud/<path>.
+	// The config name must match the format {namespace}.fits.cloud/{key}.
 	Create(context.Context, *v1.TenantConfigServiceCreateRequest) (*v1.TenantConfigServiceCreateResponse, error)
 	// Update replaces the data of an existing tenant config.
 	Update(context.Context, *v1.TenantConfigServiceUpdateRequest) (*v1.TenantConfigServiceUpdateResponse, error)

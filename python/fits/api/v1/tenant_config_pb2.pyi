@@ -29,16 +29,22 @@ class TenantConfig(_message.Message):
     def __init__(self, uuid: _Optional[str] = ..., tenant: _Optional[str] = ..., namespace: _Optional[str] = ..., key: _Optional[str] = ..., name: _Optional[str] = ..., meta: _Optional[_Union[_common_pb2.Meta, _Mapping]] = ..., data: _Optional[_Union[_struct_pb2.Struct, _Mapping]] = ...) -> None: ...
 
 class TenantConfigServiceListRequest(_message.Message):
-    __slots__ = ("tenant", "namespace", "key", "labels")
+    __slots__ = ("tenant", "query")
     TENANT_FIELD_NUMBER: _ClassVar[int]
+    QUERY_FIELD_NUMBER: _ClassVar[int]
+    tenant: str
+    query: TenantConfigQuery
+    def __init__(self, tenant: _Optional[str] = ..., query: _Optional[_Union[TenantConfigQuery, _Mapping]] = ...) -> None: ...
+
+class TenantConfigQuery(_message.Message):
+    __slots__ = ("namespace", "key", "labels")
     NAMESPACE_FIELD_NUMBER: _ClassVar[int]
     KEY_FIELD_NUMBER: _ClassVar[int]
     LABELS_FIELD_NUMBER: _ClassVar[int]
-    tenant: str
     namespace: str
     key: str
     labels: _common_pb2.Labels
-    def __init__(self, tenant: _Optional[str] = ..., namespace: _Optional[str] = ..., key: _Optional[str] = ..., labels: _Optional[_Union[_common_pb2.Labels, _Mapping]] = ...) -> None: ...
+    def __init__(self, namespace: _Optional[str] = ..., key: _Optional[str] = ..., labels: _Optional[_Union[_common_pb2.Labels, _Mapping]] = ...) -> None: ...
 
 class TenantConfigServiceListResponse(_message.Message):
     __slots__ = ("configs",)

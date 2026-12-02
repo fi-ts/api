@@ -25,7 +25,7 @@ service TenantConfigService {
     option (auditing) = AUDITING_EXCLUDED;
   }
   // Create creates a new config for a tenant.
-  // The config name must match the format <subdomain>.fits.cloud/<path>.
+  // The config name must match the format {namespace}.fits.cloud/{key}.
   rpc Create(TenantConfigServiceCreateRequest) returns (TenantConfigServiceCreateResponse) {
     option (tenant_roles) = TENANT_ROLE_ADMIN;
     option (tenant_roles) = TENANT_ROLE_EDITOR;
@@ -45,7 +45,7 @@ service TenantConfigService {
 }
 
 // TenantConfig holds an arbitrary configuration payload for a tenant, keyed by name.
-// The name identifies the owning service and the config purpose, e.g. "mvm.fits.cloud/accounting".
+// The name identifies the owning service and the config purpose, e.g. "fce.fits.cloud/settings".
 message TenantConfig {
   // Uuid is the unique identifier of this config.
   string uuid = 1 [(buf.validate.field).string.uuid = true];
@@ -57,7 +57,7 @@ message TenantConfig {
   // Key is the config identifier within the namespace, e.g. "accounting".
   string key = 4;
   // Name is the name of the config. Usually in the form "{namespace}.fits.cloud/{key}",
-  // e.g. "fce.fits.cloud/accounting". It is read-only and computed by the server.
+  // e.g. "fce.fits.cloud/settings". It is read-only and computed by the server.
   string name = 5;
   // Meta holds timestamps, labels, and the optimistic-locking generation counter.
   Meta meta = 6;
@@ -70,7 +70,13 @@ message TenantConfig {
 message TenantConfigServiceListRequest {
   // Tenant is the login of the tenant whose configs to list.
   string tenant = 1 [(buf.validate.field).string.(fits.api.v1.is_name) = true];
-  // Namespace optionally filters by namespace, e.g. "mvm".
+  // TenantConfigQuery defines how to further filter the tenant config list.
+  TenantConfigQuery query = 2;
+}
+
+// TenantConfigQuery contains optional fields to filter tenant configs.
+message TenantConfigQuery {
+  // Namespace optionally filters by namespace, e.g. "fce".
   optional string namespace = 2 [(buf.validate.field).string = {
     pattern: "^[a-z]+$"
     min_len: 1
@@ -125,6 +131,11 @@ message TenantConfigServiceCreateRequest {
     max_len: 31
   }];
   // Data is the configuration payload as a JSON object.
+  //
+  // This follows RFC 8259 guidelines for interoperable JSON: notably this type
+  // cannot represent large Int64 values or `NaN`/`Infinity` numbers,
+  // since the JSON format generally does not support those values in its number
+  // type.
   google.protobuf.Struct data = 4;
 }
 
