@@ -92,14 +92,14 @@ export type ApiKey = Message<"fits.api.v1.ApiKey"> & {
      */
     permissions: PermissionsByVisibility[];
     /**
-     * Email is the email/login handle of the user this api key belongs to.
+     * Login is the user handle of the user this api key belongs to.
      * It is used to resolve the user's realm through the realm-lookup service,
      * which resolves by the login handle and not by the user id. It is set at
      * creation and read-only afterwards.
      *
-     * @generated from field: string email = 12;
+     * @generated from field: string login = 12;
      */
-    email: string;
+    login: string;
     /**
      * Scoped marks the api key as restricted to the intersection of its
      * permissions and the user's permissions. A scoped api key whose
@@ -138,8 +138,7 @@ export type ApiKeyServiceCreateRequest = Message<"fits.api.v1.ApiKeyServiceCreat
      * Permissions limit the methods this api key can call.
      * If unset the api key inherits the full permissions of the user it belongs to.
      * If set, the api key can only call the intersection of these permissions and
-     * the permissions of the user it belongs to. Operator permissions are rejected,
-     * a user can never obtain them.
+     * the permissions of the user it belongs to.
      *
      * @generated from field: repeated fits.api.v1.PermissionsByVisibility permissions = 3;
      */

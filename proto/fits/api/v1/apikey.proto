@@ -85,11 +85,11 @@ message ApiKey {
   // If set, the api key can only call the intersection of these permissions and
   // the permissions of the user it belongs to, see ApiKeyServiceCreateRequest.permissions.
   repeated PermissionsByVisibility permissions = 11;
-  // Email is the email/login handle of the user this api key belongs to.
+  // Login is the user handle of the user this api key belongs to.
   // It is used to resolve the user's realm through the realm-lookup service,
   // which resolves by the login handle and not by the user id. It is set at
   // creation and read-only afterwards.
-  string email = 12;
+  string login = 12;
   // Scoped marks the api key as restricted to the intersection of its
   // permissions and the user's permissions. A scoped api key whose
   // intersection is empty is rejected on use; it never authenticates with
@@ -107,8 +107,7 @@ message ApiKeyServiceCreateRequest {
   // Permissions limit the methods this api key can call.
   // If unset the api key inherits the full permissions of the user it belongs to.
   // If set, the api key can only call the intersection of these permissions and
-  // the permissions of the user it belongs to. Operator permissions are rejected,
-  // a user can never obtain them.
+  // the permissions of the user it belongs to.
   repeated PermissionsByVisibility permissions = 3;
 }
 

@@ -61,11 +61,11 @@ type ApiKey struct {
 	// If set, the api key can only call the intersection of these permissions and
 	// the permissions of the user it belongs to, see ApiKeyServiceCreateRequest.permissions.
 	Permissions []*PermissionsByVisibility `protobuf:"bytes,11,rep,name=permissions,proto3" json:"permissions,omitempty"`
-	// Email is the email/login handle of the user this api key belongs to.
+	// Login is the user handle of the user this api key belongs to.
 	// It is used to resolve the user's realm through the realm-lookup service,
 	// which resolves by the login handle and not by the user id. It is set at
 	// creation and read-only afterwards.
-	Email string `protobuf:"bytes,12,opt,name=email,proto3" json:"email,omitempty"`
+	Login string `protobuf:"bytes,12,opt,name=login,proto3" json:"login,omitempty"`
 	// Scoped marks the api key as restricted to the intersection of its
 	// permissions and the user's permissions. A scoped api key whose
 	// intersection is empty is rejected on use; it never authenticates with
@@ -182,9 +182,9 @@ func (x *ApiKey) GetPermissions() []*PermissionsByVisibility {
 	return nil
 }
 
-func (x *ApiKey) GetEmail() string {
+func (x *ApiKey) GetLogin() string {
 	if x != nil {
-		return x.Email
+		return x.Login
 	}
 	return ""
 }
@@ -207,8 +207,7 @@ type ApiKeyServiceCreateRequest struct {
 	// Permissions limit the methods this api key can call.
 	// If unset the api key inherits the full permissions of the user it belongs to.
 	// If set, the api key can only call the intersection of these permissions and
-	// the permissions of the user it belongs to. Operator permissions are rejected,
-	// a user can never obtain them.
+	// the permissions of the user it belongs to.
 	Permissions   []*PermissionsByVisibility `protobuf:"bytes,3,rep,name=permissions,proto3" json:"permissions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -684,7 +683,7 @@ const file_fits_api_v1_apikey_proto_rawDesc = "" +
 	" \x01(\v2\x1a.google.protobuf.TimestampH\x02R\n" +
 	"lastUsedAt\x88\x01\x01\x12F\n" +
 	"\vpermissions\x18\v \x03(\v2$.fits.api.v1.PermissionsByVisibilityR\vpermissions\x12\x14\n" +
-	"\x05email\x18\f \x01(\tR\x05email\x12\x16\n" +
+	"\x05login\x18\f \x01(\tR\x05login\x12\x16\n" +
 	"\x06scoped\x18\r \x01(\bR\x06scopedB\r\n" +
 	"\v_expires_atB\r\n" +
 	"\v_revoked_atB\x0f\n" +
