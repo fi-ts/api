@@ -92,7 +92,7 @@ In this example we can see the motivation behind the method options.
 1. List: is visible to the authenticated user only (`VISIBILITY_SELF`) and is excluded from auditing
 2. Get: is project-scoped, can be issued by project admin, editor and viewer, and is excluded from auditing
 3. Create: is tenant-scoped, can be issued by tenant admin and editor, and is audited
-4. Methods annotated with a project role are project-scoped, so the request object needs to have the **project_uuid** (or legacy **project**) field to specify the target project of the service method; methods annotated with a tenant role are tenant-scoped and need the **tenant** field instead
+4. Methods annotated with a project role are project-scoped, so the request object needs to have the **project_uuid** field to specify the target project of the service method; methods annotated with a tenant role are tenant-scoped and need the **tenant** field instead
 
 Further explanations are explained in the following.
 
