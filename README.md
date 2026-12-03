@@ -61,14 +61,14 @@ service ProjectService {
   }
   // Returns the project with the specified UUID.
   rpc Get(ProjectServiceGetRequest) returns (ProjectServiceGetResponse) {
-    option (project_roles) = PROJECT_ROLE_OWNER;
+    option (project_roles) = PROJECT_ROLE_ADMIN;
     option (project_roles) = PROJECT_ROLE_EDITOR;
     option (project_roles) = PROJECT_ROLE_VIEWER;
     option (auditing) = AUDITING_EXCLUDED;
   }
   // Create a project
   rpc Create(ProjectServiceCreateRequest) returns (ProjectServiceCreateResponse) {
-    option (tenant_roles) = TENANT_ROLE_OWNER;
+    option (tenant_roles) = TENANT_ROLE_ADMIN;
     option (tenant_roles) = TENANT_ROLE_EDITOR;
     option (auditing) = AUDITING_INCLUDED;
   }
@@ -90,9 +90,9 @@ message ProjectServiceCreateRequest {
 In this example we can see the motivation behind the method options.
 
 1. List: is visible to the authenticated user only (`VISIBILITY_SELF`) and is excluded from auditing
-2. Get: is project-scoped, can be issued by project owner, editor and viewer, and is excluded from auditing
-3. Create: is tenant-scoped, can be issued by tenant owner and editor, and is audited
-4. Methods annotated with a project role are project-scoped, so the request object needs to have the **project** field to specify the target project of the service method; methods annotated with a tenant role are tenant-scoped and need the **tenant** field instead
+2. Get: is project-scoped, can be issued by project admin, editor and viewer, and is excluded from auditing
+3. Create: is tenant-scoped, can be issued by tenant admin and editor, and is audited
+4. Methods annotated with a project role are project-scoped, so the request object needs to have the **project_uuid** (or legacy **project**) field to specify the target project of the service method; methods annotated with a tenant role are tenant-scoped and need the **tenant** field instead
 
 Further explanations are explained in the following.
 
@@ -100,33 +100,38 @@ Further explanations are explained in the following.
 
 These options specify the RBAC of the api-endpoint.
 
-| Option           | Description                                  | Values      | Explanation                                            |
-| ---------------- | -------------------------------------------- | ----------- | ------------------------------------------------------ |
-| `tenant_roles`   | Specifies the required tenant role           | UNSPECIFIED |                                                        |
-|                  |                                              | OWNER       | tenant owner                                           |
-|                  |                                              | EDITOR      | tenant editor                                          |
-|                  |                                              | VIEWER      | tenant viewer                                          |
-|                  |                                              | GUEST       | tenant guest                                           |
-| `project_roles`  | Specifies the required project role          | UNSPECIFIED |                                                        |
-|                  |                                              | OWNER       | project owner                                          |
-|                  |                                              | EDITOR      | project editor                                         |
-|                  |                                              | VIEWER      | project viewer                                         |
-| `operator_roles` | Specifies the required operator role         | UNSPECIFIED |                                                        |
-|                  |                                              | EDITOR      | operator editor                                        |
-|                  |                                              | VIEWER      | operator viewer                                        |
-| `visibility`     | Specifies the visibility of the api-endpoint | UNSPECIFIED |                                                        |
-|                  |                                              | PUBLIC      | api-method is visible to public, a token is not needed |
-|                  |                                              | SELF        | api-method is scoped to owner resources                |
+| Option          | Description                                    | Values      | Explanation                                             |
+| --------------- | ---------------------------------------------- | ----------- | ------------------------------------------------------- |
+| `tenant_roles`  | Specifies the required tenant role             | UNSPECIFIED |                                                         |
+|                 |                                                | ADMIN       | tenant admin                                            |
+|                 |                                                | EDITOR      | tenant editor                                           |
+|                 |                                                | VIEWER      | tenant viewer                                           |
+|                 |                                                | GUEST       | tenant guest                                            |
+| `project_roles` | Specifies the required project role            | UNSPECIFIED |                                                         |
+|                 |                                                | ADMIN       | project admin                                           |
+|                 |                                                | EDITOR      | project editor                                          |
+|                 |                                                | VIEWER      | project viewer                                          |
+| `role_context`  | Specifies the context in which the roles apply | UNSPECIFIED | default, any context is accepted                        |
+|                 |                                                | PROVIDER    | the caller must be in the provider tenant               |
+|                 |                                                | ON_BEHALF   | a provider user acts on behalf of another tenant        |
+| `visibility`    | Specifies the visibility of the api-endpoint   | UNSPECIFIED |                                                         |
+|                 |                                                | PUBLIC      | api-method is visible to public, a token is not needed  |
+|                 |                                                | SELF        | api-method can only be called by the authenticated user |
 
 > [!IMPORTANT]
 >
-> Every operation needs at least an option, which references the scope of the request: **ROLE** or **VISIBILITY**
+> Every operation needs exactly one kind of scope option: **tenant_roles**, **project_roles** or **visibility**.
+> A method cannot combine them, but may list several roles of the same kind.
 
 > [!CAUTION]
 >
 > If we use a Tenant or Project role, the request will be respectively scoped as Tenant or Project request.
 > Tenant-Requests must have the field **tenant**, which is the tenant id and specifies the tenant on which the service-method is scoped.
-> Project-Requests must have the field **project**, which is the project id and specifies the project on which the service-method is scoped.
+> Project-Requests must have the field **project_uuid**, which is the project id and specifies the project on which the service-method is scoped.
+
+> [!NOTE]
+>
+> `PROVIDER` may only be used in `*_provider.proto` files and `ON_BEHALF` only in `*_on_behalf.proto` files, e.g. `mvm_on_behalf.proto`.
 
 ### Auditing
 
