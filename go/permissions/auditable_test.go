@@ -28,6 +28,12 @@ func TestIsAuditable(t *testing.T) {
 			want:      false,
 		},
 		{
+			// role_context follows the auditing option in the proto and must not override it.
+			name:      "excluded method with options after auditing",
+			procedure: "/fits.api.mvm.v1.OnBehalfMVMService/Get",
+			want:      false,
+		},
+		{
 			name:      "unknown method is audited",
 			procedure: "/fits.api.v1.UnknownService/Get",
 			want:      true,
