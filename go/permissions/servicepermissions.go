@@ -364,9 +364,11 @@ func IsProjectScope(req connect.AnyRequest) bool {
 	return ok
 }
 
+// IsAuditable reports whether calls to the method should be audited.
+// Methods that are not known are audited as well.
 func IsAuditable(req connect.AnyRequest) bool {
-	_, ok := GetServicePermissions().Auditable[req.Spec().Procedure]
-	return ok
+	auditable, ok := GetServicePermissions().Auditable[req.Spec().Procedure]
+	return !ok || auditable
 }
 
 func GetTenantFromRequest(req connect.AnyRequest) (string, bool) {
