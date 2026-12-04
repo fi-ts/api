@@ -357,6 +357,12 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.v1.TokenService/Revoke":                       true,
 			"/fits.api.v1.VersionService/Get":                        false,
 		},
+		RoleContext: map[string]v1.RoleContext{
+			"/fits.api.mvm.v1.OnBehalfMVMService/Create": v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Delete": v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Get":    v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
+			"/fits.api.mvm.v1.OnBehalfMVMService/List":   v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
+		},
 	}
 }
 
@@ -383,6 +389,12 @@ func IsProjectScope(req connect.AnyRequest) bool {
 func IsAuditable(req connect.AnyRequest) bool {
 	_, ok := GetServicePermissions().Auditable[req.Spec().Procedure]
 	return ok
+}
+
+// GetRoleContext returns the role context the method's roles apply in.
+// Methods without an explicit role context return ROLE_CONTEXT_UNSPECIFIED.
+func GetRoleContext(req connect.AnyRequest) v1.RoleContext {
+	return GetServicePermissions().RoleContext[req.Spec().Procedure]
 }
 
 func GetTenantFromRequest(req connect.AnyRequest) (string, bool) {
