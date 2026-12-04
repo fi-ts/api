@@ -153,7 +153,11 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 						if !*namePart.IsExtension {
 							continue
 						}
-						auditable[methodName] = true
+						// Default to auditable unless an earlier option already decided,
+						// otherwise options after AUDITING_EXCLUDED would override it.
+						if _, ok := auditable[methodName]; !ok {
+							auditable[methodName] = true
+						}
 						// Tenant
 						switch role := *methodOpt.IdentifierValue; role {
 						case v1.TenantRole_TENANT_ROLE_ADMIN.String(), v1.TenantRole_TENANT_ROLE_EDITOR.String(), v1.TenantRole_TENANT_ROLE_VIEWER.String(), v1.TenantRole_TENANT_ROLE_GUEST.String():
