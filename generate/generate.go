@@ -111,8 +111,9 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 			return files, err
 		}
 		roles = permissions.Roles{
-			Tenant:  permissions.Tenant{},
-			Project: permissions.Project{},
+			Tenant:   permissions.Tenant{},
+			Project:  permissions.Project{},
+			Resource: permissions.Resource{},
 		}
 		methods = permissions.Methods{
 			// Allow service reflection to list available methods
@@ -125,12 +126,14 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 				serverReflectionInfov1alpha1: true,
 				serverReflectionInfo:         true,
 			},
-			Self:    map[string]bool{},
-			Tenant:  map[string]bool{},
-			Project: map[string]bool{},
+			Self:     map[string]bool{},
+			Tenant:   map[string]bool{},
+			Project:  map[string]bool{},
+			Resource: map[string]bool{},
 		}
 		auditable = permissions.Auditable{}
 		services  = []string{}
+		resources = permissions.Resources{}
 	)
 
 	files, err := walk(root)
@@ -175,6 +178,20 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 							visibility.Project[methodName] = true
 						case v1.ProjectRole_PROJECT_ROLE_UNSPECIFIED.String():
 							// noop
+						// Resource
+						case v1.ResourceRole_RESOURCE_ROLE_ADMIN.String(), v1.ResourceRole_RESOURCE_ROLE_EDITOR.String(), v1.ResourceRole_RESOURCE_ROLE_VIEWER.String():
+							apirole := v1.ResourceRole(v1.ResourceRole_value[role])
+							if methods := roles.Resource[apirole]; methods == nil {
+								roles.Resource[apirole] = permissions.Methods{}
+							}
+							roles.Resource[apirole][methodName] = struct{}{}
+							visibility.Resource[methodName] = true
+						case v1.ResourceRole_RESOURCE_ROLE_UNSPECIFIED.String():
+							// noop
+						case v1.ResourceType_RESOURCE_TYPE_MANAGED_VM.String(), v1.ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM.String():
+							resources[methodName] = v1.ResourceType(v1.ResourceType_value[role])
+						case v1.ResourceType_RESOURCE_TYPE_UNSPECIFIED.String():
+							// noop
 						// Visibility
 						case v1.Visibility_VISIBILITY_PUBLIC.String():
 							visibility.Public[methodName] = true
@@ -211,6 +228,7 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 		Visibility: visibility,
 		Auditable:  auditable,
 		Services:   services,
+		Resources:  resources,
 	}
 
 	return sp, nil

@@ -1,5 +1,5 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { ProjectRole, TenantRole } from "./common_pb.js";
+import type { ProjectRole, ResourceRoleAssignment, TenantRole } from "./common_pb.js";
 import type { MethodPermission } from "./token_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 /**
@@ -74,6 +74,12 @@ export type MethodServiceTokenScopedListResponse = Message<"fits.api.v1.MethodSe
     tenantRoles: {
         [key: string]: TenantRole;
     };
+    /**
+     * ResourceRoles lists the resource roles of the token owner
+     *
+     * @generated from field: repeated fits.api.v1.ResourceRoleAssignment resource_roles = 4;
+     */
+    resourceRoles: ResourceRoleAssignment[];
 };
 /**
  * Describes the message fits.api.v1.MethodServiceTokenScopedListResponse.

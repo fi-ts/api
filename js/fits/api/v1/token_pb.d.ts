@@ -1,5 +1,5 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { Meta, ProjectRole, TenantRole } from "./common_pb.js";
+import type { Meta, ProjectRole, ResourceRoleAssignment, TenantRole } from "./common_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 /**
@@ -117,6 +117,12 @@ export type Token = Message<"fits.api.v1.Token"> & {
      * @generated from field: string last_name = 15;
      */
     lastName: string;
+    /**
+     * ResourceRoles lists each resource instance together with its assigned roles.
+     *
+     * @generated from field: repeated fits.api.v1.ResourceRoleAssignment resource_roles = 16;
+     */
+    resourceRoles: ResourceRoleAssignment[];
 };
 /**
  * Describes the message fits.api.v1.Token.

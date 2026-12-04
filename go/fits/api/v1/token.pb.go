@@ -119,7 +119,9 @@ type Token struct {
 	// FirstName is the given name of the user the token was issued for.
 	FirstName string `protobuf:"bytes,14,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
 	// LastName is the family name of the user the token was issued for.
-	LastName      string `protobuf:"bytes,15,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
+	LastName string `protobuf:"bytes,15,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
+	// ResourceRoles lists each resource instance together with its assigned roles.
+	ResourceRoles []*ResourceRoleAssignment `protobuf:"bytes,16,rep,name=resource_roles,json=resourceRoles,proto3" json:"resource_roles,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -257,6 +259,13 @@ func (x *Token) GetLastName() string {
 		return x.LastName
 	}
 	return ""
+}
+
+func (x *Token) GetResourceRoles() []*ResourceRoleAssignment {
+	if x != nil {
+		return x.ResourceRoles
+	}
+	return nil
 }
 
 // MethodPermission is a mapping from a subject/project to a service method
@@ -906,7 +915,7 @@ var File_fits_api_v1_token_proto protoreflect.FileDescriptor
 
 const file_fits_api_v1_token_proto_rawDesc = "" +
 	"\n" +
-	"\x17fits/api/v1/token.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe3\b\n" +
+	"\x17fits/api/v1/token.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xaf\t\n" +
 	"\x05Token\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12\x1e\n" +
 	"\x04user\x18\x02 \x01(\tB\n" +
@@ -926,7 +935,8 @@ const file_fits_api_v1_token_proto_rawDesc = "" +
 	"\x05email\x18\r \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\x05email\x12'\n" +
 	"\n" +
 	"first_name\x18\x0e \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\tfirstName\x12%\n" +
-	"\tlast_name\x18\x0f \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\blastName\x1aY\n" +
+	"\tlast_name\x18\x0f \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\blastName\x12J\n" +
+	"\x0eresource_roles\x18\x10 \x03(\v2#.fits.api.v1.ResourceRoleAssignmentR\rresourceRoles\x1aY\n" +
 	"\x11ProjectRolesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12.\n" +
 	"\x05value\x18\x02 \x01(\x0e2\x18.fits.api.v1.ProjectRoleR\x05value:\x028\x01\x1aW\n" +
@@ -1008,8 +1018,9 @@ var file_fits_api_v1_token_proto_goTypes = []any{
 	nil,                                // 15: fits.api.v1.Token.TenantRolesEntry
 	(*Meta)(nil),                       // 16: fits.api.v1.Meta
 	(*timestamppb.Timestamp)(nil),      // 17: google.protobuf.Timestamp
-	(ProjectRole)(0),                   // 18: fits.api.v1.ProjectRole
-	(TenantRole)(0),                    // 19: fits.api.v1.TenantRole
+	(*ResourceRoleAssignment)(nil),     // 18: fits.api.v1.ResourceRoleAssignment
+	(ProjectRole)(0),                   // 19: fits.api.v1.ProjectRole
+	(TenantRole)(0),                    // 20: fits.api.v1.TenantRole
 }
 var file_fits_api_v1_token_proto_depIdxs = []int32{
 	16, // 0: fits.api.v1.Token.meta:type_name -> fits.api.v1.Meta
@@ -1019,25 +1030,26 @@ var file_fits_api_v1_token_proto_depIdxs = []int32{
 	0,  // 4: fits.api.v1.Token.token_type:type_name -> fits.api.v1.TokenType
 	14, // 5: fits.api.v1.Token.project_roles:type_name -> fits.api.v1.Token.ProjectRolesEntry
 	15, // 6: fits.api.v1.Token.tenant_roles:type_name -> fits.api.v1.Token.TenantRolesEntry
-	4,  // 7: fits.api.v1.PermissionsByVisibility.public:type_name -> fits.api.v1.PublicPermissions
-	5,  // 8: fits.api.v1.PermissionsByVisibility.self:type_name -> fits.api.v1.SelfPermissions
-	6,  // 9: fits.api.v1.PermissionsByVisibility.project:type_name -> fits.api.v1.ProjectPermissions
-	7,  // 10: fits.api.v1.PermissionsByVisibility.tenant:type_name -> fits.api.v1.TenantPermissions
-	1,  // 11: fits.api.v1.TokenServiceListResponse.tokens:type_name -> fits.api.v1.Token
-	1,  // 12: fits.api.v1.TokenServiceGetResponse.token:type_name -> fits.api.v1.Token
-	18, // 13: fits.api.v1.Token.ProjectRolesEntry.value:type_name -> fits.api.v1.ProjectRole
-	19, // 14: fits.api.v1.Token.TenantRolesEntry.value:type_name -> fits.api.v1.TenantRole
-	12, // 15: fits.api.v1.TokenService.Get:input_type -> fits.api.v1.TokenServiceGetRequest
-	8,  // 16: fits.api.v1.TokenService.List:input_type -> fits.api.v1.TokenServiceListRequest
-	10, // 17: fits.api.v1.TokenService.Revoke:input_type -> fits.api.v1.TokenServiceRevokeRequest
-	13, // 18: fits.api.v1.TokenService.Get:output_type -> fits.api.v1.TokenServiceGetResponse
-	9,  // 19: fits.api.v1.TokenService.List:output_type -> fits.api.v1.TokenServiceListResponse
-	11, // 20: fits.api.v1.TokenService.Revoke:output_type -> fits.api.v1.TokenServiceRevokeResponse
-	18, // [18:21] is the sub-list for method output_type
-	15, // [15:18] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	18, // 7: fits.api.v1.Token.resource_roles:type_name -> fits.api.v1.ResourceRoleAssignment
+	4,  // 8: fits.api.v1.PermissionsByVisibility.public:type_name -> fits.api.v1.PublicPermissions
+	5,  // 9: fits.api.v1.PermissionsByVisibility.self:type_name -> fits.api.v1.SelfPermissions
+	6,  // 10: fits.api.v1.PermissionsByVisibility.project:type_name -> fits.api.v1.ProjectPermissions
+	7,  // 11: fits.api.v1.PermissionsByVisibility.tenant:type_name -> fits.api.v1.TenantPermissions
+	1,  // 12: fits.api.v1.TokenServiceListResponse.tokens:type_name -> fits.api.v1.Token
+	1,  // 13: fits.api.v1.TokenServiceGetResponse.token:type_name -> fits.api.v1.Token
+	19, // 14: fits.api.v1.Token.ProjectRolesEntry.value:type_name -> fits.api.v1.ProjectRole
+	20, // 15: fits.api.v1.Token.TenantRolesEntry.value:type_name -> fits.api.v1.TenantRole
+	12, // 16: fits.api.v1.TokenService.Get:input_type -> fits.api.v1.TokenServiceGetRequest
+	8,  // 17: fits.api.v1.TokenService.List:input_type -> fits.api.v1.TokenServiceListRequest
+	10, // 18: fits.api.v1.TokenService.Revoke:input_type -> fits.api.v1.TokenServiceRevokeRequest
+	13, // 19: fits.api.v1.TokenService.Get:output_type -> fits.api.v1.TokenServiceGetResponse
+	9,  // 20: fits.api.v1.TokenService.List:output_type -> fits.api.v1.TokenServiceListResponse
+	11, // 21: fits.api.v1.TokenService.Revoke:output_type -> fits.api.v1.TokenServiceRevokeResponse
+	19, // [19:22] is the sub-list for method output_type
+	16, // [16:19] is the sub-list for method input_type
+	16, // [16:16] is the sub-list for extension type_name
+	16, // [16:16] is the sub-list for extension extendee
+	0,  // [0:16] is the sub-list for field type_name
 }
 
 func init() { file_fits_api_v1_token_proto_init() }
