@@ -8,10 +8,6 @@ on:
     branches:
       - main
 
-permissions:
-  id-token: write # Required for OIDC
-  contents: read
-
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
@@ -51,8 +47,14 @@ jobs:
         if: github.event_name == 'pull_request'
         working-directory: js
         run: bunx npm@11.8.0 publish --provenance --access public --tag="pr-${{ github.event.pull_request.number }}" # workaround for bun not supporting trusted publishing of npm (https://github.com/oven-sh/bun/issues/15601)
+        permissions:
+          id-token: write # Required for OIDC
+          contents: read
 
       - name: Publish Release to npm
         if: github.event_name == 'release'
         working-directory: js
         run: bunx npm@11.8.0 publish --provenance # workaround for bun not supporting trusted publishing of npm (https://github.com/oven-sh/bun/issues/15601)
+        permissions:
+          id-token: write # Required for OIDC
+          contents: read
