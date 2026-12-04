@@ -74,18 +74,18 @@ export type Token = Message<"fits.api.v1.Token"> & {
     /**
      * ProjectRoles associates a project id with the corresponding role of the token owner
      *
-     * @generated from field: map<string, fits.api.v1.ProjectContext> project_roles = 9;
+     * @generated from field: map<string, fits.api.v1.ProjectAssignment> project_roles = 9;
      */
     projectRoles: {
-        [key: string]: ProjectContext;
+        [key: string]: ProjectAssignment;
     };
     /**
      * TenantRoles associates a tenant id with the corresponding role of the token owner.
      *
-     * @generated from field: map<string, fits.api.v1.TenantContext> tenant_roles = 10;
+     * @generated from field: map<string, fits.api.v1.TenantAssignment> tenant_roles = 10;
      */
     tenantRoles: {
-        [key: string]: TenantContext;
+        [key: string]: TenantAssignment;
     };
     /**
      * RawRoles are the normalized roles transmitted by the OIDC provider.
@@ -126,9 +126,9 @@ export declare const TokenSchema: GenMessage<Token>;
 /**
  * ProjectContext provides the role context leading to the project role.
  *
- * @generated from message fits.api.v1.ProjectContext
+ * @generated from message fits.api.v1.ProjectAssignment
  */
-export type ProjectContext = Message<"fits.api.v1.ProjectContext"> & {
+export type ProjectAssignment = Message<"fits.api.v1.ProjectAssignment"> & {
     /**
      * Role that the user has in this project.
      *
@@ -136,23 +136,23 @@ export type ProjectContext = Message<"fits.api.v1.ProjectContext"> & {
      */
     role: ProjectRole;
     /**
-     * Context that lead to this role.
+     * Context that led to this role.
      *
      * @generated from field: fits.api.v1.RoleContext context = 2;
      */
     context: RoleContext;
 };
 /**
- * Describes the message fits.api.v1.ProjectContext.
- * Use `create(ProjectContextSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProjectAssignment.
+ * Use `create(ProjectAssignmentSchema)` to create a new message.
  */
-export declare const ProjectContextSchema: GenMessage<ProjectContext>;
+export declare const ProjectAssignmentSchema: GenMessage<ProjectAssignment>;
 /**
  * TenantContext provides the role context leading to the tenant role.
  *
- * @generated from message fits.api.v1.TenantContext
+ * @generated from message fits.api.v1.TenantAssignment
  */
-export type TenantContext = Message<"fits.api.v1.TenantContext"> & {
+export type TenantAssignment = Message<"fits.api.v1.TenantAssignment"> & {
     /**
      * Role that the user has in this tenant.
      *
@@ -160,17 +160,17 @@ export type TenantContext = Message<"fits.api.v1.TenantContext"> & {
      */
     role: TenantRole;
     /**
-     * Context that lead to this role.
+     * Context that led to this role.
      *
      * @generated from field: fits.api.v1.RoleContext context = 2;
      */
     context: RoleContext;
 };
 /**
- * Describes the message fits.api.v1.TenantContext.
- * Use `create(TenantContextSchema)` to create a new message.
+ * Describes the message fits.api.v1.TenantAssignment.
+ * Use `create(TenantAssignmentSchema)` to create a new message.
  */
-export declare const TenantContextSchema: GenMessage<TenantContext>;
+export declare const TenantAssignmentSchema: GenMessage<TenantAssignment>;
 /**
  * MethodPermission is a mapping from a subject/project to a service method
  *

@@ -107,9 +107,9 @@ type Token struct {
 	// TokenType describes the type of this token
 	TokenType TokenType `protobuf:"varint,8,opt,name=token_type,json=tokenType,proto3,enum=fits.api.v1.TokenType" json:"token_type,omitempty"`
 	// ProjectRoles associates a project id with the corresponding role of the token owner
-	ProjectRoles map[string]*ProjectContext `protobuf:"bytes,9,rep,name=project_roles,json=projectRoles,proto3" json:"project_roles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	ProjectRoles map[string]*ProjectAssignment `protobuf:"bytes,9,rep,name=project_roles,json=projectRoles,proto3" json:"project_roles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// TenantRoles associates a tenant id with the corresponding role of the token owner.
-	TenantRoles map[string]*TenantContext `protobuf:"bytes,10,rep,name=tenant_roles,json=tenantRoles,proto3" json:"tenant_roles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	TenantRoles map[string]*TenantAssignment `protobuf:"bytes,10,rep,name=tenant_roles,json=tenantRoles,proto3" json:"tenant_roles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// RawRoles are the normalized roles transmitted by the OIDC provider.
 	RawRoles []string `protobuf:"bytes,11,rep,name=raw_roles,json=rawRoles,proto3" json:"raw_roles,omitempty"`
 	// Name is the display name of the user the token was issued for.
@@ -210,14 +210,14 @@ func (x *Token) GetTokenType() TokenType {
 	return TokenType_TOKEN_TYPE_UNSPECIFIED
 }
 
-func (x *Token) GetProjectRoles() map[string]*ProjectContext {
+func (x *Token) GetProjectRoles() map[string]*ProjectAssignment {
 	if x != nil {
 		return x.ProjectRoles
 	}
 	return nil
 }
 
-func (x *Token) GetTenantRoles() map[string]*TenantContext {
+func (x *Token) GetTenantRoles() map[string]*TenantAssignment {
 	if x != nil {
 		return x.TenantRoles
 	}
@@ -260,30 +260,30 @@ func (x *Token) GetLastName() string {
 }
 
 // ProjectContext provides the role context leading to the project role.
-type ProjectContext struct {
+type ProjectAssignment struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Role that the user has in this project.
 	Role ProjectRole `protobuf:"varint,1,opt,name=role,proto3,enum=fits.api.v1.ProjectRole" json:"role,omitempty"`
-	// Context that lead to this role.
+	// Context that led to this role.
 	Context       RoleContext `protobuf:"varint,2,opt,name=context,proto3,enum=fits.api.v1.RoleContext" json:"context,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ProjectContext) Reset() {
-	*x = ProjectContext{}
+func (x *ProjectAssignment) Reset() {
+	*x = ProjectAssignment{}
 	mi := &file_fits_api_v1_token_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ProjectContext) String() string {
+func (x *ProjectAssignment) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ProjectContext) ProtoMessage() {}
+func (*ProjectAssignment) ProtoMessage() {}
 
-func (x *ProjectContext) ProtoReflect() protoreflect.Message {
+func (x *ProjectAssignment) ProtoReflect() protoreflect.Message {
 	mi := &file_fits_api_v1_token_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -295,19 +295,19 @@ func (x *ProjectContext) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ProjectContext.ProtoReflect.Descriptor instead.
-func (*ProjectContext) Descriptor() ([]byte, []int) {
+// Deprecated: Use ProjectAssignment.ProtoReflect.Descriptor instead.
+func (*ProjectAssignment) Descriptor() ([]byte, []int) {
 	return file_fits_api_v1_token_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *ProjectContext) GetRole() ProjectRole {
+func (x *ProjectAssignment) GetRole() ProjectRole {
 	if x != nil {
 		return x.Role
 	}
 	return ProjectRole_PROJECT_ROLE_UNSPECIFIED
 }
 
-func (x *ProjectContext) GetContext() RoleContext {
+func (x *ProjectAssignment) GetContext() RoleContext {
 	if x != nil {
 		return x.Context
 	}
@@ -315,30 +315,30 @@ func (x *ProjectContext) GetContext() RoleContext {
 }
 
 // TenantContext provides the role context leading to the tenant role.
-type TenantContext struct {
+type TenantAssignment struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Role that the user has in this tenant.
 	Role TenantRole `protobuf:"varint,1,opt,name=role,proto3,enum=fits.api.v1.TenantRole" json:"role,omitempty"`
-	// Context that lead to this role.
+	// Context that led to this role.
 	Context       RoleContext `protobuf:"varint,2,opt,name=context,proto3,enum=fits.api.v1.RoleContext" json:"context,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *TenantContext) Reset() {
-	*x = TenantContext{}
+func (x *TenantAssignment) Reset() {
+	*x = TenantAssignment{}
 	mi := &file_fits_api_v1_token_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TenantContext) String() string {
+func (x *TenantAssignment) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TenantContext) ProtoMessage() {}
+func (*TenantAssignment) ProtoMessage() {}
 
-func (x *TenantContext) ProtoReflect() protoreflect.Message {
+func (x *TenantAssignment) ProtoReflect() protoreflect.Message {
 	mi := &file_fits_api_v1_token_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -350,19 +350,19 @@ func (x *TenantContext) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TenantContext.ProtoReflect.Descriptor instead.
-func (*TenantContext) Descriptor() ([]byte, []int) {
+// Deprecated: Use TenantAssignment.ProtoReflect.Descriptor instead.
+func (*TenantAssignment) Descriptor() ([]byte, []int) {
 	return file_fits_api_v1_token_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *TenantContext) GetRole() TenantRole {
+func (x *TenantAssignment) GetRole() TenantRole {
 	if x != nil {
 		return x.Role
 	}
 	return TenantRole_TENANT_ROLE_UNSPECIFIED
 }
 
-func (x *TenantContext) GetContext() RoleContext {
+func (x *TenantAssignment) GetContext() RoleContext {
 	if x != nil {
 		return x.Context
 	}
@@ -1016,7 +1016,7 @@ var File_fits_api_v1_token_proto protoreflect.FileDescriptor
 
 const file_fits_api_v1_token_proto_rawDesc = "" +
 	"\n" +
-	"\x17fits/api/v1/token.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf6\b\n" +
+	"\x17fits/api/v1/token.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xfc\b\n" +
 	"\x05Token\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12\x1e\n" +
 	"\x04user\x18\x02 \x01(\tB\n" +
@@ -1036,18 +1036,18 @@ const file_fits_api_v1_token_proto_rawDesc = "" +
 	"\x05email\x18\r \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\x05email\x12'\n" +
 	"\n" +
 	"first_name\x18\x0e \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\tfirstName\x12%\n" +
-	"\tlast_name\x18\x0f \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\blastName\x1a\\\n" +
+	"\tlast_name\x18\x0f \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\blastName\x1a_\n" +
 	"\x11ProjectRolesEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x121\n" +
-	"\x05value\x18\x02 \x01(\v2\x1b.fits.api.v1.ProjectContextR\x05value:\x028\x01\x1aZ\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x124\n" +
+	"\x05value\x18\x02 \x01(\v2\x1e.fits.api.v1.ProjectAssignmentR\x05value:\x028\x01\x1a]\n" +
 	"\x10TenantRolesEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x120\n" +
-	"\x05value\x18\x02 \x01(\v2\x1a.fits.api.v1.TenantContextR\x05value:\x028\x01:\x9f\x01\xbaH\x9b\x01\x1a\x98\x01\n" +
-	"\x1btoken.permissions.usertoken\x12)token type user must not have permissions\x1aN(this.token_type == 2 && this.permissions.size() == 0) || this.token_type != 2\"\x86\x01\n" +
-	"\x0eProjectContext\x126\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x123\n" +
+	"\x05value\x18\x02 \x01(\v2\x1d.fits.api.v1.TenantAssignmentR\x05value:\x028\x01:\x9f\x01\xbaH\x9b\x01\x1a\x98\x01\n" +
+	"\x1btoken.permissions.usertoken\x12)token type user must not have permissions\x1aN(this.token_type == 2 && this.permissions.size() == 0) || this.token_type != 2\"\x89\x01\n" +
+	"\x11ProjectAssignment\x126\n" +
 	"\x04role\x18\x01 \x01(\x0e2\x18.fits.api.v1.ProjectRoleB\b\xbaH\x05\x82\x01\x02\x10\x01R\x04role\x12<\n" +
-	"\acontext\x18\x02 \x01(\x0e2\x18.fits.api.v1.RoleContextB\b\xbaH\x05\x82\x01\x02\x10\x01R\acontext\"\x84\x01\n" +
-	"\rTenantContext\x125\n" +
+	"\acontext\x18\x02 \x01(\x0e2\x18.fits.api.v1.RoleContextB\b\xbaH\x05\x82\x01\x02\x10\x01R\acontext\"\x87\x01\n" +
+	"\x10TenantAssignment\x125\n" +
 	"\x04role\x18\x01 \x01(\x0e2\x17.fits.api.v1.TenantRoleB\b\xbaH\x05\x82\x01\x02\x10\x01R\x04role\x12<\n" +
 	"\acontext\x18\x02 \x01(\x0e2\x18.fits.api.v1.RoleContextB\b\xbaH\x05\x82\x01\x02\x10\x01R\acontext\"[\n" +
 	"\x10MethodPermission\x12\"\n" +
@@ -1108,8 +1108,8 @@ var file_fits_api_v1_token_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
 var file_fits_api_v1_token_proto_goTypes = []any{
 	(TokenType)(0),                     // 0: fits.api.v1.TokenType
 	(*Token)(nil),                      // 1: fits.api.v1.Token
-	(*ProjectContext)(nil),             // 2: fits.api.v1.ProjectContext
-	(*TenantContext)(nil),              // 3: fits.api.v1.TenantContext
+	(*ProjectAssignment)(nil),          // 2: fits.api.v1.ProjectAssignment
+	(*TenantAssignment)(nil),           // 3: fits.api.v1.TenantAssignment
 	(*MethodPermission)(nil),           // 4: fits.api.v1.MethodPermission
 	(*PermissionsByVisibility)(nil),    // 5: fits.api.v1.PermissionsByVisibility
 	(*PublicPermissions)(nil),          // 6: fits.api.v1.PublicPermissions
@@ -1138,18 +1138,18 @@ var file_fits_api_v1_token_proto_depIdxs = []int32{
 	0,  // 4: fits.api.v1.Token.token_type:type_name -> fits.api.v1.TokenType
 	16, // 5: fits.api.v1.Token.project_roles:type_name -> fits.api.v1.Token.ProjectRolesEntry
 	17, // 6: fits.api.v1.Token.tenant_roles:type_name -> fits.api.v1.Token.TenantRolesEntry
-	20, // 7: fits.api.v1.ProjectContext.role:type_name -> fits.api.v1.ProjectRole
-	21, // 8: fits.api.v1.ProjectContext.context:type_name -> fits.api.v1.RoleContext
-	22, // 9: fits.api.v1.TenantContext.role:type_name -> fits.api.v1.TenantRole
-	21, // 10: fits.api.v1.TenantContext.context:type_name -> fits.api.v1.RoleContext
+	20, // 7: fits.api.v1.ProjectAssignment.role:type_name -> fits.api.v1.ProjectRole
+	21, // 8: fits.api.v1.ProjectAssignment.context:type_name -> fits.api.v1.RoleContext
+	22, // 9: fits.api.v1.TenantAssignment.role:type_name -> fits.api.v1.TenantRole
+	21, // 10: fits.api.v1.TenantAssignment.context:type_name -> fits.api.v1.RoleContext
 	6,  // 11: fits.api.v1.PermissionsByVisibility.public:type_name -> fits.api.v1.PublicPermissions
 	7,  // 12: fits.api.v1.PermissionsByVisibility.self:type_name -> fits.api.v1.SelfPermissions
 	8,  // 13: fits.api.v1.PermissionsByVisibility.project:type_name -> fits.api.v1.ProjectPermissions
 	9,  // 14: fits.api.v1.PermissionsByVisibility.tenant:type_name -> fits.api.v1.TenantPermissions
 	1,  // 15: fits.api.v1.TokenServiceListResponse.tokens:type_name -> fits.api.v1.Token
 	1,  // 16: fits.api.v1.TokenServiceGetResponse.token:type_name -> fits.api.v1.Token
-	2,  // 17: fits.api.v1.Token.ProjectRolesEntry.value:type_name -> fits.api.v1.ProjectContext
-	3,  // 18: fits.api.v1.Token.TenantRolesEntry.value:type_name -> fits.api.v1.TenantContext
+	2,  // 17: fits.api.v1.Token.ProjectRolesEntry.value:type_name -> fits.api.v1.ProjectAssignment
+	3,  // 18: fits.api.v1.Token.TenantRolesEntry.value:type_name -> fits.api.v1.TenantAssignment
 	14, // 19: fits.api.v1.TokenService.Get:input_type -> fits.api.v1.TokenServiceGetRequest
 	10, // 20: fits.api.v1.TokenService.List:input_type -> fits.api.v1.TokenServiceListRequest
 	12, // 21: fits.api.v1.TokenService.Revoke:input_type -> fits.api.v1.TokenServiceRevokeRequest
