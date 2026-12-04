@@ -12,6 +12,7 @@ import "google/protobuf/struct.proto";
 service TenantConfigService {
   // List returns the configs belonging to a tenant.
   rpc List(TenantConfigServiceListRequest) returns (TenantConfigServiceListResponse) {
+    option (role_context) = ROLE_CONTEXT_PROVIDER;
     option (tenant_roles) = TENANT_ROLE_ADMIN;
     option (tenant_roles) = TENANT_ROLE_EDITOR;
     option (tenant_roles) = TENANT_ROLE_VIEWER;
@@ -19,6 +20,7 @@ service TenantConfigService {
   }
   // Get returns a single tenant config by uuid.
   rpc Get(TenantConfigServiceGetRequest) returns (TenantConfigServiceGetResponse) {
+    option (role_context) = ROLE_CONTEXT_PROVIDER;
     option (tenant_roles) = TENANT_ROLE_ADMIN;
     option (tenant_roles) = TENANT_ROLE_EDITOR;
     option (tenant_roles) = TENANT_ROLE_VIEWER;
@@ -27,18 +29,21 @@ service TenantConfigService {
   // Create creates a new config for a tenant.
   // The config name must match the format {namespace}.fits.cloud/{key}.
   rpc Create(TenantConfigServiceCreateRequest) returns (TenantConfigServiceCreateResponse) {
+    option (role_context) = ROLE_CONTEXT_PROVIDER;
     option (tenant_roles) = TENANT_ROLE_ADMIN;
     option (tenant_roles) = TENANT_ROLE_EDITOR;
     option (auditing) = AUDITING_INCLUDED;
   }
   // Update replaces the data of an existing tenant config.
   rpc Update(TenantConfigServiceUpdateRequest) returns (TenantConfigServiceUpdateResponse) {
+    option (role_context) = ROLE_CONTEXT_PROVIDER;
     option (tenant_roles) = TENANT_ROLE_ADMIN;
     option (tenant_roles) = TENANT_ROLE_EDITOR;
     option (auditing) = AUDITING_INCLUDED;
   }
   // Delete removes a tenant config by uuid.
   rpc Delete(TenantConfigServiceDeleteRequest) returns (TenantConfigServiceDeleteResponse) {
+    option (role_context) = ROLE_CONTEXT_PROVIDER;
     option (tenant_roles) = TENANT_ROLE_ADMIN;
     option (auditing) = AUDITING_INCLUDED;
   }

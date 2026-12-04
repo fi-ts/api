@@ -37,7 +37,7 @@ import { ProjectService as Apiv1ProjectService } from "./fits/api/v1/project_pb"
 
 import { TenantService as Apiv1TenantService } from "./fits/api/v1/tenant_pb";
 
-import { TenantConfigService as Apiv1TenantConfigService } from "./fits/api/v1/tenant_config_pb";
+import { TenantConfigService as Apiv1TenantConfigService } from "./fits/api/v1/tenant_config_provider_pb";
 
 import { TokenService as Apiv1TokenService } from "./fits/api/v1/token_pb";
 

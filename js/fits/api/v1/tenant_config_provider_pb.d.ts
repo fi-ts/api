@@ -2,9 +2,9 @@ import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegen
 import type { Labels, Meta, UpdateMeta } from "./common_pb.js";
 import type { JsonObject, Message } from "@bufbuild/protobuf";
 /**
- * Describes the file fits/api/v1/tenant_config.proto.
+ * Describes the file fits/api/v1/tenant_config_provider.proto.
  */
-export declare const file_fits_api_v1_tenant_config: GenFile;
+export declare const file_fits_api_v1_tenant_config_provider: GenFile;
 /**
  * TenantConfig holds an arbitrary configuration payload for a tenant, keyed by name.
  * The name identifies the owning service and the config purpose, e.g. "fce.fits.cloud/settings".

@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        (unknown)
-// source: fits/api/v1/tenant_config.proto
+// source: fits/api/v1/tenant_config_provider.proto
 
 package apiv1
 
@@ -50,7 +50,7 @@ type TenantConfig struct {
 
 func (x *TenantConfig) Reset() {
 	*x = TenantConfig{}
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[0]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -62,7 +62,7 @@ func (x *TenantConfig) String() string {
 func (*TenantConfig) ProtoMessage() {}
 
 func (x *TenantConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[0]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -75,7 +75,7 @@ func (x *TenantConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantConfig.ProtoReflect.Descriptor instead.
 func (*TenantConfig) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_tenant_config_proto_rawDescGZIP(), []int{0}
+	return file_fits_api_v1_tenant_config_provider_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *TenantConfig) GetUuid() string {
@@ -140,7 +140,7 @@ type TenantConfigServiceListRequest struct {
 
 func (x *TenantConfigServiceListRequest) Reset() {
 	*x = TenantConfigServiceListRequest{}
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[1]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -152,7 +152,7 @@ func (x *TenantConfigServiceListRequest) String() string {
 func (*TenantConfigServiceListRequest) ProtoMessage() {}
 
 func (x *TenantConfigServiceListRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[1]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -165,7 +165,7 @@ func (x *TenantConfigServiceListRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantConfigServiceListRequest.ProtoReflect.Descriptor instead.
 func (*TenantConfigServiceListRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_tenant_config_proto_rawDescGZIP(), []int{1}
+	return file_fits_api_v1_tenant_config_provider_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *TenantConfigServiceListRequest) GetTenant() string {
@@ -197,7 +197,7 @@ type TenantConfigQuery struct {
 
 func (x *TenantConfigQuery) Reset() {
 	*x = TenantConfigQuery{}
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[2]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -209,7 +209,7 @@ func (x *TenantConfigQuery) String() string {
 func (*TenantConfigQuery) ProtoMessage() {}
 
 func (x *TenantConfigQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[2]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -222,7 +222,7 @@ func (x *TenantConfigQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantConfigQuery.ProtoReflect.Descriptor instead.
 func (*TenantConfigQuery) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_tenant_config_proto_rawDescGZIP(), []int{2}
+	return file_fits_api_v1_tenant_config_provider_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *TenantConfigQuery) GetNamespace() string {
@@ -257,7 +257,7 @@ type TenantConfigServiceListResponse struct {
 
 func (x *TenantConfigServiceListResponse) Reset() {
 	*x = TenantConfigServiceListResponse{}
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[3]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -269,7 +269,7 @@ func (x *TenantConfigServiceListResponse) String() string {
 func (*TenantConfigServiceListResponse) ProtoMessage() {}
 
 func (x *TenantConfigServiceListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[3]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -282,7 +282,7 @@ func (x *TenantConfigServiceListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantConfigServiceListResponse.ProtoReflect.Descriptor instead.
 func (*TenantConfigServiceListResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_tenant_config_proto_rawDescGZIP(), []int{3}
+	return file_fits_api_v1_tenant_config_provider_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *TenantConfigServiceListResponse) GetConfigs() []*TenantConfig {
@@ -305,7 +305,7 @@ type TenantConfigServiceGetRequest struct {
 
 func (x *TenantConfigServiceGetRequest) Reset() {
 	*x = TenantConfigServiceGetRequest{}
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[4]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -317,7 +317,7 @@ func (x *TenantConfigServiceGetRequest) String() string {
 func (*TenantConfigServiceGetRequest) ProtoMessage() {}
 
 func (x *TenantConfigServiceGetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[4]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -330,7 +330,7 @@ func (x *TenantConfigServiceGetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantConfigServiceGetRequest.ProtoReflect.Descriptor instead.
 func (*TenantConfigServiceGetRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_tenant_config_proto_rawDescGZIP(), []int{4}
+	return file_fits_api_v1_tenant_config_provider_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *TenantConfigServiceGetRequest) GetTenant() string {
@@ -358,7 +358,7 @@ type TenantConfigServiceGetResponse struct {
 
 func (x *TenantConfigServiceGetResponse) Reset() {
 	*x = TenantConfigServiceGetResponse{}
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[5]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -370,7 +370,7 @@ func (x *TenantConfigServiceGetResponse) String() string {
 func (*TenantConfigServiceGetResponse) ProtoMessage() {}
 
 func (x *TenantConfigServiceGetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[5]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -383,7 +383,7 @@ func (x *TenantConfigServiceGetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantConfigServiceGetResponse.ProtoReflect.Descriptor instead.
 func (*TenantConfigServiceGetResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_tenant_config_proto_rawDescGZIP(), []int{5}
+	return file_fits_api_v1_tenant_config_provider_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *TenantConfigServiceGetResponse) GetConfig() *TenantConfig {
@@ -417,7 +417,7 @@ type TenantConfigServiceCreateRequest struct {
 
 func (x *TenantConfigServiceCreateRequest) Reset() {
 	*x = TenantConfigServiceCreateRequest{}
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[6]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -429,7 +429,7 @@ func (x *TenantConfigServiceCreateRequest) String() string {
 func (*TenantConfigServiceCreateRequest) ProtoMessage() {}
 
 func (x *TenantConfigServiceCreateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[6]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -442,7 +442,7 @@ func (x *TenantConfigServiceCreateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantConfigServiceCreateRequest.ProtoReflect.Descriptor instead.
 func (*TenantConfigServiceCreateRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_tenant_config_proto_rawDescGZIP(), []int{6}
+	return file_fits_api_v1_tenant_config_provider_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *TenantConfigServiceCreateRequest) GetTenant() string {
@@ -484,7 +484,7 @@ type TenantConfigServiceCreateResponse struct {
 
 func (x *TenantConfigServiceCreateResponse) Reset() {
 	*x = TenantConfigServiceCreateResponse{}
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[7]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -496,7 +496,7 @@ func (x *TenantConfigServiceCreateResponse) String() string {
 func (*TenantConfigServiceCreateResponse) ProtoMessage() {}
 
 func (x *TenantConfigServiceCreateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[7]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -509,7 +509,7 @@ func (x *TenantConfigServiceCreateResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use TenantConfigServiceCreateResponse.ProtoReflect.Descriptor instead.
 func (*TenantConfigServiceCreateResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_tenant_config_proto_rawDescGZIP(), []int{7}
+	return file_fits_api_v1_tenant_config_provider_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *TenantConfigServiceCreateResponse) GetConfig() *TenantConfig {
@@ -536,7 +536,7 @@ type TenantConfigServiceUpdateRequest struct {
 
 func (x *TenantConfigServiceUpdateRequest) Reset() {
 	*x = TenantConfigServiceUpdateRequest{}
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[8]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -548,7 +548,7 @@ func (x *TenantConfigServiceUpdateRequest) String() string {
 func (*TenantConfigServiceUpdateRequest) ProtoMessage() {}
 
 func (x *TenantConfigServiceUpdateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[8]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -561,7 +561,7 @@ func (x *TenantConfigServiceUpdateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantConfigServiceUpdateRequest.ProtoReflect.Descriptor instead.
 func (*TenantConfigServiceUpdateRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_tenant_config_proto_rawDescGZIP(), []int{8}
+	return file_fits_api_v1_tenant_config_provider_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *TenantConfigServiceUpdateRequest) GetTenant() string {
@@ -603,7 +603,7 @@ type TenantConfigServiceUpdateResponse struct {
 
 func (x *TenantConfigServiceUpdateResponse) Reset() {
 	*x = TenantConfigServiceUpdateResponse{}
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[9]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -615,7 +615,7 @@ func (x *TenantConfigServiceUpdateResponse) String() string {
 func (*TenantConfigServiceUpdateResponse) ProtoMessage() {}
 
 func (x *TenantConfigServiceUpdateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[9]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -628,7 +628,7 @@ func (x *TenantConfigServiceUpdateResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use TenantConfigServiceUpdateResponse.ProtoReflect.Descriptor instead.
 func (*TenantConfigServiceUpdateResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_tenant_config_proto_rawDescGZIP(), []int{9}
+	return file_fits_api_v1_tenant_config_provider_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *TenantConfigServiceUpdateResponse) GetConfig() *TenantConfig {
@@ -651,7 +651,7 @@ type TenantConfigServiceDeleteRequest struct {
 
 func (x *TenantConfigServiceDeleteRequest) Reset() {
 	*x = TenantConfigServiceDeleteRequest{}
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[10]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -663,7 +663,7 @@ func (x *TenantConfigServiceDeleteRequest) String() string {
 func (*TenantConfigServiceDeleteRequest) ProtoMessage() {}
 
 func (x *TenantConfigServiceDeleteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[10]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -676,7 +676,7 @@ func (x *TenantConfigServiceDeleteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantConfigServiceDeleteRequest.ProtoReflect.Descriptor instead.
 func (*TenantConfigServiceDeleteRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_tenant_config_proto_rawDescGZIP(), []int{10}
+	return file_fits_api_v1_tenant_config_provider_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *TenantConfigServiceDeleteRequest) GetTenant() string {
@@ -704,7 +704,7 @@ type TenantConfigServiceDeleteResponse struct {
 
 func (x *TenantConfigServiceDeleteResponse) Reset() {
 	*x = TenantConfigServiceDeleteResponse{}
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[11]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -716,7 +716,7 @@ func (x *TenantConfigServiceDeleteResponse) String() string {
 func (*TenantConfigServiceDeleteResponse) ProtoMessage() {}
 
 func (x *TenantConfigServiceDeleteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_tenant_config_proto_msgTypes[11]
+	mi := &file_fits_api_v1_tenant_config_provider_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -729,7 +729,7 @@ func (x *TenantConfigServiceDeleteResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use TenantConfigServiceDeleteResponse.ProtoReflect.Descriptor instead.
 func (*TenantConfigServiceDeleteResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_tenant_config_proto_rawDescGZIP(), []int{11}
+	return file_fits_api_v1_tenant_config_provider_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *TenantConfigServiceDeleteResponse) GetConfig() *TenantConfig {
@@ -739,11 +739,11 @@ func (x *TenantConfigServiceDeleteResponse) GetConfig() *TenantConfig {
 	return nil
 }
 
-var File_fits_api_v1_tenant_config_proto protoreflect.FileDescriptor
+var File_fits_api_v1_tenant_config_provider_proto protoreflect.FileDescriptor
 
-const file_fits_api_v1_tenant_config_proto_rawDesc = "" +
+const file_fits_api_v1_tenant_config_provider_proto_rawDesc = "" +
 	"\n" +
-	"\x1ffits/api/v1/tenant_config.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xdc\x01\n" +
+	"(fits/api/v1/tenant_config_provider.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xdc\x01\n" +
 	"\fTenantConfig\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12\x16\n" +
 	"\x06tenant\x18\x02 \x01(\tR\x06tenant\x12\x1c\n" +
@@ -789,31 +789,29 @@ const file_fits_api_v1_tenant_config_proto_rawDesc = "" +
 	"\x06tenant\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x06tenant\x12\x1c\n" +
 	"\x04uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"V\n" +
 	"!TenantConfigServiceDeleteResponse\x121\n" +
-	"\x06config\x18\x01 \x01(\v2\x19.fits.api.v1.TenantConfigR\x06config2\xd0\x04\n" +
-	"\x13TenantConfigService\x12n\n" +
-	"\x04List\x12+.fits.api.v1.TenantConfigServiceListRequest\x1a,.fits.api.v1.TenantConfigServiceListResponse\"\v\xc2\xf3\x18\x03\x01\x02\x03\xe0\xf3\x18\x02\x12k\n" +
-	"\x03Get\x12*.fits.api.v1.TenantConfigServiceGetRequest\x1a+.fits.api.v1.TenantConfigServiceGetResponse\"\v\xc2\xf3\x18\x03\x01\x02\x03\xe0\xf3\x18\x02\x12s\n" +
-	"\x06Create\x12-.fits.api.v1.TenantConfigServiceCreateRequest\x1a..fits.api.v1.TenantConfigServiceCreateResponse\"\n" +
-	"\xc2\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01\x12s\n" +
-	"\x06Update\x12-.fits.api.v1.TenantConfigServiceUpdateRequest\x1a..fits.api.v1.TenantConfigServiceUpdateResponse\"\n" +
-	"\xc2\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01\x12r\n" +
-	"\x06Delete\x12-.fits.api.v1.TenantConfigServiceDeleteRequest\x1a..fits.api.v1.TenantConfigServiceDeleteResponse\"\t\xc2\xf3\x18\x01\x01\xe0\xf3\x18\x01B\x9d\x01\n" +
-	"\x0fcom.fits.api.v1B\x11TenantConfigProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
+	"\x06config\x18\x01 \x01(\v2\x19.fits.api.v1.TenantConfigR\x06config2\xe4\x04\n" +
+	"\x13TenantConfigService\x12r\n" +
+	"\x04List\x12+.fits.api.v1.TenantConfigServiceListRequest\x1a,.fits.api.v1.TenantConfigServiceListResponse\"\x0f\xc2\xf3\x18\x03\x01\x02\x03\xd0\xf3\x18\x01\xe0\xf3\x18\x02\x12o\n" +
+	"\x03Get\x12*.fits.api.v1.TenantConfigServiceGetRequest\x1a+.fits.api.v1.TenantConfigServiceGetResponse\"\x0f\xc2\xf3\x18\x03\x01\x02\x03\xd0\xf3\x18\x01\xe0\xf3\x18\x02\x12w\n" +
+	"\x06Create\x12-.fits.api.v1.TenantConfigServiceCreateRequest\x1a..fits.api.v1.TenantConfigServiceCreateResponse\"\x0e\xc2\xf3\x18\x02\x01\x02\xd0\xf3\x18\x01\xe0\xf3\x18\x01\x12w\n" +
+	"\x06Update\x12-.fits.api.v1.TenantConfigServiceUpdateRequest\x1a..fits.api.v1.TenantConfigServiceUpdateResponse\"\x0e\xc2\xf3\x18\x02\x01\x02\xd0\xf3\x18\x01\xe0\xf3\x18\x01\x12v\n" +
+	"\x06Delete\x12-.fits.api.v1.TenantConfigServiceDeleteRequest\x1a..fits.api.v1.TenantConfigServiceDeleteResponse\"\r\xc2\xf3\x18\x01\x01\xd0\xf3\x18\x01\xe0\xf3\x18\x01B\xa5\x01\n" +
+	"\x0fcom.fits.api.v1B\x19TenantConfigProviderProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
 var (
-	file_fits_api_v1_tenant_config_proto_rawDescOnce sync.Once
-	file_fits_api_v1_tenant_config_proto_rawDescData []byte
+	file_fits_api_v1_tenant_config_provider_proto_rawDescOnce sync.Once
+	file_fits_api_v1_tenant_config_provider_proto_rawDescData []byte
 )
 
-func file_fits_api_v1_tenant_config_proto_rawDescGZIP() []byte {
-	file_fits_api_v1_tenant_config_proto_rawDescOnce.Do(func() {
-		file_fits_api_v1_tenant_config_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_fits_api_v1_tenant_config_proto_rawDesc), len(file_fits_api_v1_tenant_config_proto_rawDesc)))
+func file_fits_api_v1_tenant_config_provider_proto_rawDescGZIP() []byte {
+	file_fits_api_v1_tenant_config_provider_proto_rawDescOnce.Do(func() {
+		file_fits_api_v1_tenant_config_provider_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_fits_api_v1_tenant_config_provider_proto_rawDesc), len(file_fits_api_v1_tenant_config_provider_proto_rawDesc)))
 	})
-	return file_fits_api_v1_tenant_config_proto_rawDescData
+	return file_fits_api_v1_tenant_config_provider_proto_rawDescData
 }
 
-var file_fits_api_v1_tenant_config_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
-var file_fits_api_v1_tenant_config_proto_goTypes = []any{
+var file_fits_api_v1_tenant_config_provider_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_fits_api_v1_tenant_config_provider_proto_goTypes = []any{
 	(*TenantConfig)(nil),                      // 0: fits.api.v1.TenantConfig
 	(*TenantConfigServiceListRequest)(nil),    // 1: fits.api.v1.TenantConfigServiceListRequest
 	(*TenantConfigQuery)(nil),                 // 2: fits.api.v1.TenantConfigQuery
@@ -831,7 +829,7 @@ var file_fits_api_v1_tenant_config_proto_goTypes = []any{
 	(*Labels)(nil),          // 14: fits.api.v1.Labels
 	(*UpdateMeta)(nil),      // 15: fits.api.v1.UpdateMeta
 }
-var file_fits_api_v1_tenant_config_proto_depIdxs = []int32{
+var file_fits_api_v1_tenant_config_provider_proto_depIdxs = []int32{
 	12, // 0: fits.api.v1.TenantConfig.meta:type_name -> fits.api.v1.Meta
 	13, // 1: fits.api.v1.TenantConfig.data:type_name -> google.protobuf.Struct
 	2,  // 2: fits.api.v1.TenantConfigServiceListRequest.query:type_name -> fits.api.v1.TenantConfigQuery
@@ -861,29 +859,29 @@ var file_fits_api_v1_tenant_config_proto_depIdxs = []int32{
 	0,  // [0:12] is the sub-list for field type_name
 }
 
-func init() { file_fits_api_v1_tenant_config_proto_init() }
-func file_fits_api_v1_tenant_config_proto_init() {
-	if File_fits_api_v1_tenant_config_proto != nil {
+func init() { file_fits_api_v1_tenant_config_provider_proto_init() }
+func file_fits_api_v1_tenant_config_provider_proto_init() {
+	if File_fits_api_v1_tenant_config_provider_proto != nil {
 		return
 	}
 	file_fits_api_v1_common_proto_init()
 	file_fits_api_v1_predefined_rules_proto_init()
-	file_fits_api_v1_tenant_config_proto_msgTypes[2].OneofWrappers = []any{}
+	file_fits_api_v1_tenant_config_provider_proto_msgTypes[2].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_fits_api_v1_tenant_config_proto_rawDesc), len(file_fits_api_v1_tenant_config_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_fits_api_v1_tenant_config_provider_proto_rawDesc), len(file_fits_api_v1_tenant_config_provider_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_fits_api_v1_tenant_config_proto_goTypes,
-		DependencyIndexes: file_fits_api_v1_tenant_config_proto_depIdxs,
-		MessageInfos:      file_fits_api_v1_tenant_config_proto_msgTypes,
+		GoTypes:           file_fits_api_v1_tenant_config_provider_proto_goTypes,
+		DependencyIndexes: file_fits_api_v1_tenant_config_provider_proto_depIdxs,
+		MessageInfos:      file_fits_api_v1_tenant_config_provider_proto_msgTypes,
 	}.Build()
-	File_fits_api_v1_tenant_config_proto = out.File
-	file_fits_api_v1_tenant_config_proto_goTypes = nil
-	file_fits_api_v1_tenant_config_proto_depIdxs = nil
+	File_fits_api_v1_tenant_config_provider_proto = out.File
+	file_fits_api_v1_tenant_config_provider_proto_goTypes = nil
+	file_fits_api_v1_tenant_config_provider_proto_depIdxs = nil
 }
