@@ -389,6 +389,11 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.mvm.v1.OnBehalfMVMService/Delete": v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
 			"/fits.api.mvm.v1.OnBehalfMVMService/Get":    v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
 			"/fits.api.mvm.v1.OnBehalfMVMService/List":   v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
+			"/fits.api.v1.TenantConfigService/Create":    v1.RoleContext_ROLE_CONTEXT_PROVIDER,
+			"/fits.api.v1.TenantConfigService/Delete":    v1.RoleContext_ROLE_CONTEXT_PROVIDER,
+			"/fits.api.v1.TenantConfigService/Get":       v1.RoleContext_ROLE_CONTEXT_PROVIDER,
+			"/fits.api.v1.TenantConfigService/List":      v1.RoleContext_ROLE_CONTEXT_PROVIDER,
+			"/fits.api.v1.TenantConfigService/Update":    v1.RoleContext_ROLE_CONTEXT_PROVIDER,
 		},
 	}
 }
