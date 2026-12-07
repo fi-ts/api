@@ -26,13 +26,13 @@ export type TenantConfig = Message<"fits.api.v1.TenantConfig"> & {
     tenant: string;
     /**
      * Namespace is the subdomain part of the config name, identifying the owning product or team,
-     * e.g. "fce", "fcn".
+     * e.g. "fce", "mvm".
      *
      * @generated from field: string namespace = 3;
      */
     namespace: string;
     /**
-     * Key is the config identifier within the namespace, e.g. "accounting".
+     * Key is the config identifier within the namespace, e.g. "settings".
      *
      * @generated from field: string key = 4;
      */
@@ -100,7 +100,7 @@ export type TenantConfigQuery = Message<"fits.api.v1.TenantConfigQuery"> & {
      */
     namespace?: string | undefined;
     /**
-     * Key optionally filters by key within the namespace, e.g. "accounting".
+     * Key optionally filters by key within the namespace, e.g. "settings".
      *
      * @generated from field: optional string key = 3;
      */
@@ -190,14 +190,14 @@ export type TenantConfigServiceCreateRequest = Message<"fits.api.v1.TenantConfig
      */
     tenant: string;
     /**
-     * Namespace is the subdomain identifying the owning product or team, e.g. "mvm".
+     * Namespace is the subdomain identifying the owning product or team, e.g. "fce", "mvm".
      * Must consist of lowercase letters only.
      *
      * @generated from field: string namespace = 2;
      */
     namespace: string;
     /**
-     * Key is the config identifier within the namespace, e.g. "accounting", "accountingPg".
+     * Key is the config identifier within the namespace, e.g. "settings".
      * Must consist of alphanumeric characters only.
      *
      * @generated from field: string key = 3;

@@ -57,9 +57,9 @@ message TenantConfig {
   // Tenant is the login of the tenant this config belongs to.
   string tenant = 2;
   // Namespace is the subdomain part of the config name, identifying the owning product or team,
-  // e.g. "fce", "fcn".
+  // e.g. "fce", "mvm".
   string namespace = 3;
-  // Key is the config identifier within the namespace, e.g. "accounting".
+  // Key is the config identifier within the namespace, e.g. "settings".
   string key = 4;
   // Name is the name of the config. Usually in the form "{namespace}.fits.cloud/{key}",
   // e.g. "fce.fits.cloud/settings". It is read-only and computed by the server.
@@ -87,7 +87,7 @@ message TenantConfigQuery {
     min_len: 1
     max_len: 8
   }];
-  // Key optionally filters by key within the namespace, e.g. "accounting".
+  // Key optionally filters by key within the namespace, e.g. "settings".
   optional string key = 3 [(buf.validate.field).string = {
     pattern: "^[a-zA-Z0-9]+$"
     min_len: 1
@@ -121,14 +121,14 @@ message TenantConfigServiceGetResponse {
 message TenantConfigServiceCreateRequest {
   // Tenant is the login of the tenant.
   string tenant = 1 [(buf.validate.field).string.(fits.api.v1.is_name) = true];
-  // Namespace is the subdomain identifying the owning product or team, e.g. "mvm".
+  // Namespace is the subdomain identifying the owning product or team, e.g. "fce", "mvm".
   // Must consist of lowercase letters only.
   string namespace = 2 [(buf.validate.field).string = {
     pattern: "^[a-z]+$"
     min_len: 1
     max_len: 8
   }];
-  // Key is the config identifier within the namespace, e.g. "accounting", "accountingPg".
+  // Key is the config identifier within the namespace, e.g. "settings".
   // Must consist of alphanumeric characters only.
   string key = 3 [(buf.validate.field).string = {
     pattern: "^[a-zA-Z0-9]+$"

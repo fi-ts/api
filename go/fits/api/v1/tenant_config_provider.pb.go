@@ -32,9 +32,9 @@ type TenantConfig struct {
 	// Tenant is the login of the tenant this config belongs to.
 	Tenant string `protobuf:"bytes,2,opt,name=tenant,proto3" json:"tenant,omitempty"`
 	// Namespace is the subdomain part of the config name, identifying the owning product or team,
-	// e.g. "fce", "fcn".
+	// e.g. "fce", "mvm".
 	Namespace string `protobuf:"bytes,3,opt,name=namespace,proto3" json:"namespace,omitempty"`
-	// Key is the config identifier within the namespace, e.g. "accounting".
+	// Key is the config identifier within the namespace, e.g. "settings".
 	Key string `protobuf:"bytes,4,opt,name=key,proto3" json:"key,omitempty"`
 	// Name is the name of the config. Usually in the form "{namespace}.fits.cloud/{key}",
 	// e.g. "fce.fits.cloud/settings". It is read-only and computed by the server.
@@ -187,7 +187,7 @@ type TenantConfigQuery struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Namespace optionally filters by namespace, e.g. "fce".
 	Namespace *string `protobuf:"bytes,2,opt,name=namespace,proto3,oneof" json:"namespace,omitempty"`
-	// Key optionally filters by key within the namespace, e.g. "accounting".
+	// Key optionally filters by key within the namespace, e.g. "settings".
 	Key *string `protobuf:"bytes,3,opt,name=key,proto3,oneof" json:"key,omitempty"`
 	// Labels optionally filters configs that carry all of the given labels.
 	Labels        *Labels `protobuf:"bytes,4,opt,name=labels,proto3,oneof" json:"labels,omitempty"`
@@ -398,10 +398,10 @@ type TenantConfigServiceCreateRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Tenant is the login of the tenant.
 	Tenant string `protobuf:"bytes,1,opt,name=tenant,proto3" json:"tenant,omitempty"`
-	// Namespace is the subdomain identifying the owning product or team, e.g. "mvm".
+	// Namespace is the subdomain identifying the owning product or team, e.g. "fce", "mvm".
 	// Must consist of lowercase letters only.
 	Namespace string `protobuf:"bytes,2,opt,name=namespace,proto3" json:"namespace,omitempty"`
-	// Key is the config identifier within the namespace, e.g. "accounting", "accountingPg".
+	// Key is the config identifier within the namespace, e.g. "settings".
 	// Must consist of alphanumeric characters only.
 	Key string `protobuf:"bytes,3,opt,name=key,proto3" json:"key,omitempty"`
 	// Data is the configuration payload as a JSON object.
