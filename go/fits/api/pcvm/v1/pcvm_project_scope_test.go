@@ -63,3 +63,31 @@ func TestValidateRequestsNilReceiver(t *testing.T) {
 		}
 	}
 }
+
+// uuidGetter mirrors the interface the authorization layer type-asserts
+// against in permissions.GetResourceFromRequest.
+type uuidGetter interface {
+	GetUuid() string
+}
+
+func TestWrappingRequestsExposeUuid(t *testing.T) {
+	const uuid = "22222222-2222-2222-2222-222222222222"
+
+	tests := []struct {
+		name string
+		req  uuidGetter
+		want string
+	}{
+		{name: "validate update", req: &PublicCloudVMServiceValidateUpdateRequest{Update: &PublicCloudVMServiceUpdateRequest{Uuid: uuid}}, want: uuid},
+		{name: "without nested request yields empty", req: &PublicCloudVMServiceValidateUpdateRequest{}, want: ""},
+		{name: "nil receiver yields empty", req: (*PublicCloudVMServiceValidateUpdateRequest)(nil), want: ""},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := tt.req.GetUuid(); got != tt.want {
+				t.Errorf("GetUuid() = %q, want %q", got, tt.want)
+			}
+		})
+	}
+}

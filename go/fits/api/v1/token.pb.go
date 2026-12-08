@@ -119,7 +119,9 @@ type Token struct {
 	// FirstName is the given name of the user the token was issued for.
 	FirstName string `protobuf:"bytes,14,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
 	// LastName is the family name of the user the token was issued for.
-	LastName      string `protobuf:"bytes,15,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
+	LastName string `protobuf:"bytes,15,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
+	// ResourceRoles lists each resource instance together with its assigned roles.
+	ResourceRoles []*ResourceRoleAssignment `protobuf:"bytes,16,rep,name=resource_roles,json=resourceRoles,proto3" json:"resource_roles,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -259,6 +261,13 @@ func (x *Token) GetLastName() string {
 	return ""
 }
 
+func (x *Token) GetResourceRoles() []*ResourceRoleAssignment {
+	if x != nil {
+		return x.ResourceRoles
+	}
+	return nil
+}
+
 // MethodPermission is a mapping from a subject/project to a service method
 type MethodPermission struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -330,6 +339,7 @@ type PermissionsByVisibility struct {
 	//	*PermissionsByVisibility_Self
 	//	*PermissionsByVisibility_Project
 	//	*PermissionsByVisibility_Tenant
+	//	*PermissionsByVisibility_Resource
 	Visibility    isPermissionsByVisibility_Visibility `protobuf_oneof:"visibility"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -408,6 +418,15 @@ func (x *PermissionsByVisibility) GetTenant() *TenantPermissions {
 	return nil
 }
 
+func (x *PermissionsByVisibility) GetResource() *ResourcePermissions {
+	if x != nil {
+		if x, ok := x.Visibility.(*PermissionsByVisibility_Resource); ok {
+			return x.Resource
+		}
+	}
+	return nil
+}
+
 type isPermissionsByVisibility_Visibility interface {
 	isPermissionsByVisibility_Visibility()
 }
@@ -432,6 +451,11 @@ type PermissionsByVisibility_Tenant struct {
 	Tenant *TenantPermissions `protobuf:"bytes,4,opt,name=tenant,proto3,oneof"`
 }
 
+type PermissionsByVisibility_Resource struct {
+	// ResourcePermissions carries resource method permissions.
+	Resource *ResourcePermissions `protobuf:"bytes,5,opt,name=resource,proto3,oneof"`
+}
+
 func (*PermissionsByVisibility_Public) isPermissionsByVisibility_Visibility() {}
 
 func (*PermissionsByVisibility_Self) isPermissionsByVisibility_Visibility() {}
@@ -439,6 +463,8 @@ func (*PermissionsByVisibility_Self) isPermissionsByVisibility_Visibility() {}
 func (*PermissionsByVisibility_Project) isPermissionsByVisibility_Visibility() {}
 
 func (*PermissionsByVisibility_Tenant) isPermissionsByVisibility_Visibility() {}
+
+func (*PermissionsByVisibility_Resource) isPermissionsByVisibility_Visibility() {}
 
 // PublicPermissions carries public method permissions.
 type PublicPermissions struct {
@@ -644,6 +670,134 @@ func (x *TenantPermissions) GetMethods() []string {
 	return nil
 }
 
+// ResourcePermissions carries resource method permissions.
+// The caller still needs a resource role on the resource, which project and tenant roles grant on all resources underneath.
+type ResourcePermissions struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ResourceType of the resources the methods act on, must match the resource_type of the methods' service.
+	ResourceType ResourceType `protobuf:"varint,1,opt,name=resource_type,json=resourceType,proto3,enum=fits.api.v1.ResourceType" json:"resource_type,omitempty"`
+	// ResourceId of the resource.
+	// Asterisk (*) can be specified to match any resource within the scope.
+	ResourceId string `protobuf:"bytes,2,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	// Scope of the resources.
+	//
+	// Types that are valid to be assigned to Scope:
+	//
+	//	*ResourcePermissions_ProjectUuid
+	//	*ResourcePermissions_Namespace
+	Scope isResourcePermissions_Scope `protobuf_oneof:"scope"`
+	// Methods which should be accessible.
+	Methods []string `protobuf:"bytes,5,rep,name=methods,proto3" json:"methods,omitempty"`
+	// Tenant the resources belong to.
+	// Asterisk (*) can be specified to match any tenant.
+	Tenant        string `protobuf:"bytes,6,opt,name=tenant,proto3" json:"tenant,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResourcePermissions) Reset() {
+	*x = ResourcePermissions{}
+	mi := &file_fits_api_v1_token_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResourcePermissions) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResourcePermissions) ProtoMessage() {}
+
+func (x *ResourcePermissions) ProtoReflect() protoreflect.Message {
+	mi := &file_fits_api_v1_token_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResourcePermissions.ProtoReflect.Descriptor instead.
+func (*ResourcePermissions) Descriptor() ([]byte, []int) {
+	return file_fits_api_v1_token_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ResourcePermissions) GetResourceType() ResourceType {
+	if x != nil {
+		return x.ResourceType
+	}
+	return ResourceType_RESOURCE_TYPE_UNSPECIFIED
+}
+
+func (x *ResourcePermissions) GetResourceId() string {
+	if x != nil {
+		return x.ResourceId
+	}
+	return ""
+}
+
+func (x *ResourcePermissions) GetScope() isResourcePermissions_Scope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *ResourcePermissions) GetProjectUuid() string {
+	if x != nil {
+		if x, ok := x.Scope.(*ResourcePermissions_ProjectUuid); ok {
+			return x.ProjectUuid
+		}
+	}
+	return ""
+}
+
+func (x *ResourcePermissions) GetNamespace() string {
+	if x != nil {
+		if x, ok := x.Scope.(*ResourcePermissions_Namespace); ok {
+			return x.Namespace
+		}
+	}
+	return ""
+}
+
+func (x *ResourcePermissions) GetMethods() []string {
+	if x != nil {
+		return x.Methods
+	}
+	return nil
+}
+
+func (x *ResourcePermissions) GetTenant() string {
+	if x != nil {
+		return x.Tenant
+	}
+	return ""
+}
+
+type isResourcePermissions_Scope interface {
+	isResourcePermissions_Scope()
+}
+
+type ResourcePermissions_ProjectUuid struct {
+	// ProjectUuid of the project the resources belong to.
+	// Asterisk (*) can be specified to match any project.
+	ProjectUuid string `protobuf:"bytes,3,opt,name=project_uuid,json=projectUuid,proto3,oneof"`
+}
+
+type ResourcePermissions_Namespace struct {
+	// Namespace the resources belong to, for resources not scoped to a project.
+	// Asterisk (*) can be specified to match any namespace.
+	Namespace string `protobuf:"bytes,4,opt,name=namespace,proto3,oneof"`
+}
+
+func (*ResourcePermissions_ProjectUuid) isResourcePermissions_Scope() {}
+
+func (*ResourcePermissions_Namespace) isResourcePermissions_Scope() {}
+
 // TokenServiceListRequest is the request payload to list tokens
 type TokenServiceListRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -653,7 +807,7 @@ type TokenServiceListRequest struct {
 
 func (x *TokenServiceListRequest) Reset() {
 	*x = TokenServiceListRequest{}
-	mi := &file_fits_api_v1_token_proto_msgTypes[7]
+	mi := &file_fits_api_v1_token_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -665,7 +819,7 @@ func (x *TokenServiceListRequest) String() string {
 func (*TokenServiceListRequest) ProtoMessage() {}
 
 func (x *TokenServiceListRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_token_proto_msgTypes[7]
+	mi := &file_fits_api_v1_token_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -678,7 +832,7 @@ func (x *TokenServiceListRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenServiceListRequest.ProtoReflect.Descriptor instead.
 func (*TokenServiceListRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_token_proto_rawDescGZIP(), []int{7}
+	return file_fits_api_v1_token_proto_rawDescGZIP(), []int{8}
 }
 
 // TokenServiceListResponse is the response payload of a token list request
@@ -692,7 +846,7 @@ type TokenServiceListResponse struct {
 
 func (x *TokenServiceListResponse) Reset() {
 	*x = TokenServiceListResponse{}
-	mi := &file_fits_api_v1_token_proto_msgTypes[8]
+	mi := &file_fits_api_v1_token_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -704,7 +858,7 @@ func (x *TokenServiceListResponse) String() string {
 func (*TokenServiceListResponse) ProtoMessage() {}
 
 func (x *TokenServiceListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_token_proto_msgTypes[8]
+	mi := &file_fits_api_v1_token_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -717,7 +871,7 @@ func (x *TokenServiceListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenServiceListResponse.ProtoReflect.Descriptor instead.
 func (*TokenServiceListResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_token_proto_rawDescGZIP(), []int{8}
+	return file_fits_api_v1_token_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *TokenServiceListResponse) GetTokens() []*Token {
@@ -738,7 +892,7 @@ type TokenServiceRevokeRequest struct {
 
 func (x *TokenServiceRevokeRequest) Reset() {
 	*x = TokenServiceRevokeRequest{}
-	mi := &file_fits_api_v1_token_proto_msgTypes[9]
+	mi := &file_fits_api_v1_token_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -750,7 +904,7 @@ func (x *TokenServiceRevokeRequest) String() string {
 func (*TokenServiceRevokeRequest) ProtoMessage() {}
 
 func (x *TokenServiceRevokeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_token_proto_msgTypes[9]
+	mi := &file_fits_api_v1_token_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -763,7 +917,7 @@ func (x *TokenServiceRevokeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenServiceRevokeRequest.ProtoReflect.Descriptor instead.
 func (*TokenServiceRevokeRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_token_proto_rawDescGZIP(), []int{9}
+	return file_fits_api_v1_token_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *TokenServiceRevokeRequest) GetUuid() string {
@@ -782,7 +936,7 @@ type TokenServiceRevokeResponse struct {
 
 func (x *TokenServiceRevokeResponse) Reset() {
 	*x = TokenServiceRevokeResponse{}
-	mi := &file_fits_api_v1_token_proto_msgTypes[10]
+	mi := &file_fits_api_v1_token_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -794,7 +948,7 @@ func (x *TokenServiceRevokeResponse) String() string {
 func (*TokenServiceRevokeResponse) ProtoMessage() {}
 
 func (x *TokenServiceRevokeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_token_proto_msgTypes[10]
+	mi := &file_fits_api_v1_token_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -807,7 +961,7 @@ func (x *TokenServiceRevokeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenServiceRevokeResponse.ProtoReflect.Descriptor instead.
 func (*TokenServiceRevokeResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_token_proto_rawDescGZIP(), []int{10}
+	return file_fits_api_v1_token_proto_rawDescGZIP(), []int{11}
 }
 
 // TokenServiceGetRequest is the request payload of a token get request
@@ -821,7 +975,7 @@ type TokenServiceGetRequest struct {
 
 func (x *TokenServiceGetRequest) Reset() {
 	*x = TokenServiceGetRequest{}
-	mi := &file_fits_api_v1_token_proto_msgTypes[11]
+	mi := &file_fits_api_v1_token_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -833,7 +987,7 @@ func (x *TokenServiceGetRequest) String() string {
 func (*TokenServiceGetRequest) ProtoMessage() {}
 
 func (x *TokenServiceGetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_token_proto_msgTypes[11]
+	mi := &file_fits_api_v1_token_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -846,7 +1000,7 @@ func (x *TokenServiceGetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenServiceGetRequest.ProtoReflect.Descriptor instead.
 func (*TokenServiceGetRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_token_proto_rawDescGZIP(), []int{11}
+	return file_fits_api_v1_token_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *TokenServiceGetRequest) GetUuid() string {
@@ -867,7 +1021,7 @@ type TokenServiceGetResponse struct {
 
 func (x *TokenServiceGetResponse) Reset() {
 	*x = TokenServiceGetResponse{}
-	mi := &file_fits_api_v1_token_proto_msgTypes[12]
+	mi := &file_fits_api_v1_token_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -879,7 +1033,7 @@ func (x *TokenServiceGetResponse) String() string {
 func (*TokenServiceGetResponse) ProtoMessage() {}
 
 func (x *TokenServiceGetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_token_proto_msgTypes[12]
+	mi := &file_fits_api_v1_token_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -892,7 +1046,7 @@ func (x *TokenServiceGetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenServiceGetResponse.ProtoReflect.Descriptor instead.
 func (*TokenServiceGetResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_token_proto_rawDescGZIP(), []int{12}
+	return file_fits_api_v1_token_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *TokenServiceGetResponse) GetToken() *Token {
@@ -906,7 +1060,7 @@ var File_fits_api_v1_token_proto protoreflect.FileDescriptor
 
 const file_fits_api_v1_token_proto_rawDesc = "" +
 	"\n" +
-	"\x17fits/api/v1/token.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe3\b\n" +
+	"\x17fits/api/v1/token.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xaf\t\n" +
 	"\x05Token\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12\x1e\n" +
 	"\x04user\x18\x02 \x01(\tB\n" +
@@ -926,7 +1080,8 @@ const file_fits_api_v1_token_proto_rawDesc = "" +
 	"\x05email\x18\r \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\x05email\x12'\n" +
 	"\n" +
 	"first_name\x18\x0e \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\tfirstName\x12%\n" +
-	"\tlast_name\x18\x0f \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\blastName\x1aY\n" +
+	"\tlast_name\x18\x0f \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\blastName\x12J\n" +
+	"\x0eresource_roles\x18\x10 \x03(\v2#.fits.api.v1.ResourceRoleAssignmentR\rresourceRoles\x1aY\n" +
 	"\x11ProjectRolesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12.\n" +
 	"\x05value\x18\x02 \x01(\x0e2\x18.fits.api.v1.ProjectRoleR\x05value:\x028\x01\x1aW\n" +
@@ -936,12 +1091,13 @@ const file_fits_api_v1_token_proto_rawDesc = "" +
 	"\x1btoken.permissions.usertoken\x12)token type user must not have permissions\x1aN(this.token_type == 2 && this.permissions.size() == 0) || this.token_type != 2\"[\n" +
 	"\x10MethodPermission\x12\"\n" +
 	"\asubject\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\asubject\x12#\n" +
-	"\amethods\x18\x02 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\amethods\"\x8c\x02\n" +
+	"\amethods\x18\x02 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\amethods\"\xcc\x02\n" +
 	"\x17PermissionsByVisibility\x128\n" +
 	"\x06public\x18\x01 \x01(\v2\x1e.fits.api.v1.PublicPermissionsH\x00R\x06public\x122\n" +
 	"\x04self\x18\x02 \x01(\v2\x1c.fits.api.v1.SelfPermissionsH\x00R\x04self\x12;\n" +
 	"\aproject\x18\x03 \x01(\v2\x1f.fits.api.v1.ProjectPermissionsH\x00R\aproject\x128\n" +
-	"\x06tenant\x18\x04 \x01(\v2\x1e.fits.api.v1.TenantPermissionsH\x00R\x06tenantB\f\n" +
+	"\x06tenant\x18\x04 \x01(\v2\x1e.fits.api.v1.TenantPermissionsH\x00R\x06tenant\x12>\n" +
+	"\bresource\x18\x05 \x01(\v2 .fits.api.v1.ResourcePermissionsH\x00R\bresourceB\f\n" +
 	"\n" +
 	"visibility\"8\n" +
 	"\x11PublicPermissions\x12#\n" +
@@ -953,7 +1109,18 @@ const file_fits_api_v1_token_proto_rawDesc = "" +
 	"\amethods\x18\x02 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\amethods\"[\n" +
 	"\x11TenantPermissions\x12!\n" +
 	"\x05login\x18\x01 \x01(\tB\v\xbaH\br\x06\x90\xb4\xae\xb1\x02\x01R\x05login\x12#\n" +
-	"\amethods\x18\x02 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\amethods\"\x19\n" +
+	"\amethods\x18\x02 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\amethods\"\xc5\x02\n" +
+	"\x13ResourcePermissions\x12J\n" +
+	"\rresource_type\x18\x01 \x01(\x0e2\x19.fits.api.v1.ResourceTypeB\n" +
+	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\fresourceType\x12+\n" +
+	"\vresource_id\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x02R\n" +
+	"resourceId\x120\n" +
+	"\fproject_uuid\x18\x03 \x01(\tB\v\xbaH\br\x06\x98\xb4\xae\xb1\x02\x01H\x00R\vprojectUuid\x12)\n" +
+	"\tnamespace\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18-H\x00R\tnamespace\x12#\n" +
+	"\amethods\x18\x05 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\amethods\x12#\n" +
+	"\x06tenant\x18\x06 \x01(\tB\v\xbaH\br\x06\x90\xb4\xae\xb1\x02\x01R\x06tenantB\x0e\n" +
+	"\x05scope\x12\x05\xbaH\x02\b\x01\"\x19\n" +
 	"\x17TokenServiceListRequest\"F\n" +
 	"\x18TokenServiceListResponse\x12*\n" +
 	"\x06tokens\x18\x01 \x03(\v2\x12.fits.api.v1.TokenR\x06tokens\"9\n" +
@@ -988,7 +1155,7 @@ func file_fits_api_v1_token_proto_rawDescGZIP() []byte {
 }
 
 var file_fits_api_v1_token_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_fits_api_v1_token_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_fits_api_v1_token_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_fits_api_v1_token_proto_goTypes = []any{
 	(TokenType)(0),                     // 0: fits.api.v1.TokenType
 	(*Token)(nil),                      // 1: fits.api.v1.Token
@@ -998,46 +1165,52 @@ var file_fits_api_v1_token_proto_goTypes = []any{
 	(*SelfPermissions)(nil),            // 5: fits.api.v1.SelfPermissions
 	(*ProjectPermissions)(nil),         // 6: fits.api.v1.ProjectPermissions
 	(*TenantPermissions)(nil),          // 7: fits.api.v1.TenantPermissions
-	(*TokenServiceListRequest)(nil),    // 8: fits.api.v1.TokenServiceListRequest
-	(*TokenServiceListResponse)(nil),   // 9: fits.api.v1.TokenServiceListResponse
-	(*TokenServiceRevokeRequest)(nil),  // 10: fits.api.v1.TokenServiceRevokeRequest
-	(*TokenServiceRevokeResponse)(nil), // 11: fits.api.v1.TokenServiceRevokeResponse
-	(*TokenServiceGetRequest)(nil),     // 12: fits.api.v1.TokenServiceGetRequest
-	(*TokenServiceGetResponse)(nil),    // 13: fits.api.v1.TokenServiceGetResponse
-	nil,                                // 14: fits.api.v1.Token.ProjectRolesEntry
-	nil,                                // 15: fits.api.v1.Token.TenantRolesEntry
-	(*Meta)(nil),                       // 16: fits.api.v1.Meta
-	(*timestamppb.Timestamp)(nil),      // 17: google.protobuf.Timestamp
-	(ProjectRole)(0),                   // 18: fits.api.v1.ProjectRole
-	(TenantRole)(0),                    // 19: fits.api.v1.TenantRole
+	(*ResourcePermissions)(nil),        // 8: fits.api.v1.ResourcePermissions
+	(*TokenServiceListRequest)(nil),    // 9: fits.api.v1.TokenServiceListRequest
+	(*TokenServiceListResponse)(nil),   // 10: fits.api.v1.TokenServiceListResponse
+	(*TokenServiceRevokeRequest)(nil),  // 11: fits.api.v1.TokenServiceRevokeRequest
+	(*TokenServiceRevokeResponse)(nil), // 12: fits.api.v1.TokenServiceRevokeResponse
+	(*TokenServiceGetRequest)(nil),     // 13: fits.api.v1.TokenServiceGetRequest
+	(*TokenServiceGetResponse)(nil),    // 14: fits.api.v1.TokenServiceGetResponse
+	nil,                                // 15: fits.api.v1.Token.ProjectRolesEntry
+	nil,                                // 16: fits.api.v1.Token.TenantRolesEntry
+	(*Meta)(nil),                       // 17: fits.api.v1.Meta
+	(*timestamppb.Timestamp)(nil),      // 18: google.protobuf.Timestamp
+	(*ResourceRoleAssignment)(nil),     // 19: fits.api.v1.ResourceRoleAssignment
+	(ResourceType)(0),                  // 20: fits.api.v1.ResourceType
+	(ProjectRole)(0),                   // 21: fits.api.v1.ProjectRole
+	(TenantRole)(0),                    // 22: fits.api.v1.TenantRole
 }
 var file_fits_api_v1_token_proto_depIdxs = []int32{
-	16, // 0: fits.api.v1.Token.meta:type_name -> fits.api.v1.Meta
+	17, // 0: fits.api.v1.Token.meta:type_name -> fits.api.v1.Meta
 	3,  // 1: fits.api.v1.Token.permissions:type_name -> fits.api.v1.PermissionsByVisibility
-	17, // 2: fits.api.v1.Token.expires:type_name -> google.protobuf.Timestamp
-	17, // 3: fits.api.v1.Token.issued_at:type_name -> google.protobuf.Timestamp
+	18, // 2: fits.api.v1.Token.expires:type_name -> google.protobuf.Timestamp
+	18, // 3: fits.api.v1.Token.issued_at:type_name -> google.protobuf.Timestamp
 	0,  // 4: fits.api.v1.Token.token_type:type_name -> fits.api.v1.TokenType
-	14, // 5: fits.api.v1.Token.project_roles:type_name -> fits.api.v1.Token.ProjectRolesEntry
-	15, // 6: fits.api.v1.Token.tenant_roles:type_name -> fits.api.v1.Token.TenantRolesEntry
-	4,  // 7: fits.api.v1.PermissionsByVisibility.public:type_name -> fits.api.v1.PublicPermissions
-	5,  // 8: fits.api.v1.PermissionsByVisibility.self:type_name -> fits.api.v1.SelfPermissions
-	6,  // 9: fits.api.v1.PermissionsByVisibility.project:type_name -> fits.api.v1.ProjectPermissions
-	7,  // 10: fits.api.v1.PermissionsByVisibility.tenant:type_name -> fits.api.v1.TenantPermissions
-	1,  // 11: fits.api.v1.TokenServiceListResponse.tokens:type_name -> fits.api.v1.Token
-	1,  // 12: fits.api.v1.TokenServiceGetResponse.token:type_name -> fits.api.v1.Token
-	18, // 13: fits.api.v1.Token.ProjectRolesEntry.value:type_name -> fits.api.v1.ProjectRole
-	19, // 14: fits.api.v1.Token.TenantRolesEntry.value:type_name -> fits.api.v1.TenantRole
-	12, // 15: fits.api.v1.TokenService.Get:input_type -> fits.api.v1.TokenServiceGetRequest
-	8,  // 16: fits.api.v1.TokenService.List:input_type -> fits.api.v1.TokenServiceListRequest
-	10, // 17: fits.api.v1.TokenService.Revoke:input_type -> fits.api.v1.TokenServiceRevokeRequest
-	13, // 18: fits.api.v1.TokenService.Get:output_type -> fits.api.v1.TokenServiceGetResponse
-	9,  // 19: fits.api.v1.TokenService.List:output_type -> fits.api.v1.TokenServiceListResponse
-	11, // 20: fits.api.v1.TokenService.Revoke:output_type -> fits.api.v1.TokenServiceRevokeResponse
-	18, // [18:21] is the sub-list for method output_type
-	15, // [15:18] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	15, // 5: fits.api.v1.Token.project_roles:type_name -> fits.api.v1.Token.ProjectRolesEntry
+	16, // 6: fits.api.v1.Token.tenant_roles:type_name -> fits.api.v1.Token.TenantRolesEntry
+	19, // 7: fits.api.v1.Token.resource_roles:type_name -> fits.api.v1.ResourceRoleAssignment
+	4,  // 8: fits.api.v1.PermissionsByVisibility.public:type_name -> fits.api.v1.PublicPermissions
+	5,  // 9: fits.api.v1.PermissionsByVisibility.self:type_name -> fits.api.v1.SelfPermissions
+	6,  // 10: fits.api.v1.PermissionsByVisibility.project:type_name -> fits.api.v1.ProjectPermissions
+	7,  // 11: fits.api.v1.PermissionsByVisibility.tenant:type_name -> fits.api.v1.TenantPermissions
+	8,  // 12: fits.api.v1.PermissionsByVisibility.resource:type_name -> fits.api.v1.ResourcePermissions
+	20, // 13: fits.api.v1.ResourcePermissions.resource_type:type_name -> fits.api.v1.ResourceType
+	1,  // 14: fits.api.v1.TokenServiceListResponse.tokens:type_name -> fits.api.v1.Token
+	1,  // 15: fits.api.v1.TokenServiceGetResponse.token:type_name -> fits.api.v1.Token
+	21, // 16: fits.api.v1.Token.ProjectRolesEntry.value:type_name -> fits.api.v1.ProjectRole
+	22, // 17: fits.api.v1.Token.TenantRolesEntry.value:type_name -> fits.api.v1.TenantRole
+	13, // 18: fits.api.v1.TokenService.Get:input_type -> fits.api.v1.TokenServiceGetRequest
+	9,  // 19: fits.api.v1.TokenService.List:input_type -> fits.api.v1.TokenServiceListRequest
+	11, // 20: fits.api.v1.TokenService.Revoke:input_type -> fits.api.v1.TokenServiceRevokeRequest
+	14, // 21: fits.api.v1.TokenService.Get:output_type -> fits.api.v1.TokenServiceGetResponse
+	10, // 22: fits.api.v1.TokenService.List:output_type -> fits.api.v1.TokenServiceListResponse
+	12, // 23: fits.api.v1.TokenService.Revoke:output_type -> fits.api.v1.TokenServiceRevokeResponse
+	21, // [21:24] is the sub-list for method output_type
+	18, // [18:21] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_fits_api_v1_token_proto_init() }
@@ -1052,6 +1225,11 @@ func file_fits_api_v1_token_proto_init() {
 		(*PermissionsByVisibility_Self)(nil),
 		(*PermissionsByVisibility_Project)(nil),
 		(*PermissionsByVisibility_Tenant)(nil),
+		(*PermissionsByVisibility_Resource)(nil),
+	}
+	file_fits_api_v1_token_proto_msgTypes[7].OneofWrappers = []any{
+		(*ResourcePermissions_ProjectUuid)(nil),
+		(*ResourcePermissions_Namespace)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -1059,7 +1237,7 @@ func file_fits_api_v1_token_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_fits_api_v1_token_proto_rawDesc), len(file_fits_api_v1_token_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   15,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

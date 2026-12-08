@@ -1,5 +1,5 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { Meta, ProjectRole, TenantRole } from "./common_pb.js";
+import type { Meta, ProjectRole, ResourceRoleAssignment, ResourceType, TenantRole } from "./common_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 /**
@@ -117,6 +117,12 @@ export type Token = Message<"fits.api.v1.Token"> & {
      * @generated from field: string last_name = 15;
      */
     lastName: string;
+    /**
+     * ResourceRoles lists each resource instance together with its assigned roles.
+     *
+     * @generated from field: repeated fits.api.v1.ResourceRoleAssignment resource_roles = 16;
+     */
+    resourceRoles: ResourceRoleAssignment[];
 };
 /**
  * Describes the message fits.api.v1.Token.
@@ -195,6 +201,14 @@ export type PermissionsByVisibility = Message<"fits.api.v1.PermissionsByVisibili
          */
         value: TenantPermissions;
         case: "tenant";
+    } | {
+        /**
+         * ResourcePermissions carries resource method permissions.
+         *
+         * @generated from field: fits.api.v1.ResourcePermissions resource = 5;
+         */
+        value: ResourcePermissions;
+        case: "resource";
     } | {
         case: undefined;
         value?: undefined;
@@ -291,6 +305,72 @@ export type TenantPermissions = Message<"fits.api.v1.TenantPermissions"> & {
  * Use `create(TenantPermissionsSchema)` to create a new message.
  */
 export declare const TenantPermissionsSchema: GenMessage<TenantPermissions>;
+/**
+ * ResourcePermissions carries resource method permissions.
+ * The caller still needs a resource role on the resource, which project and tenant roles grant on all resources underneath.
+ *
+ * @generated from message fits.api.v1.ResourcePermissions
+ */
+export type ResourcePermissions = Message<"fits.api.v1.ResourcePermissions"> & {
+    /**
+     * ResourceType of the resources the methods act on, must match the resource_type of the methods' service.
+     *
+     * @generated from field: fits.api.v1.ResourceType resource_type = 1;
+     */
+    resourceType: ResourceType;
+    /**
+     * ResourceId of the resource.
+     * Asterisk (*) can be specified to match any resource within the scope.
+     *
+     * @generated from field: string resource_id = 2;
+     */
+    resourceId: string;
+    /**
+     * Scope of the resources.
+     *
+     * @generated from oneof fits.api.v1.ResourcePermissions.scope
+     */
+    scope: {
+        /**
+         * ProjectUuid of the project the resources belong to.
+         * Asterisk (*) can be specified to match any project.
+         *
+         * @generated from field: string project_uuid = 3;
+         */
+        value: string;
+        case: "projectUuid";
+    } | {
+        /**
+         * Namespace the resources belong to, for resources not scoped to a project.
+         * Asterisk (*) can be specified to match any namespace.
+         *
+         * @generated from field: string namespace = 4;
+         */
+        value: string;
+        case: "namespace";
+    } | {
+        case: undefined;
+        value?: undefined;
+    };
+    /**
+     * Methods which should be accessible.
+     *
+     * @generated from field: repeated string methods = 5;
+     */
+    methods: string[];
+    /**
+     * Tenant the resources belong to.
+     * Asterisk (*) can be specified to match any tenant.
+     *
+     * @generated from field: string tenant = 6;
+     */
+    tenant: string;
+};
+/**
+ * Describes the message fits.api.v1.ResourcePermissions.
+ * Use `create(ResourcePermissionsSchema)` to create a new message.
+ */
+export declare const ResourcePermissionsSchema: GenMessage<ResourcePermissions>;
 /**
  * TokenServiceListRequest is the request payload to list tokens
  *

@@ -10,20 +10,24 @@ import "google/protobuf/struct.proto";
 // TenantConfigService provides CRUD operations for tenant-scoped configuration entries.
 // Configs are for technical use only (e.g. service-specific settings per tenant) and are not meant to be exposed directly to end users.
 service TenantConfigService {
+  option (resource_type) = RESOURCE_TYPE_TENANT_CONFIG;
+
   // List returns the configs belonging to a tenant.
+  // Guests only get the configs they hold a resource role on.
   rpc List(TenantConfigServiceListRequest) returns (TenantConfigServiceListResponse) {
     option (role_context) = ROLE_CONTEXT_PROVIDER;
     option (tenant_roles) = TENANT_ROLE_ADMIN;
     option (tenant_roles) = TENANT_ROLE_EDITOR;
     option (tenant_roles) = TENANT_ROLE_VIEWER;
+    option (tenant_roles) = TENANT_ROLE_GUEST;
     option (auditing) = AUDITING_EXCLUDED;
   }
   // Get returns a single tenant config by uuid.
   rpc Get(TenantConfigServiceGetRequest) returns (TenantConfigServiceGetResponse) {
     option (role_context) = ROLE_CONTEXT_PROVIDER;
-    option (tenant_roles) = TENANT_ROLE_ADMIN;
-    option (tenant_roles) = TENANT_ROLE_EDITOR;
-    option (tenant_roles) = TENANT_ROLE_VIEWER;
+    option (resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (resource_roles) = RESOURCE_ROLE_EDITOR;
+    option (resource_roles) = RESOURCE_ROLE_VIEWER;
     option (auditing) = AUDITING_EXCLUDED;
   }
   // Create creates a new config for a tenant.
@@ -37,14 +41,14 @@ service TenantConfigService {
   // Update replaces the data of an existing tenant config.
   rpc Update(TenantConfigServiceUpdateRequest) returns (TenantConfigServiceUpdateResponse) {
     option (role_context) = ROLE_CONTEXT_PROVIDER;
-    option (tenant_roles) = TENANT_ROLE_ADMIN;
-    option (tenant_roles) = TENANT_ROLE_EDITOR;
+    option (resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (resource_roles) = RESOURCE_ROLE_EDITOR;
     option (auditing) = AUDITING_INCLUDED;
   }
   // Delete removes a tenant config by uuid.
   rpc Delete(TenantConfigServiceDeleteRequest) returns (TenantConfigServiceDeleteResponse) {
     option (role_context) = ROLE_CONTEXT_PROVIDER;
-    option (tenant_roles) = TENANT_ROLE_ADMIN;
+    option (resource_roles) = RESOURCE_ROLE_ADMIN;
     option (auditing) = AUDITING_INCLUDED;
   }
 }

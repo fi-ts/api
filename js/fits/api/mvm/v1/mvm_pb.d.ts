@@ -1913,6 +1913,7 @@ export declare const MVMService: GenService<{
     };
     /**
      * Returns the list of all MVMs.
+     * Guests only get the MVMs they hold a resource role on.
      *
      * @generated from rpc fits.api.mvm.v1.MVMService.List
      */

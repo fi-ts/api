@@ -1,10 +1,72 @@
 import type { GenEnum, GenExtension, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import type { EnumValueOptions, MethodOptions, Timestamp } from "@bufbuild/protobuf/wkt";
+import type { EnumValueOptions, MethodOptions, ServiceOptions, Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file fits/api/v1/common.proto.
  */
 export declare const file_fits_api_v1_common: GenFile;
+/**
+ * ResourceRoleAssignment grants a resource role on a single resource instance.
+ *
+ * @generated from message fits.api.v1.ResourceRoleAssignment
+ */
+export type ResourceRoleAssignment = Message<"fits.api.v1.ResourceRoleAssignment"> & {
+    /**
+     * ResourceType the role applies to.
+     *
+     * @generated from field: fits.api.v1.ResourceType resource_type = 1;
+     */
+    resourceType: ResourceType;
+    /**
+     * ID of the resource instance. Actual format differs by resource type.
+     *
+     * @generated from field: string resource_id = 2;
+     */
+    resourceId: string;
+    /**
+     * Role granted on the resource.
+     *
+     * @generated from field: fits.api.v1.ResourceRole role = 3;
+     */
+    role: ResourceRole;
+    /**
+     * Scope of the resource role.
+     *
+     * @generated from oneof fits.api.v1.ResourceRoleAssignment.scope
+     */
+    scope: {
+        /**
+         * UUID of the project this resource belongs to. May be empty for resource types that are not scoped to a project.
+         *
+         * @generated from field: string project_uuid = 4;
+         */
+        value: string;
+        case: "projectUuid";
+    } | {
+        /**
+         * Namespace is used when the resource has a different scope than a project.
+         *
+         * @generated from field: string namespace = 5;
+         */
+        value: string;
+        case: "namespace";
+    } | {
+        case: undefined;
+        value?: undefined;
+    };
+    /**
+     * Tenant the resource belongs to.
+     * Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant.
+     *
+     * @generated from field: string tenant = 6;
+     */
+    tenant: string;
+};
+/**
+ * Describes the message fits.api.v1.ResourceRoleAssignment.
+ * Use `create(ResourceRoleAssignmentSchema)` to create a new message.
+ */
+export declare const ResourceRoleAssignmentSchema: GenMessage<ResourceRoleAssignment>;
 /**
  * Paging defines paging for methods with a lot of results
  *
@@ -169,7 +231,7 @@ export declare enum TenantRole {
     /**
      * TENANT_ROLE_GUEST the logged in user needs at least guest role to call this method
      * The guest role is assumed by users who are invited to a tenant's project without them
-     * having a direct membership within the tenant.
+     * having a direct membership within the tenant, or who only hold resource roles on resources of the tenant.
      *
      * @generated from enum value: TENANT_ROLE_GUEST = 4;
      */
@@ -208,12 +270,92 @@ export declare enum ProjectRole {
      *
      * @generated from enum value: PROJECT_ROLE_VIEWER = 3;
      */
-    VIEWER = 3
+    VIEWER = 3,
+    /**
+     * PROJECT_ROLE_GUEST the logged in user needs at least guest role to call this method
+     * The guest role is assumed by users who only hold resource roles on resources of the project,
+     * methods allowing guests only return the resources the user has a resource role on.
+     *
+     * @generated from enum value: PROJECT_ROLE_GUEST = 4;
+     */
+    GUEST = 4
 }
 /**
  * Describes the enum fits.api.v1.ProjectRole.
  */
 export declare const ProjectRoleSchema: GenEnum<ProjectRole>;
+/**
+ * ResourceType identifies the resource type a resource scoped service acts on.
+ * The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.
+ *
+ * @generated from enum fits.api.v1.ResourceType
+ */
+export declare enum ResourceType {
+    /**
+     * RESOURCE_TYPE_UNSPECIFIED is not specified
+     *
+     * @generated from enum value: RESOURCE_TYPE_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * RESOURCE_TYPE_MANAGED_VM identifies a ManagedVM (fits.api.mvm.v1.ManagedVM)
+     *
+     * @generated from enum value: RESOURCE_TYPE_MANAGED_VM = 1;
+     */
+    MANAGED_VM = 1,
+    /**
+     * RESOURCE_TYPE_PUBLIC_CLOUD_VM identifies a VM (fits.api.pcvm.v1.PublicCloudVM)
+     *
+     * @generated from enum value: RESOURCE_TYPE_PUBLIC_CLOUD_VM = 2;
+     */
+    PUBLIC_CLOUD_VM = 2,
+    /**
+     * RESOURCE_TYPE_TENANT_CONFIG contains custom configs for a tenant (fits.api.v1.TenantConfig)
+     *
+     * @generated from enum value: RESOURCE_TYPE_TENANT_CONFIG = 3;
+     */
+    TENANT_CONFIG = 3
+}
+/**
+ * Describes the enum fits.api.v1.ResourceType.
+ */
+export declare const ResourceTypeSchema: GenEnum<ResourceType>;
+/**
+ * ResourceRole defines the role required of a logged-in user to invoke this resource-scoped service.
+ * Resource roles are independent of project roles.
+ *
+ * @generated from enum fits.api.v1.ResourceRole
+ */
+export declare enum ResourceRole {
+    /**
+     * RESOURCE_ROLE_UNSPECIFIED is not specified
+     *
+     * @generated from enum value: RESOURCE_ROLE_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * RESOURCE_ROLE_ADMIN the logged in user needs at least admin role to call this method
+     *
+     * @generated from enum value: RESOURCE_ROLE_ADMIN = 1;
+     */
+    ADMIN = 1,
+    /**
+     * RESOURCE_ROLE_EDITOR the logged in user needs at least editor role to call this method
+     *
+     * @generated from enum value: RESOURCE_ROLE_EDITOR = 2;
+     */
+    EDITOR = 2,
+    /**
+     * RESOURCE_ROLE_VIEWER the logged in user needs at least viewer role to call this method
+     *
+     * @generated from enum value: RESOURCE_ROLE_VIEWER = 3;
+     */
+    VIEWER = 3
+}
+/**
+ * Describes the enum fits.api.v1.ResourceRole.
+ */
+export declare const ResourceRoleSchema: GenEnum<ResourceRole>;
 /**
  * Visibility of a method
  *
@@ -364,6 +506,19 @@ export declare const visibility: GenExtension<MethodOptions, Visibility>;
  * @generated from extension: fits.api.v1.Auditing auditing = 51004;
  */
 export declare const auditing: GenExtension<MethodOptions, Auditing>;
+/**
+ * ResourceRoles are used to define which resource role a logged in user must provide to call this method
+ *
+ * @generated from extension: repeated fits.api.v1.ResourceRole resource_roles = 51005;
+ */
+export declare const resource_roles: GenExtension<MethodOptions, ResourceRole[]>;
+/**
+ * ResourceType defines the resource all resource scoped methods of this service act on.
+ * Required whenever a method of this service sets resource_roles.
+ *
+ * @generated from extension: fits.api.v1.ResourceType resource_type = 51100;
+ */
+export declare const resource_type: GenExtension<ServiceOptions, ResourceType>;
 /**
  * StringValue which can be set to a enum
  *

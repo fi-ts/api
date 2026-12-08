@@ -111,6 +111,10 @@ These options specify the RBAC of the api-endpoint.
 |                  |                                              | OWNER       | project owner                                          |
 |                  |                                              | EDITOR      | project editor                                         |
 |                  |                                              | VIEWER      | project viewer                                         |
+| `resource_roles` | Specifies the required resource role         | UNSPECIFIED |                                                        |
+|                  |                                              | ADMIN       | resource admin                                         |
+|                  |                                              | EDITOR      | resource editor                                        |
+|                  |                                              | VIEWER      | resource viewer                                        |
 | `operator_roles` | Specifies the required operator role         | UNSPECIFIED |                                                        |
 |                  |                                              | EDITOR      | operator editor                                        |
 |                  |                                              | VIEWER      | operator viewer                                        |
@@ -127,6 +131,10 @@ These options specify the RBAC of the api-endpoint.
 > If we use a Tenant or Project role, the request will be respectively scoped as Tenant or Project request.
 > Tenant-Requests must have the field **tenant**, which is the tenant id and specifies the tenant on which the service-method is scoped.
 > Project-Requests must have the field **project**, which is the project id and specifies the project on which the service-method is scoped.
+>
+> Resource roles are used for methods acting on a single, existing resource (e.g. get, update, delete), project roles for methods without a single resource (e.g. create, list).
+> Resource-Requests must have the field **uuid** (or **id**), which identifies the resource instance.
+> The resource type is declared once on the service with `option (fits.api.v1.resource_type) = RESOURCE_TYPE_...;` and is required whenever a method of the service uses `resource_roles`.
 
 ### Auditing
 

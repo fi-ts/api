@@ -290,6 +290,10 @@
                 </li>
               
                 <li>
+                  <a href="#fits.api.v1.ResourceRoleAssignment"><span class="badge">M</span>ResourceRoleAssignment</a>
+                </li>
+              
+                <li>
                   <a href="#fits.api.v1.UpdateLabels"><span class="badge">M</span>UpdateLabels</a>
                 </li>
               
@@ -311,6 +315,14 @@
                 </li>
               
                 <li>
+                  <a href="#fits.api.v1.ResourceRole"><span class="badge">E</span>ResourceRole</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.v1.ResourceType"><span class="badge">E</span>ResourceType</a>
+                </li>
+              
+                <li>
                   <a href="#fits.api.v1.RoleContext"><span class="badge">E</span>RoleContext</a>
                 </li>
               
@@ -322,6 +334,14 @@
                   <a href="#fits.api.v1.Visibility"><span class="badge">E</span>Visibility</a>
                 </li>
               
+              
+                <li>
+                  <a href="#fits%2fapi%2fv1%2fcommon.proto-extensions"><span class="badge">X</span>File-level Extensions</a>
+                </li>
+              
+                <li>
+                  <a href="#fits%2fapi%2fv1%2fcommon.proto-extensions"><span class="badge">X</span>File-level Extensions</a>
+                </li>
               
                 <li>
                   <a href="#fits%2fapi%2fv1%2fcommon.proto-extensions"><span class="badge">X</span>File-level Extensions</a>
@@ -1062,6 +1082,10 @@
                 </li>
               
                 <li>
+                  <a href="#fits.api.v1.ResourcePermissions"><span class="badge">M</span>ResourcePermissions</a>
+                </li>
+              
+                <li>
                   <a href="#fits.api.v1.SelfPermissions"><span class="badge">M</span>SelfPermissions</a>
                 </li>
               
@@ -1785,6 +1809,66 @@ the list response contains then the page number for the next page. </p></td>
 
         
       
+        <h3 id="fits.api.v1.ResourceRoleAssignment">ResourceRoleAssignment</h3>
+        <p>ResourceRoleAssignment grants a resource role on a single resource instance.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>resource_type</td>
+                  <td><a href="#fits.api.v1.ResourceType">ResourceType</a></td>
+                  <td></td>
+                  <td><p>ResourceType the role applies to. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>resource_id</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>ID of the resource instance. Actual format differs by resource type. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>role</td>
+                  <td><a href="#fits.api.v1.ResourceRole">ResourceRole</a></td>
+                  <td></td>
+                  <td><p>Role granted on the resource. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>project_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the project this resource belongs to. May be empty for resource types that are not scoped to a project. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>namespace</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Namespace is used when the resource has a different scope than a project. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>tenant</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Tenant the resource belongs to.
+Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="fits.api.v1.UpdateLabels">UpdateLabels</h3>
         <p>UpdateLabels is a message to update labels</p>
 
@@ -1941,6 +2025,84 @@ and fetches the most recent entity before updating with the given values with th
                 <td><p>PROJECT_ROLE_VIEWER the logged in user needs at least viewer role to call this method</p></td>
               </tr>
             
+              <tr>
+                <td>PROJECT_ROLE_GUEST</td>
+                <td>4</td>
+                <td><p>PROJECT_ROLE_GUEST the logged in user needs at least guest role to call this method
+The guest role is assumed by users who only hold resource roles on resources of the project,
+methods allowing guests only return the resources the user has a resource role on.</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
+        <h3 id="fits.api.v1.ResourceRole">ResourceRole</h3>
+        <p>ResourceRole defines the role required of a logged-in user to invoke this resource-scoped service.</p><p>Resource roles are independent of project roles.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Name</td><td>Number</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>RESOURCE_ROLE_UNSPECIFIED</td>
+                <td>0</td>
+                <td><p>RESOURCE_ROLE_UNSPECIFIED is not specified</p></td>
+              </tr>
+            
+              <tr>
+                <td>RESOURCE_ROLE_ADMIN</td>
+                <td>1</td>
+                <td><p>RESOURCE_ROLE_ADMIN the logged in user needs at least admin role to call this method</p></td>
+              </tr>
+            
+              <tr>
+                <td>RESOURCE_ROLE_EDITOR</td>
+                <td>2</td>
+                <td><p>RESOURCE_ROLE_EDITOR the logged in user needs at least editor role to call this method</p></td>
+              </tr>
+            
+              <tr>
+                <td>RESOURCE_ROLE_VIEWER</td>
+                <td>3</td>
+                <td><p>RESOURCE_ROLE_VIEWER the logged in user needs at least viewer role to call this method</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
+        <h3 id="fits.api.v1.ResourceType">ResourceType</h3>
+        <p>ResourceType identifies the resource type a resource scoped service acts on.</p><p>The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Name</td><td>Number</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>RESOURCE_TYPE_UNSPECIFIED</td>
+                <td>0</td>
+                <td><p>RESOURCE_TYPE_UNSPECIFIED is not specified</p></td>
+              </tr>
+            
+              <tr>
+                <td>RESOURCE_TYPE_MANAGED_VM</td>
+                <td>1</td>
+                <td><p>RESOURCE_TYPE_MANAGED_VM identifies a ManagedVM (fits.api.mvm.v1.ManagedVM)</p></td>
+              </tr>
+            
+              <tr>
+                <td>RESOURCE_TYPE_PUBLIC_CLOUD_VM</td>
+                <td>2</td>
+                <td><p>RESOURCE_TYPE_PUBLIC_CLOUD_VM identifies a VM (fits.api.pcvm.v1.PublicCloudVM)</p></td>
+              </tr>
+            
+              <tr>
+                <td>RESOURCE_TYPE_TENANT_CONFIG</td>
+                <td>3</td>
+                <td><p>RESOURCE_TYPE_TENANT_CONFIG contains custom configs for a tenant (fits.api.v1.TenantConfig)</p></td>
+              </tr>
+            
           </tbody>
         </table>
       
@@ -2010,7 +2172,7 @@ and fetches the most recent entity before updating with the given values with th
                 <td>4</td>
                 <td><p>TENANT_ROLE_GUEST the logged in user needs at least guest role to call this method
 The guest role is assumed by users who are invited to a tenant&#39;s project without them
-having a direct membership within the tenant.</p></td>
+having a direct membership within the tenant, or who only hold resource roles on resources of the tenant.</p></td>
               </tr>
             
           </tbody>
@@ -2079,6 +2241,14 @@ having a direct membership within the tenant.</p></td>
               </tr>
             
               <tr>
+                <td>resource_roles</td>
+                <td><a href="#fits.api.v1.ResourceRole">ResourceRole</a></td>
+                <td><a href="#google.protobuf.MethodOptions">.google.protobuf.MethodOptions</a></td>
+                <td>51005</td>
+                <td><p>ResourceRoles are used to define which resource role a logged in user must provide to call this method</p></td>
+              </tr>
+            
+              <tr>
                 <td>role_context</td>
                 <td><a href="#fits.api.v1.RoleContext">RoleContext</a></td>
                 <td><a href="#google.protobuf.MethodOptions">.google.protobuf.MethodOptions</a></td>
@@ -2100,6 +2270,15 @@ having a direct membership within the tenant.</p></td>
                 <td><a href="#google.protobuf.MethodOptions">.google.protobuf.MethodOptions</a></td>
                 <td>51003</td>
                 <td><p>Visibility defines the visibility of this method, this is used to have public or self visible methods</p></td>
+              </tr>
+            
+              <tr>
+                <td>resource_type</td>
+                <td><a href="#fits.api.v1.ResourceType">ResourceType</a></td>
+                <td><a href="#google.protobuf.ServiceOptions">.google.protobuf.ServiceOptions</a></td>
+                <td>51100</td>
+                <td><p>ResourceType defines the resource all resource scoped methods of this service act on.
+Required whenever a method of this service sets resource_roles.</p></td>
               </tr>
             
           </tbody>
@@ -5033,7 +5212,8 @@ deletable.</p></td>
                 <td>List</td>
                 <td><a href="#fits.api.mvm.v1.MVMServiceListRequest">MVMServiceListRequest</a></td>
                 <td><a href="#fits.api.mvm.v1.MVMServiceListResponse">MVMServiceListResponse</a></td>
-                <td><p>Returns the list of all MVMs.</p></td>
+                <td><p>Returns the list of all MVMs.
+Guests only get the MVMs they hold a resource role on.</p></td>
               </tr>
             
               <tr>
@@ -6586,7 +6766,8 @@ Downgrades are not possible. </p></td>
                 <td>List</td>
                 <td><a href="#fits.api.pcvm.v1.PublicCloudVMServiceListRequest">PublicCloudVMServiceListRequest</a></td>
                 <td><a href="#fits.api.pcvm.v1.PublicCloudVMServiceListResponse">PublicCloudVMServiceListResponse</a></td>
-                <td><p>Returns the list of all VMs.</p></td>
+                <td><p>Returns the list of all VMs.
+Guests only get the VMs they hold a resource role on.</p></td>
               </tr>
             
               <tr>
@@ -6705,6 +6886,13 @@ otherwise either a projectid or a tenant login should be specified </p></td>
                   <td><p>TenantPermissions carries tenant method permissions. </p></td>
                 </tr>
               
+                <tr>
+                  <td>resource</td>
+                  <td><a href="#fits.api.v1.ResourcePermissions">ResourcePermissions</a></td>
+                  <td></td>
+                  <td><p>ResourcePermissions carries resource method permissions. </p></td>
+                </tr>
+              
             </tbody>
           </table>
 
@@ -6759,6 +6947,69 @@ Asterisk (*) can be specified to match any subject. </p></td>
                   <td><a href="#string">string</a></td>
                   <td>repeated</td>
                   <td><p>Methods which should be accessible. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.v1.ResourcePermissions">ResourcePermissions</h3>
+        <p>ResourcePermissions carries resource method permissions.</p><p>The caller still needs a resource role on the resource, which project and tenant roles grant on all resources underneath.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>resource_type</td>
+                  <td><a href="#fits.api.v1.ResourceType">ResourceType</a></td>
+                  <td></td>
+                  <td><p>ResourceType of the resources the methods act on, must match the resource_type of the methods&#39; service. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>resource_id</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>ResourceId of the resource.
+Asterisk (*) can be specified to match any resource within the scope. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>project_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>ProjectUuid of the project the resources belong to.
+Asterisk (*) can be specified to match any project. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>namespace</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Namespace the resources belong to, for resources not scoped to a project.
+Asterisk (*) can be specified to match any namespace. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>methods</td>
+                  <td><a href="#string">string</a></td>
+                  <td>repeated</td>
+                  <td><p>Methods which should be accessible. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>tenant</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Tenant the resources belong to.
+Asterisk (*) can be specified to match any tenant. </p></td>
                 </tr>
               
             </tbody>
@@ -6937,6 +7188,13 @@ Asterisk (*) can be specified to match any subject. </p></td>
                   <td><a href="#string">string</a></td>
                   <td></td>
                   <td><p>LastName is the family name of the user the token was issued for. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>resource_roles</td>
+                  <td><a href="#fits.api.v1.ResourceRoleAssignment">ResourceRoleAssignment</a></td>
+                  <td>repeated</td>
+                  <td><p>ResourceRoles lists each resource instance together with its assigned roles. </p></td>
                 </tr>
               
             </tbody>
@@ -7849,6 +8107,13 @@ returned exactly once and never stored by the api server. </p></td>
                   <td><a href="#fits.api.v1.MethodServiceTokenScopedListResponse.TenantRolesEntry">MethodServiceTokenScopedListResponse.TenantRolesEntry</a></td>
                   <td>repeated</td>
                   <td><p>TenantRoles associates a tenant ID with the corresponding role of the token owner </p></td>
+                </tr>
+              
+                <tr>
+                  <td>resource_roles</td>
+                  <td><a href="#fits.api.v1.ResourceRoleAssignment">ResourceRoleAssignment</a></td>
+                  <td>repeated</td>
+                  <td><p>ResourceRoles lists the resource roles of the token owner </p></td>
                 </tr>
               
             </tbody>
@@ -9117,7 +9382,8 @@ type. </p></td>
                 <td>List</td>
                 <td><a href="#fits.api.v1.TenantConfigServiceListRequest">TenantConfigServiceListRequest</a></td>
                 <td><a href="#fits.api.v1.TenantConfigServiceListResponse">TenantConfigServiceListResponse</a></td>
-                <td><p>List returns the configs belonging to a tenant.</p></td>
+                <td><p>List returns the configs belonging to a tenant.
+Guests only get the configs they hold a resource role on.</p></td>
               </tr>
             
               <tr>

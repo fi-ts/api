@@ -100,6 +100,7 @@ type MVMServiceClient interface {
 	// Returns the MVM with the specified UUID.
 	Get(context.Context, *v1.MVMServiceGetRequest) (*v1.MVMServiceGetResponse, error)
 	// Returns the list of all MVMs.
+	// Guests only get the MVMs they hold a resource role on.
 	List(context.Context, *v1.MVMServiceListRequest) (*v1.MVMServiceListResponse, error)
 	// Updates a MVM.
 	Update(context.Context, *v1.MVMServiceUpdateRequest) (*v1.MVMServiceUpdateResponse, error)
@@ -540,6 +541,7 @@ type MVMServiceHandler interface {
 	// Returns the MVM with the specified UUID.
 	Get(context.Context, *v1.MVMServiceGetRequest) (*v1.MVMServiceGetResponse, error)
 	// Returns the list of all MVMs.
+	// Guests only get the MVMs they hold a resource role on.
 	List(context.Context, *v1.MVMServiceListRequest) (*v1.MVMServiceListResponse, error)
 	// Updates a MVM.
 	Update(context.Context, *v1.MVMServiceUpdateRequest) (*v1.MVMServiceUpdateResponse, error)

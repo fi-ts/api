@@ -789,13 +789,13 @@ const file_fits_api_v1_tenant_config_provider_proto_rawDesc = "" +
 	"\x06tenant\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x06tenant\x12\x1c\n" +
 	"\x04uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"V\n" +
 	"!TenantConfigServiceDeleteResponse\x121\n" +
-	"\x06config\x18\x01 \x01(\v2\x19.fits.api.v1.TenantConfigR\x06config2\xe4\x04\n" +
-	"\x13TenantConfigService\x12r\n" +
-	"\x04List\x12+.fits.api.v1.TenantConfigServiceListRequest\x1a,.fits.api.v1.TenantConfigServiceListResponse\"\x0f\xc2\xf3\x18\x03\x01\x02\x03\xd0\xf3\x18\x01\xe0\xf3\x18\x02\x12o\n" +
-	"\x03Get\x12*.fits.api.v1.TenantConfigServiceGetRequest\x1a+.fits.api.v1.TenantConfigServiceGetResponse\"\x0f\xc2\xf3\x18\x03\x01\x02\x03\xd0\xf3\x18\x01\xe0\xf3\x18\x02\x12w\n" +
+	"\x06config\x18\x01 \x01(\v2\x19.fits.api.v1.TenantConfigR\x06config2\xeb\x04\n" +
+	"\x13TenantConfigService\x12s\n" +
+	"\x04List\x12+.fits.api.v1.TenantConfigServiceListRequest\x1a,.fits.api.v1.TenantConfigServiceListResponse\"\x10\xc2\xf3\x18\x04\x01\x02\x03\x04\xd0\xf3\x18\x01\xe0\xf3\x18\x02\x12o\n" +
+	"\x03Get\x12*.fits.api.v1.TenantConfigServiceGetRequest\x1a+.fits.api.v1.TenantConfigServiceGetResponse\"\x0f\xd0\xf3\x18\x01\xe0\xf3\x18\x02\xea\xf3\x18\x03\x01\x02\x03\x12w\n" +
 	"\x06Create\x12-.fits.api.v1.TenantConfigServiceCreateRequest\x1a..fits.api.v1.TenantConfigServiceCreateResponse\"\x0e\xc2\xf3\x18\x02\x01\x02\xd0\xf3\x18\x01\xe0\xf3\x18\x01\x12w\n" +
-	"\x06Update\x12-.fits.api.v1.TenantConfigServiceUpdateRequest\x1a..fits.api.v1.TenantConfigServiceUpdateResponse\"\x0e\xc2\xf3\x18\x02\x01\x02\xd0\xf3\x18\x01\xe0\xf3\x18\x01\x12v\n" +
-	"\x06Delete\x12-.fits.api.v1.TenantConfigServiceDeleteRequest\x1a..fits.api.v1.TenantConfigServiceDeleteResponse\"\r\xc2\xf3\x18\x01\x01\xd0\xf3\x18\x01\xe0\xf3\x18\x01B\xa5\x01\n" +
+	"\x06Update\x12-.fits.api.v1.TenantConfigServiceUpdateRequest\x1a..fits.api.v1.TenantConfigServiceUpdateResponse\"\x0e\xd0\xf3\x18\x01\xe0\xf3\x18\x01\xea\xf3\x18\x02\x01\x02\x12v\n" +
+	"\x06Delete\x12-.fits.api.v1.TenantConfigServiceDeleteRequest\x1a..fits.api.v1.TenantConfigServiceDeleteResponse\"\r\xd0\xf3\x18\x01\xe0\xf3\x18\x01\xea\xf3\x18\x01\x01\x1a\x04\xe0\xf9\x18\x03B\xa5\x01\n" +
 	"\x0fcom.fits.api.v1B\x19TenantConfigProviderProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
 var (

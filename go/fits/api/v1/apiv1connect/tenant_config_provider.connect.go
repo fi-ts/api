@@ -52,6 +52,7 @@ const (
 // TenantConfigServiceClient is a client for the fits.api.v1.TenantConfigService service.
 type TenantConfigServiceClient interface {
 	// List returns the configs belonging to a tenant.
+	// Guests only get the configs they hold a resource role on.
 	List(context.Context, *v1.TenantConfigServiceListRequest) (*v1.TenantConfigServiceListResponse, error)
 	// Get returns a single tenant config by uuid.
 	Get(context.Context, *v1.TenantConfigServiceGetRequest) (*v1.TenantConfigServiceGetResponse, error)
@@ -165,6 +166,7 @@ func (c *tenantConfigServiceClient) Delete(ctx context.Context, req *v1.TenantCo
 // TenantConfigServiceHandler is an implementation of the fits.api.v1.TenantConfigService service.
 type TenantConfigServiceHandler interface {
 	// List returns the configs belonging to a tenant.
+	// Guests only get the configs they hold a resource role on.
 	List(context.Context, *v1.TenantConfigServiceListRequest) (*v1.TenantConfigServiceListResponse, error)
 	// Get returns a single tenant config by uuid.
 	Get(context.Context, *v1.TenantConfigServiceGetRequest) (*v1.TenantConfigServiceGetResponse, error)

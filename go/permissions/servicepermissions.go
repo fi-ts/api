@@ -43,10 +43,7 @@ func GetServicePermissions() *ServicePermissions {
 					"/fits.api.mvm.v1.VLANService/List":       {},
 					"/fits.api.v1.ProjectService/Create":      {},
 					"/fits.api.v1.TenantConfigService/Create": {},
-					"/fits.api.v1.TenantConfigService/Delete": {},
-					"/fits.api.v1.TenantConfigService/Get":    {},
 					"/fits.api.v1.TenantConfigService/List":   {},
-					"/fits.api.v1.TenantConfigService/Update": {},
 					"/fits.api.v1.TenantService/Get":          {},
 					"/fits.api.v1.TenantService/Update":       {},
 				},
@@ -60,9 +57,7 @@ func GetServicePermissions() *ServicePermissions {
 					"/fits.api.mvm.v1.VLANService/List":       {},
 					"/fits.api.v1.ProjectService/Create":      {},
 					"/fits.api.v1.TenantConfigService/Create": {},
-					"/fits.api.v1.TenantConfigService/Get":    {},
 					"/fits.api.v1.TenantConfigService/List":   {},
-					"/fits.api.v1.TenantConfigService/Update": {},
 					"/fits.api.v1.TenantService/Get":          {},
 					"/fits.api.v1.TenantService/Update":       {},
 				},
@@ -72,26 +67,61 @@ func GetServicePermissions() *ServicePermissions {
 					"/fits.api.mvm.v1.LDAPService/List":     {},
 					"/fits.api.mvm.v1.OSService/List":       {},
 					"/fits.api.mvm.v1.VLANService/List":     {},
-					"/fits.api.v1.TenantConfigService/Get":  {},
 					"/fits.api.v1.TenantConfigService/List": {},
 					"/fits.api.v1.TenantService/Get":        {},
 				},
 				v1.TenantRole_TENANT_ROLE_GUEST: map[string]struct{}{
-					"/fits.api.v1.TenantService/Get": {},
+					"/fits.api.v1.TenantConfigService/List": {},
+					"/fits.api.v1.TenantService/Get":        {},
 				},
 			},
 			Project: Project{
 				v1.ProjectRole_PROJECT_ROLE_ADMIN: map[string]struct{}{
+					"/fits.api.mvm.v1.MVMService/Create":                    {},
+					"/fits.api.mvm.v1.MVMService/List":                      {},
+					"/fits.api.mvm.v1.MVMService/ValidateCreate":            {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/Create":            {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/List":              {},
+					"/fits.api.pcvm.v1.PublicCloudVMService/Create":         {},
+					"/fits.api.pcvm.v1.PublicCloudVMService/List":           {},
+					"/fits.api.pcvm.v1.PublicCloudVMService/ValidateCreate": {},
+					"/fits.api.v1.ProjectService/Delete":                    {},
+					"/fits.api.v1.ProjectService/Get":                       {},
+					"/fits.api.v1.ProjectService/Update":                    {},
+				},
+				v1.ProjectRole_PROJECT_ROLE_EDITOR: map[string]struct{}{
+					"/fits.api.mvm.v1.MVMService/Create":                    {},
+					"/fits.api.mvm.v1.MVMService/List":                      {},
+					"/fits.api.mvm.v1.MVMService/ValidateCreate":            {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/Create":            {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/List":              {},
+					"/fits.api.pcvm.v1.PublicCloudVMService/Create":         {},
+					"/fits.api.pcvm.v1.PublicCloudVMService/List":           {},
+					"/fits.api.pcvm.v1.PublicCloudVMService/ValidateCreate": {},
+					"/fits.api.v1.ProjectService/Get":                       {},
+					"/fits.api.v1.ProjectService/Update":                    {},
+				},
+				v1.ProjectRole_PROJECT_ROLE_VIEWER: map[string]struct{}{
+					"/fits.api.mvm.v1.MVMService/List":            {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/List":    {},
+					"/fits.api.pcvm.v1.PublicCloudVMService/List": {},
+					"/fits.api.v1.ProjectService/Get":             {},
+				},
+				v1.ProjectRole_PROJECT_ROLE_GUEST: map[string]struct{}{
+					"/fits.api.mvm.v1.MVMService/List":            {},
+					"/fits.api.pcvm.v1.PublicCloudVMService/List": {},
+				},
+			},
+			Resource: Resource{
+				v1.ResourceRole_RESOURCE_ROLE_ADMIN: map[string]struct{}{
 					"/fits.api.mvm.v1.MVMService/AddDisks":                   {},
 					"/fits.api.mvm.v1.MVMService/AddIPAddress":               {},
 					"/fits.api.mvm.v1.MVMService/AddSnapshot":                {},
-					"/fits.api.mvm.v1.MVMService/Create":                     {},
 					"/fits.api.mvm.v1.MVMService/Delete":                     {},
 					"/fits.api.mvm.v1.MVMService/DeleteDisk":                 {},
 					"/fits.api.mvm.v1.MVMService/DeleteIPAddress":            {},
 					"/fits.api.mvm.v1.MVMService/DeleteSnapshot":             {},
 					"/fits.api.mvm.v1.MVMService/Get":                        {},
-					"/fits.api.mvm.v1.MVMService/List":                       {},
 					"/fits.api.mvm.v1.MVMService/Move":                       {},
 					"/fits.api.mvm.v1.MVMService/MoveIPAddress":              {},
 					"/fits.api.mvm.v1.MVMService/Reinstall":                  {},
@@ -100,33 +130,25 @@ func GetServicePermissions() *ServicePermissions {
 					"/fits.api.mvm.v1.MVMService/UpdateDisk":                 {},
 					"/fits.api.mvm.v1.MVMService/UpdateServiceClass":         {},
 					"/fits.api.mvm.v1.MVMService/ValidateAddDisks":           {},
-					"/fits.api.mvm.v1.MVMService/ValidateCreate":             {},
 					"/fits.api.mvm.v1.MVMService/ValidateReinstall":          {},
 					"/fits.api.mvm.v1.MVMService/ValidateUpdate":             {},
 					"/fits.api.mvm.v1.MVMService/ValidateUpdateDisk":         {},
 					"/fits.api.mvm.v1.MVMService/ValidateUpdateServiceClass": {},
-					"/fits.api.mvm.v1.OnBehalfMVMService/Create":             {},
 					"/fits.api.mvm.v1.OnBehalfMVMService/Delete":             {},
 					"/fits.api.mvm.v1.OnBehalfMVMService/Get":                {},
-					"/fits.api.mvm.v1.OnBehalfMVMService/List":               {},
-					"/fits.api.pcvm.v1.PublicCloudVMService/Create":          {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Delete":          {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Get":             {},
-					"/fits.api.pcvm.v1.PublicCloudVMService/List":            {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Update":          {},
-					"/fits.api.pcvm.v1.PublicCloudVMService/ValidateCreate":  {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/ValidateUpdate":  {},
-					"/fits.api.v1.ProjectService/Delete":                     {},
-					"/fits.api.v1.ProjectService/Get":                        {},
-					"/fits.api.v1.ProjectService/Update":                     {},
+					"/fits.api.v1.TenantConfigService/Delete":                {},
+					"/fits.api.v1.TenantConfigService/Get":                   {},
+					"/fits.api.v1.TenantConfigService/Update":                {},
 				},
-				v1.ProjectRole_PROJECT_ROLE_EDITOR: map[string]struct{}{
+				v1.ResourceRole_RESOURCE_ROLE_EDITOR: map[string]struct{}{
 					"/fits.api.mvm.v1.MVMService/AddDisks":                   {},
 					"/fits.api.mvm.v1.MVMService/AddIPAddress":               {},
 					"/fits.api.mvm.v1.MVMService/AddSnapshot":                {},
-					"/fits.api.mvm.v1.MVMService/Create":                     {},
 					"/fits.api.mvm.v1.MVMService/Get":                        {},
-					"/fits.api.mvm.v1.MVMService/List":                       {},
 					"/fits.api.mvm.v1.MVMService/Move":                       {},
 					"/fits.api.mvm.v1.MVMService/MoveIPAddress":              {},
 					"/fits.api.mvm.v1.MVMService/Restart":                    {},
@@ -134,31 +156,22 @@ func GetServicePermissions() *ServicePermissions {
 					"/fits.api.mvm.v1.MVMService/UpdateDisk":                 {},
 					"/fits.api.mvm.v1.MVMService/UpdateServiceClass":         {},
 					"/fits.api.mvm.v1.MVMService/ValidateAddDisks":           {},
-					"/fits.api.mvm.v1.MVMService/ValidateCreate":             {},
 					"/fits.api.mvm.v1.MVMService/ValidateUpdate":             {},
 					"/fits.api.mvm.v1.MVMService/ValidateUpdateDisk":         {},
 					"/fits.api.mvm.v1.MVMService/ValidateUpdateServiceClass": {},
-					"/fits.api.mvm.v1.OnBehalfMVMService/Create":             {},
 					"/fits.api.mvm.v1.OnBehalfMVMService/Get":                {},
-					"/fits.api.mvm.v1.OnBehalfMVMService/List":               {},
-					"/fits.api.pcvm.v1.PublicCloudVMService/Create":          {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Delete":          {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Get":             {},
-					"/fits.api.pcvm.v1.PublicCloudVMService/List":            {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Update":          {},
-					"/fits.api.pcvm.v1.PublicCloudVMService/ValidateCreate":  {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/ValidateUpdate":  {},
-					"/fits.api.v1.ProjectService/Get":                        {},
-					"/fits.api.v1.ProjectService/Update":                     {},
+					"/fits.api.v1.TenantConfigService/Get":                   {},
+					"/fits.api.v1.TenantConfigService/Update":                {},
 				},
-				v1.ProjectRole_PROJECT_ROLE_VIEWER: map[string]struct{}{
-					"/fits.api.mvm.v1.MVMService/Get":             {},
-					"/fits.api.mvm.v1.MVMService/List":            {},
-					"/fits.api.mvm.v1.OnBehalfMVMService/Get":     {},
-					"/fits.api.mvm.v1.OnBehalfMVMService/List":    {},
-					"/fits.api.pcvm.v1.PublicCloudVMService/Get":  {},
-					"/fits.api.pcvm.v1.PublicCloudVMService/List": {},
-					"/fits.api.v1.ProjectService/Get":             {},
+				v1.ResourceRole_RESOURCE_ROLE_VIEWER: map[string]struct{}{
+					"/fits.api.mvm.v1.MVMService/Get":            {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/Get":    {},
+					"/fits.api.pcvm.v1.PublicCloudVMService/Get": {},
+					"/fits.api.v1.TenantConfigService/Get":       {},
 				},
 			},
 		},
@@ -267,24 +280,32 @@ func GetServicePermissions() *ServicePermissions {
 				"/fits.api.mvm.v1.VLANService/List":       true,
 				"/fits.api.v1.ProjectService/Create":      true,
 				"/fits.api.v1.TenantConfigService/Create": true,
-				"/fits.api.v1.TenantConfigService/Delete": true,
-				"/fits.api.v1.TenantConfigService/Get":    true,
 				"/fits.api.v1.TenantConfigService/List":   true,
-				"/fits.api.v1.TenantConfigService/Update": true,
 				"/fits.api.v1.TenantService/Get":          true,
 				"/fits.api.v1.TenantService/Update":       true,
 			},
 			Project: map[string]bool{
+				"/fits.api.mvm.v1.MVMService/Create":                    true,
+				"/fits.api.mvm.v1.MVMService/List":                      true,
+				"/fits.api.mvm.v1.MVMService/ValidateCreate":            true,
+				"/fits.api.mvm.v1.OnBehalfMVMService/Create":            true,
+				"/fits.api.mvm.v1.OnBehalfMVMService/List":              true,
+				"/fits.api.pcvm.v1.PublicCloudVMService/Create":         true,
+				"/fits.api.pcvm.v1.PublicCloudVMService/List":           true,
+				"/fits.api.pcvm.v1.PublicCloudVMService/ValidateCreate": true,
+				"/fits.api.v1.ProjectService/Delete":                    true,
+				"/fits.api.v1.ProjectService/Get":                       true,
+				"/fits.api.v1.ProjectService/Update":                    true,
+			},
+			Resource: map[string]bool{
 				"/fits.api.mvm.v1.MVMService/AddDisks":                   true,
 				"/fits.api.mvm.v1.MVMService/AddIPAddress":               true,
 				"/fits.api.mvm.v1.MVMService/AddSnapshot":                true,
-				"/fits.api.mvm.v1.MVMService/Create":                     true,
 				"/fits.api.mvm.v1.MVMService/Delete":                     true,
 				"/fits.api.mvm.v1.MVMService/DeleteDisk":                 true,
 				"/fits.api.mvm.v1.MVMService/DeleteIPAddress":            true,
 				"/fits.api.mvm.v1.MVMService/DeleteSnapshot":             true,
 				"/fits.api.mvm.v1.MVMService/Get":                        true,
-				"/fits.api.mvm.v1.MVMService/List":                       true,
 				"/fits.api.mvm.v1.MVMService/Move":                       true,
 				"/fits.api.mvm.v1.MVMService/MoveIPAddress":              true,
 				"/fits.api.mvm.v1.MVMService/Reinstall":                  true,
@@ -293,25 +314,19 @@ func GetServicePermissions() *ServicePermissions {
 				"/fits.api.mvm.v1.MVMService/UpdateDisk":                 true,
 				"/fits.api.mvm.v1.MVMService/UpdateServiceClass":         true,
 				"/fits.api.mvm.v1.MVMService/ValidateAddDisks":           true,
-				"/fits.api.mvm.v1.MVMService/ValidateCreate":             true,
 				"/fits.api.mvm.v1.MVMService/ValidateReinstall":          true,
 				"/fits.api.mvm.v1.MVMService/ValidateUpdate":             true,
 				"/fits.api.mvm.v1.MVMService/ValidateUpdateDisk":         true,
 				"/fits.api.mvm.v1.MVMService/ValidateUpdateServiceClass": true,
-				"/fits.api.mvm.v1.OnBehalfMVMService/Create":             true,
 				"/fits.api.mvm.v1.OnBehalfMVMService/Delete":             true,
 				"/fits.api.mvm.v1.OnBehalfMVMService/Get":                true,
-				"/fits.api.mvm.v1.OnBehalfMVMService/List":               true,
-				"/fits.api.pcvm.v1.PublicCloudVMService/Create":          true,
 				"/fits.api.pcvm.v1.PublicCloudVMService/Delete":          true,
 				"/fits.api.pcvm.v1.PublicCloudVMService/Get":             true,
-				"/fits.api.pcvm.v1.PublicCloudVMService/List":            true,
 				"/fits.api.pcvm.v1.PublicCloudVMService/Update":          true,
-				"/fits.api.pcvm.v1.PublicCloudVMService/ValidateCreate":  true,
 				"/fits.api.pcvm.v1.PublicCloudVMService/ValidateUpdate":  true,
-				"/fits.api.v1.ProjectService/Delete":                     true,
-				"/fits.api.v1.ProjectService/Get":                        true,
-				"/fits.api.v1.ProjectService/Update":                     true,
+				"/fits.api.v1.TenantConfigService/Delete":                true,
+				"/fits.api.v1.TenantConfigService/Get":                   true,
+				"/fits.api.v1.TenantConfigService/Update":                true,
 			},
 		},
 		Auditable: map[string]bool{
@@ -384,6 +399,47 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.v1.TokenService/Revoke":                       true,
 			"/fits.api.v1.VersionService/Get":                        false,
 		},
+		Resources: map[string]v1.ResourceType{
+			"/fits.api.mvm.v1.MVMService/AddDisks":                   v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/AddIPAddress":               v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/AddSnapshot":                v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/Create":                     v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/Delete":                     v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/DeleteDisk":                 v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/DeleteIPAddress":            v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/DeleteSnapshot":             v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/Get":                        v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/List":                       v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/Move":                       v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/MoveIPAddress":              v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/Reinstall":                  v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/Restart":                    v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/Update":                     v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/UpdateDisk":                 v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/UpdateServiceClass":         v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/ValidateAddDisks":           v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/ValidateCreate":             v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/ValidateReinstall":          v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/ValidateUpdate":             v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/ValidateUpdateDisk":         v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.MVMService/ValidateUpdateServiceClass": v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Create":             v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Delete":             v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Get":                v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.mvm.v1.OnBehalfMVMService/List":               v1.ResourceType_RESOURCE_TYPE_MANAGED_VM,
+			"/fits.api.pcvm.v1.PublicCloudVMService/Create":          v1.ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM,
+			"/fits.api.pcvm.v1.PublicCloudVMService/Delete":          v1.ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM,
+			"/fits.api.pcvm.v1.PublicCloudVMService/Get":             v1.ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM,
+			"/fits.api.pcvm.v1.PublicCloudVMService/List":            v1.ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM,
+			"/fits.api.pcvm.v1.PublicCloudVMService/Update":          v1.ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM,
+			"/fits.api.pcvm.v1.PublicCloudVMService/ValidateCreate":  v1.ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM,
+			"/fits.api.pcvm.v1.PublicCloudVMService/ValidateUpdate":  v1.ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM,
+			"/fits.api.v1.TenantConfigService/Create":                v1.ResourceType_RESOURCE_TYPE_TENANT_CONFIG,
+			"/fits.api.v1.TenantConfigService/Delete":                v1.ResourceType_RESOURCE_TYPE_TENANT_CONFIG,
+			"/fits.api.v1.TenantConfigService/Get":                   v1.ResourceType_RESOURCE_TYPE_TENANT_CONFIG,
+			"/fits.api.v1.TenantConfigService/List":                  v1.ResourceType_RESOURCE_TYPE_TENANT_CONFIG,
+			"/fits.api.v1.TenantConfigService/Update":                v1.ResourceType_RESOURCE_TYPE_TENANT_CONFIG,
+		},
 	}
 }
 
@@ -407,13 +463,26 @@ func IsProjectScope(req connect.AnyRequest) bool {
 	return ok
 }
 
+func IsResourceScope(req connect.AnyRequest) bool {
+	_, ok := GetServicePermissions().Visibility.Resource[req.Spec().Procedure]
+	return ok
+}
+
+// GetResourceType returns the resource a resource scoped method acts on.
+func GetResourceType(req connect.AnyRequest) (v1.ResourceType, bool) {
+	resource, ok := GetServicePermissions().Resources[req.Spec().Procedure]
+	return resource, ok
+}
+
 func IsAuditable(req connect.AnyRequest) bool {
 	_, ok := GetServicePermissions().Auditable[req.Spec().Procedure]
 	return ok
 }
 
+// GetTenantFromRequest returns the tenant of a tenant, project or resource scoped request.
+// For project and resource scoped requests it is only found if the request carries a tenant.
 func GetTenantFromRequest(req connect.AnyRequest) (string, bool) {
-	if !IsTenantScope(req) {
+	if !IsTenantScope(req) && !IsProjectScope(req) && !IsResourceScope(req) {
 		return "", false
 	}
 	return getTenantFromMessage(req.Any())
@@ -432,7 +501,7 @@ func getTenantFromMessage(msg any) (string, bool) {
 }
 
 func GetProjectFromRequest(req connect.AnyRequest) (string, bool) {
-	if !IsProjectScope(req) {
+	if !IsProjectScope(req) && !IsResourceScope(req) {
 		return "", false
 	}
 	return getProjectFromMessage(req.Any())
@@ -454,6 +523,20 @@ func getProjectFromMessage(msg any) (string, bool) {
 		// fallback once every request is streamlined.
 	case interface{ GetProject() string }:
 		return rq.GetProject(), true
+	}
+	return "", false
+}
+
+// GetResourceFromRequest returns the resource instance id from a resource scoped request.
+func GetResourceFromRequest(req connect.AnyRequest) (string, bool) {
+	if !IsResourceScope(req) {
+		return "", false
+	}
+	switch rq := req.Any().(type) {
+	case interface{ GetUuid() string }:
+		return rq.GetUuid(), true
+	case interface{ GetId() string }:
+		return rq.GetId(), true
 	}
 	return "", false
 }
