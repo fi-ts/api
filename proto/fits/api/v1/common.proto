@@ -35,7 +35,7 @@ enum ProjectRole {
   PROJECT_ROLE_VIEWER = 3;
 }
 
-// ResourceType identifies the resource type a resource scoped method acts on.
+// ResourceType identifies the resource type a resource scoped service acts on.
 // The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.
 enum ResourceType {
   // RESOURCE_TYPE_UNSPECIFIED is not specified
@@ -44,6 +44,8 @@ enum ResourceType {
   RESOURCE_TYPE_MANAGED_VM = 1;
   // RESOURCE_TYPE_PUBLIC_CLOUD_VM identifies a VM (fits.api.pcvm.v1.PublicCloudVM)
   RESOURCE_TYPE_PUBLIC_CLOUD_VM = 2;
+  // RESOURCE_TYPE_TENANT_CONFIG contains custom configs for a tenant (fits.api.v1.TenantConfig)
+  RESOURCE_TYPE_TENANT_CONFIG = 3;
 }
 
 // ResourceRole defines the role required of a logged-in user to invoke this resource-scoped service.
@@ -105,8 +107,13 @@ extend google.protobuf.MethodOptions {
   Auditing auditing = 51004;
   // ResourceRoles are used to define which resource role a logged in user must provide to call this method
   repeated ResourceRole resource_roles = 51005;
-  // Resource defines the resource a resource scoped method acts on. Required whenever resource_roles is set.
-  ResourceType resource = 51006;
+}
+
+// ServiceOptions to specify specific annotations to services
+extend google.protobuf.ServiceOptions {
+  // ResourceType defines the resource all resource scoped methods of this service act on.
+  // Required whenever a method of this service sets resource_roles.
+  ResourceType resource_type = 51100;
 }
 
 // ResourceRoleAssignment grants a resource role on a single resource instance.

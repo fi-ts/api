@@ -8,6 +8,8 @@ import "fits/api/v1/predefined_rules.proto";
 
 // VMService provides VM operations.
 service PublicCloudVMService {
+  option (fits.api.v1.resource_type) = RESOURCE_TYPE_PUBLIC_CLOUD_VM;
+
   // Returns the VM with the specified UUID.
   rpc Get(PublicCloudVMServiceGetRequest) returns (PublicCloudVMServiceGetResponse) {
     option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;

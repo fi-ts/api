@@ -15,6 +15,7 @@ import (
 	"github.com/fi-ts/api/go/permissions"
 	"github.com/fi-ts/api/go/tests/protoparser"
 	sprig "github.com/go-task/slim-sprig/v3"
+	"google.golang.org/protobuf/types/descriptorpb"
 
 	_ "embed"
 )
@@ -148,8 +149,17 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 		}
 		for _, serviceDesc := range fd.GetService() {
 			services = append(services, fmt.Sprintf("%s.%s", *fd.Package, *serviceDesc.Name))
+
+			serviceResource, err := serviceResourceType(serviceDesc)
+			if err != nil {
+				return nil, fmt.Errorf("service %s.%s: %w", *fd.Package, *serviceDesc.Name, err)
+			}
+
 			for _, method := range serviceDesc.GetMethod() {
 				methodName := fmt.Sprintf("/%s.%s/%s", *fd.Package, *serviceDesc.Name, *method.Name)
+				if serviceResource != v1.ResourceType_RESOURCE_TYPE_UNSPECIFIED {
+					resources[methodName] = serviceResource
+				}
 				methodOpts := method.Options.GetUninterpretedOption()
 				for _, methodOpt := range methodOpts {
 					for _, namePart := range methodOpt.Name {
@@ -188,10 +198,6 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 							visibility.Resource[methodName] = true
 						case v1.ResourceRole_RESOURCE_ROLE_UNSPECIFIED.String():
 							// noop
-						case v1.ResourceType_RESOURCE_TYPE_MANAGED_VM.String(), v1.ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM.String():
-							resources[methodName] = v1.ResourceType(v1.ResourceType_value[role])
-						case v1.ResourceType_RESOURCE_TYPE_UNSPECIFIED.String():
-							// noop
 						// Visibility
 						case v1.Visibility_VISIBILITY_PUBLIC.String():
 							visibility.Public[methodName] = true
@@ -221,6 +227,12 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 			}
 		}
 	}
+	for methodName := range visibility.Resource {
+		if _, ok := resources[methodName]; !ok {
+			return nil, fmt.Errorf("method %s has resource_roles but its service does not declare a resource_type", methodName)
+		}
+	}
+
 	slices.Sort(services)
 	sp := &permissions.ServicePermissions{
 		Roles:      roles,
@@ -232,6 +244,24 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 	}
 
 	return sp, nil
+}
+
+// serviceResourceType returns the resource type declared on a service with the resource_type option.
+func serviceResourceType(serviceDesc *descriptorpb.ServiceDescriptorProto) (v1.ResourceType, error) {
+	resource := v1.ResourceType_RESOURCE_TYPE_UNSPECIFIED
+	for _, opt := range serviceDesc.GetOptions().GetUninterpretedOption() {
+		for _, namePart := range opt.Name {
+			if !namePart.GetIsExtension() {
+				continue
+			}
+			value, ok := v1.ResourceType_value[opt.GetIdentifierValue()]
+			if !ok {
+				return resource, fmt.Errorf("unknown service identifier value detected:%s", opt.GetIdentifierValue())
+			}
+			resource = v1.ResourceType(value)
+		}
+	}
+	return resource, nil
 }
 
 func svcs(root string) (map[string]api, error) {

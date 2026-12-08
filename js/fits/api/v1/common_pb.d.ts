@@ -1,5 +1,5 @@
 import type { GenEnum, GenExtension, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import type { EnumValueOptions, MethodOptions, Timestamp } from "@bufbuild/protobuf/wkt";
+import type { EnumValueOptions, MethodOptions, ServiceOptions, Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file fits/api/v1/common.proto.
@@ -270,7 +270,7 @@ export declare enum ProjectRole {
  */
 export declare const ProjectRoleSchema: GenEnum<ProjectRole>;
 /**
- * ResourceType identifies the resource type a resource scoped method acts on.
+ * ResourceType identifies the resource type a resource scoped service acts on.
  * The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.
  *
  * @generated from enum fits.api.v1.ResourceType
@@ -293,7 +293,13 @@ export declare enum ResourceType {
      *
      * @generated from enum value: RESOURCE_TYPE_PUBLIC_CLOUD_VM = 2;
      */
-    PUBLIC_CLOUD_VM = 2
+    PUBLIC_CLOUD_VM = 2,
+    /**
+     * RESOURCE_TYPE_TENANT_CONFIG contains custom configs for a tenant (fits.api.v1.TenantConfig)
+     *
+     * @generated from enum value: RESOURCE_TYPE_TENANT_CONFIG = 3;
+     */
+    TENANT_CONFIG = 3
 }
 /**
  * Describes the enum fits.api.v1.ResourceType.
@@ -492,11 +498,12 @@ export declare const auditing: GenExtension<MethodOptions, Auditing>;
  */
 export declare const resource_roles: GenExtension<MethodOptions, ResourceRole[]>;
 /**
- * Resource defines the resource a resource scoped method acts on. Required whenever resource_roles is set.
+ * ResourceType defines the resource all resource scoped methods of this service act on.
+ * Required whenever a method of this service sets resource_roles.
  *
- * @generated from extension: fits.api.v1.ResourceType resource = 51006;
+ * @generated from extension: fits.api.v1.ResourceType resource_type = 51100;
  */
-export declare const resource: GenExtension<MethodOptions, ResourceType>;
+export declare const resource_type: GenExtension<ServiceOptions, ResourceType>;
 /**
  * StringValue which can be set to a enum
  *

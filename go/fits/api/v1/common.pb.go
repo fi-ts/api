@@ -144,7 +144,7 @@ func (ProjectRole) EnumDescriptor() ([]byte, []int) {
 	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{1}
 }
 
-// ResourceType identifies the resource type a resource scoped method acts on.
+// ResourceType identifies the resource type a resource scoped service acts on.
 // The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.
 type ResourceType int32
 
@@ -155,6 +155,8 @@ const (
 	ResourceType_RESOURCE_TYPE_MANAGED_VM ResourceType = 1
 	// RESOURCE_TYPE_PUBLIC_CLOUD_VM identifies a VM (fits.api.pcvm.v1.PublicCloudVM)
 	ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM ResourceType = 2
+	// RESOURCE_TYPE_TENANT_CONFIG contains custom configs for a tenant (fits.api.v1.TenantConfig)
+	ResourceType_RESOURCE_TYPE_TENANT_CONFIG ResourceType = 3
 )
 
 // Enum value maps for ResourceType.
@@ -163,11 +165,13 @@ var (
 		0: "RESOURCE_TYPE_UNSPECIFIED",
 		1: "RESOURCE_TYPE_MANAGED_VM",
 		2: "RESOURCE_TYPE_PUBLIC_CLOUD_VM",
+		3: "RESOURCE_TYPE_TENANT_CONFIG",
 	}
 	ResourceType_value = map[string]int32{
 		"RESOURCE_TYPE_UNSPECIFIED":     0,
 		"RESOURCE_TYPE_MANAGED_VM":      1,
 		"RESOURCE_TYPE_PUBLIC_CLOUD_VM": 2,
+		"RESOURCE_TYPE_TENANT_CONFIG":   3,
 	}
 )
 
@@ -923,11 +927,11 @@ var file_fits_api_v1_common_proto_extTypes = []protoimpl.ExtensionInfo{
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
-		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
+		ExtendedType:  (*descriptorpb.ServiceOptions)(nil),
 		ExtensionType: (*ResourceType)(nil),
-		Field:         51006,
-		Name:          "fits.api.v1.resource",
-		Tag:           "varint,51006,opt,name=resource,enum=fits.api.v1.ResourceType",
+		Field:         51100,
+		Name:          "fits.api.v1.resource_type",
+		Tag:           "varint,51100,opt,name=resource_type,enum=fits.api.v1.ResourceType",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
@@ -966,10 +970,15 @@ var (
 	//
 	// repeated fits.api.v1.ResourceRole resource_roles = 51005;
 	E_ResourceRoles = &file_fits_api_v1_common_proto_extTypes[5]
-	// Resource defines the resource a resource scoped method acts on. Required whenever resource_roles is set.
+)
+
+// Extension fields to descriptorpb.ServiceOptions.
+var (
+	// ResourceType defines the resource all resource scoped methods of this service act on.
+	// Required whenever a method of this service sets resource_roles.
 	//
-	// optional fits.api.v1.ResourceType resource = 51006;
-	E_Resource = &file_fits_api_v1_common_proto_extTypes[6]
+	// optional fits.api.v1.ResourceType resource_type = 51100;
+	E_ResourceType = &file_fits_api_v1_common_proto_extTypes[6]
 )
 
 // Extension fields to descriptorpb.EnumValueOptions.
@@ -1032,11 +1041,12 @@ const file_fits_api_v1_common_proto_rawDesc = "" +
 	"\x18PROJECT_ROLE_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\x12PROJECT_ROLE_ADMIN\x10\x01\x12\x17\n" +
 	"\x13PROJECT_ROLE_EDITOR\x10\x02\x12\x17\n" +
-	"\x13PROJECT_ROLE_VIEWER\x10\x03*n\n" +
+	"\x13PROJECT_ROLE_VIEWER\x10\x03*\x8f\x01\n" +
 	"\fResourceType\x12\x1d\n" +
 	"\x19RESOURCE_TYPE_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18RESOURCE_TYPE_MANAGED_VM\x10\x01\x12!\n" +
-	"\x1dRESOURCE_TYPE_PUBLIC_CLOUD_VM\x10\x02*z\n" +
+	"\x1dRESOURCE_TYPE_PUBLIC_CLOUD_VM\x10\x02\x12\x1f\n" +
+	"\x1bRESOURCE_TYPE_TENANT_CONFIG\x10\x03*z\n" +
 	"\fResourceRole\x12\x1d\n" +
 	"\x19RESOURCE_ROLE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13RESOURCE_ROLE_ADMIN\x10\x01\x12\x18\n" +
@@ -1066,8 +1076,8 @@ const file_fits_api_v1_common_proto_rawDesc = "" +
 	"visibility\x12\x1e.google.protobuf.MethodOptions\x18\xbb\x8e\x03 \x01(\x0e2\x17.fits.api.v1.VisibilityR\n" +
 	"visibility:S\n" +
 	"\bauditing\x12\x1e.google.protobuf.MethodOptions\x18\xbc\x8e\x03 \x01(\x0e2\x15.fits.api.v1.AuditingR\bauditing:b\n" +
-	"\x0eresource_roles\x12\x1e.google.protobuf.MethodOptions\x18\xbd\x8e\x03 \x03(\x0e2\x19.fits.api.v1.ResourceRoleR\rresourceRoles:W\n" +
-	"\bresource\x12\x1e.google.protobuf.MethodOptions\x18\xbe\x8e\x03 \x01(\x0e2\x19.fits.api.v1.ResourceTypeR\bresource:O\n" +
+	"\x0eresource_roles\x12\x1e.google.protobuf.MethodOptions\x18\xbd\x8e\x03 \x03(\x0e2\x19.fits.api.v1.ResourceRoleR\rresourceRoles:a\n" +
+	"\rresource_type\x12\x1f.google.protobuf.ServiceOptions\x18\x9c\x8f\x03 \x01(\x0e2\x19.fits.api.v1.ResourceTypeR\fresourceType:O\n" +
 	"\x11enum_string_value\x12!.google.protobuf.EnumValueOptions\x18\xa0\x96\x03 \x01(\tR\x0fenumStringValueB\x97\x01\n" +
 	"\x0fcom.fits.api.v1B\vCommonProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
@@ -1103,7 +1113,8 @@ var file_fits_api_v1_common_proto_goTypes = []any{
 	nil,                                   // 14: fits.api.v1.Labels.LabelsEntry
 	(*timestamppb.Timestamp)(nil),         // 15: google.protobuf.Timestamp
 	(*descriptorpb.MethodOptions)(nil),    // 16: google.protobuf.MethodOptions
-	(*descriptorpb.EnumValueOptions)(nil), // 17: google.protobuf.EnumValueOptions
+	(*descriptorpb.ServiceOptions)(nil),   // 17: google.protobuf.ServiceOptions
+	(*descriptorpb.EnumValueOptions)(nil), // 18: google.protobuf.EnumValueOptions
 }
 var file_fits_api_v1_common_proto_depIdxs = []int32{
 	2,  // 0: fits.api.v1.ResourceRoleAssignment.resource_type:type_name -> fits.api.v1.ResourceType
@@ -1121,15 +1132,15 @@ var file_fits_api_v1_common_proto_depIdxs = []int32{
 	16, // 12: fits.api.v1.visibility:extendee -> google.protobuf.MethodOptions
 	16, // 13: fits.api.v1.auditing:extendee -> google.protobuf.MethodOptions
 	16, // 14: fits.api.v1.resource_roles:extendee -> google.protobuf.MethodOptions
-	16, // 15: fits.api.v1.resource:extendee -> google.protobuf.MethodOptions
-	17, // 16: fits.api.v1.enum_string_value:extendee -> google.protobuf.EnumValueOptions
+	17, // 15: fits.api.v1.resource_type:extendee -> google.protobuf.ServiceOptions
+	18, // 16: fits.api.v1.enum_string_value:extendee -> google.protobuf.EnumValueOptions
 	0,  // 17: fits.api.v1.tenant_roles:type_name -> fits.api.v1.TenantRole
 	1,  // 18: fits.api.v1.project_roles:type_name -> fits.api.v1.ProjectRole
 	6,  // 19: fits.api.v1.role_context:type_name -> fits.api.v1.RoleContext
 	4,  // 20: fits.api.v1.visibility:type_name -> fits.api.v1.Visibility
 	5,  // 21: fits.api.v1.auditing:type_name -> fits.api.v1.Auditing
 	3,  // 22: fits.api.v1.resource_roles:type_name -> fits.api.v1.ResourceRole
-	2,  // 23: fits.api.v1.resource:type_name -> fits.api.v1.ResourceType
+	2,  // 23: fits.api.v1.resource_type:type_name -> fits.api.v1.ResourceType
 	24, // [24:24] is the sub-list for method output_type
 	24, // [24:24] is the sub-list for method input_type
 	17, // [17:24] is the sub-list for extension type_name

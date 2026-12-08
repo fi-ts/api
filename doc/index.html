@@ -2052,7 +2052,7 @@ and fetches the most recent entity before updating with the given values with th
         </table>
       
         <h3 id="fits.api.v1.ResourceType">ResourceType</h3>
-        <p>ResourceType identifies the resource type a resource scoped method acts on.</p><p>The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.</p>
+        <p>ResourceType identifies the resource type a resource scoped service acts on.</p><p>The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.</p>
         <table class="enum-table">
           <thead>
             <tr><td>Name</td><td>Number</td><td>Description</td></tr>
@@ -2075,6 +2075,12 @@ and fetches the most recent entity before updating with the given values with th
                 <td>RESOURCE_TYPE_PUBLIC_CLOUD_VM</td>
                 <td>2</td>
                 <td><p>RESOURCE_TYPE_PUBLIC_CLOUD_VM identifies a VM (fits.api.pcvm.v1.PublicCloudVM)</p></td>
+              </tr>
+            
+              <tr>
+                <td>RESOURCE_TYPE_TENANT_CONFIG</td>
+                <td>3</td>
+                <td><p>RESOURCE_TYPE_TENANT_CONFIG contains custom configs for a tenant (fits.api.v1.TenantConfig)</p></td>
               </tr>
             
           </tbody>
@@ -2215,14 +2221,6 @@ having a direct membership within the tenant.</p></td>
               </tr>
             
               <tr>
-                <td>resource</td>
-                <td><a href="#fits.api.v1.ResourceType">ResourceType</a></td>
-                <td><a href="#google.protobuf.MethodOptions">.google.protobuf.MethodOptions</a></td>
-                <td>51006</td>
-                <td><p>Resource defines the resource a resource scoped method acts on. Required whenever resource_roles is set.</p></td>
-              </tr>
-            
-              <tr>
                 <td>resource_roles</td>
                 <td><a href="#fits.api.v1.ResourceRole">ResourceRole</a></td>
                 <td><a href="#google.protobuf.MethodOptions">.google.protobuf.MethodOptions</a></td>
@@ -2252,6 +2250,15 @@ having a direct membership within the tenant.</p></td>
                 <td><a href="#google.protobuf.MethodOptions">.google.protobuf.MethodOptions</a></td>
                 <td>51003</td>
                 <td><p>Visibility defines the visibility of this method, this is used to have public or self visible methods</p></td>
+              </tr>
+            
+              <tr>
+                <td>resource_type</td>
+                <td><a href="#fits.api.v1.ResourceType">ResourceType</a></td>
+                <td><a href="#google.protobuf.ServiceOptions">.google.protobuf.ServiceOptions</a></td>
+                <td>51100</td>
+                <td><p>ResourceType defines the resource all resource scoped methods of this service act on.
+Required whenever a method of this service sets resource_roles.</p></td>
               </tr>
             
           </tbody>

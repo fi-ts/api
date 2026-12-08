@@ -10,6 +10,8 @@ import "google/protobuf/struct.proto";
 // TenantConfigService provides CRUD operations for tenant-scoped configuration entries.
 // Configs are for technical use only (e.g. service-specific settings per tenant) and are not meant to be exposed directly to end users.
 service TenantConfigService {
+  option (resource_type) = RESOURCE_TYPE_TENANT_CONFIG;
+
   // List returns the configs belonging to a tenant.
   rpc List(TenantConfigServiceListRequest) returns (TenantConfigServiceListResponse) {
     option (role_context) = ROLE_CONTEXT_PROVIDER;
