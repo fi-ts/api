@@ -28,7 +28,12 @@ func TestGetRoleContext(t *testing.T) {
 			want:      v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
 		},
 		{
-			name:      "public method",
+			name:      "provider method",
+			procedure: "/fits.api.v1.ProviderTenantConfigService/Create",
+			want:      v1.RoleContext_ROLE_CONTEXT_PROVIDER,
+		},
+		{
+			name:      "project method",
 			procedure: "/fits.api.v1.ProjectService/Get",
 			want:      v1.RoleContext_ROLE_CONTEXT_UNSPECIFIED,
 		},
