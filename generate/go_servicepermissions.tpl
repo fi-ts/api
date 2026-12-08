@@ -126,8 +126,10 @@ func IsAuditable(req connect.AnyRequest) bool {
 	return ok
 }
 
+// GetTenantFromRequest returns the tenant of a tenant, project or resource scoped request.
+// For project and resource scoped requests it is only found if the request carries a tenant.
 func GetTenantFromRequest(req connect.AnyRequest) (string, bool) {
-	if !IsTenantScope(req) {
+	if !IsTenantScope(req) && !IsProjectScope(req) && !IsResourceScope(req) {
 		return "", false
 	}
 	return getTenantFromMessage(req.Any())

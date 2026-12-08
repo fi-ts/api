@@ -28,3 +28,16 @@ func (x *PublicCloudVMServiceValidateUpdateRequest) GetProjectUuid() string {
 	}
 	return x.GetUpdate().GetProjectUuid()
 }
+
+// Resource scoped requests are resolved via interface{ GetUuid() string } on
+// the top-level request message (see fits/api/permissions.GetResourceFromRequest).
+// The wrapping requests below expose the uuid of the wrapped request.
+
+// GetUuid returns the VM uuid of the wrapped update request so the
+// request satisfies the resource-scope resolution used by authorization.
+func (x *PublicCloudVMServiceValidateUpdateRequest) GetUuid() string {
+	if x == nil {
+		return ""
+	}
+	return x.GetUpdate().GetUuid()
+}

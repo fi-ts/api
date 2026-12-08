@@ -12,9 +12,9 @@ service PublicCloudVMService {
 
   // Returns the VM with the specified UUID.
   rpc Get(PublicCloudVMServiceGetRequest) returns (PublicCloudVMServiceGetResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_VIEWER;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_VIEWER;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
 
@@ -35,15 +35,15 @@ service PublicCloudVMService {
 
   // Updates a VM.
   rpc Update(PublicCloudVMServiceUpdateRequest) returns (PublicCloudVMServiceUpdateResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
 
   // Deletes a VM immediately.
   rpc Delete(PublicCloudVMServiceDeleteRequest) returns (PublicCloudVMServiceDeleteResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
 
@@ -58,8 +58,8 @@ service PublicCloudVMService {
   // Validates a VM update request without updating anything. Intended for
   // form pre-checks; the update endpoint validates again before executing.
   rpc ValidateUpdate(PublicCloudVMServiceValidateUpdateRequest) returns (PublicCloudVMServiceValidateUpdateResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
 }

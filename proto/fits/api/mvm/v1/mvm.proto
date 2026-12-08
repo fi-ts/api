@@ -25,9 +25,9 @@ service MVMService {
   }
   // Returns the MVM with the specified UUID.
   rpc Get(MVMServiceGetRequest) returns (MVMServiceGetResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_VIEWER;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_VIEWER;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Returns the list of all MVMs.
@@ -39,114 +39,114 @@ service MVMService {
   }
   // Updates a MVM.
   rpc Update(MVMServiceUpdateRequest) returns (MVMServiceUpdateResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Validates an Update request without changing anything.
   rpc ValidateUpdate(MVMServiceValidateUpdateRequest) returns (MVMServiceValidateUpdateResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Deprecated: Updates the service class of a MVM.
   rpc UpdateServiceClass(MVMServiceUpdateServiceClassRequest) returns (MVMServiceUpdateServiceClassResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Deprecated: Validates an UpdateServiceClass request without changing anything.
   rpc ValidateUpdateServiceClass(MVMServiceValidateUpdateServiceClassRequest) returns (MVMServiceValidateUpdateServiceClassResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Deletes a MVM.
   rpc Delete(MVMServiceDeleteRequest) returns (MVMServiceDeleteResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Orders additional data disks for a MVM. System disks are ordered at
   // MVM creation and cannot be added later.
   rpc AddDisks(MVMServiceAddDisksRequest) returns (MVMServiceAddDisksResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Validates an AddDisks request without ordering anything.
   rpc ValidateAddDisks(MVMServiceValidateAddDisksRequest) returns (MVMServiceValidateAddDisksResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Changes the size or auto-extend behavior of an existing disk; see
   // DiskType for which operations apply per disk kind.
   rpc UpdateDisk(MVMServiceUpdateDiskRequest) returns (MVMServiceUpdateDiskResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Validates an UpdateDisk request without changing anything.
   rpc ValidateUpdateDisk(MVMServiceValidateUpdateDiskRequest) returns (MVMServiceValidateUpdateDiskResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Cancels a data disk. OS and system disks cannot be deleted.
   rpc DeleteDisk(MVMServiceDeleteDiskRequest) returns (MVMServiceDeleteDiskResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Orders an additional IP address for a MVM.
   rpc AddIPAddress(MVMServiceAddIPAddressRequest) returns (MVMServiceAddIPAddressResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Moves an IP address from one MVM to another.
   // Only additional IP addresses (without a MAC address) can be moved.
   rpc MoveIPAddress(MVMServiceMoveIPAddressRequest) returns (MVMServiceMoveIPAddressResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Deletes an IP address from a MVM.
   // Only additional IP addresses (without a MAC address) can be deleted.
   rpc DeleteIPAddress(MVMServiceDeleteIPAddressRequest) returns (MVMServiceDeleteIPAddressResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Restarts a MVM.
   rpc Restart(MVMServiceRestartRequest) returns (MVMServiceRestartResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Reinstalls the operating system of a MVM.
   rpc Reinstall(MVMServiceReinstallRequest) returns (MVMServiceReinstallResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Validates a Reinstall request without reinstalling anything.
   rpc ValidateReinstall(MVMServiceValidateReinstallRequest) returns (MVMServiceValidateReinstallResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Creates a snapshot of a MVM.
   rpc AddSnapshot(MVMServiceAddSnapshotRequest) returns (MVMServiceAddSnapshotResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Deletes a snapshot of a MVM.
   rpc DeleteSnapshot(MVMServiceDeleteSnapshotRequest) returns (MVMServiceDeleteSnapshotResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Moves a MVM from one datacenter to another.
   rpc Move(MVMServiceMoveRequest) returns (MVMServiceMoveResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
 }

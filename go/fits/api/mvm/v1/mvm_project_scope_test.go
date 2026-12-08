@@ -135,3 +135,37 @@ func TestValidateRequestsNilReceiver(t *testing.T) {
 		}
 	}
 }
+
+// uuidGetter mirrors the interface the authorization layer type-asserts
+// against in permissions.GetResourceFromRequest.
+type uuidGetter interface {
+	GetUuid() string
+}
+
+func TestWrappingRequestsExposeUuid(t *testing.T) {
+	const uuid = "22222222-2222-2222-2222-222222222222"
+
+	tests := []struct {
+		name string
+		req  uuidGetter
+		want string
+	}{
+		{name: "validate update", req: &MVMServiceValidateUpdateRequest{Update: &MVMServiceUpdateRequest{Uuid: uuid}}, want: uuid},
+		{name: "validate update service class", req: &MVMServiceValidateUpdateServiceClassRequest{UpdateServiceClass: &MVMServiceUpdateServiceClassRequest{Uuid: uuid}}, want: uuid},
+		{name: "validate add disks", req: &MVMServiceValidateAddDisksRequest{AddDisks: &MVMServiceAddDisksRequest{Uuid: uuid}}, want: uuid},
+		{name: "validate update disk", req: &MVMServiceValidateUpdateDiskRequest{UpdateDisk: &MVMServiceUpdateDiskRequest{Uuid: uuid}}, want: uuid},
+		{name: "validate reinstall", req: &MVMServiceValidateReinstallRequest{Reinstall: &MVMServiceReinstallRequest{Uuid: uuid}}, want: uuid},
+		{name: "on behalf get", req: &OnBehalfMVMServiceGetRequest{Request: &MVMServiceGetRequest{Uuid: uuid}}, want: uuid},
+		{name: "on behalf delete", req: &OnBehalfMVMServiceDeleteRequest{Request: &MVMServiceDeleteRequest{Uuid: uuid}}, want: uuid},
+		{name: "without nested request yields empty", req: &MVMServiceValidateUpdateRequest{}, want: ""},
+		{name: "nil receiver yields empty", req: (*OnBehalfMVMServiceGetRequest)(nil), want: ""},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := tt.req.GetUuid(); got != tt.want {
+				t.Errorf("GetUuid() = %q, want %q", got, tt.want)
+			}
+		})
+	}
+}
