@@ -6721,7 +6721,7 @@ otherwise either a projectid or a tenant login should be specified </p></td>
         
       
         <h3 id="fits.api.v1.ProjectAssignment">ProjectAssignment</h3>
-        <p>ProjectContext provides the role context leading to the project role.</p>
+        <p>ProjectAssignment is the role a token owner has in a project and the context it was granted in.</p>
 
         
           <table class="field-table">
@@ -6741,7 +6741,10 @@ otherwise either a projectid or a tenant login should be specified </p></td>
                   <td>context</td>
                   <td><a href="#fits.api.v1.RoleContext">RoleContext</a></td>
                   <td></td>
-                  <td><p>Context that led to this role. </p></td>
+                  <td><p>Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+tenant role without provider or on-behalf context and is the least
+privileged value: it never satisfies a method that requires
+ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF. </p></td>
                 </tr>
               
             </tbody>
@@ -6832,7 +6835,7 @@ Asterisk (*) can be specified to match any subject. </p></td>
         
       
         <h3 id="fits.api.v1.TenantAssignment">TenantAssignment</h3>
-        <p>TenantContext provides the role context leading to the tenant role.</p>
+        <p>TenantAssignment is the role a token owner has in a tenant and the context it was granted in.</p>
 
         
           <table class="field-table">
@@ -6852,7 +6855,10 @@ Asterisk (*) can be specified to match any subject. </p></td>
                   <td>context</td>
                   <td><a href="#fits.api.v1.RoleContext">RoleContext</a></td>
                   <td></td>
-                  <td><p>Context that led to this role. </p></td>
+                  <td><p>Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+tenant role without provider or on-behalf context and is the least
+privileged value: it never satisfies a method that requires
+ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF. </p></td>
                 </tr>
               
             </tbody>

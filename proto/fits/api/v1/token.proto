@@ -90,19 +90,25 @@ message Token {
   string last_name = 15 [(buf.validate.field).string = {max_len: 256}];
 }
 
-// ProjectContext provides the role context leading to the project role.
+// ProjectAssignment is the role a token owner has in a project and the context it was granted in.
 message ProjectAssignment {
   // Role that the user has in this project.
   ProjectRole role = 1 [(buf.validate.field).enum = {defined_only: true}];
-  // Context that led to this role.
+  // Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+  // tenant role without provider or on-behalf context and is the least
+  // privileged value: it never satisfies a method that requires
+  // ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
   RoleContext context = 2 [(buf.validate.field).enum = {defined_only: true}];
 }
 
-// TenantContext provides the role context leading to the tenant role.
+// TenantAssignment is the role a token owner has in a tenant and the context it was granted in.
 message TenantAssignment {
   // Role that the user has in this tenant.
   TenantRole role = 1 [(buf.validate.field).enum = {defined_only: true}];
-  // Context that led to this role.
+  // Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+  // tenant role without provider or on-behalf context and is the least
+  // privileged value: it never satisfies a method that requires
+  // ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
   RoleContext context = 2 [(buf.validate.field).enum = {defined_only: true}];
 }
 

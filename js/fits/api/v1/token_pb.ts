@@ -149,7 +149,7 @@ export const TokenSchema: GenMessage<Token> = /*@__PURE__*/
   messageDesc(file_fits_api_v1_token, 0);
 
 /**
- * ProjectContext provides the role context leading to the project role.
+ * ProjectAssignment is the role a token owner has in a project and the context it was granted in.
  *
  * @generated from message fits.api.v1.ProjectAssignment
  */
@@ -162,7 +162,10 @@ export type ProjectAssignment = Message<"fits.api.v1.ProjectAssignment"> & {
   role: ProjectRole;
 
   /**
-   * Context that led to this role.
+   * Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+   * tenant role without provider or on-behalf context and is the least
+   * privileged value: it never satisfies a method that requires
+   * ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
    *
    * @generated from field: fits.api.v1.RoleContext context = 2;
    */
@@ -177,7 +180,7 @@ export const ProjectAssignmentSchema: GenMessage<ProjectAssignment> = /*@__PURE_
   messageDesc(file_fits_api_v1_token, 1);
 
 /**
- * TenantContext provides the role context leading to the tenant role.
+ * TenantAssignment is the role a token owner has in a tenant and the context it was granted in.
  *
  * @generated from message fits.api.v1.TenantAssignment
  */
@@ -190,7 +193,10 @@ export type TenantAssignment = Message<"fits.api.v1.TenantAssignment"> & {
   role: TenantRole;
 
   /**
-   * Context that led to this role.
+   * Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+   * tenant role without provider or on-behalf context and is the least
+   * privileged value: it never satisfies a method that requires
+   * ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
    *
    * @generated from field: fits.api.v1.RoleContext context = 2;
    */

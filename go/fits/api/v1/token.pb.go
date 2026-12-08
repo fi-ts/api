@@ -259,12 +259,15 @@ func (x *Token) GetLastName() string {
 	return ""
 }
 
-// ProjectContext provides the role context leading to the project role.
+// ProjectAssignment is the role a token owner has in a project and the context it was granted in.
 type ProjectAssignment struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Role that the user has in this project.
 	Role ProjectRole `protobuf:"varint,1,opt,name=role,proto3,enum=fits.api.v1.ProjectRole" json:"role,omitempty"`
-	// Context that led to this role.
+	// Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+	// tenant role without provider or on-behalf context and is the least
+	// privileged value: it never satisfies a method that requires
+	// ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
 	Context       RoleContext `protobuf:"varint,2,opt,name=context,proto3,enum=fits.api.v1.RoleContext" json:"context,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -314,12 +317,15 @@ func (x *ProjectAssignment) GetContext() RoleContext {
 	return RoleContext_ROLE_CONTEXT_UNSPECIFIED
 }
 
-// TenantContext provides the role context leading to the tenant role.
+// TenantAssignment is the role a token owner has in a tenant and the context it was granted in.
 type TenantAssignment struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Role that the user has in this tenant.
 	Role TenantRole `protobuf:"varint,1,opt,name=role,proto3,enum=fits.api.v1.TenantRole" json:"role,omitempty"`
-	// Context that led to this role.
+	// Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+	// tenant role without provider or on-behalf context and is the least
+	// privileged value: it never satisfies a method that requires
+	// ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
 	Context       RoleContext `protobuf:"varint,2,opt,name=context,proto3,enum=fits.api.v1.RoleContext" json:"context,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
