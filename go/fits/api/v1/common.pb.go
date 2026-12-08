@@ -38,7 +38,7 @@ const (
 	TenantRole_TENANT_ROLE_VIEWER TenantRole = 3
 	// TENANT_ROLE_GUEST the logged in user needs at least guest role to call this method
 	// The guest role is assumed by users who are invited to a tenant's project without them
-	// having a direct membership within the tenant.
+	// having a direct membership within the tenant, or who only hold resource roles on resources of the tenant.
 	TenantRole_TENANT_ROLE_GUEST TenantRole = 4
 )
 
@@ -99,6 +99,10 @@ const (
 	ProjectRole_PROJECT_ROLE_EDITOR ProjectRole = 2
 	// PROJECT_ROLE_VIEWER the logged in user needs at least viewer role to call this method
 	ProjectRole_PROJECT_ROLE_VIEWER ProjectRole = 3
+	// PROJECT_ROLE_GUEST the logged in user needs at least guest role to call this method
+	// The guest role is assumed by users who only hold resource roles on resources of the project,
+	// methods allowing guests only return the resources the user has a resource role on.
+	ProjectRole_PROJECT_ROLE_GUEST ProjectRole = 4
 )
 
 // Enum value maps for ProjectRole.
@@ -108,12 +112,14 @@ var (
 		1: "PROJECT_ROLE_ADMIN",
 		2: "PROJECT_ROLE_EDITOR",
 		3: "PROJECT_ROLE_VIEWER",
+		4: "PROJECT_ROLE_GUEST",
 	}
 	ProjectRole_value = map[string]int32{
 		"PROJECT_ROLE_UNSPECIFIED": 0,
 		"PROJECT_ROLE_ADMIN":       1,
 		"PROJECT_ROLE_EDITOR":      2,
 		"PROJECT_ROLE_VIEWER":      3,
+		"PROJECT_ROLE_GUEST":       4,
 	}
 )
 
@@ -1047,12 +1053,13 @@ const file_fits_api_v1_common_proto_rawDesc = "" +
 	"\x11TENANT_ROLE_ADMIN\x10\x01\x12\x16\n" +
 	"\x12TENANT_ROLE_EDITOR\x10\x02\x12\x16\n" +
 	"\x12TENANT_ROLE_VIEWER\x10\x03\x12\x15\n" +
-	"\x11TENANT_ROLE_GUEST\x10\x04*u\n" +
+	"\x11TENANT_ROLE_GUEST\x10\x04*\x8d\x01\n" +
 	"\vProjectRole\x12\x1c\n" +
 	"\x18PROJECT_ROLE_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\x12PROJECT_ROLE_ADMIN\x10\x01\x12\x17\n" +
 	"\x13PROJECT_ROLE_EDITOR\x10\x02\x12\x17\n" +
-	"\x13PROJECT_ROLE_VIEWER\x10\x03*\x8f\x01\n" +
+	"\x13PROJECT_ROLE_VIEWER\x10\x03\x12\x16\n" +
+	"\x12PROJECT_ROLE_GUEST\x10\x04*\x8f\x01\n" +
 	"\fResourceType\x12\x1d\n" +
 	"\x19RESOURCE_TYPE_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18RESOURCE_TYPE_MANAGED_VM\x10\x01\x12!\n" +

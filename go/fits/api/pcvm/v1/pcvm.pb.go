@@ -1231,12 +1231,12 @@ const file_fits_api_pcvm_v1_pcvm_proto_rawDesc = "" +
 	"\vSIZE_MEDIUM\x10\x02\x1a\n" +
 	"\x82\xb2\x19\x06medium\x12\x19\n" +
 	"\n" +
-	"SIZE_LARGE\x10\x03\x1a\t\x82\xb2\x19\x05large2\xc8\a\n" +
+	"SIZE_LARGE\x10\x03\x1a\t\x82\xb2\x19\x05large2\xc9\a\n" +
 	"\x14PublicCloudVMService\x12w\n" +
 	"\x03Get\x120.fits.api.pcvm.v1.PublicCloudVMServiceGetRequest\x1a1.fits.api.pcvm.v1.PublicCloudVMServiceGetResponse\"\v\xe0\xf3\x18\x02\xea\xf3\x18\x03\x01\x02\x03\x12\x7f\n" +
 	"\x06Create\x123.fits.api.pcvm.v1.PublicCloudVMServiceCreateRequest\x1a4.fits.api.pcvm.v1.PublicCloudVMServiceCreateResponse\"\n" +
-	"\xca\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01\x12z\n" +
-	"\x04List\x121.fits.api.pcvm.v1.PublicCloudVMServiceListRequest\x1a2.fits.api.pcvm.v1.PublicCloudVMServiceListResponse\"\v\xca\xf3\x18\x03\x01\x02\x03\xe0\xf3\x18\x02\x12\x7f\n" +
+	"\xca\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01\x12{\n" +
+	"\x04List\x121.fits.api.pcvm.v1.PublicCloudVMServiceListRequest\x1a2.fits.api.pcvm.v1.PublicCloudVMServiceListResponse\"\f\xca\xf3\x18\x04\x01\x02\x03\x04\xe0\xf3\x18\x02\x12\x7f\n" +
 	"\x06Update\x123.fits.api.pcvm.v1.PublicCloudVMServiceUpdateRequest\x1a4.fits.api.pcvm.v1.PublicCloudVMServiceUpdateResponse\"\n" +
 	"\xe0\xf3\x18\x01\xea\xf3\x18\x02\x01\x02\x12\x7f\n" +
 	"\x06Delete\x123.fits.api.pcvm.v1.PublicCloudVMServiceDeleteRequest\x1a4.fits.api.pcvm.v1.PublicCloudVMServiceDeleteResponse\"\n" +

@@ -231,7 +231,7 @@ export declare enum TenantRole {
     /**
      * TENANT_ROLE_GUEST the logged in user needs at least guest role to call this method
      * The guest role is assumed by users who are invited to a tenant's project without them
-     * having a direct membership within the tenant.
+     * having a direct membership within the tenant, or who only hold resource roles on resources of the tenant.
      *
      * @generated from enum value: TENANT_ROLE_GUEST = 4;
      */
@@ -270,7 +270,15 @@ export declare enum ProjectRole {
      *
      * @generated from enum value: PROJECT_ROLE_VIEWER = 3;
      */
-    VIEWER = 3
+    VIEWER = 3,
+    /**
+     * PROJECT_ROLE_GUEST the logged in user needs at least guest role to call this method
+     * The guest role is assumed by users who only hold resource roles on resources of the project,
+     * methods allowing guests only return the resources the user has a resource role on.
+     *
+     * @generated from enum value: PROJECT_ROLE_GUEST = 4;
+     */
+    GUEST = 4
 }
 /**
  * Describes the enum fits.api.v1.ProjectRole.

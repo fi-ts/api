@@ -71,7 +71,8 @@ func GetServicePermissions() *ServicePermissions {
 					"/fits.api.v1.TenantService/Get":        {},
 				},
 				v1.TenantRole_TENANT_ROLE_GUEST: map[string]struct{}{
-					"/fits.api.v1.TenantService/Get": {},
+					"/fits.api.v1.TenantConfigService/List": {},
+					"/fits.api.v1.TenantService/Get":        {},
 				},
 			},
 			Project: Project{
@@ -105,6 +106,10 @@ func GetServicePermissions() *ServicePermissions {
 					"/fits.api.mvm.v1.OnBehalfMVMService/List":    {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/List": {},
 					"/fits.api.v1.ProjectService/Get":             {},
+				},
+				v1.ProjectRole_PROJECT_ROLE_GUEST: map[string]struct{}{
+					"/fits.api.mvm.v1.MVMService/List":            {},
+					"/fits.api.pcvm.v1.PublicCloudVMService/List": {},
 				},
 			},
 			Resource: Resource{

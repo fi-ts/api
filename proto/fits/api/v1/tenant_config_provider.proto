@@ -13,11 +13,13 @@ service TenantConfigService {
   option (resource_type) = RESOURCE_TYPE_TENANT_CONFIG;
 
   // List returns the configs belonging to a tenant.
+  // Guests only get the configs they hold a resource role on.
   rpc List(TenantConfigServiceListRequest) returns (TenantConfigServiceListResponse) {
     option (role_context) = ROLE_CONTEXT_PROVIDER;
     option (tenant_roles) = TENANT_ROLE_ADMIN;
     option (tenant_roles) = TENANT_ROLE_EDITOR;
     option (tenant_roles) = TENANT_ROLE_VIEWER;
+    option (tenant_roles) = TENANT_ROLE_GUEST;
     option (auditing) = AUDITING_EXCLUDED;
   }
   // Get returns a single tenant config by uuid.

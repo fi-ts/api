@@ -179,7 +179,7 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 						case v1.TenantRole_TENANT_ROLE_UNSPECIFIED.String():
 							// noop
 						// Project
-						case v1.ProjectRole_PROJECT_ROLE_ADMIN.String(), v1.ProjectRole_PROJECT_ROLE_EDITOR.String(), v1.ProjectRole_PROJECT_ROLE_VIEWER.String():
+						case v1.ProjectRole_PROJECT_ROLE_ADMIN.String(), v1.ProjectRole_PROJECT_ROLE_EDITOR.String(), v1.ProjectRole_PROJECT_ROLE_VIEWER.String(), v1.ProjectRole_PROJECT_ROLE_GUEST.String():
 							apirole := v1.ProjectRole(v1.ProjectRole_value[role])
 							if methods := roles.Project[apirole]; methods == nil {
 								roles.Project[apirole] = permissions.Methods{}

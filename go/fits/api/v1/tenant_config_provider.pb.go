@@ -789,9 +789,9 @@ const file_fits_api_v1_tenant_config_provider_proto_rawDesc = "" +
 	"\x06tenant\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x06tenant\x12\x1c\n" +
 	"\x04uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"V\n" +
 	"!TenantConfigServiceDeleteResponse\x121\n" +
-	"\x06config\x18\x01 \x01(\v2\x19.fits.api.v1.TenantConfigR\x06config2\xea\x04\n" +
-	"\x13TenantConfigService\x12r\n" +
-	"\x04List\x12+.fits.api.v1.TenantConfigServiceListRequest\x1a,.fits.api.v1.TenantConfigServiceListResponse\"\x0f\xc2\xf3\x18\x03\x01\x02\x03\xd0\xf3\x18\x01\xe0\xf3\x18\x02\x12o\n" +
+	"\x06config\x18\x01 \x01(\v2\x19.fits.api.v1.TenantConfigR\x06config2\xeb\x04\n" +
+	"\x13TenantConfigService\x12s\n" +
+	"\x04List\x12+.fits.api.v1.TenantConfigServiceListRequest\x1a,.fits.api.v1.TenantConfigServiceListResponse\"\x10\xc2\xf3\x18\x04\x01\x02\x03\x04\xd0\xf3\x18\x01\xe0\xf3\x18\x02\x12o\n" +
 	"\x03Get\x12*.fits.api.v1.TenantConfigServiceGetRequest\x1a+.fits.api.v1.TenantConfigServiceGetResponse\"\x0f\xd0\xf3\x18\x01\xe0\xf3\x18\x02\xea\xf3\x18\x03\x01\x02\x03\x12w\n" +
 	"\x06Create\x12-.fits.api.v1.TenantConfigServiceCreateRequest\x1a..fits.api.v1.TenantConfigServiceCreateResponse\"\x0e\xc2\xf3\x18\x02\x01\x02\xd0\xf3\x18\x01\xe0\xf3\x18\x01\x12w\n" +
 	"\x06Update\x12-.fits.api.v1.TenantConfigServiceUpdateRequest\x1a..fits.api.v1.TenantConfigServiceUpdateResponse\"\x0e\xd0\xf3\x18\x01\xe0\xf3\x18\x01\xea\xf3\x18\x02\x01\x02\x12v\n" +

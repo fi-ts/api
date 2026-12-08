@@ -31,10 +31,12 @@ service MVMService {
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Returns the list of all MVMs.
+  // Guests only get the MVMs they hold a resource role on.
   rpc List(MVMServiceListRequest) returns (MVMServiceListResponse) {
     option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
     option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
     option (fits.api.v1.project_roles) = PROJECT_ROLE_VIEWER;
+    option (fits.api.v1.project_roles) = PROJECT_ROLE_GUEST;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Updates a MVM.

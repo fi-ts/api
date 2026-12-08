@@ -26,10 +26,12 @@ service PublicCloudVMService {
   }
 
   // Returns the list of all VMs.
+  // Guests only get the VMs they hold a resource role on.
   rpc List(PublicCloudVMServiceListRequest) returns (PublicCloudVMServiceListResponse) {
     option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
     option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
     option (fits.api.v1.project_roles) = PROJECT_ROLE_VIEWER;
+    option (fits.api.v1.project_roles) = PROJECT_ROLE_GUEST;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
 

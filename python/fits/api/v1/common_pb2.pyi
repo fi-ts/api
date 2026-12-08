@@ -27,6 +27,7 @@ class ProjectRole(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     PROJECT_ROLE_ADMIN: _ClassVar[ProjectRole]
     PROJECT_ROLE_EDITOR: _ClassVar[ProjectRole]
     PROJECT_ROLE_VIEWER: _ClassVar[ProjectRole]
+    PROJECT_ROLE_GUEST: _ClassVar[ProjectRole]
 
 class ResourceType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -74,6 +75,7 @@ PROJECT_ROLE_UNSPECIFIED: ProjectRole
 PROJECT_ROLE_ADMIN: ProjectRole
 PROJECT_ROLE_EDITOR: ProjectRole
 PROJECT_ROLE_VIEWER: ProjectRole
+PROJECT_ROLE_GUEST: ProjectRole
 RESOURCE_TYPE_UNSPECIFIED: ResourceType
 RESOURCE_TYPE_MANAGED_VM: ResourceType
 RESOURCE_TYPE_PUBLIC_CLOUD_VM: ResourceType

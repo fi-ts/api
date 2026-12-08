@@ -19,7 +19,7 @@ enum TenantRole {
   TENANT_ROLE_VIEWER = 3;
   // TENANT_ROLE_GUEST the logged in user needs at least guest role to call this method
   // The guest role is assumed by users who are invited to a tenant's project without them
-  // having a direct membership within the tenant.
+  // having a direct membership within the tenant, or who only hold resource roles on resources of the tenant.
   TENANT_ROLE_GUEST = 4;
 }
 
@@ -33,6 +33,10 @@ enum ProjectRole {
   PROJECT_ROLE_EDITOR = 2;
   // PROJECT_ROLE_VIEWER the logged in user needs at least viewer role to call this method
   PROJECT_ROLE_VIEWER = 3;
+  // PROJECT_ROLE_GUEST the logged in user needs at least guest role to call this method
+  // The guest role is assumed by users who only hold resource roles on resources of the project,
+  // methods allowing guests only return the resources the user has a resource role on.
+  PROJECT_ROLE_GUEST = 4;
 }
 
 // ResourceType identifies the resource type a resource scoped service acts on.

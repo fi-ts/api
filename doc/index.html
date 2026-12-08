@@ -2025,6 +2025,14 @@ and fetches the most recent entity before updating with the given values with th
                 <td><p>PROJECT_ROLE_VIEWER the logged in user needs at least viewer role to call this method</p></td>
               </tr>
             
+              <tr>
+                <td>PROJECT_ROLE_GUEST</td>
+                <td>4</td>
+                <td><p>PROJECT_ROLE_GUEST the logged in user needs at least guest role to call this method
+The guest role is assumed by users who only hold resource roles on resources of the project,
+methods allowing guests only return the resources the user has a resource role on.</p></td>
+              </tr>
+            
           </tbody>
         </table>
       
@@ -2164,7 +2172,7 @@ and fetches the most recent entity before updating with the given values with th
                 <td>4</td>
                 <td><p>TENANT_ROLE_GUEST the logged in user needs at least guest role to call this method
 The guest role is assumed by users who are invited to a tenant&#39;s project without them
-having a direct membership within the tenant.</p></td>
+having a direct membership within the tenant, or who only hold resource roles on resources of the tenant.</p></td>
               </tr>
             
           </tbody>
@@ -5204,7 +5212,8 @@ deletable.</p></td>
                 <td>List</td>
                 <td><a href="#fits.api.mvm.v1.MVMServiceListRequest">MVMServiceListRequest</a></td>
                 <td><a href="#fits.api.mvm.v1.MVMServiceListResponse">MVMServiceListResponse</a></td>
-                <td><p>Returns the list of all MVMs.</p></td>
+                <td><p>Returns the list of all MVMs.
+Guests only get the MVMs they hold a resource role on.</p></td>
               </tr>
             
               <tr>
@@ -6757,7 +6766,8 @@ Downgrades are not possible. </p></td>
                 <td>List</td>
                 <td><a href="#fits.api.pcvm.v1.PublicCloudVMServiceListRequest">PublicCloudVMServiceListRequest</a></td>
                 <td><a href="#fits.api.pcvm.v1.PublicCloudVMServiceListResponse">PublicCloudVMServiceListResponse</a></td>
-                <td><p>Returns the list of all VMs.</p></td>
+                <td><p>Returns the list of all VMs.
+Guests only get the VMs they hold a resource role on.</p></td>
               </tr>
             
               <tr>
@@ -9372,7 +9382,8 @@ type. </p></td>
                 <td>List</td>
                 <td><a href="#fits.api.v1.TenantConfigServiceListRequest">TenantConfigServiceListRequest</a></td>
                 <td><a href="#fits.api.v1.TenantConfigServiceListResponse">TenantConfigServiceListResponse</a></td>
-                <td><p>List returns the configs belonging to a tenant.</p></td>
+                <td><p>List returns the configs belonging to a tenant.
+Guests only get the configs they hold a resource role on.</p></td>
               </tr>
             
               <tr>
