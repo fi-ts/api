@@ -9,9 +9,9 @@ import "google/protobuf/struct.proto";
 
 // TenantConfigService provides CRUD operations for tenant-scoped configuration entries.
 // Configs are for technical use only (e.g. service-specific settings per tenant) and are not meant to be exposed directly to end users.
-service TenantConfigService {
+service ProviderTenantConfigService {
   // List returns the configs belonging to a tenant.
-  rpc List(TenantConfigServiceListRequest) returns (TenantConfigServiceListResponse) {
+  rpc List(ProviderTenantConfigServiceListRequest) returns (ProviderTenantConfigServiceListResponse) {
     option (role_context) = ROLE_CONTEXT_PROVIDER;
     option (tenant_roles) = TENANT_ROLE_ADMIN;
     option (tenant_roles) = TENANT_ROLE_EDITOR;
@@ -19,7 +19,7 @@ service TenantConfigService {
     option (auditing) = AUDITING_EXCLUDED;
   }
   // Get returns a single tenant config by uuid.
-  rpc Get(TenantConfigServiceGetRequest) returns (TenantConfigServiceGetResponse) {
+  rpc Get(ProviderTenantConfigServiceGetRequest) returns (ProviderTenantConfigServiceGetResponse) {
     option (role_context) = ROLE_CONTEXT_PROVIDER;
     option (tenant_roles) = TENANT_ROLE_ADMIN;
     option (tenant_roles) = TENANT_ROLE_EDITOR;
@@ -28,21 +28,21 @@ service TenantConfigService {
   }
   // Create creates a new config for a tenant.
   // The config name must match the format {namespace}.fits.cloud/{key}.
-  rpc Create(TenantConfigServiceCreateRequest) returns (TenantConfigServiceCreateResponse) {
+  rpc Create(ProviderTenantConfigServiceCreateRequest) returns (ProviderTenantConfigServiceCreateResponse) {
     option (role_context) = ROLE_CONTEXT_PROVIDER;
     option (tenant_roles) = TENANT_ROLE_ADMIN;
     option (tenant_roles) = TENANT_ROLE_EDITOR;
     option (auditing) = AUDITING_INCLUDED;
   }
   // Update replaces the data of an existing tenant config.
-  rpc Update(TenantConfigServiceUpdateRequest) returns (TenantConfigServiceUpdateResponse) {
+  rpc Update(ProviderTenantConfigServiceUpdateRequest) returns (ProviderTenantConfigServiceUpdateResponse) {
     option (role_context) = ROLE_CONTEXT_PROVIDER;
     option (tenant_roles) = TENANT_ROLE_ADMIN;
     option (tenant_roles) = TENANT_ROLE_EDITOR;
     option (auditing) = AUDITING_INCLUDED;
   }
   // Delete removes a tenant config by uuid.
-  rpc Delete(TenantConfigServiceDeleteRequest) returns (TenantConfigServiceDeleteResponse) {
+  rpc Delete(ProviderTenantConfigServiceDeleteRequest) returns (ProviderTenantConfigServiceDeleteResponse) {
     option (role_context) = ROLE_CONTEXT_PROVIDER;
     option (tenant_roles) = TENANT_ROLE_ADMIN;
     option (auditing) = AUDITING_INCLUDED;
@@ -72,7 +72,7 @@ message TenantConfig {
 }
 
 // TenantConfigServiceListRequest is the request payload for listing tenant configs.
-message TenantConfigServiceListRequest {
+message ProviderTenantConfigServiceListRequest {
   // Tenant is the login of the tenant whose configs to list.
   string tenant = 1 [(buf.validate.field).string.(fits.api.v1.is_name) = true];
   // TenantConfigQuery defines how to further filter the tenant config list.
@@ -98,13 +98,13 @@ message TenantConfigQuery {
 }
 
 // TenantConfigServiceListResponse is the response payload for listing tenant configs.
-message TenantConfigServiceListResponse {
+message ProviderTenantConfigServiceListResponse {
   // Configs is the list of matching tenant configs.
   repeated TenantConfig configs = 1;
 }
 
 // TenantConfigServiceGetRequest is the request payload for retrieving a single tenant config.
-message TenantConfigServiceGetRequest {
+message ProviderTenantConfigServiceGetRequest {
   // Tenant is the login of the tenant.
   string tenant = 1 [(buf.validate.field).string.(fits.api.v1.is_name) = true];
   // Uuid is the unique identifier of the config to retrieve.
@@ -112,13 +112,13 @@ message TenantConfigServiceGetRequest {
 }
 
 // TenantConfigServiceGetResponse is the response payload for retrieving a single tenant config.
-message TenantConfigServiceGetResponse {
+message ProviderTenantConfigServiceGetResponse {
   // Config is the retrieved tenant config.
   TenantConfig config = 1;
 }
 
 // TenantConfigServiceCreateRequest is the request payload for creating a tenant config.
-message TenantConfigServiceCreateRequest {
+message ProviderTenantConfigServiceCreateRequest {
   // Tenant is the login of the tenant.
   string tenant = 1 [(buf.validate.field).string.(fits.api.v1.is_name) = true];
   // Namespace is the subdomain identifying the owning product or team, e.g. "fce", "mvm".
@@ -145,13 +145,13 @@ message TenantConfigServiceCreateRequest {
 }
 
 // TenantConfigServiceCreateResponse is the response payload after creating a tenant config.
-message TenantConfigServiceCreateResponse {
+message ProviderTenantConfigServiceCreateResponse {
   // Config is the created tenant config.
   TenantConfig config = 1;
 }
 
 // TenantConfigServiceUpdateRequest is the request payload for updating a tenant config.
-message TenantConfigServiceUpdateRequest {
+message ProviderTenantConfigServiceUpdateRequest {
   // Tenant is the login of the tenant.
   string tenant = 1 [(buf.validate.field).string.(fits.api.v1.is_name) = true];
   // Uuid is the unique identifier of the config to update.
@@ -163,13 +163,13 @@ message TenantConfigServiceUpdateRequest {
 }
 
 // TenantConfigServiceUpdateResponse is the response payload after updating a tenant config.
-message TenantConfigServiceUpdateResponse {
+message ProviderTenantConfigServiceUpdateResponse {
   // Config is the updated tenant config.
   TenantConfig config = 1;
 }
 
 // TenantConfigServiceDeleteRequest is the request payload for deleting a tenant config.
-message TenantConfigServiceDeleteRequest {
+message ProviderTenantConfigServiceDeleteRequest {
   // Tenant is the login of the tenant.
   string tenant = 1 [(buf.validate.field).string.(fits.api.v1.is_name) = true];
   // Uuid is the unique identifier of the config to delete.
@@ -177,7 +177,7 @@ message TenantConfigServiceDeleteRequest {
 }
 
 // TenantConfigServiceDeleteResponse is the response payload after deleting a tenant config.
-message TenantConfigServiceDeleteResponse {
+message ProviderTenantConfigServiceDeleteResponse {
   // Config is the deleted tenant config.
   TenantConfig config = 1;
 }

@@ -28,7 +28,7 @@ class TenantConfig(_message.Message):
     data: _struct_pb2.Struct
     def __init__(self, uuid: _Optional[str] = ..., tenant: _Optional[str] = ..., namespace: _Optional[str] = ..., key: _Optional[str] = ..., name: _Optional[str] = ..., meta: _Optional[_Union[_common_pb2.Meta, _Mapping]] = ..., data: _Optional[_Union[_struct_pb2.Struct, _Mapping]] = ...) -> None: ...
 
-class TenantConfigServiceListRequest(_message.Message):
+class ProviderTenantConfigServiceListRequest(_message.Message):
     __slots__ = ("tenant", "query")
     TENANT_FIELD_NUMBER: _ClassVar[int]
     QUERY_FIELD_NUMBER: _ClassVar[int]
@@ -46,13 +46,13 @@ class TenantConfigQuery(_message.Message):
     labels: _common_pb2.Labels
     def __init__(self, namespace: _Optional[str] = ..., key: _Optional[str] = ..., labels: _Optional[_Union[_common_pb2.Labels, _Mapping]] = ...) -> None: ...
 
-class TenantConfigServiceListResponse(_message.Message):
+class ProviderTenantConfigServiceListResponse(_message.Message):
     __slots__ = ("configs",)
     CONFIGS_FIELD_NUMBER: _ClassVar[int]
     configs: _containers.RepeatedCompositeFieldContainer[TenantConfig]
     def __init__(self, configs: _Optional[_Iterable[_Union[TenantConfig, _Mapping]]] = ...) -> None: ...
 
-class TenantConfigServiceGetRequest(_message.Message):
+class ProviderTenantConfigServiceGetRequest(_message.Message):
     __slots__ = ("tenant", "uuid")
     TENANT_FIELD_NUMBER: _ClassVar[int]
     UUID_FIELD_NUMBER: _ClassVar[int]
@@ -60,13 +60,13 @@ class TenantConfigServiceGetRequest(_message.Message):
     uuid: str
     def __init__(self, tenant: _Optional[str] = ..., uuid: _Optional[str] = ...) -> None: ...
 
-class TenantConfigServiceGetResponse(_message.Message):
+class ProviderTenantConfigServiceGetResponse(_message.Message):
     __slots__ = ("config",)
     CONFIG_FIELD_NUMBER: _ClassVar[int]
     config: TenantConfig
     def __init__(self, config: _Optional[_Union[TenantConfig, _Mapping]] = ...) -> None: ...
 
-class TenantConfigServiceCreateRequest(_message.Message):
+class ProviderTenantConfigServiceCreateRequest(_message.Message):
     __slots__ = ("tenant", "namespace", "key", "data")
     TENANT_FIELD_NUMBER: _ClassVar[int]
     NAMESPACE_FIELD_NUMBER: _ClassVar[int]
@@ -78,13 +78,13 @@ class TenantConfigServiceCreateRequest(_message.Message):
     data: _struct_pb2.Struct
     def __init__(self, tenant: _Optional[str] = ..., namespace: _Optional[str] = ..., key: _Optional[str] = ..., data: _Optional[_Union[_struct_pb2.Struct, _Mapping]] = ...) -> None: ...
 
-class TenantConfigServiceCreateResponse(_message.Message):
+class ProviderTenantConfigServiceCreateResponse(_message.Message):
     __slots__ = ("config",)
     CONFIG_FIELD_NUMBER: _ClassVar[int]
     config: TenantConfig
     def __init__(self, config: _Optional[_Union[TenantConfig, _Mapping]] = ...) -> None: ...
 
-class TenantConfigServiceUpdateRequest(_message.Message):
+class ProviderTenantConfigServiceUpdateRequest(_message.Message):
     __slots__ = ("tenant", "uuid", "update_meta", "data")
     TENANT_FIELD_NUMBER: _ClassVar[int]
     UUID_FIELD_NUMBER: _ClassVar[int]
@@ -96,13 +96,13 @@ class TenantConfigServiceUpdateRequest(_message.Message):
     data: _struct_pb2.Struct
     def __init__(self, tenant: _Optional[str] = ..., uuid: _Optional[str] = ..., update_meta: _Optional[_Union[_common_pb2.UpdateMeta, _Mapping]] = ..., data: _Optional[_Union[_struct_pb2.Struct, _Mapping]] = ...) -> None: ...
 
-class TenantConfigServiceUpdateResponse(_message.Message):
+class ProviderTenantConfigServiceUpdateResponse(_message.Message):
     __slots__ = ("config",)
     CONFIG_FIELD_NUMBER: _ClassVar[int]
     config: TenantConfig
     def __init__(self, config: _Optional[_Union[TenantConfig, _Mapping]] = ...) -> None: ...
 
-class TenantConfigServiceDeleteRequest(_message.Message):
+class ProviderTenantConfigServiceDeleteRequest(_message.Message):
     __slots__ = ("tenant", "uuid")
     TENANT_FIELD_NUMBER: _ClassVar[int]
     UUID_FIELD_NUMBER: _ClassVar[int]
@@ -110,7 +110,7 @@ class TenantConfigServiceDeleteRequest(_message.Message):
     uuid: str
     def __init__(self, tenant: _Optional[str] = ..., uuid: _Optional[str] = ...) -> None: ...
 
-class TenantConfigServiceDeleteResponse(_message.Message):
+class ProviderTenantConfigServiceDeleteResponse(_message.Message):
     __slots__ = ("config",)
     CONFIG_FIELD_NUMBER: _ClassVar[int]
     config: TenantConfig

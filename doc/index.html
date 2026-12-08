@@ -1054,6 +1054,10 @@
                 </li>
               
                 <li>
+                  <a href="#fits.api.v1.ProjectAssignment"><span class="badge">M</span>ProjectAssignment</a>
+                </li>
+              
+                <li>
                   <a href="#fits.api.v1.ProjectPermissions"><span class="badge">M</span>ProjectPermissions</a>
                 </li>
               
@@ -1063,6 +1067,10 @@
               
                 <li>
                   <a href="#fits.api.v1.SelfPermissions"><span class="badge">M</span>SelfPermissions</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.v1.TenantAssignment"><span class="badge">M</span>TenantAssignment</a>
                 </li>
               
                 <li>
@@ -1364,6 +1372,46 @@
             <ul>
               
                 <li>
+                  <a href="#fits.api.v1.ProviderTenantConfigServiceCreateRequest"><span class="badge">M</span>ProviderTenantConfigServiceCreateRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.v1.ProviderTenantConfigServiceCreateResponse"><span class="badge">M</span>ProviderTenantConfigServiceCreateResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.v1.ProviderTenantConfigServiceDeleteRequest"><span class="badge">M</span>ProviderTenantConfigServiceDeleteRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.v1.ProviderTenantConfigServiceDeleteResponse"><span class="badge">M</span>ProviderTenantConfigServiceDeleteResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.v1.ProviderTenantConfigServiceGetRequest"><span class="badge">M</span>ProviderTenantConfigServiceGetRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.v1.ProviderTenantConfigServiceGetResponse"><span class="badge">M</span>ProviderTenantConfigServiceGetResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.v1.ProviderTenantConfigServiceListRequest"><span class="badge">M</span>ProviderTenantConfigServiceListRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.v1.ProviderTenantConfigServiceListResponse"><span class="badge">M</span>ProviderTenantConfigServiceListResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.v1.ProviderTenantConfigServiceUpdateRequest"><span class="badge">M</span>ProviderTenantConfigServiceUpdateRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.v1.ProviderTenantConfigServiceUpdateResponse"><span class="badge">M</span>ProviderTenantConfigServiceUpdateResponse</a>
+                </li>
+              
+                <li>
                   <a href="#fits.api.v1.TenantConfig"><span class="badge">M</span>TenantConfig</a>
                 </li>
               
@@ -1371,51 +1419,11 @@
                   <a href="#fits.api.v1.TenantConfigQuery"><span class="badge">M</span>TenantConfigQuery</a>
                 </li>
               
-                <li>
-                  <a href="#fits.api.v1.TenantConfigServiceCreateRequest"><span class="badge">M</span>TenantConfigServiceCreateRequest</a>
-                </li>
-              
-                <li>
-                  <a href="#fits.api.v1.TenantConfigServiceCreateResponse"><span class="badge">M</span>TenantConfigServiceCreateResponse</a>
-                </li>
-              
-                <li>
-                  <a href="#fits.api.v1.TenantConfigServiceDeleteRequest"><span class="badge">M</span>TenantConfigServiceDeleteRequest</a>
-                </li>
-              
-                <li>
-                  <a href="#fits.api.v1.TenantConfigServiceDeleteResponse"><span class="badge">M</span>TenantConfigServiceDeleteResponse</a>
-                </li>
-              
-                <li>
-                  <a href="#fits.api.v1.TenantConfigServiceGetRequest"><span class="badge">M</span>TenantConfigServiceGetRequest</a>
-                </li>
-              
-                <li>
-                  <a href="#fits.api.v1.TenantConfigServiceGetResponse"><span class="badge">M</span>TenantConfigServiceGetResponse</a>
-                </li>
-              
-                <li>
-                  <a href="#fits.api.v1.TenantConfigServiceListRequest"><span class="badge">M</span>TenantConfigServiceListRequest</a>
-                </li>
-              
-                <li>
-                  <a href="#fits.api.v1.TenantConfigServiceListResponse"><span class="badge">M</span>TenantConfigServiceListResponse</a>
-                </li>
-              
-                <li>
-                  <a href="#fits.api.v1.TenantConfigServiceUpdateRequest"><span class="badge">M</span>TenantConfigServiceUpdateRequest</a>
-                </li>
-              
-                <li>
-                  <a href="#fits.api.v1.TenantConfigServiceUpdateResponse"><span class="badge">M</span>TenantConfigServiceUpdateResponse</a>
-                </li>
-              
               
               
               
                 <li>
-                  <a href="#fits.api.v1.TenantConfigService"><span class="badge">S</span>TenantConfigService</a>
+                  <a href="#fits.api.v1.ProviderTenantConfigService"><span class="badge">S</span>ProviderTenantConfigService</a>
                 </li>
               
             </ul>
@@ -6712,6 +6720,40 @@ otherwise either a projectid or a tenant login should be specified </p></td>
 
         
       
+        <h3 id="fits.api.v1.ProjectAssignment">ProjectAssignment</h3>
+        <p>ProjectAssignment is the role a token owner has in a project and the context it was granted in.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>role</td>
+                  <td><a href="#fits.api.v1.ProjectRole">ProjectRole</a></td>
+                  <td></td>
+                  <td><p>Role that the user has in this project. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>context</td>
+                  <td><a href="#fits.api.v1.RoleContext">RoleContext</a></td>
+                  <td></td>
+                  <td><p>Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+tenant role without provider or on-behalf context and is the least
+privileged value: it never satisfies a method that requires
+ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="fits.api.v1.ProjectPermissions">ProjectPermissions</h3>
         <p>ProjectPermissions carries project method permissions.</p>
 
@@ -6783,6 +6825,40 @@ Asterisk (*) can be specified to match any subject. </p></td>
                   <td><a href="#string">string</a></td>
                   <td>repeated</td>
                   <td><p>Methods which should be accessible. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.v1.TenantAssignment">TenantAssignment</h3>
+        <p>TenantAssignment is the role a token owner has in a tenant and the context it was granted in.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>role</td>
+                  <td><a href="#fits.api.v1.TenantRole">TenantRole</a></td>
+                  <td></td>
+                  <td><p>Role that the user has in this tenant. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>context</td>
+                  <td><a href="#fits.api.v1.RoleContext">RoleContext</a></td>
+                  <td></td>
+                  <td><p>Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+tenant role without provider or on-behalf context and is the least
+privileged value: it never satisfies a method that requires
+ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF. </p></td>
                 </tr>
               
             </tbody>
@@ -6965,7 +7041,7 @@ Asterisk (*) can be specified to match any subject. </p></td>
               
                 <tr>
                   <td>value</td>
-                  <td><a href="#fits.api.v1.ProjectRole">ProjectRole</a></td>
+                  <td><a href="#fits.api.v1.ProjectAssignment">ProjectAssignment</a></td>
                   <td></td>
                   <td><p> </p></td>
                 </tr>
@@ -6996,7 +7072,7 @@ Asterisk (*) can be specified to match any subject. </p></td>
               
                 <tr>
                   <td>value</td>
-                  <td><a href="#fits.api.v1.TenantRole">TenantRole</a></td>
+                  <td><a href="#fits.api.v1.TenantAssignment">TenantAssignment</a></td>
                   <td></td>
                   <td><p> </p></td>
                 </tr>
@@ -8682,6 +8758,316 @@ returned exactly once and never stored by the api server. </p></td>
       <p></p>
 
       
+        <h3 id="fits.api.v1.ProviderTenantConfigServiceCreateRequest">ProviderTenantConfigServiceCreateRequest</h3>
+        <p>TenantConfigServiceCreateRequest is the request payload for creating a tenant config.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>tenant</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Tenant is the login of the tenant. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>namespace</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Namespace is the subdomain identifying the owning product or team, e.g. &#34;fce&#34;, &#34;mvm&#34;.
+Must consist of lowercase letters only. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>key</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Key is the config identifier within the namespace, e.g. &#34;settings&#34;.
+Must consist of alphanumeric characters only. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>data</td>
+                  <td><a href="#google.protobuf.Struct">google.protobuf.Struct</a></td>
+                  <td></td>
+                  <td><p>Data is the configuration payload as a JSON object.
+
+This follows RFC 8259 guidelines for interoperable JSON: notably this type
+cannot represent large Int64 values or `NaN`/`Infinity` numbers,
+since the JSON format generally does not support those values in its number
+type. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.v1.ProviderTenantConfigServiceCreateResponse">ProviderTenantConfigServiceCreateResponse</h3>
+        <p>TenantConfigServiceCreateResponse is the response payload after creating a tenant config.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>config</td>
+                  <td><a href="#fits.api.v1.TenantConfig">TenantConfig</a></td>
+                  <td></td>
+                  <td><p>Config is the created tenant config. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.v1.ProviderTenantConfigServiceDeleteRequest">ProviderTenantConfigServiceDeleteRequest</h3>
+        <p>TenantConfigServiceDeleteRequest is the request payload for deleting a tenant config.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>tenant</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Tenant is the login of the tenant. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Uuid is the unique identifier of the config to delete. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.v1.ProviderTenantConfigServiceDeleteResponse">ProviderTenantConfigServiceDeleteResponse</h3>
+        <p>TenantConfigServiceDeleteResponse is the response payload after deleting a tenant config.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>config</td>
+                  <td><a href="#fits.api.v1.TenantConfig">TenantConfig</a></td>
+                  <td></td>
+                  <td><p>Config is the deleted tenant config. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.v1.ProviderTenantConfigServiceGetRequest">ProviderTenantConfigServiceGetRequest</h3>
+        <p>TenantConfigServiceGetRequest is the request payload for retrieving a single tenant config.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>tenant</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Tenant is the login of the tenant. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Uuid is the unique identifier of the config to retrieve. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.v1.ProviderTenantConfigServiceGetResponse">ProviderTenantConfigServiceGetResponse</h3>
+        <p>TenantConfigServiceGetResponse is the response payload for retrieving a single tenant config.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>config</td>
+                  <td><a href="#fits.api.v1.TenantConfig">TenantConfig</a></td>
+                  <td></td>
+                  <td><p>Config is the retrieved tenant config. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.v1.ProviderTenantConfigServiceListRequest">ProviderTenantConfigServiceListRequest</h3>
+        <p>TenantConfigServiceListRequest is the request payload for listing tenant configs.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>tenant</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Tenant is the login of the tenant whose configs to list. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>query</td>
+                  <td><a href="#fits.api.v1.TenantConfigQuery">TenantConfigQuery</a></td>
+                  <td></td>
+                  <td><p>TenantConfigQuery defines how to further filter the tenant config list. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.v1.ProviderTenantConfigServiceListResponse">ProviderTenantConfigServiceListResponse</h3>
+        <p>TenantConfigServiceListResponse is the response payload for listing tenant configs.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>configs</td>
+                  <td><a href="#fits.api.v1.TenantConfig">TenantConfig</a></td>
+                  <td>repeated</td>
+                  <td><p>Configs is the list of matching tenant configs. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.v1.ProviderTenantConfigServiceUpdateRequest">ProviderTenantConfigServiceUpdateRequest</h3>
+        <p>TenantConfigServiceUpdateRequest is the request payload for updating a tenant config.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>tenant</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Tenant is the login of the tenant. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Uuid is the unique identifier of the config to update. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>update_meta</td>
+                  <td><a href="#fits.api.v1.UpdateMeta">UpdateMeta</a></td>
+                  <td></td>
+                  <td><p>UpdateMeta carries the optimistic-locking timestamp and strategy. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>data</td>
+                  <td><a href="#google.protobuf.Struct">google.protobuf.Struct</a></td>
+                  <td></td>
+                  <td><p>Data is the new configuration payload as a JSON object. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.v1.ProviderTenantConfigServiceUpdateResponse">ProviderTenantConfigServiceUpdateResponse</h3>
+        <p>TenantConfigServiceUpdateResponse is the response payload after updating a tenant config.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>config</td>
+                  <td><a href="#fits.api.v1.TenantConfig">TenantConfig</a></td>
+                  <td></td>
+                  <td><p>Config is the updated tenant config. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="fits.api.v1.TenantConfig">TenantConfig</h3>
         <p>TenantConfig holds an arbitrary configuration payload for a tenant, keyed by name.</p><p>The name identifies the owning service and the config purpose, e.g. "fce.fits.cloud/settings".</p>
 
@@ -8789,323 +9175,13 @@ The structure is defined by the consuming service. </p></td>
 
         
       
-        <h3 id="fits.api.v1.TenantConfigServiceCreateRequest">TenantConfigServiceCreateRequest</h3>
-        <p>TenantConfigServiceCreateRequest is the request payload for creating a tenant config.</p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>tenant</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>Tenant is the login of the tenant. </p></td>
-                </tr>
-              
-                <tr>
-                  <td>namespace</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>Namespace is the subdomain identifying the owning product or team, e.g. &#34;fce&#34;, &#34;mvm&#34;.
-Must consist of lowercase letters only. </p></td>
-                </tr>
-              
-                <tr>
-                  <td>key</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>Key is the config identifier within the namespace, e.g. &#34;settings&#34;.
-Must consist of alphanumeric characters only. </p></td>
-                </tr>
-              
-                <tr>
-                  <td>data</td>
-                  <td><a href="#google.protobuf.Struct">google.protobuf.Struct</a></td>
-                  <td></td>
-                  <td><p>Data is the configuration payload as a JSON object.
-
-This follows RFC 8259 guidelines for interoperable JSON: notably this type
-cannot represent large Int64 values or `NaN`/`Infinity` numbers,
-since the JSON format generally does not support those values in its number
-type. </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="fits.api.v1.TenantConfigServiceCreateResponse">TenantConfigServiceCreateResponse</h3>
-        <p>TenantConfigServiceCreateResponse is the response payload after creating a tenant config.</p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>config</td>
-                  <td><a href="#fits.api.v1.TenantConfig">TenantConfig</a></td>
-                  <td></td>
-                  <td><p>Config is the created tenant config. </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="fits.api.v1.TenantConfigServiceDeleteRequest">TenantConfigServiceDeleteRequest</h3>
-        <p>TenantConfigServiceDeleteRequest is the request payload for deleting a tenant config.</p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>tenant</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>Tenant is the login of the tenant. </p></td>
-                </tr>
-              
-                <tr>
-                  <td>uuid</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>Uuid is the unique identifier of the config to delete. </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="fits.api.v1.TenantConfigServiceDeleteResponse">TenantConfigServiceDeleteResponse</h3>
-        <p>TenantConfigServiceDeleteResponse is the response payload after deleting a tenant config.</p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>config</td>
-                  <td><a href="#fits.api.v1.TenantConfig">TenantConfig</a></td>
-                  <td></td>
-                  <td><p>Config is the deleted tenant config. </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="fits.api.v1.TenantConfigServiceGetRequest">TenantConfigServiceGetRequest</h3>
-        <p>TenantConfigServiceGetRequest is the request payload for retrieving a single tenant config.</p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>tenant</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>Tenant is the login of the tenant. </p></td>
-                </tr>
-              
-                <tr>
-                  <td>uuid</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>Uuid is the unique identifier of the config to retrieve. </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="fits.api.v1.TenantConfigServiceGetResponse">TenantConfigServiceGetResponse</h3>
-        <p>TenantConfigServiceGetResponse is the response payload for retrieving a single tenant config.</p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>config</td>
-                  <td><a href="#fits.api.v1.TenantConfig">TenantConfig</a></td>
-                  <td></td>
-                  <td><p>Config is the retrieved tenant config. </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="fits.api.v1.TenantConfigServiceListRequest">TenantConfigServiceListRequest</h3>
-        <p>TenantConfigServiceListRequest is the request payload for listing tenant configs.</p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>tenant</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>Tenant is the login of the tenant whose configs to list. </p></td>
-                </tr>
-              
-                <tr>
-                  <td>query</td>
-                  <td><a href="#fits.api.v1.TenantConfigQuery">TenantConfigQuery</a></td>
-                  <td></td>
-                  <td><p>TenantConfigQuery defines how to further filter the tenant config list. </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="fits.api.v1.TenantConfigServiceListResponse">TenantConfigServiceListResponse</h3>
-        <p>TenantConfigServiceListResponse is the response payload for listing tenant configs.</p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>configs</td>
-                  <td><a href="#fits.api.v1.TenantConfig">TenantConfig</a></td>
-                  <td>repeated</td>
-                  <td><p>Configs is the list of matching tenant configs. </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="fits.api.v1.TenantConfigServiceUpdateRequest">TenantConfigServiceUpdateRequest</h3>
-        <p>TenantConfigServiceUpdateRequest is the request payload for updating a tenant config.</p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>tenant</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>Tenant is the login of the tenant. </p></td>
-                </tr>
-              
-                <tr>
-                  <td>uuid</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>Uuid is the unique identifier of the config to update. </p></td>
-                </tr>
-              
-                <tr>
-                  <td>update_meta</td>
-                  <td><a href="#fits.api.v1.UpdateMeta">UpdateMeta</a></td>
-                  <td></td>
-                  <td><p>UpdateMeta carries the optimistic-locking timestamp and strategy. </p></td>
-                </tr>
-              
-                <tr>
-                  <td>data</td>
-                  <td><a href="#google.protobuf.Struct">google.protobuf.Struct</a></td>
-                  <td></td>
-                  <td><p>Data is the new configuration payload as a JSON object. </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="fits.api.v1.TenantConfigServiceUpdateResponse">TenantConfigServiceUpdateResponse</h3>
-        <p>TenantConfigServiceUpdateResponse is the response payload after updating a tenant config.</p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>config</td>
-                  <td><a href="#fits.api.v1.TenantConfig">TenantConfig</a></td>
-                  <td></td>
-                  <td><p>Config is the updated tenant config. </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
 
       
 
       
 
       
-        <h3 id="fits.api.v1.TenantConfigService">TenantConfigService</h3>
+        <h3 id="fits.api.v1.ProviderTenantConfigService">ProviderTenantConfigService</h3>
         <p>TenantConfigService provides CRUD operations for tenant-scoped configuration entries.</p><p>Configs are for technical use only (e.g. service-specific settings per tenant) and are not meant to be exposed directly to end users.</p>
         <table class="enum-table">
           <thead>
@@ -9115,37 +9191,37 @@ type. </p></td>
             
               <tr>
                 <td>List</td>
-                <td><a href="#fits.api.v1.TenantConfigServiceListRequest">TenantConfigServiceListRequest</a></td>
-                <td><a href="#fits.api.v1.TenantConfigServiceListResponse">TenantConfigServiceListResponse</a></td>
+                <td><a href="#fits.api.v1.ProviderTenantConfigServiceListRequest">ProviderTenantConfigServiceListRequest</a></td>
+                <td><a href="#fits.api.v1.ProviderTenantConfigServiceListResponse">ProviderTenantConfigServiceListResponse</a></td>
                 <td><p>List returns the configs belonging to a tenant.</p></td>
               </tr>
             
               <tr>
                 <td>Get</td>
-                <td><a href="#fits.api.v1.TenantConfigServiceGetRequest">TenantConfigServiceGetRequest</a></td>
-                <td><a href="#fits.api.v1.TenantConfigServiceGetResponse">TenantConfigServiceGetResponse</a></td>
+                <td><a href="#fits.api.v1.ProviderTenantConfigServiceGetRequest">ProviderTenantConfigServiceGetRequest</a></td>
+                <td><a href="#fits.api.v1.ProviderTenantConfigServiceGetResponse">ProviderTenantConfigServiceGetResponse</a></td>
                 <td><p>Get returns a single tenant config by uuid.</p></td>
               </tr>
             
               <tr>
                 <td>Create</td>
-                <td><a href="#fits.api.v1.TenantConfigServiceCreateRequest">TenantConfigServiceCreateRequest</a></td>
-                <td><a href="#fits.api.v1.TenantConfigServiceCreateResponse">TenantConfigServiceCreateResponse</a></td>
+                <td><a href="#fits.api.v1.ProviderTenantConfigServiceCreateRequest">ProviderTenantConfigServiceCreateRequest</a></td>
+                <td><a href="#fits.api.v1.ProviderTenantConfigServiceCreateResponse">ProviderTenantConfigServiceCreateResponse</a></td>
                 <td><p>Create creates a new config for a tenant.
 The config name must match the format {namespace}.fits.cloud/{key}.</p></td>
               </tr>
             
               <tr>
                 <td>Update</td>
-                <td><a href="#fits.api.v1.TenantConfigServiceUpdateRequest">TenantConfigServiceUpdateRequest</a></td>
-                <td><a href="#fits.api.v1.TenantConfigServiceUpdateResponse">TenantConfigServiceUpdateResponse</a></td>
+                <td><a href="#fits.api.v1.ProviderTenantConfigServiceUpdateRequest">ProviderTenantConfigServiceUpdateRequest</a></td>
+                <td><a href="#fits.api.v1.ProviderTenantConfigServiceUpdateResponse">ProviderTenantConfigServiceUpdateResponse</a></td>
                 <td><p>Update replaces the data of an existing tenant config.</p></td>
               </tr>
             
               <tr>
                 <td>Delete</td>
-                <td><a href="#fits.api.v1.TenantConfigServiceDeleteRequest">TenantConfigServiceDeleteRequest</a></td>
-                <td><a href="#fits.api.v1.TenantConfigServiceDeleteResponse">TenantConfigServiceDeleteResponse</a></td>
+                <td><a href="#fits.api.v1.ProviderTenantConfigServiceDeleteRequest">ProviderTenantConfigServiceDeleteRequest</a></td>
+                <td><a href="#fits.api.v1.ProviderTenantConfigServiceDeleteResponse">ProviderTenantConfigServiceDeleteResponse</a></td>
                 <td><p>Delete removes a tenant config by uuid.</p></td>
               </tr>
             

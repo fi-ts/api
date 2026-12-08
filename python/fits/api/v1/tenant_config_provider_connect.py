@@ -17,74 +17,74 @@ from connectrpc.server import ConnectASGIApplication, ConnectWSGIApplication, En
 import fits.api.v1.tenant_config_provider_pb2 as fits_dot_api_dot_v1_dot_tenant__config__provider__pb2
 
 
-class TenantConfigService(Protocol):
-    async def list(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListResponse:
+class ProviderTenantConfigService(Protocol):
+    async def list(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListResponse:
         raise ConnectError(Code.UNIMPLEMENTED, "Not implemented")
 
-    async def get(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetResponse:
+    async def get(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetResponse:
         raise ConnectError(Code.UNIMPLEMENTED, "Not implemented")
 
-    async def create(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateResponse:
+    async def create(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateResponse:
         raise ConnectError(Code.UNIMPLEMENTED, "Not implemented")
 
-    async def update(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateResponse:
+    async def update(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateResponse:
         raise ConnectError(Code.UNIMPLEMENTED, "Not implemented")
 
-    async def delete(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteResponse:
+    async def delete(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteResponse:
         raise ConnectError(Code.UNIMPLEMENTED, "Not implemented")
 
 
-class TenantConfigServiceASGIApplication(ConnectASGIApplication[TenantConfigService]):
-    def __init__(self, service: TenantConfigService | AsyncGenerator[TenantConfigService], *, interceptors: Iterable[Interceptor]=(), read_max_bytes: int | None = None, compressions: Iterable[Compression] | None = None, codecs: Iterable[Codec] | None = None) -> None:
+class ProviderTenantConfigServiceASGIApplication(ConnectASGIApplication[ProviderTenantConfigService]):
+    def __init__(self, service: ProviderTenantConfigService | AsyncGenerator[ProviderTenantConfigService], *, interceptors: Iterable[Interceptor]=(), read_max_bytes: int | None = None, compressions: Iterable[Compression] | None = None, codecs: Iterable[Codec] | None = None) -> None:
         super().__init__(
             service=service,
             endpoints=lambda svc: {
-                "/fits.api.v1.TenantConfigService/List": Endpoint.unary(
+                "/fits.api.v1.ProviderTenantConfigService/List": Endpoint.unary(
                     method=MethodInfo(
                         name="List",
-                        service_name="fits.api.v1.TenantConfigService",
-                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListRequest,
-                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListResponse,
+                        service_name="fits.api.v1.ProviderTenantConfigService",
+                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListRequest,
+                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListResponse,
                         idempotency_level=IdempotencyLevel.UNKNOWN,
                     ),
                     function=svc.list,
                 ),
-                "/fits.api.v1.TenantConfigService/Get": Endpoint.unary(
+                "/fits.api.v1.ProviderTenantConfigService/Get": Endpoint.unary(
                     method=MethodInfo(
                         name="Get",
-                        service_name="fits.api.v1.TenantConfigService",
-                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetRequest,
-                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetResponse,
+                        service_name="fits.api.v1.ProviderTenantConfigService",
+                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetRequest,
+                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetResponse,
                         idempotency_level=IdempotencyLevel.UNKNOWN,
                     ),
                     function=svc.get,
                 ),
-                "/fits.api.v1.TenantConfigService/Create": Endpoint.unary(
+                "/fits.api.v1.ProviderTenantConfigService/Create": Endpoint.unary(
                     method=MethodInfo(
                         name="Create",
-                        service_name="fits.api.v1.TenantConfigService",
-                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateRequest,
-                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateResponse,
+                        service_name="fits.api.v1.ProviderTenantConfigService",
+                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateRequest,
+                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateResponse,
                         idempotency_level=IdempotencyLevel.UNKNOWN,
                     ),
                     function=svc.create,
                 ),
-                "/fits.api.v1.TenantConfigService/Update": Endpoint.unary(
+                "/fits.api.v1.ProviderTenantConfigService/Update": Endpoint.unary(
                     method=MethodInfo(
                         name="Update",
-                        service_name="fits.api.v1.TenantConfigService",
-                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateRequest,
-                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateResponse,
+                        service_name="fits.api.v1.ProviderTenantConfigService",
+                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateRequest,
+                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateResponse,
                         idempotency_level=IdempotencyLevel.UNKNOWN,
                     ),
                     function=svc.update,
                 ),
-                "/fits.api.v1.TenantConfigService/Delete": Endpoint.unary(
+                "/fits.api.v1.ProviderTenantConfigService/Delete": Endpoint.unary(
                     method=MethodInfo(
                         name="Delete",
-                        service_name="fits.api.v1.TenantConfigService",
-                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteRequest,
-                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteResponse,
+                        service_name="fits.api.v1.ProviderTenantConfigService",
+                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteRequest,
+                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteResponse,
                         idempotency_level=IdempotencyLevel.UNKNOWN,
                     ),
                     function=svc.delete,
@@ -99,24 +99,24 @@ class TenantConfigServiceASGIApplication(ConnectASGIApplication[TenantConfigServ
     @property
     def path(self) -> str:
         """Returns the URL path to mount the application to when serving multiple applications."""
-        return "/fits.api.v1.TenantConfigService"
+        return "/fits.api.v1.ProviderTenantConfigService"
 
 
-class TenantConfigServiceClient(ConnectClient):
+class ProviderTenantConfigServiceClient(ConnectClient):
     async def list(
         self,
-        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListRequest,
+        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListRequest,
         *,
         headers: Headers | Mapping[str, str] | None = None,
         timeout_ms: int | None = None,
-    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListResponse:
+    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListResponse:
         return await self.execute_unary(
             request=request,
             method=MethodInfo(
                 name="List",
-                service_name="fits.api.v1.TenantConfigService",
-                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListRequest,
-                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListResponse,
+                service_name="fits.api.v1.ProviderTenantConfigService",
+                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListRequest,
+                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListResponse,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
             ),
             headers=headers,
@@ -125,18 +125,18 @@ class TenantConfigServiceClient(ConnectClient):
 
     async def get(
         self,
-        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetRequest,
+        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetRequest,
         *,
         headers: Headers | Mapping[str, str] | None = None,
         timeout_ms: int | None = None,
-    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetResponse:
+    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetResponse:
         return await self.execute_unary(
             request=request,
             method=MethodInfo(
                 name="Get",
-                service_name="fits.api.v1.TenantConfigService",
-                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetRequest,
-                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetResponse,
+                service_name="fits.api.v1.ProviderTenantConfigService",
+                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetRequest,
+                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetResponse,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
             ),
             headers=headers,
@@ -145,18 +145,18 @@ class TenantConfigServiceClient(ConnectClient):
 
     async def create(
         self,
-        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateRequest,
+        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateRequest,
         *,
         headers: Headers | Mapping[str, str] | None = None,
         timeout_ms: int | None = None,
-    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateResponse:
+    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateResponse:
         return await self.execute_unary(
             request=request,
             method=MethodInfo(
                 name="Create",
-                service_name="fits.api.v1.TenantConfigService",
-                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateRequest,
-                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateResponse,
+                service_name="fits.api.v1.ProviderTenantConfigService",
+                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateRequest,
+                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateResponse,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
             ),
             headers=headers,
@@ -165,18 +165,18 @@ class TenantConfigServiceClient(ConnectClient):
 
     async def update(
         self,
-        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateRequest,
+        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateRequest,
         *,
         headers: Headers | Mapping[str, str] | None = None,
         timeout_ms: int | None = None,
-    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateResponse:
+    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateResponse:
         return await self.execute_unary(
             request=request,
             method=MethodInfo(
                 name="Update",
-                service_name="fits.api.v1.TenantConfigService",
-                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateRequest,
-                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateResponse,
+                service_name="fits.api.v1.ProviderTenantConfigService",
+                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateRequest,
+                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateResponse,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
             ),
             headers=headers,
@@ -185,18 +185,18 @@ class TenantConfigServiceClient(ConnectClient):
 
     async def delete(
         self,
-        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteRequest,
+        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteRequest,
         *,
         headers: Headers | Mapping[str, str] | None = None,
         timeout_ms: int | None = None,
-    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteResponse:
+    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteResponse:
         return await self.execute_unary(
             request=request,
             method=MethodInfo(
                 name="Delete",
-                service_name="fits.api.v1.TenantConfigService",
-                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteRequest,
-                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteResponse,
+                service_name="fits.api.v1.ProviderTenantConfigService",
+                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteRequest,
+                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteResponse,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
             ),
             headers=headers,
@@ -207,69 +207,69 @@ class TenantConfigServiceClient(ConnectClient):
 
 
 
-class TenantConfigServiceSync(Protocol):
-    def list(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListResponse:
+class ProviderTenantConfigServiceSync(Protocol):
+    def list(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListResponse:
         raise ConnectError(Code.UNIMPLEMENTED, "Not implemented")
-    def get(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetResponse:
+    def get(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetResponse:
         raise ConnectError(Code.UNIMPLEMENTED, "Not implemented")
-    def create(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateResponse:
+    def create(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateResponse:
         raise ConnectError(Code.UNIMPLEMENTED, "Not implemented")
-    def update(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateResponse:
+    def update(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateResponse:
         raise ConnectError(Code.UNIMPLEMENTED, "Not implemented")
-    def delete(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteResponse:
+    def delete(self, request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteRequest, ctx: RequestContext) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteResponse:
         raise ConnectError(Code.UNIMPLEMENTED, "Not implemented")
 
 
-class TenantConfigServiceWSGIApplication(ConnectWSGIApplication):
-    def __init__(self, service: TenantConfigServiceSync, interceptors: Iterable[InterceptorSync]=(), read_max_bytes: int | None = None, compressions: Iterable[Compression] | None = None, codecs: Iterable[Codec] | None = None) -> None:
+class ProviderTenantConfigServiceWSGIApplication(ConnectWSGIApplication):
+    def __init__(self, service: ProviderTenantConfigServiceSync, interceptors: Iterable[InterceptorSync]=(), read_max_bytes: int | None = None, compressions: Iterable[Compression] | None = None, codecs: Iterable[Codec] | None = None) -> None:
         super().__init__(
             endpoints={
-                "/fits.api.v1.TenantConfigService/List": EndpointSync.unary(
+                "/fits.api.v1.ProviderTenantConfigService/List": EndpointSync.unary(
                     method=MethodInfo(
                         name="List",
-                        service_name="fits.api.v1.TenantConfigService",
-                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListRequest,
-                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListResponse,
+                        service_name="fits.api.v1.ProviderTenantConfigService",
+                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListRequest,
+                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListResponse,
                         idempotency_level=IdempotencyLevel.UNKNOWN,
                     ),
                     function=service.list,
                 ),
-                "/fits.api.v1.TenantConfigService/Get": EndpointSync.unary(
+                "/fits.api.v1.ProviderTenantConfigService/Get": EndpointSync.unary(
                     method=MethodInfo(
                         name="Get",
-                        service_name="fits.api.v1.TenantConfigService",
-                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetRequest,
-                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetResponse,
+                        service_name="fits.api.v1.ProviderTenantConfigService",
+                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetRequest,
+                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetResponse,
                         idempotency_level=IdempotencyLevel.UNKNOWN,
                     ),
                     function=service.get,
                 ),
-                "/fits.api.v1.TenantConfigService/Create": EndpointSync.unary(
+                "/fits.api.v1.ProviderTenantConfigService/Create": EndpointSync.unary(
                     method=MethodInfo(
                         name="Create",
-                        service_name="fits.api.v1.TenantConfigService",
-                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateRequest,
-                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateResponse,
+                        service_name="fits.api.v1.ProviderTenantConfigService",
+                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateRequest,
+                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateResponse,
                         idempotency_level=IdempotencyLevel.UNKNOWN,
                     ),
                     function=service.create,
                 ),
-                "/fits.api.v1.TenantConfigService/Update": EndpointSync.unary(
+                "/fits.api.v1.ProviderTenantConfigService/Update": EndpointSync.unary(
                     method=MethodInfo(
                         name="Update",
-                        service_name="fits.api.v1.TenantConfigService",
-                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateRequest,
-                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateResponse,
+                        service_name="fits.api.v1.ProviderTenantConfigService",
+                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateRequest,
+                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateResponse,
                         idempotency_level=IdempotencyLevel.UNKNOWN,
                     ),
                     function=service.update,
                 ),
-                "/fits.api.v1.TenantConfigService/Delete": EndpointSync.unary(
+                "/fits.api.v1.ProviderTenantConfigService/Delete": EndpointSync.unary(
                     method=MethodInfo(
                         name="Delete",
-                        service_name="fits.api.v1.TenantConfigService",
-                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteRequest,
-                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteResponse,
+                        service_name="fits.api.v1.ProviderTenantConfigService",
+                        input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteRequest,
+                        output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteResponse,
                         idempotency_level=IdempotencyLevel.UNKNOWN,
                     ),
                     function=service.delete,
@@ -284,24 +284,24 @@ class TenantConfigServiceWSGIApplication(ConnectWSGIApplication):
     @property
     def path(self) -> str:
         """Returns the URL path to mount the application to when serving multiple applications."""
-        return "/fits.api.v1.TenantConfigService"
+        return "/fits.api.v1.ProviderTenantConfigService"
 
 
-class TenantConfigServiceClientSync(ConnectClientSync):
+class ProviderTenantConfigServiceClientSync(ConnectClientSync):
     def list(
         self,
-        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListRequest,
+        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListRequest,
         *,
         headers: Headers | Mapping[str, str] | None = None,
         timeout_ms: int | None = None,
-    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListResponse:
+    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListResponse:
         return self.execute_unary(
             request=request,
             method=MethodInfo(
                 name="List",
-                service_name="fits.api.v1.TenantConfigService",
-                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListRequest,
-                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceListResponse,
+                service_name="fits.api.v1.ProviderTenantConfigService",
+                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListRequest,
+                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceListResponse,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
             ),
             headers=headers,
@@ -310,18 +310,18 @@ class TenantConfigServiceClientSync(ConnectClientSync):
 
     def get(
         self,
-        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetRequest,
+        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetRequest,
         *,
         headers: Headers | Mapping[str, str] | None = None,
         timeout_ms: int | None = None,
-    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetResponse:
+    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetResponse:
         return self.execute_unary(
             request=request,
             method=MethodInfo(
                 name="Get",
-                service_name="fits.api.v1.TenantConfigService",
-                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetRequest,
-                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceGetResponse,
+                service_name="fits.api.v1.ProviderTenantConfigService",
+                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetRequest,
+                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceGetResponse,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
             ),
             headers=headers,
@@ -330,18 +330,18 @@ class TenantConfigServiceClientSync(ConnectClientSync):
 
     def create(
         self,
-        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateRequest,
+        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateRequest,
         *,
         headers: Headers | Mapping[str, str] | None = None,
         timeout_ms: int | None = None,
-    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateResponse:
+    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateResponse:
         return self.execute_unary(
             request=request,
             method=MethodInfo(
                 name="Create",
-                service_name="fits.api.v1.TenantConfigService",
-                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateRequest,
-                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceCreateResponse,
+                service_name="fits.api.v1.ProviderTenantConfigService",
+                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateRequest,
+                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceCreateResponse,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
             ),
             headers=headers,
@@ -350,18 +350,18 @@ class TenantConfigServiceClientSync(ConnectClientSync):
 
     def update(
         self,
-        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateRequest,
+        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateRequest,
         *,
         headers: Headers | Mapping[str, str] | None = None,
         timeout_ms: int | None = None,
-    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateResponse:
+    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateResponse:
         return self.execute_unary(
             request=request,
             method=MethodInfo(
                 name="Update",
-                service_name="fits.api.v1.TenantConfigService",
-                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateRequest,
-                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceUpdateResponse,
+                service_name="fits.api.v1.ProviderTenantConfigService",
+                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateRequest,
+                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceUpdateResponse,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
             ),
             headers=headers,
@@ -370,18 +370,18 @@ class TenantConfigServiceClientSync(ConnectClientSync):
 
     def delete(
         self,
-        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteRequest,
+        request: fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteRequest,
         *,
         headers: Headers | Mapping[str, str] | None = None,
         timeout_ms: int | None = None,
-    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteResponse:
+    ) -> fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteResponse:
         return self.execute_unary(
             request=request,
             method=MethodInfo(
                 name="Delete",
-                service_name="fits.api.v1.TenantConfigService",
-                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteRequest,
-                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.TenantConfigServiceDeleteResponse,
+                service_name="fits.api.v1.ProviderTenantConfigService",
+                input=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteRequest,
+                output=fits_dot_api_dot_v1_dot_tenant__config__provider__pb2.ProviderTenantConfigServiceDeleteResponse,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
             ),
             headers=headers,
