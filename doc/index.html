@@ -1854,6 +1854,14 @@ the list response contains then the page number for the next page. </p></td>
                   <td><p>Namespace is used when the resource has a different scope than a project. </p></td>
                 </tr>
               
+                <tr>
+                  <td>tenant</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Tenant the resource belongs to.
+Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant. </p></td>
+                </tr>
+              
             </tbody>
           </table>
 
@@ -6984,6 +6992,14 @@ Asterisk (*) can be specified to match any namespace. </p></td>
                   <td><a href="#string">string</a></td>
                   <td>repeated</td>
                   <td><p>Methods which should be accessible. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>tenant</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Tenant the resources belong to.
+Asterisk (*) can be specified to match any tenant. </p></td>
                 </tr>
               
             </tbody>

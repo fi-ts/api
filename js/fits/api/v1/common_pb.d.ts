@@ -54,6 +54,13 @@ export type ResourceRoleAssignment = Message<"fits.api.v1.ResourceRoleAssignment
         case: undefined;
         value?: undefined;
     };
+    /**
+     * Tenant the resource belongs to.
+     * Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant.
+     *
+     * @generated from field: string tenant = 6;
+     */
+    tenant: string;
 };
 /**
  * Describes the message fits.api.v1.ResourceRoleAssignment.

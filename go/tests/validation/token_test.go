@@ -109,40 +109,46 @@ func TestValidateResourcePermissions(t *testing.T) {
 	tests := prototests{
 		{
 			name:    "project scoped resource",
-			msg:     &v1.ResourcePermissions{ResourceType: mvm, ResourceId: testUUID, Scope: &v1.ResourcePermissions_ProjectUuid{ProjectUuid: testUUID}},
+			msg:     &v1.ResourcePermissions{ResourceType: mvm, ResourceId: testUUID, Scope: &v1.ResourcePermissions_ProjectUuid{ProjectUuid: testUUID}, Tenant: "tenant"},
 			wantErr: false,
 		},
 		{
 			name:    "every resource of every project",
-			msg:     &v1.ResourcePermissions{ResourceType: mvm, ResourceId: "*", Scope: &v1.ResourcePermissions_ProjectUuid{ProjectUuid: "*"}},
+			msg:     &v1.ResourcePermissions{ResourceType: mvm, ResourceId: "*", Scope: &v1.ResourcePermissions_ProjectUuid{ProjectUuid: "*"}, Tenant: "*"},
 			wantErr: false,
 		},
 		{
 			name:    "namespace scoped resource",
-			msg:     &v1.ResourcePermissions{ResourceType: v1.ResourceType_RESOURCE_TYPE_TENANT_CONFIG, ResourceId: "settings", Scope: &v1.ResourcePermissions_Namespace{Namespace: "fce"}},
+			msg:     &v1.ResourcePermissions{ResourceType: v1.ResourceType_RESOURCE_TYPE_TENANT_CONFIG, ResourceId: "settings", Scope: &v1.ResourcePermissions_Namespace{Namespace: "fce"}, Tenant: "tenant"},
 			wantErr: false,
 		},
 		{
 			name:             "invalid project",
-			msg:              &v1.ResourcePermissions{ResourceType: mvm, ResourceId: "*", Scope: &v1.ResourcePermissions_ProjectUuid{ProjectUuid: "not-uuid"}},
+			msg:              &v1.ResourcePermissions{ResourceType: mvm, ResourceId: "*", Scope: &v1.ResourcePermissions_ProjectUuid{ProjectUuid: "not-uuid"}, Tenant: "*"},
 			wantErr:          true,
 			wantErrorMessage: `validation error: project_uuid: must be '*' or a uuid`,
 		},
 		{
 			name:             "missing scope",
-			msg:              &v1.ResourcePermissions{ResourceType: mvm, ResourceId: "*"},
+			msg:              &v1.ResourcePermissions{ResourceType: mvm, ResourceId: "*", Tenant: "*"},
 			wantErr:          true,
 			wantErrorMessage: `validation error: scope: exactly one field is required in oneof`,
 		},
 		{
 			name:             "missing resource type",
-			msg:              &v1.ResourcePermissions{ResourceId: "*", Scope: &v1.ResourcePermissions_Namespace{Namespace: "fce"}},
+			msg:              &v1.ResourcePermissions{ResourceId: "*", Scope: &v1.ResourcePermissions_Namespace{Namespace: "fce"}, Tenant: "*"},
 			wantErr:          true,
 			wantErrorMessage: `validation error: resource_type: must not be in list [0]`,
 		},
 		{
+			name:             "missing tenant",
+			msg:              &v1.ResourcePermissions{ResourceType: mvm, ResourceId: "*", Scope: &v1.ResourcePermissions_ProjectUuid{ProjectUuid: "*"}},
+			wantErr:          true,
+			wantErrorMessage: `validation error: tenant: must be '*' or within 2 and 128 characters`,
+		},
+		{
 			name:             "missing resource id",
-			msg:              &v1.ResourcePermissions{ResourceType: mvm, Scope: &v1.ResourcePermissions_Namespace{Namespace: "fce"}},
+			msg:              &v1.ResourcePermissions{ResourceType: mvm, Scope: &v1.ResourcePermissions_Namespace{Namespace: "fce"}, Tenant: "*"},
 			wantErr:          true,
 			wantErrorMessage: `validation error: resource_id: must be at least 1 characters`,
 		},
@@ -186,6 +192,30 @@ func TestValidateMethodPermission(t *testing.T) {
 			name:    "valid",
 			msg:     &v1.MethodPermission{Subject: "project", Methods: []string{"List"}},
 			wantErr: false,
+		},
+	}
+
+	validateProtos(t, tests)
+}
+
+func TestValidateResourceRoleAssignment(t *testing.T) {
+	assignment := func(tenant string) *v1.ResourceRoleAssignment {
+		return &v1.ResourceRoleAssignment{
+			ResourceType: v1.ResourceType_RESOURCE_TYPE_TENANT_CONFIG,
+			ResourceId:   "settings",
+			Role:         v1.ResourceRole_RESOURCE_ROLE_EDITOR,
+			Scope:        &v1.ResourceRoleAssignment_Namespace{Namespace: "fce"},
+			Tenant:       tenant,
+		}
+	}
+	tests := prototests{
+		{name: "tenant", msg: assignment("tenant"), wantErr: false},
+		{name: "any tenant", msg: assignment("*"), wantErr: false},
+		{
+			name:             "missing tenant",
+			msg:              assignment(""),
+			wantErr:          true,
+			wantErrorMessage: `validation error: tenant: must be '*' or within 2 and 128 characters`,
 		},
 	}
 

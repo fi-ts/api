@@ -687,7 +687,10 @@ type ResourcePermissions struct {
 	//	*ResourcePermissions_Namespace
 	Scope isResourcePermissions_Scope `protobuf_oneof:"scope"`
 	// Methods which should be accessible.
-	Methods       []string `protobuf:"bytes,5,rep,name=methods,proto3" json:"methods,omitempty"`
+	Methods []string `protobuf:"bytes,5,rep,name=methods,proto3" json:"methods,omitempty"`
+	// Tenant the resources belong to.
+	// Asterisk (*) can be specified to match any tenant.
+	Tenant        string `protobuf:"bytes,6,opt,name=tenant,proto3" json:"tenant,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -766,6 +769,13 @@ func (x *ResourcePermissions) GetMethods() []string {
 		return x.Methods
 	}
 	return nil
+}
+
+func (x *ResourcePermissions) GetTenant() string {
+	if x != nil {
+		return x.Tenant
+	}
+	return ""
 }
 
 type isResourcePermissions_Scope interface {
@@ -1099,7 +1109,7 @@ const file_fits_api_v1_token_proto_rawDesc = "" +
 	"\amethods\x18\x02 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\amethods\"[\n" +
 	"\x11TenantPermissions\x12!\n" +
 	"\x05login\x18\x01 \x01(\tB\v\xbaH\br\x06\x90\xb4\xae\xb1\x02\x01R\x05login\x12#\n" +
-	"\amethods\x18\x02 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\amethods\"\xa0\x02\n" +
+	"\amethods\x18\x02 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\amethods\"\xc5\x02\n" +
 	"\x13ResourcePermissions\x12J\n" +
 	"\rresource_type\x18\x01 \x01(\x0e2\x19.fits.api.v1.ResourceTypeB\n" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\fresourceType\x12+\n" +
@@ -1108,7 +1118,8 @@ const file_fits_api_v1_token_proto_rawDesc = "" +
 	"resourceId\x120\n" +
 	"\fproject_uuid\x18\x03 \x01(\tB\v\xbaH\br\x06\x98\xb4\xae\xb1\x02\x01H\x00R\vprojectUuid\x12)\n" +
 	"\tnamespace\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18-H\x00R\tnamespace\x12#\n" +
-	"\amethods\x18\x05 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\amethodsB\x0e\n" +
+	"\amethods\x18\x05 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\amethods\x12#\n" +
+	"\x06tenant\x18\x06 \x01(\tB\v\xbaH\br\x06\x90\xb4\xae\xb1\x02\x01R\x06tenantB\x0e\n" +
 	"\x05scope\x12\x05\xbaH\x02\b\x01\"\x19\n" +
 	"\x17TokenServiceListRequest\"F\n" +
 	"\x18TokenServiceListResponse\x12*\n" +

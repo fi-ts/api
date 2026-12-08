@@ -358,6 +358,13 @@ export type ResourcePermissions = Message<"fits.api.v1.ResourcePermissions"> & {
      * @generated from field: repeated string methods = 5;
      */
     methods: string[];
+    /**
+     * Tenant the resources belong to.
+     * Asterisk (*) can be specified to match any tenant.
+     *
+     * @generated from field: string tenant = 6;
+     */
+    tenant: string;
 };
 /**
  * Describes the message fits.api.v1.ResourcePermissions.

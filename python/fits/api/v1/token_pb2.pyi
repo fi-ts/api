@@ -123,18 +123,20 @@ class TenantPermissions(_message.Message):
     def __init__(self, login: _Optional[str] = ..., methods: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class ResourcePermissions(_message.Message):
-    __slots__ = ("resource_type", "resource_id", "project_uuid", "namespace", "methods")
+    __slots__ = ("resource_type", "resource_id", "project_uuid", "namespace", "methods", "tenant")
     RESOURCE_TYPE_FIELD_NUMBER: _ClassVar[int]
     RESOURCE_ID_FIELD_NUMBER: _ClassVar[int]
     PROJECT_UUID_FIELD_NUMBER: _ClassVar[int]
     NAMESPACE_FIELD_NUMBER: _ClassVar[int]
     METHODS_FIELD_NUMBER: _ClassVar[int]
+    TENANT_FIELD_NUMBER: _ClassVar[int]
     resource_type: _common_pb2.ResourceType
     resource_id: str
     project_uuid: str
     namespace: str
     methods: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, resource_type: _Optional[_Union[_common_pb2.ResourceType, str]] = ..., resource_id: _Optional[str] = ..., project_uuid: _Optional[str] = ..., namespace: _Optional[str] = ..., methods: _Optional[_Iterable[str]] = ...) -> None: ...
+    tenant: str
+    def __init__(self, resource_type: _Optional[_Union[_common_pb2.ResourceType, str]] = ..., resource_id: _Optional[str] = ..., project_uuid: _Optional[str] = ..., namespace: _Optional[str] = ..., methods: _Optional[_Iterable[str]] = ..., tenant: _Optional[str] = ...) -> None: ...
 
 class TokenServiceListRequest(_message.Message):
     __slots__ = ()

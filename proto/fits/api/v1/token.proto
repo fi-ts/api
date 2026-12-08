@@ -192,6 +192,9 @@ message ResourcePermissions {
   }
   // Methods which should be accessible.
   repeated string methods = 5 [(buf.validate.field).repeated.max_items = 500];
+  // Tenant the resources belong to.
+  // Asterisk (*) can be specified to match any tenant.
+  string tenant = 6 [(buf.validate.field).string.(fits.api.v1.is_tenant_subject_permission) = true];
 }
 
 // TokenServiceListRequest is the request payload to list tokens
