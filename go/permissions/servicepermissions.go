@@ -347,8 +347,8 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.mvm.v1.OSService/List":                        false,
 			"/fits.api.mvm.v1.OnBehalfMVMService/Create":             true,
 			"/fits.api.mvm.v1.OnBehalfMVMService/Delete":             true,
-			"/fits.api.mvm.v1.OnBehalfMVMService/Get":                true,
-			"/fits.api.mvm.v1.OnBehalfMVMService/List":               true,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Get":                false,
+			"/fits.api.mvm.v1.OnBehalfMVMService/List":               false,
 			"/fits.api.mvm.v1.StageService/List":                     false,
 			"/fits.api.mvm.v1.VLANService/List":                      false,
 			"/fits.api.pcvm.v1.PublicCloudVMService/Create":          true,
@@ -407,9 +407,11 @@ func IsProjectScope(req connect.AnyRequest) bool {
 	return ok
 }
 
+// IsAuditable reports whether calls to the method should be audited.
+// Methods that are not known are audited as well.
 func IsAuditable(req connect.AnyRequest) bool {
-	_, ok := GetServicePermissions().Auditable[req.Spec().Procedure]
-	return ok
+	auditable, ok := GetServicePermissions().Auditable[req.Spec().Procedure]
+	return !ok || auditable
 }
 
 func GetTenantFromRequest(req connect.AnyRequest) (string, bool) {
