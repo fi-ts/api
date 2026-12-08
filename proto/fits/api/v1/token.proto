@@ -127,6 +127,8 @@ message PermissionsByVisibility {
     ProjectPermissions project = 3;
     // TenantPermissions carries tenant method permissions.
     TenantPermissions tenant = 4;
+    // ResourcePermissions carries resource method permissions.
+    ResourcePermissions resource = 5;
   }
 }
 
@@ -159,6 +161,37 @@ message TenantPermissions {
 
   // Methods which should be accessible.
   repeated string methods = 2 [(buf.validate.field).repeated.max_items = 500];
+}
+
+// ResourcePermissions carries resource method permissions.
+// The caller still needs a resource role on the resource, which project and tenant roles grant on all resources underneath.
+message ResourcePermissions {
+  // ResourceType of the resources the methods act on, must match the resource_type of the methods' service.
+  ResourceType resource_type = 1 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+  // ResourceId of the resource.
+  // Asterisk (*) can be specified to match any resource within the scope.
+  string resource_id = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 256
+  }];
+  // Scope of the resources.
+  oneof scope {
+    option (buf.validate.oneof).required = true;
+    // ProjectUuid of the project the resources belong to.
+    // Asterisk (*) can be specified to match any project.
+    string project_uuid = 3 [(buf.validate.field).string.(fits.api.v1.is_project_subject_permission) = true];
+    // Namespace the resources belong to, for resources not scoped to a project.
+    // Asterisk (*) can be specified to match any namespace.
+    string namespace = 4 [(buf.validate.field).string = {
+      min_len: 1
+      max_len: 45
+    }];
+  }
+  // Methods which should be accessible.
+  repeated string methods = 5 [(buf.validate.field).repeated.max_items = 500];
 }
 
 // TokenServiceListRequest is the request payload to list tokens

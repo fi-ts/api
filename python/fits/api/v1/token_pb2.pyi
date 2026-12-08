@@ -81,16 +81,18 @@ class MethodPermission(_message.Message):
     def __init__(self, subject: _Optional[str] = ..., methods: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class PermissionsByVisibility(_message.Message):
-    __slots__ = ("public", "self", "project", "tenant")
+    __slots__ = ("public", "self", "project", "tenant", "resource")
     PUBLIC_FIELD_NUMBER: _ClassVar[int]
     SELF_FIELD_NUMBER: _ClassVar[int]
     PROJECT_FIELD_NUMBER: _ClassVar[int]
     TENANT_FIELD_NUMBER: _ClassVar[int]
+    RESOURCE_FIELD_NUMBER: _ClassVar[int]
     public: PublicPermissions
     self: SelfPermissions
     project: ProjectPermissions
     tenant: TenantPermissions
-    def __init__(self_, public: _Optional[_Union[PublicPermissions, _Mapping]] = ..., self: _Optional[_Union[SelfPermissions, _Mapping]] = ..., project: _Optional[_Union[ProjectPermissions, _Mapping]] = ..., tenant: _Optional[_Union[TenantPermissions, _Mapping]] = ...) -> None: ...
+    resource: ResourcePermissions
+    def __init__(self_, public: _Optional[_Union[PublicPermissions, _Mapping]] = ..., self: _Optional[_Union[SelfPermissions, _Mapping]] = ..., project: _Optional[_Union[ProjectPermissions, _Mapping]] = ..., tenant: _Optional[_Union[TenantPermissions, _Mapping]] = ..., resource: _Optional[_Union[ResourcePermissions, _Mapping]] = ...) -> None: ...
 
 class PublicPermissions(_message.Message):
     __slots__ = ("methods",)
@@ -119,6 +121,20 @@ class TenantPermissions(_message.Message):
     login: str
     methods: _containers.RepeatedScalarFieldContainer[str]
     def __init__(self, login: _Optional[str] = ..., methods: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class ResourcePermissions(_message.Message):
+    __slots__ = ("resource_type", "resource_id", "project_uuid", "namespace", "methods")
+    RESOURCE_TYPE_FIELD_NUMBER: _ClassVar[int]
+    RESOURCE_ID_FIELD_NUMBER: _ClassVar[int]
+    PROJECT_UUID_FIELD_NUMBER: _ClassVar[int]
+    NAMESPACE_FIELD_NUMBER: _ClassVar[int]
+    METHODS_FIELD_NUMBER: _ClassVar[int]
+    resource_type: _common_pb2.ResourceType
+    resource_id: str
+    project_uuid: str
+    namespace: str
+    methods: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, resource_type: _Optional[_Union[_common_pb2.ResourceType, str]] = ..., resource_id: _Optional[str] = ..., project_uuid: _Optional[str] = ..., namespace: _Optional[str] = ..., methods: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class TokenServiceListRequest(_message.Message):
     __slots__ = ()

@@ -1082,6 +1082,10 @@
                 </li>
               
                 <li>
+                  <a href="#fits.api.v1.ResourcePermissions"><span class="badge">M</span>ResourcePermissions</a>
+                </li>
+              
+                <li>
                   <a href="#fits.api.v1.SelfPermissions"><span class="badge">M</span>SelfPermissions</a>
                 </li>
               
@@ -6864,6 +6868,13 @@ otherwise either a projectid or a tenant login should be specified </p></td>
                   <td><p>TenantPermissions carries tenant method permissions. </p></td>
                 </tr>
               
+                <tr>
+                  <td>resource</td>
+                  <td><a href="#fits.api.v1.ResourcePermissions">ResourcePermissions</a></td>
+                  <td></td>
+                  <td><p>ResourcePermissions carries resource method permissions. </p></td>
+                </tr>
+              
             </tbody>
           </table>
 
@@ -6912,6 +6923,61 @@ Asterisk (*) can be specified to match any subject. </p></td>
               <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
             </thead>
             <tbody>
+              
+                <tr>
+                  <td>methods</td>
+                  <td><a href="#string">string</a></td>
+                  <td>repeated</td>
+                  <td><p>Methods which should be accessible. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.v1.ResourcePermissions">ResourcePermissions</h3>
+        <p>ResourcePermissions carries resource method permissions.</p><p>The caller still needs a resource role on the resource, which project and tenant roles grant on all resources underneath.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>resource_type</td>
+                  <td><a href="#fits.api.v1.ResourceType">ResourceType</a></td>
+                  <td></td>
+                  <td><p>ResourceType of the resources the methods act on, must match the resource_type of the methods&#39; service. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>resource_id</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>ResourceId of the resource.
+Asterisk (*) can be specified to match any resource within the scope. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>project_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>ProjectUuid of the project the resources belong to.
+Asterisk (*) can be specified to match any project. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>namespace</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Namespace the resources belong to, for resources not scoped to a project.
+Asterisk (*) can be specified to match any namespace. </p></td>
+                </tr>
               
                 <tr>
                   <td>methods</td>

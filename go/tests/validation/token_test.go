@@ -104,6 +104,53 @@ func TestValidateProjectPermissions(t *testing.T) {
 	validateProtos(t, tests)
 }
 
+func TestValidateResourcePermissions(t *testing.T) {
+	mvm := v1.ResourceType_RESOURCE_TYPE_MANAGED_VM
+	tests := prototests{
+		{
+			name:    "project scoped resource",
+			msg:     &v1.ResourcePermissions{ResourceType: mvm, ResourceId: testUUID, Scope: &v1.ResourcePermissions_ProjectUuid{ProjectUuid: testUUID}},
+			wantErr: false,
+		},
+		{
+			name:    "every resource of every project",
+			msg:     &v1.ResourcePermissions{ResourceType: mvm, ResourceId: "*", Scope: &v1.ResourcePermissions_ProjectUuid{ProjectUuid: "*"}},
+			wantErr: false,
+		},
+		{
+			name:    "namespace scoped resource",
+			msg:     &v1.ResourcePermissions{ResourceType: v1.ResourceType_RESOURCE_TYPE_TENANT_CONFIG, ResourceId: "settings", Scope: &v1.ResourcePermissions_Namespace{Namespace: "fce"}},
+			wantErr: false,
+		},
+		{
+			name:             "invalid project",
+			msg:              &v1.ResourcePermissions{ResourceType: mvm, ResourceId: "*", Scope: &v1.ResourcePermissions_ProjectUuid{ProjectUuid: "not-uuid"}},
+			wantErr:          true,
+			wantErrorMessage: `validation error: project_uuid: must be '*' or a uuid`,
+		},
+		{
+			name:             "missing scope",
+			msg:              &v1.ResourcePermissions{ResourceType: mvm, ResourceId: "*"},
+			wantErr:          true,
+			wantErrorMessage: `validation error: scope: exactly one field is required in oneof`,
+		},
+		{
+			name:             "missing resource type",
+			msg:              &v1.ResourcePermissions{ResourceId: "*", Scope: &v1.ResourcePermissions_Namespace{Namespace: "fce"}},
+			wantErr:          true,
+			wantErrorMessage: `validation error: resource_type: must not be in list [0]`,
+		},
+		{
+			name:             "missing resource id",
+			msg:              &v1.ResourcePermissions{ResourceType: mvm, Scope: &v1.ResourcePermissions_Namespace{Namespace: "fce"}},
+			wantErr:          true,
+			wantErrorMessage: `validation error: resource_id: must be at least 1 characters`,
+		},
+	}
+
+	validateProtos(t, tests)
+}
+
 func TestValidateTenantPermissions(t *testing.T) {
 	tests := prototests{
 		{
