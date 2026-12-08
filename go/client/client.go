@@ -62,10 +62,12 @@ type (
 	}
 
 	Apiv1 interface {
+		ApiKey() apiv1connect.ApiKeyServiceClient
 		Health() apiv1connect.HealthServiceClient
 		Method() apiv1connect.MethodServiceClient
 		Project() apiv1connect.ProjectServiceClient
 		Tenant() apiv1connect.TenantServiceClient
+		TenantConfig() apiv1connect.TenantConfigServiceClient
 		Token() apiv1connect.TokenServiceClient
 		Version() apiv1connect.VersionServiceClient
 
@@ -73,12 +75,14 @@ type (
 	}
 
 	apiv1 struct {
-		healthservice  apiv1connect.HealthServiceClient
-		methodservice  apiv1connect.MethodServiceClient
-		projectservice apiv1connect.ProjectServiceClient
-		tenantservice  apiv1connect.TenantServiceClient
-		tokenservice   apiv1connect.TokenServiceClient
-		versionservice apiv1connect.VersionServiceClient
+		apikeyservice       apiv1connect.ApiKeyServiceClient
+		healthservice       apiv1connect.HealthServiceClient
+		methodservice       apiv1connect.MethodServiceClient
+		projectservice      apiv1connect.ProjectServiceClient
+		tenantservice       apiv1connect.TenantServiceClient
+		tenantconfigservice apiv1connect.TenantConfigServiceClient
+		tokenservice        apiv1connect.TokenServiceClient
+		versionservice      apiv1connect.VersionServiceClient
 	}
 )
 
@@ -188,6 +192,12 @@ func (c *apipcvmv1) PublicCloudVM() pcvmv1connect.PublicCloudVMServiceClient {
 
 func (c *client) Apiv1() Apiv1 {
 	a := &apiv1{
+		apikeyservice: apiv1connect.NewApiKeyServiceClient(
+			c.config.HttpClient(),
+			c.config.BaseURL,
+			connect.WithInterceptors(c.interceptors...),
+			compress.WithAll(compress.LevelBalanced),
+		),
 		healthservice: apiv1connect.NewHealthServiceClient(
 			c.config.HttpClient(),
 			c.config.BaseURL,
@@ -212,6 +222,12 @@ func (c *client) Apiv1() Apiv1 {
 			connect.WithInterceptors(c.interceptors...),
 			compress.WithAll(compress.LevelBalanced),
 		),
+		tenantconfigservice: apiv1connect.NewTenantConfigServiceClient(
+			c.config.HttpClient(),
+			c.config.BaseURL,
+			connect.WithInterceptors(c.interceptors...),
+			compress.WithAll(compress.LevelBalanced),
+		),
 		tokenservice: apiv1connect.NewTokenServiceClient(
 			c.config.HttpClient(),
 			c.config.BaseURL,
@@ -228,6 +244,9 @@ func (c *client) Apiv1() Apiv1 {
 	return a
 }
 
+func (c *apiv1) ApiKey() apiv1connect.ApiKeyServiceClient {
+	return c.apikeyservice
+}
 func (c *apiv1) Health() apiv1connect.HealthServiceClient {
 	return c.healthservice
 }
@@ -239,6 +258,9 @@ func (c *apiv1) Project() apiv1connect.ProjectServiceClient {
 }
 func (c *apiv1) Tenant() apiv1connect.TenantServiceClient {
 	return c.tenantservice
+}
+func (c *apiv1) TenantConfig() apiv1connect.TenantConfigServiceClient {
+	return c.tenantconfigservice
 }
 func (c *apiv1) Token() apiv1connect.TokenServiceClient {
 	return c.tokenservice
@@ -264,10 +286,12 @@ func (c *apipcvmv1) EnableMCP(mcps runtime.MCPServer, opts ...runtime.Option) {
 }
 
 func (c *apiv1) EnableMCP(mcps runtime.MCPServer, opts ...runtime.Option) {
+	apiv1mcp.ForwardToApiKeyServiceClient(mcps, c.ApiKey(), opts...)
 	apiv1mcp.ForwardToHealthServiceClient(mcps, c.Health(), opts...)
 	apiv1mcp.ForwardToMethodServiceClient(mcps, c.Method(), opts...)
 	apiv1mcp.ForwardToProjectServiceClient(mcps, c.Project(), opts...)
 	apiv1mcp.ForwardToTenantServiceClient(mcps, c.Tenant(), opts...)
+	apiv1mcp.ForwardToTenantConfigServiceClient(mcps, c.TenantConfig(), opts...)
 	apiv1mcp.ForwardToTokenServiceClient(mcps, c.Token(), opts...)
 	apiv1mcp.ForwardToVersionServiceClient(mcps, c.Version(), opts...)
 }

@@ -14,10 +14,12 @@ import fits.api.mvm.v1.vlan_connect as fits_api_mvm_v1_vlan_connect
 
 import fits.api.pcvm.v1.pcvm_connect as fits_api_pcvm_v1_pcvm_connect
 
+import fits.api.v1.apikey_connect as fits_api_v1_apikey_connect
 import fits.api.v1.health_connect as fits_api_v1_health_connect
 import fits.api.v1.method_connect as fits_api_v1_method_connect
 import fits.api.v1.project_connect as fits_api_v1_project_connect
 import fits.api.v1.tenant_connect as fits_api_v1_tenant_connect
+import fits.api.v1.tenant_config_provider_connect as fits_api_v1_tenant_config_provider_connect
 import fits.api.v1.token_connect as fits_api_v1_token_connect
 import fits.api.v1.version_connect as fits_api_v1_version_connect
 
@@ -101,6 +103,9 @@ class Client:
             self._interceptors = list(interceptors)
 
 
+        def apikey(self):
+            return fits_api_v1_apikey_connect.ApiKeyServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
+
         def health(self):
             return fits_api_v1_health_connect.HealthServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
 
@@ -112,6 +117,9 @@ class Client:
 
         def tenant(self):
             return fits_api_v1_tenant_connect.TenantServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
+
+        def tenant_config_provider(self):
+            return fits_api_v1_tenant_config_provider_connect.TenantConfigServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
 
         def token(self):
             return fits_api_v1_token_connect.TokenServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
