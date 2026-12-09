@@ -97,8 +97,7 @@ func IsProjectScope(req connect.AnyRequest) bool {
 }
 
 func IsAuditable(req connect.AnyRequest) bool {
-	_, ok := GetServicePermissions().Auditable[req.Spec().Procedure]
-	return ok
+	return GetServicePermissions().Auditable[req.Spec().Procedure]
 }
 
 // GetRoleContext returns the role context the method's roles apply in.
