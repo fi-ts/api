@@ -15,14 +15,17 @@ import { DomainService as Apimvmv1DomainService } from "./fits/api/mvm/v1/domain
 import { LDAPService as Apimvmv1LDAPService } from "./fits/api/mvm/v1/ldap_pb";
 import { LocationService as Apimvmv1LocationService } from "./fits/api/mvm/v1/location_pb";
 import { MVMService as Apimvmv1MVMService } from "./fits/api/mvm/v1/mvm_pb";
+import { OnBehalfMVMService as Apimvmv1OnBehalfMVMService } from "./fits/api/mvm/v1/mvm_on_behalf_pb";
 import { OSService as Apimvmv1OSService } from "./fits/api/mvm/v1/os_pb";
 import { StageService as Apimvmv1StageService } from "./fits/api/mvm/v1/stage_pb";
 import { VLANService as Apimvmv1VLANService } from "./fits/api/mvm/v1/vlan_pb";
 import { PublicCloudVMService as Apipcvmv1PublicCloudVMService } from "./fits/api/pcvm/v1/pcvm_pb";
+import { ApiKeyService as Apiv1ApiKeyService } from "./fits/api/v1/apikey_pb";
 import { HealthService as Apiv1HealthService } from "./fits/api/v1/health_pb";
 import { MethodService as Apiv1MethodService } from "./fits/api/v1/method_pb";
 import { ProjectService as Apiv1ProjectService } from "./fits/api/v1/project_pb";
 import { TenantService as Apiv1TenantService } from "./fits/api/v1/tenant_pb";
+import { ProviderTenantConfigService as Apiv1ProviderTenantConfigService } from "./fits/api/v1/tenant_config_provider_pb";
 import { TokenService as Apiv1TokenService } from "./fits/api/v1/token_pb";
 import { VersionService as Apiv1VersionService } from "./fits/api/v1/version_pb";
 function authInterceptor(token) {
@@ -106,6 +109,12 @@ class Apimvmv1Impl {
         }
         return this._mvm;
     }
+    onBehalfMVM() {
+        if (!this._onBehalfMVM) {
+            this._onBehalfMVM = createClient(Apimvmv1OnBehalfMVMService, this.transport);
+        }
+        return this._onBehalfMVM;
+    }
     os() {
         if (!this._os) {
             this._os = createClient(Apimvmv1OSService, this.transport);
@@ -140,6 +149,12 @@ class Apiv1Impl {
     constructor(transport) {
         this.transport = transport;
     }
+    apiKey() {
+        if (!this._apiKey) {
+            this._apiKey = createClient(Apiv1ApiKeyService, this.transport);
+        }
+        return this._apiKey;
+    }
     health() {
         if (!this._health) {
             this._health = createClient(Apiv1HealthService, this.transport);
@@ -163,6 +178,12 @@ class Apiv1Impl {
             this._tenant = createClient(Apiv1TenantService, this.transport);
         }
         return this._tenant;
+    }
+    providerTenantConfig() {
+        if (!this._providerTenantConfig) {
+            this._providerTenantConfig = createClient(Apiv1ProviderTenantConfigService, this.transport);
+        }
+        return this._providerTenantConfig;
     }
     token() {
         if (!this._token) {

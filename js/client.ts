@@ -15,6 +15,8 @@ import { LocationService as Apimvmv1LocationService } from "./fits/api/mvm/v1/lo
 
 import { MVMService as Apimvmv1MVMService } from "./fits/api/mvm/v1/mvm_pb";
 
+import { OnBehalfMVMService as Apimvmv1OnBehalfMVMService } from "./fits/api/mvm/v1/mvm_on_behalf_pb";
+
 import { OSService as Apimvmv1OSService } from "./fits/api/mvm/v1/os_pb";
 
 import { StageService as Apimvmv1StageService } from "./fits/api/mvm/v1/stage_pb";
@@ -27,6 +29,8 @@ import { PublicCloudVMService as Apipcvmv1PublicCloudVMService } from "./fits/ap
 
 
 
+import { ApiKeyService as Apiv1ApiKeyService } from "./fits/api/v1/apikey_pb";
+
 import { HealthService as Apiv1HealthService } from "./fits/api/v1/health_pb";
 
 import { MethodService as Apiv1MethodService } from "./fits/api/v1/method_pb";
@@ -34,6 +38,8 @@ import { MethodService as Apiv1MethodService } from "./fits/api/v1/method_pb";
 import { ProjectService as Apiv1ProjectService } from "./fits/api/v1/project_pb";
 
 import { TenantService as Apiv1TenantService } from "./fits/api/v1/tenant_pb";
+
+import { ProviderTenantConfigService as Apiv1ProviderTenantConfigService } from "./fits/api/v1/tenant_config_provider_pb";
 
 import { TokenService as Apiv1TokenService } from "./fits/api/v1/token_pb";
 
@@ -70,6 +76,8 @@ export interface Apimvmv1 {
 
   mvm(): ConnectClient<typeof Apimvmv1MVMService>;
 
+  onBehalfMVM(): ConnectClient<typeof Apimvmv1OnBehalfMVMService>;
+
   os(): ConnectClient<typeof Apimvmv1OSService>;
 
   stage(): ConnectClient<typeof Apimvmv1StageService>;
@@ -88,6 +96,8 @@ export interface Apipcvmv1 {
 
 export interface Apiv1 {
 
+  apiKey(): ConnectClient<typeof Apiv1ApiKeyService>;
+
   health(): ConnectClient<typeof Apiv1HealthService>;
 
   method(): ConnectClient<typeof Apiv1MethodService>;
@@ -95,6 +105,8 @@ export interface Apiv1 {
   project(): ConnectClient<typeof Apiv1ProjectService>;
 
   tenant(): ConnectClient<typeof Apiv1TenantService>;
+
+  providerTenantConfig(): ConnectClient<typeof Apiv1ProviderTenantConfigService>;
 
   token(): ConnectClient<typeof Apiv1TokenService>;
 
@@ -188,6 +200,8 @@ class Apimvmv1Impl implements Apimvmv1 {
 
   private _mvm?: ConnectClient<typeof Apimvmv1MVMService>;
 
+  private _onBehalfMVM?: ConnectClient<typeof Apimvmv1OnBehalfMVMService>;
+
   private _os?: ConnectClient<typeof Apimvmv1OSService>;
 
   private _stage?: ConnectClient<typeof Apimvmv1StageService>;
@@ -233,6 +247,13 @@ class Apimvmv1Impl implements Apimvmv1 {
       this._mvm = createClient(Apimvmv1MVMService, this.transport);
     }
     return this._mvm;
+  }
+
+  onBehalfMVM(): ConnectClient<typeof Apimvmv1OnBehalfMVMService> {
+    if (!this._onBehalfMVM) {
+      this._onBehalfMVM = createClient(Apimvmv1OnBehalfMVMService, this.transport);
+    }
+    return this._onBehalfMVM;
   }
 
   os(): ConnectClient<typeof Apimvmv1OSService> {
@@ -285,6 +306,8 @@ class Apiv1Impl implements Apiv1 {
   private transport: Transport;
 
 
+  private _apiKey?: ConnectClient<typeof Apiv1ApiKeyService>;
+
   private _health?: ConnectClient<typeof Apiv1HealthService>;
 
   private _method?: ConnectClient<typeof Apiv1MethodService>;
@@ -292,6 +315,8 @@ class Apiv1Impl implements Apiv1 {
   private _project?: ConnectClient<typeof Apiv1ProjectService>;
 
   private _tenant?: ConnectClient<typeof Apiv1TenantService>;
+
+  private _providerTenantConfig?: ConnectClient<typeof Apiv1ProviderTenantConfigService>;
 
   private _token?: ConnectClient<typeof Apiv1TokenService>;
 
@@ -302,6 +327,13 @@ class Apiv1Impl implements Apiv1 {
     this.transport = transport;
   }
 
+
+  apiKey(): ConnectClient<typeof Apiv1ApiKeyService> {
+    if (!this._apiKey) {
+      this._apiKey = createClient(Apiv1ApiKeyService, this.transport);
+    }
+    return this._apiKey;
+  }
 
   health(): ConnectClient<typeof Apiv1HealthService> {
     if (!this._health) {
@@ -329,6 +361,13 @@ class Apiv1Impl implements Apiv1 {
       this._tenant = createClient(Apiv1TenantService, this.transport);
     }
     return this._tenant;
+  }
+
+  providerTenantConfig(): ConnectClient<typeof Apiv1ProviderTenantConfigService> {
+    if (!this._providerTenantConfig) {
+      this._providerTenantConfig = createClient(Apiv1ProviderTenantConfigService, this.transport);
+    }
+    return this._providerTenantConfig;
   }
 
   token(): ConnectClient<typeof Apiv1TokenService> {

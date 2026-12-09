@@ -28,6 +28,29 @@ jobs:
       - name: Run tests
         run: make -C go test
 
+  go-mod-tidy:
+    name: Go mod tidy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: "go.mod"
+          cache: false
+
+      - name: Run go mod tidy
+        run: go mod tidy
+
+      - name: Ensure go.mod and go.sum are tidy
+        run: |
+          git diff --exit-code --compact-summary -- go.mod go.sum || {
+            echo "::error::go.mod/go.sum are not tidy. Run 'go mod tidy' and commit the result."
+            exit 1
+          }
+
   python:
     name: Python (${{ matrix.python-version }})
     runs-on: ubuntu-latest

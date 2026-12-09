@@ -346,16 +346,18 @@ class MVMServiceValidateUpdateResponse(_message.Message):
     def __init__(self) -> None: ...
 
 class MVMServiceUpdateServiceClassRequest(_message.Message):
-    __slots__ = ("uuid", "project_uuid", "service_class", "availability")
+    __slots__ = ("uuid", "project_uuid", "order_reference", "service_class", "availability")
     UUID_FIELD_NUMBER: _ClassVar[int]
     PROJECT_UUID_FIELD_NUMBER: _ClassVar[int]
+    ORDER_REFERENCE_FIELD_NUMBER: _ClassVar[int]
     SERVICE_CLASS_FIELD_NUMBER: _ClassVar[int]
     AVAILABILITY_FIELD_NUMBER: _ClassVar[int]
     uuid: str
     project_uuid: str
+    order_reference: str
     service_class: ServiceClass
     availability: Availability
-    def __init__(self, uuid: _Optional[str] = ..., project_uuid: _Optional[str] = ..., service_class: _Optional[_Union[ServiceClass, str]] = ..., availability: _Optional[_Union[Availability, str]] = ...) -> None: ...
+    def __init__(self, uuid: _Optional[str] = ..., project_uuid: _Optional[str] = ..., order_reference: _Optional[str] = ..., service_class: _Optional[_Union[ServiceClass, str]] = ..., availability: _Optional[_Union[Availability, str]] = ...) -> None: ...
 
 class MVMServiceUpdateServiceClassResponse(_message.Message):
     __slots__ = ()

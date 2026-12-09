@@ -14,12 +14,15 @@ func GetServices() []string {
 		"fits.api.mvm.v1.LocationService",
 		"fits.api.mvm.v1.MVMService",
 		"fits.api.mvm.v1.OSService",
+		"fits.api.mvm.v1.OnBehalfMVMService",
 		"fits.api.mvm.v1.StageService",
 		"fits.api.mvm.v1.VLANService",
 		"fits.api.pcvm.v1.PublicCloudVMService",
+		"fits.api.v1.ApiKeyService",
 		"fits.api.v1.HealthService",
 		"fits.api.v1.MethodService",
 		"fits.api.v1.ProjectService",
+		"fits.api.v1.ProviderTenantConfigService",
 		"fits.api.v1.TenantService",
 		"fits.api.v1.TokenService",
 		"fits.api.v1.VersionService",
@@ -29,39 +32,49 @@ func GetServices() []string {
 func GetServicePermissions() *ServicePermissions {
 	return &ServicePermissions{
 		Roles: Roles{
-			Operator: Operator{},
 			Tenant: Tenant{
 				v1.TenantRole_TENANT_ROLE_ADMIN: map[string]struct{}{
-					"/fits.api.mvm.v1.ContactService/Create": {},
-					"/fits.api.mvm.v1.ContactService/List":   {},
-					"/fits.api.mvm.v1.ContactService/Update": {},
-					"/fits.api.mvm.v1.DomainService/List":    {},
-					"/fits.api.mvm.v1.LDAPService/List":      {},
-					"/fits.api.mvm.v1.OSService/List":        {},
-					"/fits.api.mvm.v1.VLANService/List":      {},
-					"/fits.api.v1.ProjectService/Create":     {},
-					"/fits.api.v1.TenantService/Get":         {},
-					"/fits.api.v1.TenantService/Update":      {},
+					"/fits.api.mvm.v1.ContactService/Create":          {},
+					"/fits.api.mvm.v1.ContactService/List":            {},
+					"/fits.api.mvm.v1.ContactService/Update":          {},
+					"/fits.api.mvm.v1.DomainService/List":             {},
+					"/fits.api.mvm.v1.LDAPService/List":               {},
+					"/fits.api.mvm.v1.OSService/List":                 {},
+					"/fits.api.mvm.v1.VLANService/List":               {},
+					"/fits.api.v1.ProjectService/Create":              {},
+					"/fits.api.v1.ProviderTenantConfigService/Create": {},
+					"/fits.api.v1.ProviderTenantConfigService/Delete": {},
+					"/fits.api.v1.ProviderTenantConfigService/Get":    {},
+					"/fits.api.v1.ProviderTenantConfigService/List":   {},
+					"/fits.api.v1.ProviderTenantConfigService/Update": {},
+					"/fits.api.v1.TenantService/Get":                  {},
+					"/fits.api.v1.TenantService/Update":               {},
 				},
 				v1.TenantRole_TENANT_ROLE_EDITOR: map[string]struct{}{
-					"/fits.api.mvm.v1.ContactService/Create": {},
-					"/fits.api.mvm.v1.ContactService/List":   {},
-					"/fits.api.mvm.v1.ContactService/Update": {},
-					"/fits.api.mvm.v1.DomainService/List":    {},
-					"/fits.api.mvm.v1.LDAPService/List":      {},
-					"/fits.api.mvm.v1.OSService/List":        {},
-					"/fits.api.mvm.v1.VLANService/List":      {},
-					"/fits.api.v1.ProjectService/Create":     {},
-					"/fits.api.v1.TenantService/Get":         {},
-					"/fits.api.v1.TenantService/Update":      {},
+					"/fits.api.mvm.v1.ContactService/Create":          {},
+					"/fits.api.mvm.v1.ContactService/List":            {},
+					"/fits.api.mvm.v1.ContactService/Update":          {},
+					"/fits.api.mvm.v1.DomainService/List":             {},
+					"/fits.api.mvm.v1.LDAPService/List":               {},
+					"/fits.api.mvm.v1.OSService/List":                 {},
+					"/fits.api.mvm.v1.VLANService/List":               {},
+					"/fits.api.v1.ProjectService/Create":              {},
+					"/fits.api.v1.ProviderTenantConfigService/Create": {},
+					"/fits.api.v1.ProviderTenantConfigService/Get":    {},
+					"/fits.api.v1.ProviderTenantConfigService/List":   {},
+					"/fits.api.v1.ProviderTenantConfigService/Update": {},
+					"/fits.api.v1.TenantService/Get":                  {},
+					"/fits.api.v1.TenantService/Update":               {},
 				},
 				v1.TenantRole_TENANT_ROLE_VIEWER: map[string]struct{}{
-					"/fits.api.mvm.v1.ContactService/List": {},
-					"/fits.api.mvm.v1.DomainService/List":  {},
-					"/fits.api.mvm.v1.LDAPService/List":    {},
-					"/fits.api.mvm.v1.OSService/List":      {},
-					"/fits.api.mvm.v1.VLANService/List":    {},
-					"/fits.api.v1.TenantService/Get":       {},
+					"/fits.api.mvm.v1.ContactService/List":          {},
+					"/fits.api.mvm.v1.DomainService/List":           {},
+					"/fits.api.mvm.v1.LDAPService/List":             {},
+					"/fits.api.mvm.v1.OSService/List":               {},
+					"/fits.api.mvm.v1.VLANService/List":             {},
+					"/fits.api.v1.ProviderTenantConfigService/Get":  {},
+					"/fits.api.v1.ProviderTenantConfigService/List": {},
+					"/fits.api.v1.TenantService/Get":                {},
 				},
 				v1.TenantRole_TENANT_ROLE_GUEST: map[string]struct{}{
 					"/fits.api.v1.TenantService/Get": {},
@@ -92,6 +105,10 @@ func GetServicePermissions() *ServicePermissions {
 					"/fits.api.mvm.v1.MVMService/ValidateUpdate":             {},
 					"/fits.api.mvm.v1.MVMService/ValidateUpdateDisk":         {},
 					"/fits.api.mvm.v1.MVMService/ValidateUpdateServiceClass": {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/Create":             {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/Delete":             {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/Get":                {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/List":               {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Create":          {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Delete":          {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Get":             {},
@@ -121,6 +138,9 @@ func GetServicePermissions() *ServicePermissions {
 					"/fits.api.mvm.v1.MVMService/ValidateUpdate":             {},
 					"/fits.api.mvm.v1.MVMService/ValidateUpdateDisk":         {},
 					"/fits.api.mvm.v1.MVMService/ValidateUpdateServiceClass": {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/Create":             {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/Get":                {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/List":               {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Create":          {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Delete":          {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Get":             {},
@@ -134,6 +154,8 @@ func GetServicePermissions() *ServicePermissions {
 				v1.ProjectRole_PROJECT_ROLE_VIEWER: map[string]struct{}{
 					"/fits.api.mvm.v1.MVMService/Get":             {},
 					"/fits.api.mvm.v1.MVMService/List":            {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/Get":     {},
+					"/fits.api.mvm.v1.OnBehalfMVMService/List":    {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/Get":  {},
 					"/fits.api.pcvm.v1.PublicCloudVMService/List": {},
 					"/fits.api.v1.ProjectService/Get":             {},
@@ -171,6 +193,10 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.mvm.v1.MVMService/ValidateUpdateDisk":                 {},
 			"/fits.api.mvm.v1.MVMService/ValidateUpdateServiceClass":         {},
 			"/fits.api.mvm.v1.OSService/List":                                {},
+			"/fits.api.mvm.v1.OnBehalfMVMService/Create":                     {},
+			"/fits.api.mvm.v1.OnBehalfMVMService/Delete":                     {},
+			"/fits.api.mvm.v1.OnBehalfMVMService/Get":                        {},
+			"/fits.api.mvm.v1.OnBehalfMVMService/List":                       {},
 			"/fits.api.mvm.v1.StageService/List":                             {},
 			"/fits.api.mvm.v1.VLANService/List":                              {},
 			"/fits.api.pcvm.v1.PublicCloudVMService/Create":                  {},
@@ -180,6 +206,11 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.pcvm.v1.PublicCloudVMService/Update":                  {},
 			"/fits.api.pcvm.v1.PublicCloudVMService/ValidateCreate":          {},
 			"/fits.api.pcvm.v1.PublicCloudVMService/ValidateUpdate":          {},
+			"/fits.api.v1.ApiKeyService/Create":                              {},
+			"/fits.api.v1.ApiKeyService/Delete":                              {},
+			"/fits.api.v1.ApiKeyService/Get":                                 {},
+			"/fits.api.v1.ApiKeyService/List":                                {},
+			"/fits.api.v1.ApiKeyService/Revoke":                              {},
 			"/fits.api.v1.HealthService/Get":                                 {},
 			"/fits.api.v1.MethodService/List":                                {},
 			"/fits.api.v1.MethodService/TokenScopedList":                     {},
@@ -188,6 +219,11 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.v1.ProjectService/Get":                                {},
 			"/fits.api.v1.ProjectService/List":                               {},
 			"/fits.api.v1.ProjectService/Update":                             {},
+			"/fits.api.v1.ProviderTenantConfigService/Create":                {},
+			"/fits.api.v1.ProviderTenantConfigService/Delete":                {},
+			"/fits.api.v1.ProviderTenantConfigService/Get":                   {},
+			"/fits.api.v1.ProviderTenantConfigService/List":                  {},
+			"/fits.api.v1.ProviderTenantConfigService/Update":                {},
 			"/fits.api.v1.TenantService/Get":                                 {},
 			"/fits.api.v1.TenantService/List":                                {},
 			"/fits.api.v1.TenantService/Update":                              {},
@@ -209,6 +245,11 @@ func GetServicePermissions() *ServicePermissions {
 			Self: map[string]bool{
 				"/fits.api.mvm.v1.LocationService/List":      true,
 				"/fits.api.mvm.v1.StageService/List":         true,
+				"/fits.api.v1.ApiKeyService/Create":          true,
+				"/fits.api.v1.ApiKeyService/Delete":          true,
+				"/fits.api.v1.ApiKeyService/Get":             true,
+				"/fits.api.v1.ApiKeyService/List":            true,
+				"/fits.api.v1.ApiKeyService/Revoke":          true,
 				"/fits.api.v1.MethodService/TokenScopedList": true,
 				"/fits.api.v1.ProjectService/List":           true,
 				"/fits.api.v1.TenantService/List":            true,
@@ -216,18 +257,22 @@ func GetServicePermissions() *ServicePermissions {
 				"/fits.api.v1.TokenService/List":             true,
 				"/fits.api.v1.TokenService/Revoke":           true,
 			},
-			Operator: map[string]bool{},
 			Tenant: map[string]bool{
-				"/fits.api.mvm.v1.ContactService/Create": true,
-				"/fits.api.mvm.v1.ContactService/List":   true,
-				"/fits.api.mvm.v1.ContactService/Update": true,
-				"/fits.api.mvm.v1.DomainService/List":    true,
-				"/fits.api.mvm.v1.LDAPService/List":      true,
-				"/fits.api.mvm.v1.OSService/List":        true,
-				"/fits.api.mvm.v1.VLANService/List":      true,
-				"/fits.api.v1.ProjectService/Create":     true,
-				"/fits.api.v1.TenantService/Get":         true,
-				"/fits.api.v1.TenantService/Update":      true,
+				"/fits.api.mvm.v1.ContactService/Create":          true,
+				"/fits.api.mvm.v1.ContactService/List":            true,
+				"/fits.api.mvm.v1.ContactService/Update":          true,
+				"/fits.api.mvm.v1.DomainService/List":             true,
+				"/fits.api.mvm.v1.LDAPService/List":               true,
+				"/fits.api.mvm.v1.OSService/List":                 true,
+				"/fits.api.mvm.v1.VLANService/List":               true,
+				"/fits.api.v1.ProjectService/Create":              true,
+				"/fits.api.v1.ProviderTenantConfigService/Create": true,
+				"/fits.api.v1.ProviderTenantConfigService/Delete": true,
+				"/fits.api.v1.ProviderTenantConfigService/Get":    true,
+				"/fits.api.v1.ProviderTenantConfigService/List":   true,
+				"/fits.api.v1.ProviderTenantConfigService/Update": true,
+				"/fits.api.v1.TenantService/Get":                  true,
+				"/fits.api.v1.TenantService/Update":               true,
 			},
 			Project: map[string]bool{
 				"/fits.api.mvm.v1.MVMService/AddDisks":                   true,
@@ -253,6 +298,10 @@ func GetServicePermissions() *ServicePermissions {
 				"/fits.api.mvm.v1.MVMService/ValidateUpdate":             true,
 				"/fits.api.mvm.v1.MVMService/ValidateUpdateDisk":         true,
 				"/fits.api.mvm.v1.MVMService/ValidateUpdateServiceClass": true,
+				"/fits.api.mvm.v1.OnBehalfMVMService/Create":             true,
+				"/fits.api.mvm.v1.OnBehalfMVMService/Delete":             true,
+				"/fits.api.mvm.v1.OnBehalfMVMService/Get":                true,
+				"/fits.api.mvm.v1.OnBehalfMVMService/List":               true,
 				"/fits.api.pcvm.v1.PublicCloudVMService/Create":          true,
 				"/fits.api.pcvm.v1.PublicCloudVMService/Delete":          true,
 				"/fits.api.pcvm.v1.PublicCloudVMService/Get":             true,
@@ -296,6 +345,10 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.mvm.v1.MVMService/ValidateUpdateDisk":         false,
 			"/fits.api.mvm.v1.MVMService/ValidateUpdateServiceClass": false,
 			"/fits.api.mvm.v1.OSService/List":                        false,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Create":             true,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Delete":             true,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Get":                true,
+			"/fits.api.mvm.v1.OnBehalfMVMService/List":               true,
 			"/fits.api.mvm.v1.StageService/List":                     false,
 			"/fits.api.mvm.v1.VLANService/List":                      false,
 			"/fits.api.pcvm.v1.PublicCloudVMService/Create":          true,
@@ -305,6 +358,11 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.pcvm.v1.PublicCloudVMService/Update":          true,
 			"/fits.api.pcvm.v1.PublicCloudVMService/ValidateCreate":  false,
 			"/fits.api.pcvm.v1.PublicCloudVMService/ValidateUpdate":  false,
+			"/fits.api.v1.ApiKeyService/Create":                      true,
+			"/fits.api.v1.ApiKeyService/Delete":                      true,
+			"/fits.api.v1.ApiKeyService/Get":                         true,
+			"/fits.api.v1.ApiKeyService/List":                        true,
+			"/fits.api.v1.ApiKeyService/Revoke":                      true,
 			"/fits.api.v1.HealthService/Get":                         false,
 			"/fits.api.v1.MethodService/List":                        false,
 			"/fits.api.v1.MethodService/TokenScopedList":             false,
@@ -313,6 +371,11 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.v1.ProjectService/Get":                        false,
 			"/fits.api.v1.ProjectService/List":                       false,
 			"/fits.api.v1.ProjectService/Update":                     true,
+			"/fits.api.v1.ProviderTenantConfigService/Create":        true,
+			"/fits.api.v1.ProviderTenantConfigService/Delete":        true,
+			"/fits.api.v1.ProviderTenantConfigService/Get":           false,
+			"/fits.api.v1.ProviderTenantConfigService/List":          false,
+			"/fits.api.v1.ProviderTenantConfigService/Update":        true,
 			"/fits.api.v1.TenantService/Get":                         false,
 			"/fits.api.v1.TenantService/List":                        false,
 			"/fits.api.v1.TenantService/Update":                      true,
@@ -320,6 +383,17 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.v1.TokenService/List":                         true,
 			"/fits.api.v1.TokenService/Revoke":                       true,
 			"/fits.api.v1.VersionService/Get":                        false,
+		},
+		RoleContext: map[string]v1.RoleContext{
+			"/fits.api.mvm.v1.OnBehalfMVMService/Create":      v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Delete":      v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Get":         v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
+			"/fits.api.mvm.v1.OnBehalfMVMService/List":        v1.RoleContext_ROLE_CONTEXT_ON_BEHALF,
+			"/fits.api.v1.ProviderTenantConfigService/Create": v1.RoleContext_ROLE_CONTEXT_PROVIDER,
+			"/fits.api.v1.ProviderTenantConfigService/Delete": v1.RoleContext_ROLE_CONTEXT_PROVIDER,
+			"/fits.api.v1.ProviderTenantConfigService/Get":    v1.RoleContext_ROLE_CONTEXT_PROVIDER,
+			"/fits.api.v1.ProviderTenantConfigService/List":   v1.RoleContext_ROLE_CONTEXT_PROVIDER,
+			"/fits.api.v1.ProviderTenantConfigService/Update": v1.RoleContext_ROLE_CONTEXT_PROVIDER,
 		},
 	}
 }
@@ -331,11 +405,6 @@ func IsPublicScope(req connect.AnyRequest) bool {
 
 func IsSelfScope(req connect.AnyRequest) bool {
 	_, ok := GetServicePermissions().Visibility.Self[req.Spec().Procedure]
-	return ok
-}
-
-func IsOperatorScope(req connect.AnyRequest) bool {
-	_, ok := GetServicePermissions().Visibility.Operator[req.Spec().Procedure]
 	return ok
 }
 
@@ -353,11 +422,25 @@ func IsAuditable(req connect.AnyRequest) bool {
 	return GetServicePermissions().Auditable[req.Spec().Procedure]
 }
 
+// GetRoleContext returns the role context the method's roles apply in.
+// Methods without an explicit role context return ROLE_CONTEXT_UNSPECIFIED.
+func GetRoleContext(req connect.AnyRequest) v1.RoleContext {
+	return GetServicePermissions().RoleContext[req.Spec().Procedure]
+}
+
 func GetTenantFromRequest(req connect.AnyRequest) (string, bool) {
 	if !IsTenantScope(req) {
 		return "", false
 	}
-	switch rq := req.Any().(type) {
+	return getTenantFromMessage(req.Any())
+}
+
+// getTenantFromMessage returns the tenant of a request message, or ok=false
+// if the message has no tenant getter. It is the lookup GetTenantFromRequest
+// uses, split out so it can be tested against every request type without a
+// running connect handler.
+func getTenantFromMessage(msg any) (string, bool) {
+	switch rq := msg.(type) {
 	case interface{ GetTenant() string }:
 		return rq.GetTenant(), true
 	}
@@ -368,7 +451,19 @@ func GetProjectFromRequest(req connect.AnyRequest) (string, bool) {
 	if !IsProjectScope(req) {
 		return "", false
 	}
-	switch rq := req.Any().(type) {
+	return getProjectFromMessage(req.Any())
+}
+
+// getProjectFromMessage returns the project of a request message, or ok=false
+// if the message has no project getter. It is the lookup GetProjectFromRequest
+// uses, split out so it can be tested against every request type without a
+// running connect handler.
+//
+// Requests that only wrap another request (e.g. Validate*) have no top-level
+// project field and need a hand-written GetProjectUuid in a *_project_scope.go
+// file next to the generated code.
+func getProjectFromMessage(msg any) (string, bool) {
+	switch rq := msg.(type) {
 	case interface{ GetProjectUuid() string }:
 		return rq.GetProjectUuid(), true
 		// TODO: all services should use project_uuid; drop the GetProject

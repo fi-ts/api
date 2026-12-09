@@ -935,15 +935,21 @@ export type MVMServiceUpdateServiceClassRequest = Message<"fits.api.mvm.v1.MVMSe
      */
     projectUuid: string;
     /**
+     * Customer reference for this operation, e.g. a ticket ID.
+     *
+     * @generated from field: string order_reference = 3;
+     */
+    orderReference: string;
+    /**
      * Target service class; unset keeps the current value.
      *
-     * @generated from field: optional fits.api.mvm.v1.ServiceClass service_class = 3;
+     * @generated from field: optional fits.api.mvm.v1.ServiceClass service_class = 4;
      */
     serviceClass?: ServiceClass | undefined;
     /**
      * Target availability level; unset keeps the current value.
      *
-     * @generated from field: optional fits.api.mvm.v1.Availability availability = 4;
+     * @generated from field: optional fits.api.mvm.v1.Availability availability = 5;
      */
     availability?: Availability | undefined;
 };
@@ -1810,7 +1816,7 @@ export declare enum State {
 export declare const StateSchema: GenEnum<State>;
 /**
  * DiskType classifies a MVM disk by its lifecycle rules.
- * The upstream (nulink) API returns every disk of a MVM, including the
+ * The upstream API returns every disk of a MVM, including the
  * backend-provisioned OS disk, so that oversized OS disks stay billable.
  *
  * Lifecycle per kind:
@@ -1827,7 +1833,7 @@ export declare const StateSchema: GenEnum<State>;
  * Whether auto-extend is supported for OS and SYSTEM disks is not yet
  * known; only DATA disks are documented as supporting it.
  *
- * These rules are enforced by the upstream (nulink) API at creation and
+ * These rules are enforced by the upstream API at creation and
  * edit time (e.g. duplicate drive letters, deleting a system disk);
  * fco-api does not re-validate them locally and surfaces upstream
  * violations as InvalidArgument errors. Use the Validate* RPCs to

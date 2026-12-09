@@ -65,31 +65,51 @@ message Token {
   // TokenType describes the type of this token
   TokenType token_type = 8 [(buf.validate.field).enum.defined_only = true];
   // ProjectRoles associates a project id with the corresponding role of the token owner
-  map<string, ProjectRole> project_roles = 9;
-  // TenantRoles associates a tenant id with the corresponding role of the token owner.
-  map<string, TenantRole> tenant_roles = 10 [
-    (buf.validate.field).map.(fits.api.v1.tenant_roles_keys_valid) = true,
-    (buf.validate.field).map.(fits.api.v1.keys_trimmed) = true,
-    (buf.validate.field).map.values = {
-      enum: {defined_only: true}
-    }
+  map<string, ProjectAssignment> project_roles = 9 [
+    (buf.validate.field).map.(fits.api.v1.project_roles_keys_valid) = true,
+    (buf.validate.field).map.(fits.api.v1.keys_trimmed) = true
   ];
-  // OperatorRole defines the operator role of the token owner
-  optional OperatorRole operator_role = 11 [(buf.validate.field).enum.defined_only = true];
+  // TenantRoles associates a tenant id with the corresponding role of the token owner.
+  map<string, TenantAssignment> tenant_roles = 10 [
+    (buf.validate.field).map.(fits.api.v1.tenant_roles_keys_valid) = true,
+    (buf.validate.field).map.(fits.api.v1.keys_trimmed) = true
+  ];
   // RawRoles are the normalized roles transmitted by the OIDC provider.
-  repeated string raw_roles = 12 [
+  repeated string raw_roles = 11 [
     (buf.validate.field).repeated.unique = true,
     (buf.validate.field).repeated.(fits.api.v1.all_trimmed) = true,
     (buf.validate.field).repeated.(fits.api.v1.are_names) = true
   ];
   // Name is the display name of the user the token was issued for.
-  string name = 13 [(buf.validate.field).string = {max_len: 256}];
+  string name = 12 [(buf.validate.field).string = {max_len: 256}];
   // Email is the email address of the user the token was issued for.
-  string email = 14 [(buf.validate.field).string = {max_len: 256}];
+  string email = 13 [(buf.validate.field).string = {max_len: 256}];
   // FirstName is the given name of the user the token was issued for.
-  string first_name = 15 [(buf.validate.field).string = {max_len: 256}];
+  string first_name = 14 [(buf.validate.field).string = {max_len: 256}];
   // LastName is the family name of the user the token was issued for.
-  string last_name = 16 [(buf.validate.field).string = {max_len: 256}];
+  string last_name = 15 [(buf.validate.field).string = {max_len: 256}];
+}
+
+// ProjectAssignment is the role a token owner has in a project and the context it was granted in.
+message ProjectAssignment {
+  // Role that the user has in this project.
+  ProjectRole role = 1 [(buf.validate.field).enum = {defined_only: true}];
+  // Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+  // tenant role without provider or on-behalf context and is the least
+  // privileged value: it never satisfies a method that requires
+  // ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
+  RoleContext context = 2 [(buf.validate.field).enum = {defined_only: true}];
+}
+
+// TenantAssignment is the role a token owner has in a tenant and the context it was granted in.
+message TenantAssignment {
+  // Role that the user has in this tenant.
+  TenantRole role = 1 [(buf.validate.field).enum = {defined_only: true}];
+  // Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+  // tenant role without provider or on-behalf context and is the least
+  // privileged value: it never satisfies a method that requires
+  // ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
+  RoleContext context = 2 [(buf.validate.field).enum = {defined_only: true}];
 }
 
 // TokenType specifies different use cases of tokens
@@ -127,8 +147,6 @@ message PermissionsByVisibility {
     ProjectPermissions project = 3;
     // TenantPermissions carries tenant method permissions.
     TenantPermissions tenant = 4;
-    // OperatorPermissions carries operator method permissions.
-    OperatorPermissions operator = 5;
   }
 }
 
@@ -161,12 +179,6 @@ message TenantPermissions {
 
   // Methods which should be accessible.
   repeated string methods = 2 [(buf.validate.field).repeated.max_items = 500];
-}
-
-// OperatorPermissions carries operator method permissions.
-message OperatorPermissions {
-  // Methods which should be accessible.
-  repeated string methods = 1 [(buf.validate.field).repeated.max_items = 500];
 }
 
 // TokenServiceListRequest is the request payload to list tokens
