@@ -12,6 +12,7 @@ service ProviderMVMService {
   // Create makes a new MVM and lets the operator set its billing fields.
   rpc CsvExport(CsvExportRequest) returns (stream CsvExportResponse) {
     option (fits.api.v1.tenant_roles) = TENANT_ROLE_ADMIN;
+    option (fits.api.v1.role_context) = ROLE_CONTEXT_PROVIDER;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // TODO: remove this placeholder method.
@@ -21,6 +22,7 @@ service ProviderMVMService {
   // It will be removed once CsvExport moves to a different service.
   rpc TodoRemoveDummy(TodoRemoveDummyRequest) returns (TodoRemoveDummyResponse) {
     option (fits.api.v1.tenant_roles) = TENANT_ROLE_ADMIN;
+    option (fits.api.v1.role_context) = ROLE_CONTEXT_PROVIDER;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
 }
