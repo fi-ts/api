@@ -21,8 +21,9 @@ import (
 const _ = connect.IsAtLeastVersion1_13_0
 
 const (
-	// TenantConfigServiceName is the fully-qualified name of the TenantConfigService service.
-	TenantConfigServiceName = "fits.api.v1.TenantConfigService"
+	// ProviderTenantConfigServiceName is the fully-qualified name of the ProviderTenantConfigService
+	// service.
+	ProviderTenantConfigServiceName = "fits.api.v1.ProviderTenantConfigService"
 )
 
 // These constants are the fully-qualified names of the RPCs defined in this package. They're
@@ -33,92 +34,94 @@ const (
 // reflection-formatted method names, remove the leading slash and convert the remaining slash to a
 // period.
 const (
-	// TenantConfigServiceListProcedure is the fully-qualified name of the TenantConfigService's List
-	// RPC.
-	TenantConfigServiceListProcedure = "/fits.api.v1.TenantConfigService/List"
-	// TenantConfigServiceGetProcedure is the fully-qualified name of the TenantConfigService's Get RPC.
-	TenantConfigServiceGetProcedure = "/fits.api.v1.TenantConfigService/Get"
-	// TenantConfigServiceCreateProcedure is the fully-qualified name of the TenantConfigService's
-	// Create RPC.
-	TenantConfigServiceCreateProcedure = "/fits.api.v1.TenantConfigService/Create"
-	// TenantConfigServiceUpdateProcedure is the fully-qualified name of the TenantConfigService's
-	// Update RPC.
-	TenantConfigServiceUpdateProcedure = "/fits.api.v1.TenantConfigService/Update"
-	// TenantConfigServiceDeleteProcedure is the fully-qualified name of the TenantConfigService's
-	// Delete RPC.
-	TenantConfigServiceDeleteProcedure = "/fits.api.v1.TenantConfigService/Delete"
+	// ProviderTenantConfigServiceListProcedure is the fully-qualified name of the
+	// ProviderTenantConfigService's List RPC.
+	ProviderTenantConfigServiceListProcedure = "/fits.api.v1.ProviderTenantConfigService/List"
+	// ProviderTenantConfigServiceGetProcedure is the fully-qualified name of the
+	// ProviderTenantConfigService's Get RPC.
+	ProviderTenantConfigServiceGetProcedure = "/fits.api.v1.ProviderTenantConfigService/Get"
+	// ProviderTenantConfigServiceCreateProcedure is the fully-qualified name of the
+	// ProviderTenantConfigService's Create RPC.
+	ProviderTenantConfigServiceCreateProcedure = "/fits.api.v1.ProviderTenantConfigService/Create"
+	// ProviderTenantConfigServiceUpdateProcedure is the fully-qualified name of the
+	// ProviderTenantConfigService's Update RPC.
+	ProviderTenantConfigServiceUpdateProcedure = "/fits.api.v1.ProviderTenantConfigService/Update"
+	// ProviderTenantConfigServiceDeleteProcedure is the fully-qualified name of the
+	// ProviderTenantConfigService's Delete RPC.
+	ProviderTenantConfigServiceDeleteProcedure = "/fits.api.v1.ProviderTenantConfigService/Delete"
 )
 
-// TenantConfigServiceClient is a client for the fits.api.v1.TenantConfigService service.
-type TenantConfigServiceClient interface {
+// ProviderTenantConfigServiceClient is a client for the fits.api.v1.ProviderTenantConfigService
+// service.
+type ProviderTenantConfigServiceClient interface {
 	// List returns the configs belonging to a tenant.
-	List(context.Context, *v1.TenantConfigServiceListRequest) (*v1.TenantConfigServiceListResponse, error)
+	List(context.Context, *v1.ProviderTenantConfigServiceListRequest) (*v1.ProviderTenantConfigServiceListResponse, error)
 	// Get returns a single tenant config by uuid.
-	Get(context.Context, *v1.TenantConfigServiceGetRequest) (*v1.TenantConfigServiceGetResponse, error)
+	Get(context.Context, *v1.ProviderTenantConfigServiceGetRequest) (*v1.ProviderTenantConfigServiceGetResponse, error)
 	// Create creates a new config for a tenant.
 	// The config name must match the format {namespace}.fits.cloud/{key}.
-	Create(context.Context, *v1.TenantConfigServiceCreateRequest) (*v1.TenantConfigServiceCreateResponse, error)
+	Create(context.Context, *v1.ProviderTenantConfigServiceCreateRequest) (*v1.ProviderTenantConfigServiceCreateResponse, error)
 	// Update replaces the data of an existing tenant config.
-	Update(context.Context, *v1.TenantConfigServiceUpdateRequest) (*v1.TenantConfigServiceUpdateResponse, error)
+	Update(context.Context, *v1.ProviderTenantConfigServiceUpdateRequest) (*v1.ProviderTenantConfigServiceUpdateResponse, error)
 	// Delete removes a tenant config by uuid.
-	Delete(context.Context, *v1.TenantConfigServiceDeleteRequest) (*v1.TenantConfigServiceDeleteResponse, error)
+	Delete(context.Context, *v1.ProviderTenantConfigServiceDeleteRequest) (*v1.ProviderTenantConfigServiceDeleteResponse, error)
 }
 
-// NewTenantConfigServiceClient constructs a client for the fits.api.v1.TenantConfigService service.
-// By default, it uses the Connect protocol with the binary Protobuf Codec, asks for gzipped
-// responses, and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply the
-// connect.WithGRPC() or connect.WithGRPCWeb() options.
+// NewProviderTenantConfigServiceClient constructs a client for the
+// fits.api.v1.ProviderTenantConfigService service. By default, it uses the Connect protocol with
+// the binary Protobuf Codec, asks for gzipped responses, and sends uncompressed requests. To use
+// the gRPC or gRPC-Web protocols, supply the connect.WithGRPC() or connect.WithGRPCWeb() options.
 //
 // The URL supplied here should be the base URL for the Connect or gRPC server (for example,
 // http://api.acme.com or https://acme.com/grpc).
-func NewTenantConfigServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) TenantConfigServiceClient {
+func NewProviderTenantConfigServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) ProviderTenantConfigServiceClient {
 	baseURL = strings.TrimRight(baseURL, "/")
-	tenantConfigServiceMethods := v1.File_fits_api_v1_tenant_config_provider_proto.Services().ByName("TenantConfigService").Methods()
-	return &tenantConfigServiceClient{
-		list: connect.NewClient[v1.TenantConfigServiceListRequest, v1.TenantConfigServiceListResponse](
+	providerTenantConfigServiceMethods := v1.File_fits_api_v1_tenant_config_provider_proto.Services().ByName("ProviderTenantConfigService").Methods()
+	return &providerTenantConfigServiceClient{
+		list: connect.NewClient[v1.ProviderTenantConfigServiceListRequest, v1.ProviderTenantConfigServiceListResponse](
 			httpClient,
-			baseURL+TenantConfigServiceListProcedure,
-			connect.WithSchema(tenantConfigServiceMethods.ByName("List")),
+			baseURL+ProviderTenantConfigServiceListProcedure,
+			connect.WithSchema(providerTenantConfigServiceMethods.ByName("List")),
 			connect.WithClientOptions(opts...),
 		),
-		get: connect.NewClient[v1.TenantConfigServiceGetRequest, v1.TenantConfigServiceGetResponse](
+		get: connect.NewClient[v1.ProviderTenantConfigServiceGetRequest, v1.ProviderTenantConfigServiceGetResponse](
 			httpClient,
-			baseURL+TenantConfigServiceGetProcedure,
-			connect.WithSchema(tenantConfigServiceMethods.ByName("Get")),
+			baseURL+ProviderTenantConfigServiceGetProcedure,
+			connect.WithSchema(providerTenantConfigServiceMethods.ByName("Get")),
 			connect.WithClientOptions(opts...),
 		),
-		create: connect.NewClient[v1.TenantConfigServiceCreateRequest, v1.TenantConfigServiceCreateResponse](
+		create: connect.NewClient[v1.ProviderTenantConfigServiceCreateRequest, v1.ProviderTenantConfigServiceCreateResponse](
 			httpClient,
-			baseURL+TenantConfigServiceCreateProcedure,
-			connect.WithSchema(tenantConfigServiceMethods.ByName("Create")),
+			baseURL+ProviderTenantConfigServiceCreateProcedure,
+			connect.WithSchema(providerTenantConfigServiceMethods.ByName("Create")),
 			connect.WithClientOptions(opts...),
 		),
-		update: connect.NewClient[v1.TenantConfigServiceUpdateRequest, v1.TenantConfigServiceUpdateResponse](
+		update: connect.NewClient[v1.ProviderTenantConfigServiceUpdateRequest, v1.ProviderTenantConfigServiceUpdateResponse](
 			httpClient,
-			baseURL+TenantConfigServiceUpdateProcedure,
-			connect.WithSchema(tenantConfigServiceMethods.ByName("Update")),
+			baseURL+ProviderTenantConfigServiceUpdateProcedure,
+			connect.WithSchema(providerTenantConfigServiceMethods.ByName("Update")),
 			connect.WithClientOptions(opts...),
 		),
-		delete: connect.NewClient[v1.TenantConfigServiceDeleteRequest, v1.TenantConfigServiceDeleteResponse](
+		delete: connect.NewClient[v1.ProviderTenantConfigServiceDeleteRequest, v1.ProviderTenantConfigServiceDeleteResponse](
 			httpClient,
-			baseURL+TenantConfigServiceDeleteProcedure,
-			connect.WithSchema(tenantConfigServiceMethods.ByName("Delete")),
+			baseURL+ProviderTenantConfigServiceDeleteProcedure,
+			connect.WithSchema(providerTenantConfigServiceMethods.ByName("Delete")),
 			connect.WithClientOptions(opts...),
 		),
 	}
 }
 
-// tenantConfigServiceClient implements TenantConfigServiceClient.
-type tenantConfigServiceClient struct {
-	list   *connect.Client[v1.TenantConfigServiceListRequest, v1.TenantConfigServiceListResponse]
-	get    *connect.Client[v1.TenantConfigServiceGetRequest, v1.TenantConfigServiceGetResponse]
-	create *connect.Client[v1.TenantConfigServiceCreateRequest, v1.TenantConfigServiceCreateResponse]
-	update *connect.Client[v1.TenantConfigServiceUpdateRequest, v1.TenantConfigServiceUpdateResponse]
-	delete *connect.Client[v1.TenantConfigServiceDeleteRequest, v1.TenantConfigServiceDeleteResponse]
+// providerTenantConfigServiceClient implements ProviderTenantConfigServiceClient.
+type providerTenantConfigServiceClient struct {
+	list   *connect.Client[v1.ProviderTenantConfigServiceListRequest, v1.ProviderTenantConfigServiceListResponse]
+	get    *connect.Client[v1.ProviderTenantConfigServiceGetRequest, v1.ProviderTenantConfigServiceGetResponse]
+	create *connect.Client[v1.ProviderTenantConfigServiceCreateRequest, v1.ProviderTenantConfigServiceCreateResponse]
+	update *connect.Client[v1.ProviderTenantConfigServiceUpdateRequest, v1.ProviderTenantConfigServiceUpdateResponse]
+	delete *connect.Client[v1.ProviderTenantConfigServiceDeleteRequest, v1.ProviderTenantConfigServiceDeleteResponse]
 }
 
-// List calls fits.api.v1.TenantConfigService.List.
-func (c *tenantConfigServiceClient) List(ctx context.Context, req *v1.TenantConfigServiceListRequest) (*v1.TenantConfigServiceListResponse, error) {
+// List calls fits.api.v1.ProviderTenantConfigService.List.
+func (c *providerTenantConfigServiceClient) List(ctx context.Context, req *v1.ProviderTenantConfigServiceListRequest) (*v1.ProviderTenantConfigServiceListResponse, error) {
 	response, err := c.list.CallUnary(ctx, connect.NewRequest(req))
 	if response != nil {
 		return response.Msg, err
@@ -126,8 +129,8 @@ func (c *tenantConfigServiceClient) List(ctx context.Context, req *v1.TenantConf
 	return nil, err
 }
 
-// Get calls fits.api.v1.TenantConfigService.Get.
-func (c *tenantConfigServiceClient) Get(ctx context.Context, req *v1.TenantConfigServiceGetRequest) (*v1.TenantConfigServiceGetResponse, error) {
+// Get calls fits.api.v1.ProviderTenantConfigService.Get.
+func (c *providerTenantConfigServiceClient) Get(ctx context.Context, req *v1.ProviderTenantConfigServiceGetRequest) (*v1.ProviderTenantConfigServiceGetResponse, error) {
 	response, err := c.get.CallUnary(ctx, connect.NewRequest(req))
 	if response != nil {
 		return response.Msg, err
@@ -135,8 +138,8 @@ func (c *tenantConfigServiceClient) Get(ctx context.Context, req *v1.TenantConfi
 	return nil, err
 }
 
-// Create calls fits.api.v1.TenantConfigService.Create.
-func (c *tenantConfigServiceClient) Create(ctx context.Context, req *v1.TenantConfigServiceCreateRequest) (*v1.TenantConfigServiceCreateResponse, error) {
+// Create calls fits.api.v1.ProviderTenantConfigService.Create.
+func (c *providerTenantConfigServiceClient) Create(ctx context.Context, req *v1.ProviderTenantConfigServiceCreateRequest) (*v1.ProviderTenantConfigServiceCreateResponse, error) {
 	response, err := c.create.CallUnary(ctx, connect.NewRequest(req))
 	if response != nil {
 		return response.Msg, err
@@ -144,8 +147,8 @@ func (c *tenantConfigServiceClient) Create(ctx context.Context, req *v1.TenantCo
 	return nil, err
 }
 
-// Update calls fits.api.v1.TenantConfigService.Update.
-func (c *tenantConfigServiceClient) Update(ctx context.Context, req *v1.TenantConfigServiceUpdateRequest) (*v1.TenantConfigServiceUpdateResponse, error) {
+// Update calls fits.api.v1.ProviderTenantConfigService.Update.
+func (c *providerTenantConfigServiceClient) Update(ctx context.Context, req *v1.ProviderTenantConfigServiceUpdateRequest) (*v1.ProviderTenantConfigServiceUpdateResponse, error) {
 	response, err := c.update.CallUnary(ctx, connect.NewRequest(req))
 	if response != nil {
 		return response.Msg, err
@@ -153,8 +156,8 @@ func (c *tenantConfigServiceClient) Update(ctx context.Context, req *v1.TenantCo
 	return nil, err
 }
 
-// Delete calls fits.api.v1.TenantConfigService.Delete.
-func (c *tenantConfigServiceClient) Delete(ctx context.Context, req *v1.TenantConfigServiceDeleteRequest) (*v1.TenantConfigServiceDeleteResponse, error) {
+// Delete calls fits.api.v1.ProviderTenantConfigService.Delete.
+func (c *providerTenantConfigServiceClient) Delete(ctx context.Context, req *v1.ProviderTenantConfigServiceDeleteRequest) (*v1.ProviderTenantConfigServiceDeleteResponse, error) {
 	response, err := c.delete.CallUnary(ctx, connect.NewRequest(req))
 	if response != nil {
 		return response.Msg, err
@@ -162,95 +165,96 @@ func (c *tenantConfigServiceClient) Delete(ctx context.Context, req *v1.TenantCo
 	return nil, err
 }
 
-// TenantConfigServiceHandler is an implementation of the fits.api.v1.TenantConfigService service.
-type TenantConfigServiceHandler interface {
+// ProviderTenantConfigServiceHandler is an implementation of the
+// fits.api.v1.ProviderTenantConfigService service.
+type ProviderTenantConfigServiceHandler interface {
 	// List returns the configs belonging to a tenant.
-	List(context.Context, *v1.TenantConfigServiceListRequest) (*v1.TenantConfigServiceListResponse, error)
+	List(context.Context, *v1.ProviderTenantConfigServiceListRequest) (*v1.ProviderTenantConfigServiceListResponse, error)
 	// Get returns a single tenant config by uuid.
-	Get(context.Context, *v1.TenantConfigServiceGetRequest) (*v1.TenantConfigServiceGetResponse, error)
+	Get(context.Context, *v1.ProviderTenantConfigServiceGetRequest) (*v1.ProviderTenantConfigServiceGetResponse, error)
 	// Create creates a new config for a tenant.
 	// The config name must match the format {namespace}.fits.cloud/{key}.
-	Create(context.Context, *v1.TenantConfigServiceCreateRequest) (*v1.TenantConfigServiceCreateResponse, error)
+	Create(context.Context, *v1.ProviderTenantConfigServiceCreateRequest) (*v1.ProviderTenantConfigServiceCreateResponse, error)
 	// Update replaces the data of an existing tenant config.
-	Update(context.Context, *v1.TenantConfigServiceUpdateRequest) (*v1.TenantConfigServiceUpdateResponse, error)
+	Update(context.Context, *v1.ProviderTenantConfigServiceUpdateRequest) (*v1.ProviderTenantConfigServiceUpdateResponse, error)
 	// Delete removes a tenant config by uuid.
-	Delete(context.Context, *v1.TenantConfigServiceDeleteRequest) (*v1.TenantConfigServiceDeleteResponse, error)
+	Delete(context.Context, *v1.ProviderTenantConfigServiceDeleteRequest) (*v1.ProviderTenantConfigServiceDeleteResponse, error)
 }
 
-// NewTenantConfigServiceHandler builds an HTTP handler from the service implementation. It returns
-// the path on which to mount the handler and the handler itself.
+// NewProviderTenantConfigServiceHandler builds an HTTP handler from the service implementation. It
+// returns the path on which to mount the handler and the handler itself.
 //
 // By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
 // and JSON codecs. They also support gzip compression.
-func NewTenantConfigServiceHandler(svc TenantConfigServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
-	tenantConfigServiceMethods := v1.File_fits_api_v1_tenant_config_provider_proto.Services().ByName("TenantConfigService").Methods()
-	tenantConfigServiceListHandler := connect.NewUnaryHandlerSimple(
-		TenantConfigServiceListProcedure,
+func NewProviderTenantConfigServiceHandler(svc ProviderTenantConfigServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	providerTenantConfigServiceMethods := v1.File_fits_api_v1_tenant_config_provider_proto.Services().ByName("ProviderTenantConfigService").Methods()
+	providerTenantConfigServiceListHandler := connect.NewUnaryHandlerSimple(
+		ProviderTenantConfigServiceListProcedure,
 		svc.List,
-		connect.WithSchema(tenantConfigServiceMethods.ByName("List")),
+		connect.WithSchema(providerTenantConfigServiceMethods.ByName("List")),
 		connect.WithHandlerOptions(opts...),
 	)
-	tenantConfigServiceGetHandler := connect.NewUnaryHandlerSimple(
-		TenantConfigServiceGetProcedure,
+	providerTenantConfigServiceGetHandler := connect.NewUnaryHandlerSimple(
+		ProviderTenantConfigServiceGetProcedure,
 		svc.Get,
-		connect.WithSchema(tenantConfigServiceMethods.ByName("Get")),
+		connect.WithSchema(providerTenantConfigServiceMethods.ByName("Get")),
 		connect.WithHandlerOptions(opts...),
 	)
-	tenantConfigServiceCreateHandler := connect.NewUnaryHandlerSimple(
-		TenantConfigServiceCreateProcedure,
+	providerTenantConfigServiceCreateHandler := connect.NewUnaryHandlerSimple(
+		ProviderTenantConfigServiceCreateProcedure,
 		svc.Create,
-		connect.WithSchema(tenantConfigServiceMethods.ByName("Create")),
+		connect.WithSchema(providerTenantConfigServiceMethods.ByName("Create")),
 		connect.WithHandlerOptions(opts...),
 	)
-	tenantConfigServiceUpdateHandler := connect.NewUnaryHandlerSimple(
-		TenantConfigServiceUpdateProcedure,
+	providerTenantConfigServiceUpdateHandler := connect.NewUnaryHandlerSimple(
+		ProviderTenantConfigServiceUpdateProcedure,
 		svc.Update,
-		connect.WithSchema(tenantConfigServiceMethods.ByName("Update")),
+		connect.WithSchema(providerTenantConfigServiceMethods.ByName("Update")),
 		connect.WithHandlerOptions(opts...),
 	)
-	tenantConfigServiceDeleteHandler := connect.NewUnaryHandlerSimple(
-		TenantConfigServiceDeleteProcedure,
+	providerTenantConfigServiceDeleteHandler := connect.NewUnaryHandlerSimple(
+		ProviderTenantConfigServiceDeleteProcedure,
 		svc.Delete,
-		connect.WithSchema(tenantConfigServiceMethods.ByName("Delete")),
+		connect.WithSchema(providerTenantConfigServiceMethods.ByName("Delete")),
 		connect.WithHandlerOptions(opts...),
 	)
-	return "/fits.api.v1.TenantConfigService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	return "/fits.api.v1.ProviderTenantConfigService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case TenantConfigServiceListProcedure:
-			tenantConfigServiceListHandler.ServeHTTP(w, r)
-		case TenantConfigServiceGetProcedure:
-			tenantConfigServiceGetHandler.ServeHTTP(w, r)
-		case TenantConfigServiceCreateProcedure:
-			tenantConfigServiceCreateHandler.ServeHTTP(w, r)
-		case TenantConfigServiceUpdateProcedure:
-			tenantConfigServiceUpdateHandler.ServeHTTP(w, r)
-		case TenantConfigServiceDeleteProcedure:
-			tenantConfigServiceDeleteHandler.ServeHTTP(w, r)
+		case ProviderTenantConfigServiceListProcedure:
+			providerTenantConfigServiceListHandler.ServeHTTP(w, r)
+		case ProviderTenantConfigServiceGetProcedure:
+			providerTenantConfigServiceGetHandler.ServeHTTP(w, r)
+		case ProviderTenantConfigServiceCreateProcedure:
+			providerTenantConfigServiceCreateHandler.ServeHTTP(w, r)
+		case ProviderTenantConfigServiceUpdateProcedure:
+			providerTenantConfigServiceUpdateHandler.ServeHTTP(w, r)
+		case ProviderTenantConfigServiceDeleteProcedure:
+			providerTenantConfigServiceDeleteHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
 	})
 }
 
-// UnimplementedTenantConfigServiceHandler returns CodeUnimplemented from all methods.
-type UnimplementedTenantConfigServiceHandler struct{}
+// UnimplementedProviderTenantConfigServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedProviderTenantConfigServiceHandler struct{}
 
-func (UnimplementedTenantConfigServiceHandler) List(context.Context, *v1.TenantConfigServiceListRequest) (*v1.TenantConfigServiceListResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("fits.api.v1.TenantConfigService.List is not implemented"))
+func (UnimplementedProviderTenantConfigServiceHandler) List(context.Context, *v1.ProviderTenantConfigServiceListRequest) (*v1.ProviderTenantConfigServiceListResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("fits.api.v1.ProviderTenantConfigService.List is not implemented"))
 }
 
-func (UnimplementedTenantConfigServiceHandler) Get(context.Context, *v1.TenantConfigServiceGetRequest) (*v1.TenantConfigServiceGetResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("fits.api.v1.TenantConfigService.Get is not implemented"))
+func (UnimplementedProviderTenantConfigServiceHandler) Get(context.Context, *v1.ProviderTenantConfigServiceGetRequest) (*v1.ProviderTenantConfigServiceGetResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("fits.api.v1.ProviderTenantConfigService.Get is not implemented"))
 }
 
-func (UnimplementedTenantConfigServiceHandler) Create(context.Context, *v1.TenantConfigServiceCreateRequest) (*v1.TenantConfigServiceCreateResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("fits.api.v1.TenantConfigService.Create is not implemented"))
+func (UnimplementedProviderTenantConfigServiceHandler) Create(context.Context, *v1.ProviderTenantConfigServiceCreateRequest) (*v1.ProviderTenantConfigServiceCreateResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("fits.api.v1.ProviderTenantConfigService.Create is not implemented"))
 }
 
-func (UnimplementedTenantConfigServiceHandler) Update(context.Context, *v1.TenantConfigServiceUpdateRequest) (*v1.TenantConfigServiceUpdateResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("fits.api.v1.TenantConfigService.Update is not implemented"))
+func (UnimplementedProviderTenantConfigServiceHandler) Update(context.Context, *v1.ProviderTenantConfigServiceUpdateRequest) (*v1.ProviderTenantConfigServiceUpdateResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("fits.api.v1.ProviderTenantConfigService.Update is not implemented"))
 }
 
-func (UnimplementedTenantConfigServiceHandler) Delete(context.Context, *v1.TenantConfigServiceDeleteRequest) (*v1.TenantConfigServiceDeleteResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("fits.api.v1.TenantConfigService.Delete is not implemented"))
+func (UnimplementedProviderTenantConfigServiceHandler) Delete(context.Context, *v1.ProviderTenantConfigServiceDeleteRequest) (*v1.ProviderTenantConfigServiceDeleteResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("fits.api.v1.ProviderTenantConfigService.Delete is not implemented"))
 }

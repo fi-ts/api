@@ -15,7 +15,7 @@ import type { JsonObject, Message } from "@bufbuild/protobuf";
  * Describes the file fits/api/v1/tenant_config_provider.proto.
  */
 export const file_fits_api_v1_tenant_config_provider: GenFile = /*@__PURE__*/
-  fileDesc("CihmaXRzL2FwaS92MS90ZW5hbnRfY29uZmlnX3Byb3ZpZGVyLnByb3RvEgtmaXRzLmFwaS52MSKsAQoMVGVuYW50Q29uZmlnEhYKBHV1aWQYASABKAlCCLpIBXIDsAEBEg4KBnRlbmFudBgCIAEoCRIRCgluYW1lc3BhY2UYAyABKAkSCwoDa2V5GAQgASgJEgwKBG5hbWUYBSABKAkSHwoEbWV0YRgGIAEoCzIRLmZpdHMuYXBpLnYxLk1ldGESJQoEZGF0YRgHIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3QibAoeVGVuYW50Q29uZmlnU2VydmljZUxpc3RSZXF1ZXN0EhsKBnRlbmFudBgBIAEoCUILukgIcgbAs66xAgESLQoFcXVlcnkYAiABKAsyHi5maXRzLmFwaS52MS5UZW5hbnRDb25maWdRdWVyeSK4AQoRVGVuYW50Q29uZmlnUXVlcnkSKwoJbmFtZXNwYWNlGAIgASgJQhO6SBByDhABGAgyCF5bYS16XSskSACIAQESKwoDa2V5GAMgASgJQhm6SBZyFBABGB8yDl5bYS16QS1aMC05XSskSAGIAQESKAoGbGFiZWxzGAQgASgLMhMuZml0cy5hcGkudjEuTGFiZWxzSAKIAQFCDAoKX25hbWVzcGFjZUIGCgRfa2V5QgkKB19sYWJlbHMiTQofVGVuYW50Q29uZmlnU2VydmljZUxpc3RSZXNwb25zZRIqCgdjb25maWdzGAEgAygLMhkuZml0cy5hcGkudjEuVGVuYW50Q29uZmlnIlQKHVRlbmFudENvbmZpZ1NlcnZpY2VHZXRSZXF1ZXN0EhsKBnRlbmFudBgBIAEoCUILukgIcgbAs66xAgESFgoEdXVpZBgCIAEoCUIIukgFcgOwAQEiSwoeVGVuYW50Q29uZmlnU2VydmljZUdldFJlc3BvbnNlEikKBmNvbmZpZxgBIAEoCzIZLmZpdHMuYXBpLnYxLlRlbmFudENvbmZpZyK2AQogVGVuYW50Q29uZmlnU2VydmljZUNyZWF0ZVJlcXVlc3QSGwoGdGVuYW50GAEgASgJQgu6SAhyBsCzrrECARImCgluYW1lc3BhY2UYAiABKAlCE7pIEHIOEAEYCDIIXlthLXpdKyQSJgoDa2V5GAMgASgJQhm6SBZyFBABGB8yDl5bYS16QS1aMC05XSskEiUKBGRhdGEYBCABKAsyFy5nb29nbGUucHJvdG9idWYuU3RydWN0Ik4KIVRlbmFudENvbmZpZ1NlcnZpY2VDcmVhdGVSZXNwb25zZRIpCgZjb25maWcYASABKAsyGS5maXRzLmFwaS52MS5UZW5hbnRDb25maWcitAEKIFRlbmFudENvbmZpZ1NlcnZpY2VVcGRhdGVSZXF1ZXN0EhsKBnRlbmFudBgBIAEoCUILukgIcgbAs66xAgESFgoEdXVpZBgCIAEoCUIIukgFcgOwAQESNAoLdXBkYXRlX21ldGEYAyABKAsyFy5maXRzLmFwaS52MS5VcGRhdGVNZXRhQga6SAPIAQESJQoEZGF0YRgEIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3QiTgohVGVuYW50Q29uZmlnU2VydmljZVVwZGF0ZVJlc3BvbnNlEikKBmNvbmZpZxgBIAEoCzIZLmZpdHMuYXBpLnYxLlRlbmFudENvbmZpZyJXCiBUZW5hbnRDb25maWdTZXJ2aWNlRGVsZXRlUmVxdWVzdBIbCgZ0ZW5hbnQYASABKAlCC7pICHIGwLOusQIBEhYKBHV1aWQYAiABKAlCCLpIBXIDsAEBIk4KIVRlbmFudENvbmZpZ1NlcnZpY2VEZWxldGVSZXNwb25zZRIpCgZjb25maWcYASABKAsyGS5maXRzLmFwaS52MS5UZW5hbnRDb25maWcy5AQKE1RlbmFudENvbmZpZ1NlcnZpY2UScgoETGlzdBIrLmZpdHMuYXBpLnYxLlRlbmFudENvbmZpZ1NlcnZpY2VMaXN0UmVxdWVzdBosLmZpdHMuYXBpLnYxLlRlbmFudENvbmZpZ1NlcnZpY2VMaXN0UmVzcG9uc2UiD8LzGAMBAgPQ8xgB4PMYAhJvCgNHZXQSKi5maXRzLmFwaS52MS5UZW5hbnRDb25maWdTZXJ2aWNlR2V0UmVxdWVzdBorLmZpdHMuYXBpLnYxLlRlbmFudENvbmZpZ1NlcnZpY2VHZXRSZXNwb25zZSIPwvMYAwECA9DzGAHg8xgCEncKBkNyZWF0ZRItLmZpdHMuYXBpLnYxLlRlbmFudENvbmZpZ1NlcnZpY2VDcmVhdGVSZXF1ZXN0Gi4uZml0cy5hcGkudjEuVGVuYW50Q29uZmlnU2VydmljZUNyZWF0ZVJlc3BvbnNlIg7C8xgCAQLQ8xgB4PMYARJ3CgZVcGRhdGUSLS5maXRzLmFwaS52MS5UZW5hbnRDb25maWdTZXJ2aWNlVXBkYXRlUmVxdWVzdBouLmZpdHMuYXBpLnYxLlRlbmFudENvbmZpZ1NlcnZpY2VVcGRhdGVSZXNwb25zZSIOwvMYAgEC0PMYAeDzGAESdgoGRGVsZXRlEi0uZml0cy5hcGkudjEuVGVuYW50Q29uZmlnU2VydmljZURlbGV0ZVJlcXVlc3QaLi5maXRzLmFwaS52MS5UZW5hbnRDb25maWdTZXJ2aWNlRGVsZXRlUmVzcG9uc2UiDcLzGAEB0PMYAeDzGAFCpQEKD2NvbS5maXRzLmFwaS52MUIZVGVuYW50Q29uZmlnUHJvdmlkZXJQcm90b1ABWilnaXRodWIuY29tL2ZpLXRzL2FwaS9nby9maXRzL2FwaS92MTthcGl2MaICA0ZBWKoCC0ZpdHMuQXBpLlYxygILRml0c1xBcGlcVjHiAhdGaXRzXEFwaVxWMVxHUEJNZXRhZGF0YeoCDUZpdHM6OkFwaTo6VjFiBnByb3RvMw", [file_buf_validate_validate, file_fits_api_v1_common, file_fits_api_v1_predefined_rules, file_google_protobuf_struct]);
+  fileDesc("CihmaXRzL2FwaS92MS90ZW5hbnRfY29uZmlnX3Byb3ZpZGVyLnByb3RvEgtmaXRzLmFwaS52MSKsAQoMVGVuYW50Q29uZmlnEhYKBHV1aWQYASABKAlCCLpIBXIDsAEBEg4KBnRlbmFudBgCIAEoCRIRCgluYW1lc3BhY2UYAyABKAkSCwoDa2V5GAQgASgJEgwKBG5hbWUYBSABKAkSHwoEbWV0YRgGIAEoCzIRLmZpdHMuYXBpLnYxLk1ldGESJQoEZGF0YRgHIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3QidAomUHJvdmlkZXJUZW5hbnRDb25maWdTZXJ2aWNlTGlzdFJlcXVlc3QSGwoGdGVuYW50GAEgASgJQgu6SAhyBsCzrrECARItCgVxdWVyeRgCIAEoCzIeLmZpdHMuYXBpLnYxLlRlbmFudENvbmZpZ1F1ZXJ5IrgBChFUZW5hbnRDb25maWdRdWVyeRIrCgluYW1lc3BhY2UYAiABKAlCE7pIEHIOEAEYCDIIXlthLXpdKyRIAIgBARIrCgNrZXkYAyABKAlCGbpIFnIUEAEYHzIOXlthLXpBLVowLTldKyRIAYgBARIoCgZsYWJlbHMYBCABKAsyEy5maXRzLmFwaS52MS5MYWJlbHNIAogBAUIMCgpfbmFtZXNwYWNlQgYKBF9rZXlCCQoHX2xhYmVscyJVCidQcm92aWRlclRlbmFudENvbmZpZ1NlcnZpY2VMaXN0UmVzcG9uc2USKgoHY29uZmlncxgBIAMoCzIZLmZpdHMuYXBpLnYxLlRlbmFudENvbmZpZyJcCiVQcm92aWRlclRlbmFudENvbmZpZ1NlcnZpY2VHZXRSZXF1ZXN0EhsKBnRlbmFudBgBIAEoCUILukgIcgbAs66xAgESFgoEdXVpZBgCIAEoCUIIukgFcgOwAQEiUwomUHJvdmlkZXJUZW5hbnRDb25maWdTZXJ2aWNlR2V0UmVzcG9uc2USKQoGY29uZmlnGAEgASgLMhkuZml0cy5hcGkudjEuVGVuYW50Q29uZmlnIr4BCihQcm92aWRlclRlbmFudENvbmZpZ1NlcnZpY2VDcmVhdGVSZXF1ZXN0EhsKBnRlbmFudBgBIAEoCUILukgIcgbAs66xAgESJgoJbmFtZXNwYWNlGAIgASgJQhO6SBByDhABGAgyCF5bYS16XSskEiYKA2tleRgDIAEoCUIZukgWchQQARgfMg5eW2EtekEtWjAtOV0rJBIlCgRkYXRhGAQgASgLMhcuZ29vZ2xlLnByb3RvYnVmLlN0cnVjdCJWCilQcm92aWRlclRlbmFudENvbmZpZ1NlcnZpY2VDcmVhdGVSZXNwb25zZRIpCgZjb25maWcYASABKAsyGS5maXRzLmFwaS52MS5UZW5hbnRDb25maWcivAEKKFByb3ZpZGVyVGVuYW50Q29uZmlnU2VydmljZVVwZGF0ZVJlcXVlc3QSGwoGdGVuYW50GAEgASgJQgu6SAhyBsCzrrECARIWCgR1dWlkGAIgASgJQgi6SAVyA7ABARI0Cgt1cGRhdGVfbWV0YRgDIAEoCzIXLmZpdHMuYXBpLnYxLlVwZGF0ZU1ldGFCBrpIA8gBARIlCgRkYXRhGAQgASgLMhcuZ29vZ2xlLnByb3RvYnVmLlN0cnVjdCJWCilQcm92aWRlclRlbmFudENvbmZpZ1NlcnZpY2VVcGRhdGVSZXNwb25zZRIpCgZjb25maWcYASABKAsyGS5maXRzLmFwaS52MS5UZW5hbnRDb25maWciXwooUHJvdmlkZXJUZW5hbnRDb25maWdTZXJ2aWNlRGVsZXRlUmVxdWVzdBIbCgZ0ZW5hbnQYASABKAlCC7pICHIGwLOusQIBEhYKBHV1aWQYAiABKAlCCLpIBXIDsAEBIlYKKVByb3ZpZGVyVGVuYW50Q29uZmlnU2VydmljZURlbGV0ZVJlc3BvbnNlEikKBmNvbmZpZxgBIAEoCzIZLmZpdHMuYXBpLnYxLlRlbmFudENvbmZpZzLABQobUHJvdmlkZXJUZW5hbnRDb25maWdTZXJ2aWNlEoIBCgRMaXN0EjMuZml0cy5hcGkudjEuUHJvdmlkZXJUZW5hbnRDb25maWdTZXJ2aWNlTGlzdFJlcXVlc3QaNC5maXRzLmFwaS52MS5Qcm92aWRlclRlbmFudENvbmZpZ1NlcnZpY2VMaXN0UmVzcG9uc2UiD8LzGAMBAgPQ8xgB4PMYAhJ/CgNHZXQSMi5maXRzLmFwaS52MS5Qcm92aWRlclRlbmFudENvbmZpZ1NlcnZpY2VHZXRSZXF1ZXN0GjMuZml0cy5hcGkudjEuUHJvdmlkZXJUZW5hbnRDb25maWdTZXJ2aWNlR2V0UmVzcG9uc2UiD8LzGAMBAgPQ8xgB4PMYAhKHAQoGQ3JlYXRlEjUuZml0cy5hcGkudjEuUHJvdmlkZXJUZW5hbnRDb25maWdTZXJ2aWNlQ3JlYXRlUmVxdWVzdBo2LmZpdHMuYXBpLnYxLlByb3ZpZGVyVGVuYW50Q29uZmlnU2VydmljZUNyZWF0ZVJlc3BvbnNlIg7C8xgCAQLQ8xgB4PMYARKHAQoGVXBkYXRlEjUuZml0cy5hcGkudjEuUHJvdmlkZXJUZW5hbnRDb25maWdTZXJ2aWNlVXBkYXRlUmVxdWVzdBo2LmZpdHMuYXBpLnYxLlByb3ZpZGVyVGVuYW50Q29uZmlnU2VydmljZVVwZGF0ZVJlc3BvbnNlIg7C8xgCAQLQ8xgB4PMYARKGAQoGRGVsZXRlEjUuZml0cy5hcGkudjEuUHJvdmlkZXJUZW5hbnRDb25maWdTZXJ2aWNlRGVsZXRlUmVxdWVzdBo2LmZpdHMuYXBpLnYxLlByb3ZpZGVyVGVuYW50Q29uZmlnU2VydmljZURlbGV0ZVJlc3BvbnNlIg3C8xgBAdDzGAHg8xgBQqUBCg9jb20uZml0cy5hcGkudjFCGVRlbmFudENvbmZpZ1Byb3ZpZGVyUHJvdG9QAVopZ2l0aHViLmNvbS9maS10cy9hcGkvZ28vZml0cy9hcGkvdjE7YXBpdjGiAgNGQViqAgtGaXRzLkFwaS5WMcoCC0ZpdHNcQXBpXFYx4gIXRml0c1xBcGlcVjFcR1BCTWV0YWRhdGHqAg1GaXRzOjpBcGk6OlYxYgZwcm90bzM", [file_buf_validate_validate, file_fits_api_v1_common, file_fits_api_v1_predefined_rules, file_google_protobuf_struct]);
 
 /**
  * TenantConfig holds an arbitrary configuration payload for a tenant, keyed by name.
@@ -87,9 +87,9 @@ export const TenantConfigSchema: GenMessage<TenantConfig> = /*@__PURE__*/
 /**
  * TenantConfigServiceListRequest is the request payload for listing tenant configs.
  *
- * @generated from message fits.api.v1.TenantConfigServiceListRequest
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceListRequest
  */
-export type TenantConfigServiceListRequest = Message<"fits.api.v1.TenantConfigServiceListRequest"> & {
+export type ProviderTenantConfigServiceListRequest = Message<"fits.api.v1.ProviderTenantConfigServiceListRequest"> & {
   /**
    * Tenant is the login of the tenant whose configs to list.
    *
@@ -106,10 +106,10 @@ export type TenantConfigServiceListRequest = Message<"fits.api.v1.TenantConfigSe
 };
 
 /**
- * Describes the message fits.api.v1.TenantConfigServiceListRequest.
- * Use `create(TenantConfigServiceListRequestSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceListRequest.
+ * Use `create(ProviderTenantConfigServiceListRequestSchema)` to create a new message.
  */
-export const TenantConfigServiceListRequestSchema: GenMessage<TenantConfigServiceListRequest> = /*@__PURE__*/
+export const ProviderTenantConfigServiceListRequestSchema: GenMessage<ProviderTenantConfigServiceListRequest> = /*@__PURE__*/
   messageDesc(file_fits_api_v1_tenant_config_provider, 1);
 
 /**
@@ -150,9 +150,9 @@ export const TenantConfigQuerySchema: GenMessage<TenantConfigQuery> = /*@__PURE_
 /**
  * TenantConfigServiceListResponse is the response payload for listing tenant configs.
  *
- * @generated from message fits.api.v1.TenantConfigServiceListResponse
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceListResponse
  */
-export type TenantConfigServiceListResponse = Message<"fits.api.v1.TenantConfigServiceListResponse"> & {
+export type ProviderTenantConfigServiceListResponse = Message<"fits.api.v1.ProviderTenantConfigServiceListResponse"> & {
   /**
    * Configs is the list of matching tenant configs.
    *
@@ -162,18 +162,18 @@ export type TenantConfigServiceListResponse = Message<"fits.api.v1.TenantConfigS
 };
 
 /**
- * Describes the message fits.api.v1.TenantConfigServiceListResponse.
- * Use `create(TenantConfigServiceListResponseSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceListResponse.
+ * Use `create(ProviderTenantConfigServiceListResponseSchema)` to create a new message.
  */
-export const TenantConfigServiceListResponseSchema: GenMessage<TenantConfigServiceListResponse> = /*@__PURE__*/
+export const ProviderTenantConfigServiceListResponseSchema: GenMessage<ProviderTenantConfigServiceListResponse> = /*@__PURE__*/
   messageDesc(file_fits_api_v1_tenant_config_provider, 3);
 
 /**
  * TenantConfigServiceGetRequest is the request payload for retrieving a single tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceGetRequest
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceGetRequest
  */
-export type TenantConfigServiceGetRequest = Message<"fits.api.v1.TenantConfigServiceGetRequest"> & {
+export type ProviderTenantConfigServiceGetRequest = Message<"fits.api.v1.ProviderTenantConfigServiceGetRequest"> & {
   /**
    * Tenant is the login of the tenant.
    *
@@ -190,18 +190,18 @@ export type TenantConfigServiceGetRequest = Message<"fits.api.v1.TenantConfigSer
 };
 
 /**
- * Describes the message fits.api.v1.TenantConfigServiceGetRequest.
- * Use `create(TenantConfigServiceGetRequestSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceGetRequest.
+ * Use `create(ProviderTenantConfigServiceGetRequestSchema)` to create a new message.
  */
-export const TenantConfigServiceGetRequestSchema: GenMessage<TenantConfigServiceGetRequest> = /*@__PURE__*/
+export const ProviderTenantConfigServiceGetRequestSchema: GenMessage<ProviderTenantConfigServiceGetRequest> = /*@__PURE__*/
   messageDesc(file_fits_api_v1_tenant_config_provider, 4);
 
 /**
  * TenantConfigServiceGetResponse is the response payload for retrieving a single tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceGetResponse
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceGetResponse
  */
-export type TenantConfigServiceGetResponse = Message<"fits.api.v1.TenantConfigServiceGetResponse"> & {
+export type ProviderTenantConfigServiceGetResponse = Message<"fits.api.v1.ProviderTenantConfigServiceGetResponse"> & {
   /**
    * Config is the retrieved tenant config.
    *
@@ -211,18 +211,18 @@ export type TenantConfigServiceGetResponse = Message<"fits.api.v1.TenantConfigSe
 };
 
 /**
- * Describes the message fits.api.v1.TenantConfigServiceGetResponse.
- * Use `create(TenantConfigServiceGetResponseSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceGetResponse.
+ * Use `create(ProviderTenantConfigServiceGetResponseSchema)` to create a new message.
  */
-export const TenantConfigServiceGetResponseSchema: GenMessage<TenantConfigServiceGetResponse> = /*@__PURE__*/
+export const ProviderTenantConfigServiceGetResponseSchema: GenMessage<ProviderTenantConfigServiceGetResponse> = /*@__PURE__*/
   messageDesc(file_fits_api_v1_tenant_config_provider, 5);
 
 /**
  * TenantConfigServiceCreateRequest is the request payload for creating a tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceCreateRequest
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceCreateRequest
  */
-export type TenantConfigServiceCreateRequest = Message<"fits.api.v1.TenantConfigServiceCreateRequest"> & {
+export type ProviderTenantConfigServiceCreateRequest = Message<"fits.api.v1.ProviderTenantConfigServiceCreateRequest"> & {
   /**
    * Tenant is the login of the tenant.
    *
@@ -260,18 +260,18 @@ export type TenantConfigServiceCreateRequest = Message<"fits.api.v1.TenantConfig
 };
 
 /**
- * Describes the message fits.api.v1.TenantConfigServiceCreateRequest.
- * Use `create(TenantConfigServiceCreateRequestSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceCreateRequest.
+ * Use `create(ProviderTenantConfigServiceCreateRequestSchema)` to create a new message.
  */
-export const TenantConfigServiceCreateRequestSchema: GenMessage<TenantConfigServiceCreateRequest> = /*@__PURE__*/
+export const ProviderTenantConfigServiceCreateRequestSchema: GenMessage<ProviderTenantConfigServiceCreateRequest> = /*@__PURE__*/
   messageDesc(file_fits_api_v1_tenant_config_provider, 6);
 
 /**
  * TenantConfigServiceCreateResponse is the response payload after creating a tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceCreateResponse
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceCreateResponse
  */
-export type TenantConfigServiceCreateResponse = Message<"fits.api.v1.TenantConfigServiceCreateResponse"> & {
+export type ProviderTenantConfigServiceCreateResponse = Message<"fits.api.v1.ProviderTenantConfigServiceCreateResponse"> & {
   /**
    * Config is the created tenant config.
    *
@@ -281,18 +281,18 @@ export type TenantConfigServiceCreateResponse = Message<"fits.api.v1.TenantConfi
 };
 
 /**
- * Describes the message fits.api.v1.TenantConfigServiceCreateResponse.
- * Use `create(TenantConfigServiceCreateResponseSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceCreateResponse.
+ * Use `create(ProviderTenantConfigServiceCreateResponseSchema)` to create a new message.
  */
-export const TenantConfigServiceCreateResponseSchema: GenMessage<TenantConfigServiceCreateResponse> = /*@__PURE__*/
+export const ProviderTenantConfigServiceCreateResponseSchema: GenMessage<ProviderTenantConfigServiceCreateResponse> = /*@__PURE__*/
   messageDesc(file_fits_api_v1_tenant_config_provider, 7);
 
 /**
  * TenantConfigServiceUpdateRequest is the request payload for updating a tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceUpdateRequest
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceUpdateRequest
  */
-export type TenantConfigServiceUpdateRequest = Message<"fits.api.v1.TenantConfigServiceUpdateRequest"> & {
+export type ProviderTenantConfigServiceUpdateRequest = Message<"fits.api.v1.ProviderTenantConfigServiceUpdateRequest"> & {
   /**
    * Tenant is the login of the tenant.
    *
@@ -323,18 +323,18 @@ export type TenantConfigServiceUpdateRequest = Message<"fits.api.v1.TenantConfig
 };
 
 /**
- * Describes the message fits.api.v1.TenantConfigServiceUpdateRequest.
- * Use `create(TenantConfigServiceUpdateRequestSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceUpdateRequest.
+ * Use `create(ProviderTenantConfigServiceUpdateRequestSchema)` to create a new message.
  */
-export const TenantConfigServiceUpdateRequestSchema: GenMessage<TenantConfigServiceUpdateRequest> = /*@__PURE__*/
+export const ProviderTenantConfigServiceUpdateRequestSchema: GenMessage<ProviderTenantConfigServiceUpdateRequest> = /*@__PURE__*/
   messageDesc(file_fits_api_v1_tenant_config_provider, 8);
 
 /**
  * TenantConfigServiceUpdateResponse is the response payload after updating a tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceUpdateResponse
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceUpdateResponse
  */
-export type TenantConfigServiceUpdateResponse = Message<"fits.api.v1.TenantConfigServiceUpdateResponse"> & {
+export type ProviderTenantConfigServiceUpdateResponse = Message<"fits.api.v1.ProviderTenantConfigServiceUpdateResponse"> & {
   /**
    * Config is the updated tenant config.
    *
@@ -344,18 +344,18 @@ export type TenantConfigServiceUpdateResponse = Message<"fits.api.v1.TenantConfi
 };
 
 /**
- * Describes the message fits.api.v1.TenantConfigServiceUpdateResponse.
- * Use `create(TenantConfigServiceUpdateResponseSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceUpdateResponse.
+ * Use `create(ProviderTenantConfigServiceUpdateResponseSchema)` to create a new message.
  */
-export const TenantConfigServiceUpdateResponseSchema: GenMessage<TenantConfigServiceUpdateResponse> = /*@__PURE__*/
+export const ProviderTenantConfigServiceUpdateResponseSchema: GenMessage<ProviderTenantConfigServiceUpdateResponse> = /*@__PURE__*/
   messageDesc(file_fits_api_v1_tenant_config_provider, 9);
 
 /**
  * TenantConfigServiceDeleteRequest is the request payload for deleting a tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceDeleteRequest
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceDeleteRequest
  */
-export type TenantConfigServiceDeleteRequest = Message<"fits.api.v1.TenantConfigServiceDeleteRequest"> & {
+export type ProviderTenantConfigServiceDeleteRequest = Message<"fits.api.v1.ProviderTenantConfigServiceDeleteRequest"> & {
   /**
    * Tenant is the login of the tenant.
    *
@@ -372,18 +372,18 @@ export type TenantConfigServiceDeleteRequest = Message<"fits.api.v1.TenantConfig
 };
 
 /**
- * Describes the message fits.api.v1.TenantConfigServiceDeleteRequest.
- * Use `create(TenantConfigServiceDeleteRequestSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceDeleteRequest.
+ * Use `create(ProviderTenantConfigServiceDeleteRequestSchema)` to create a new message.
  */
-export const TenantConfigServiceDeleteRequestSchema: GenMessage<TenantConfigServiceDeleteRequest> = /*@__PURE__*/
+export const ProviderTenantConfigServiceDeleteRequestSchema: GenMessage<ProviderTenantConfigServiceDeleteRequest> = /*@__PURE__*/
   messageDesc(file_fits_api_v1_tenant_config_provider, 10);
 
 /**
  * TenantConfigServiceDeleteResponse is the response payload after deleting a tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceDeleteResponse
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceDeleteResponse
  */
-export type TenantConfigServiceDeleteResponse = Message<"fits.api.v1.TenantConfigServiceDeleteResponse"> & {
+export type ProviderTenantConfigServiceDeleteResponse = Message<"fits.api.v1.ProviderTenantConfigServiceDeleteResponse"> & {
   /**
    * Config is the deleted tenant config.
    *
@@ -393,69 +393,69 @@ export type TenantConfigServiceDeleteResponse = Message<"fits.api.v1.TenantConfi
 };
 
 /**
- * Describes the message fits.api.v1.TenantConfigServiceDeleteResponse.
- * Use `create(TenantConfigServiceDeleteResponseSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceDeleteResponse.
+ * Use `create(ProviderTenantConfigServiceDeleteResponseSchema)` to create a new message.
  */
-export const TenantConfigServiceDeleteResponseSchema: GenMessage<TenantConfigServiceDeleteResponse> = /*@__PURE__*/
+export const ProviderTenantConfigServiceDeleteResponseSchema: GenMessage<ProviderTenantConfigServiceDeleteResponse> = /*@__PURE__*/
   messageDesc(file_fits_api_v1_tenant_config_provider, 11);
 
 /**
  * TenantConfigService provides CRUD operations for tenant-scoped configuration entries.
  * Configs are for technical use only (e.g. service-specific settings per tenant) and are not meant to be exposed directly to end users.
  *
- * @generated from service fits.api.v1.TenantConfigService
+ * @generated from service fits.api.v1.ProviderTenantConfigService
  */
-export const TenantConfigService: GenService<{
+export const ProviderTenantConfigService: GenService<{
   /**
    * List returns the configs belonging to a tenant.
    *
-   * @generated from rpc fits.api.v1.TenantConfigService.List
+   * @generated from rpc fits.api.v1.ProviderTenantConfigService.List
    */
   list: {
     methodKind: "unary";
-    input: typeof TenantConfigServiceListRequestSchema;
-    output: typeof TenantConfigServiceListResponseSchema;
+    input: typeof ProviderTenantConfigServiceListRequestSchema;
+    output: typeof ProviderTenantConfigServiceListResponseSchema;
   },
   /**
    * Get returns a single tenant config by uuid.
    *
-   * @generated from rpc fits.api.v1.TenantConfigService.Get
+   * @generated from rpc fits.api.v1.ProviderTenantConfigService.Get
    */
   get: {
     methodKind: "unary";
-    input: typeof TenantConfigServiceGetRequestSchema;
-    output: typeof TenantConfigServiceGetResponseSchema;
+    input: typeof ProviderTenantConfigServiceGetRequestSchema;
+    output: typeof ProviderTenantConfigServiceGetResponseSchema;
   },
   /**
    * Create creates a new config for a tenant.
    * The config name must match the format {namespace}.fits.cloud/{key}.
    *
-   * @generated from rpc fits.api.v1.TenantConfigService.Create
+   * @generated from rpc fits.api.v1.ProviderTenantConfigService.Create
    */
   create: {
     methodKind: "unary";
-    input: typeof TenantConfigServiceCreateRequestSchema;
-    output: typeof TenantConfigServiceCreateResponseSchema;
+    input: typeof ProviderTenantConfigServiceCreateRequestSchema;
+    output: typeof ProviderTenantConfigServiceCreateResponseSchema;
   },
   /**
    * Update replaces the data of an existing tenant config.
    *
-   * @generated from rpc fits.api.v1.TenantConfigService.Update
+   * @generated from rpc fits.api.v1.ProviderTenantConfigService.Update
    */
   update: {
     methodKind: "unary";
-    input: typeof TenantConfigServiceUpdateRequestSchema;
-    output: typeof TenantConfigServiceUpdateResponseSchema;
+    input: typeof ProviderTenantConfigServiceUpdateRequestSchema;
+    output: typeof ProviderTenantConfigServiceUpdateResponseSchema;
   },
   /**
    * Delete removes a tenant config by uuid.
    *
-   * @generated from rpc fits.api.v1.TenantConfigService.Delete
+   * @generated from rpc fits.api.v1.ProviderTenantConfigService.Delete
    */
   delete: {
     methodKind: "unary";
-    input: typeof TenantConfigServiceDeleteRequestSchema;
-    output: typeof TenantConfigServiceDeleteResponseSchema;
+    input: typeof ProviderTenantConfigServiceDeleteRequestSchema;
+    output: typeof ProviderTenantConfigServiceDeleteResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_fits_api_v1_tenant_config_provider, 0);

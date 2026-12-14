@@ -66,9 +66,9 @@ export declare const TenantConfigSchema: GenMessage<TenantConfig>;
 /**
  * TenantConfigServiceListRequest is the request payload for listing tenant configs.
  *
- * @generated from message fits.api.v1.TenantConfigServiceListRequest
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceListRequest
  */
-export type TenantConfigServiceListRequest = Message<"fits.api.v1.TenantConfigServiceListRequest"> & {
+export type ProviderTenantConfigServiceListRequest = Message<"fits.api.v1.ProviderTenantConfigServiceListRequest"> & {
     /**
      * Tenant is the login of the tenant whose configs to list.
      *
@@ -83,10 +83,10 @@ export type TenantConfigServiceListRequest = Message<"fits.api.v1.TenantConfigSe
     query?: TenantConfigQuery | undefined;
 };
 /**
- * Describes the message fits.api.v1.TenantConfigServiceListRequest.
- * Use `create(TenantConfigServiceListRequestSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceListRequest.
+ * Use `create(ProviderTenantConfigServiceListRequestSchema)` to create a new message.
  */
-export declare const TenantConfigServiceListRequestSchema: GenMessage<TenantConfigServiceListRequest>;
+export declare const ProviderTenantConfigServiceListRequestSchema: GenMessage<ProviderTenantConfigServiceListRequest>;
 /**
  * TenantConfigQuery contains optional fields to filter tenant configs.
  *
@@ -120,9 +120,9 @@ export declare const TenantConfigQuerySchema: GenMessage<TenantConfigQuery>;
 /**
  * TenantConfigServiceListResponse is the response payload for listing tenant configs.
  *
- * @generated from message fits.api.v1.TenantConfigServiceListResponse
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceListResponse
  */
-export type TenantConfigServiceListResponse = Message<"fits.api.v1.TenantConfigServiceListResponse"> & {
+export type ProviderTenantConfigServiceListResponse = Message<"fits.api.v1.ProviderTenantConfigServiceListResponse"> & {
     /**
      * Configs is the list of matching tenant configs.
      *
@@ -131,16 +131,16 @@ export type TenantConfigServiceListResponse = Message<"fits.api.v1.TenantConfigS
     configs: TenantConfig[];
 };
 /**
- * Describes the message fits.api.v1.TenantConfigServiceListResponse.
- * Use `create(TenantConfigServiceListResponseSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceListResponse.
+ * Use `create(ProviderTenantConfigServiceListResponseSchema)` to create a new message.
  */
-export declare const TenantConfigServiceListResponseSchema: GenMessage<TenantConfigServiceListResponse>;
+export declare const ProviderTenantConfigServiceListResponseSchema: GenMessage<ProviderTenantConfigServiceListResponse>;
 /**
  * TenantConfigServiceGetRequest is the request payload for retrieving a single tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceGetRequest
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceGetRequest
  */
-export type TenantConfigServiceGetRequest = Message<"fits.api.v1.TenantConfigServiceGetRequest"> & {
+export type ProviderTenantConfigServiceGetRequest = Message<"fits.api.v1.ProviderTenantConfigServiceGetRequest"> & {
     /**
      * Tenant is the login of the tenant.
      *
@@ -155,16 +155,16 @@ export type TenantConfigServiceGetRequest = Message<"fits.api.v1.TenantConfigSer
     uuid: string;
 };
 /**
- * Describes the message fits.api.v1.TenantConfigServiceGetRequest.
- * Use `create(TenantConfigServiceGetRequestSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceGetRequest.
+ * Use `create(ProviderTenantConfigServiceGetRequestSchema)` to create a new message.
  */
-export declare const TenantConfigServiceGetRequestSchema: GenMessage<TenantConfigServiceGetRequest>;
+export declare const ProviderTenantConfigServiceGetRequestSchema: GenMessage<ProviderTenantConfigServiceGetRequest>;
 /**
  * TenantConfigServiceGetResponse is the response payload for retrieving a single tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceGetResponse
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceGetResponse
  */
-export type TenantConfigServiceGetResponse = Message<"fits.api.v1.TenantConfigServiceGetResponse"> & {
+export type ProviderTenantConfigServiceGetResponse = Message<"fits.api.v1.ProviderTenantConfigServiceGetResponse"> & {
     /**
      * Config is the retrieved tenant config.
      *
@@ -173,16 +173,16 @@ export type TenantConfigServiceGetResponse = Message<"fits.api.v1.TenantConfigSe
     config?: TenantConfig | undefined;
 };
 /**
- * Describes the message fits.api.v1.TenantConfigServiceGetResponse.
- * Use `create(TenantConfigServiceGetResponseSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceGetResponse.
+ * Use `create(ProviderTenantConfigServiceGetResponseSchema)` to create a new message.
  */
-export declare const TenantConfigServiceGetResponseSchema: GenMessage<TenantConfigServiceGetResponse>;
+export declare const ProviderTenantConfigServiceGetResponseSchema: GenMessage<ProviderTenantConfigServiceGetResponse>;
 /**
  * TenantConfigServiceCreateRequest is the request payload for creating a tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceCreateRequest
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceCreateRequest
  */
-export type TenantConfigServiceCreateRequest = Message<"fits.api.v1.TenantConfigServiceCreateRequest"> & {
+export type ProviderTenantConfigServiceCreateRequest = Message<"fits.api.v1.ProviderTenantConfigServiceCreateRequest"> & {
     /**
      * Tenant is the login of the tenant.
      *
@@ -216,16 +216,16 @@ export type TenantConfigServiceCreateRequest = Message<"fits.api.v1.TenantConfig
     data?: JsonObject | undefined;
 };
 /**
- * Describes the message fits.api.v1.TenantConfigServiceCreateRequest.
- * Use `create(TenantConfigServiceCreateRequestSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceCreateRequest.
+ * Use `create(ProviderTenantConfigServiceCreateRequestSchema)` to create a new message.
  */
-export declare const TenantConfigServiceCreateRequestSchema: GenMessage<TenantConfigServiceCreateRequest>;
+export declare const ProviderTenantConfigServiceCreateRequestSchema: GenMessage<ProviderTenantConfigServiceCreateRequest>;
 /**
  * TenantConfigServiceCreateResponse is the response payload after creating a tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceCreateResponse
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceCreateResponse
  */
-export type TenantConfigServiceCreateResponse = Message<"fits.api.v1.TenantConfigServiceCreateResponse"> & {
+export type ProviderTenantConfigServiceCreateResponse = Message<"fits.api.v1.ProviderTenantConfigServiceCreateResponse"> & {
     /**
      * Config is the created tenant config.
      *
@@ -234,16 +234,16 @@ export type TenantConfigServiceCreateResponse = Message<"fits.api.v1.TenantConfi
     config?: TenantConfig | undefined;
 };
 /**
- * Describes the message fits.api.v1.TenantConfigServiceCreateResponse.
- * Use `create(TenantConfigServiceCreateResponseSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceCreateResponse.
+ * Use `create(ProviderTenantConfigServiceCreateResponseSchema)` to create a new message.
  */
-export declare const TenantConfigServiceCreateResponseSchema: GenMessage<TenantConfigServiceCreateResponse>;
+export declare const ProviderTenantConfigServiceCreateResponseSchema: GenMessage<ProviderTenantConfigServiceCreateResponse>;
 /**
  * TenantConfigServiceUpdateRequest is the request payload for updating a tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceUpdateRequest
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceUpdateRequest
  */
-export type TenantConfigServiceUpdateRequest = Message<"fits.api.v1.TenantConfigServiceUpdateRequest"> & {
+export type ProviderTenantConfigServiceUpdateRequest = Message<"fits.api.v1.ProviderTenantConfigServiceUpdateRequest"> & {
     /**
      * Tenant is the login of the tenant.
      *
@@ -270,16 +270,16 @@ export type TenantConfigServiceUpdateRequest = Message<"fits.api.v1.TenantConfig
     data?: JsonObject | undefined;
 };
 /**
- * Describes the message fits.api.v1.TenantConfigServiceUpdateRequest.
- * Use `create(TenantConfigServiceUpdateRequestSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceUpdateRequest.
+ * Use `create(ProviderTenantConfigServiceUpdateRequestSchema)` to create a new message.
  */
-export declare const TenantConfigServiceUpdateRequestSchema: GenMessage<TenantConfigServiceUpdateRequest>;
+export declare const ProviderTenantConfigServiceUpdateRequestSchema: GenMessage<ProviderTenantConfigServiceUpdateRequest>;
 /**
  * TenantConfigServiceUpdateResponse is the response payload after updating a tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceUpdateResponse
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceUpdateResponse
  */
-export type TenantConfigServiceUpdateResponse = Message<"fits.api.v1.TenantConfigServiceUpdateResponse"> & {
+export type ProviderTenantConfigServiceUpdateResponse = Message<"fits.api.v1.ProviderTenantConfigServiceUpdateResponse"> & {
     /**
      * Config is the updated tenant config.
      *
@@ -288,16 +288,16 @@ export type TenantConfigServiceUpdateResponse = Message<"fits.api.v1.TenantConfi
     config?: TenantConfig | undefined;
 };
 /**
- * Describes the message fits.api.v1.TenantConfigServiceUpdateResponse.
- * Use `create(TenantConfigServiceUpdateResponseSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceUpdateResponse.
+ * Use `create(ProviderTenantConfigServiceUpdateResponseSchema)` to create a new message.
  */
-export declare const TenantConfigServiceUpdateResponseSchema: GenMessage<TenantConfigServiceUpdateResponse>;
+export declare const ProviderTenantConfigServiceUpdateResponseSchema: GenMessage<ProviderTenantConfigServiceUpdateResponse>;
 /**
  * TenantConfigServiceDeleteRequest is the request payload for deleting a tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceDeleteRequest
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceDeleteRequest
  */
-export type TenantConfigServiceDeleteRequest = Message<"fits.api.v1.TenantConfigServiceDeleteRequest"> & {
+export type ProviderTenantConfigServiceDeleteRequest = Message<"fits.api.v1.ProviderTenantConfigServiceDeleteRequest"> & {
     /**
      * Tenant is the login of the tenant.
      *
@@ -312,16 +312,16 @@ export type TenantConfigServiceDeleteRequest = Message<"fits.api.v1.TenantConfig
     uuid: string;
 };
 /**
- * Describes the message fits.api.v1.TenantConfigServiceDeleteRequest.
- * Use `create(TenantConfigServiceDeleteRequestSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceDeleteRequest.
+ * Use `create(ProviderTenantConfigServiceDeleteRequestSchema)` to create a new message.
  */
-export declare const TenantConfigServiceDeleteRequestSchema: GenMessage<TenantConfigServiceDeleteRequest>;
+export declare const ProviderTenantConfigServiceDeleteRequestSchema: GenMessage<ProviderTenantConfigServiceDeleteRequest>;
 /**
  * TenantConfigServiceDeleteResponse is the response payload after deleting a tenant config.
  *
- * @generated from message fits.api.v1.TenantConfigServiceDeleteResponse
+ * @generated from message fits.api.v1.ProviderTenantConfigServiceDeleteResponse
  */
-export type TenantConfigServiceDeleteResponse = Message<"fits.api.v1.TenantConfigServiceDeleteResponse"> & {
+export type ProviderTenantConfigServiceDeleteResponse = Message<"fits.api.v1.ProviderTenantConfigServiceDeleteResponse"> & {
     /**
      * Config is the deleted tenant config.
      *
@@ -330,66 +330,66 @@ export type TenantConfigServiceDeleteResponse = Message<"fits.api.v1.TenantConfi
     config?: TenantConfig | undefined;
 };
 /**
- * Describes the message fits.api.v1.TenantConfigServiceDeleteResponse.
- * Use `create(TenantConfigServiceDeleteResponseSchema)` to create a new message.
+ * Describes the message fits.api.v1.ProviderTenantConfigServiceDeleteResponse.
+ * Use `create(ProviderTenantConfigServiceDeleteResponseSchema)` to create a new message.
  */
-export declare const TenantConfigServiceDeleteResponseSchema: GenMessage<TenantConfigServiceDeleteResponse>;
+export declare const ProviderTenantConfigServiceDeleteResponseSchema: GenMessage<ProviderTenantConfigServiceDeleteResponse>;
 /**
  * TenantConfigService provides CRUD operations for tenant-scoped configuration entries.
  * Configs are for technical use only (e.g. service-specific settings per tenant) and are not meant to be exposed directly to end users.
  *
- * @generated from service fits.api.v1.TenantConfigService
+ * @generated from service fits.api.v1.ProviderTenantConfigService
  */
-export declare const TenantConfigService: GenService<{
+export declare const ProviderTenantConfigService: GenService<{
     /**
      * List returns the configs belonging to a tenant.
      *
-     * @generated from rpc fits.api.v1.TenantConfigService.List
+     * @generated from rpc fits.api.v1.ProviderTenantConfigService.List
      */
     list: {
         methodKind: "unary";
-        input: typeof TenantConfigServiceListRequestSchema;
-        output: typeof TenantConfigServiceListResponseSchema;
+        input: typeof ProviderTenantConfigServiceListRequestSchema;
+        output: typeof ProviderTenantConfigServiceListResponseSchema;
     };
     /**
      * Get returns a single tenant config by uuid.
      *
-     * @generated from rpc fits.api.v1.TenantConfigService.Get
+     * @generated from rpc fits.api.v1.ProviderTenantConfigService.Get
      */
     get: {
         methodKind: "unary";
-        input: typeof TenantConfigServiceGetRequestSchema;
-        output: typeof TenantConfigServiceGetResponseSchema;
+        input: typeof ProviderTenantConfigServiceGetRequestSchema;
+        output: typeof ProviderTenantConfigServiceGetResponseSchema;
     };
     /**
      * Create creates a new config for a tenant.
      * The config name must match the format {namespace}.fits.cloud/{key}.
      *
-     * @generated from rpc fits.api.v1.TenantConfigService.Create
+     * @generated from rpc fits.api.v1.ProviderTenantConfigService.Create
      */
     create: {
         methodKind: "unary";
-        input: typeof TenantConfigServiceCreateRequestSchema;
-        output: typeof TenantConfigServiceCreateResponseSchema;
+        input: typeof ProviderTenantConfigServiceCreateRequestSchema;
+        output: typeof ProviderTenantConfigServiceCreateResponseSchema;
     };
     /**
      * Update replaces the data of an existing tenant config.
      *
-     * @generated from rpc fits.api.v1.TenantConfigService.Update
+     * @generated from rpc fits.api.v1.ProviderTenantConfigService.Update
      */
     update: {
         methodKind: "unary";
-        input: typeof TenantConfigServiceUpdateRequestSchema;
-        output: typeof TenantConfigServiceUpdateResponseSchema;
+        input: typeof ProviderTenantConfigServiceUpdateRequestSchema;
+        output: typeof ProviderTenantConfigServiceUpdateResponseSchema;
     };
     /**
      * Delete removes a tenant config by uuid.
      *
-     * @generated from rpc fits.api.v1.TenantConfigService.Delete
+     * @generated from rpc fits.api.v1.ProviderTenantConfigService.Delete
      */
     delete: {
         methodKind: "unary";
-        input: typeof TenantConfigServiceDeleteRequestSchema;
-        output: typeof TenantConfigServiceDeleteResponseSchema;
+        input: typeof ProviderTenantConfigServiceDeleteRequestSchema;
+        output: typeof ProviderTenantConfigServiceDeleteResponseSchema;
     };
 }>;

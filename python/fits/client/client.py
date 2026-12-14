@@ -119,7 +119,7 @@ class Client:
             return fits_api_v1_tenant_connect.TenantServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
 
         def tenant_config_provider(self):
-            return fits_api_v1_tenant_config_provider_connect.TenantConfigServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
+            return fits_api_v1_tenant_config_provider_connect.ProviderTenantConfigServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
 
         def token(self):
             return fits_api_v1_token_connect.TokenServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
