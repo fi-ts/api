@@ -3,7 +3,7 @@ VERSION_STRIPPED := $(patsubst v%,%,$(VERSION))
 .PHONY: install
 install:
 	bun upgrade || true
-	bun install -dd
+	bun install -dd --frozen-lockfile
 
 .PHONY: clean
 clean:
