@@ -61,7 +61,6 @@ func validLinuxCreateRequest(modify ...func(*mvmv1.MVMServiceCreateRequest)) *mv
 		RamGb:            8,
 		OrderReference:   "TICKET-1",
 		Backup:           &mvmv1.Backup{Enabled: true},
-		Encryption:       &mvmv1.Encryption{Enabled: false},
 		Availability:     mvmv1.Availability_AVAILABILITY_V1,
 		ServiceClass:     mvmv1.ServiceClass_SERVICE_CLASS_SZ1,
 		InitialIpAddress: &mvmv1.InitialIPAddress{VlanUuid: testUUID},
@@ -609,14 +608,6 @@ func TestValidateMVMServiceCreateRequest(t *testing.T) {
 			wantErrorMessage: "validation error: backup: value is required",
 		},
 		{
-			name: "missing encryption configuration",
-			msg: validLinuxCreateRequest(func(r *mvmv1.MVMServiceCreateRequest) {
-				r.Encryption = nil
-			}),
-			wantErr:          true,
-			wantErrorMessage: "validation error: encryption: value is required",
-		},
-		{
 			name: "unspecified availability",
 			msg: validLinuxCreateRequest(func(r *mvmv1.MVMServiceCreateRequest) {
 				r.Availability = mvmv1.Availability_AVAILABILITY_UNSPECIFIED
@@ -917,11 +908,10 @@ func TestValidateMVMServiceReinstallRequest(t *testing.T) {
 			wantErr: false,
 		},
 		{
-			name: "valid with disabled backup and enabled encryption",
+			name: "valid with disabled backup",
 			msg: request(func(r *mvmv1.MVMServiceReinstallRequest) {
 				r.OsUuid = proto.String(testUUID)
 				r.Backup = &mvmv1.Backup{Enabled: false}
-				r.Encryption = &mvmv1.Encryption{Enabled: true}
 			}),
 			wantErr: false,
 		},
