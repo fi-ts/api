@@ -351,14 +351,6 @@ message Backup {
   bool enabled = 1;
 }
 
-// Encryption configuration of a MVM.
-// Modeled as a message so that encryption options (e.g. a key reference)
-// can be added later without breaking the API.
-message Encryption {
-  // Whether the disks of the MVM are encrypted.
-  bool enabled = 1;
-}
-
 // ManagedVM is a managed VM instance as returned by the API.
 message ManagedVM {
   // UUID of this MVM.
@@ -383,17 +375,15 @@ message ManagedVM {
   uint32 ram_gb = 10 [(buf.validate.field).uint32.(fits.api.mvm.v1.is_ram_size) = true];
   // Backup configuration of the MVM.
   Backup backup = 11;
-  // Encryption configuration of the MVM.
-  Encryption encryption = 12;
   // Status of the MVM.
-  Status status = 13;
+  Status status = 12;
   // Availability level.
-  Availability availability = 14 [(buf.validate.field).enum = {
+  Availability availability = 13 [(buf.validate.field).enum = {
     defined_only: true
     not_in: [0]
   }];
   // Service class.
-  ServiceClass service_class = 15 [(buf.validate.field).enum = {
+  ServiceClass service_class = 14 [(buf.validate.field).enum = {
     defined_only: true
     not_in: [0]
   }];
@@ -401,22 +391,22 @@ message ManagedVM {
   oneof details {
     option (buf.validate.oneof).required = true;
     // Windows-specific settings (domain + disks).
-    WindowsDetails windows_details = 16;
+    WindowsDetails windows_details = 15;
     // Linux-specific settings (LDAP + disks).
-    LinuxDetails linux_details = 17;
+    LinuxDetails linux_details = 16;
   }
   // IP addresses attached to the MVM (IPv4 only).
   // At least one of them is bound to a network interface with its own MAC
   // address; additional IP addresses share an existing interface.
-  repeated IPAddress ip_addresses = 18 [(buf.validate.field).cel = {
+  repeated IPAddress ip_addresses = 17 [(buf.validate.field).cel = {
     id: "ip_addresses.network_interface"
     message: "must contain at least one IP address with a MAC address"
     expression: "this.exists(ip, has(ip.network_interface.mac_address))"
   }];
   // Customer reference provided by the user, e.g. a ticket ID.
-  string order_reference = 19 [(buf.validate.field).string.(fits.api.mvm.v1.is_order_reference) = true];
+  string order_reference = 18 [(buf.validate.field).string.(fits.api.mvm.v1.is_order_reference) = true];
   // Snapshots of the MVM.
-  repeated Snapshot snapshots = 20;
+  repeated Snapshot snapshots = 19;
 }
 
 // A snapshot of a MVM.
@@ -499,15 +489,13 @@ message MVMServiceCreateRequest {
   fits.api.v1.Labels labels = 9;
   // Backup configuration of the MVM.
   Backup backup = 10 [(buf.validate.field).required = true];
-  // Encryption configuration of the MVM.
-  Encryption encryption = 11 [(buf.validate.field).required = true];
   // Availability level.
-  Availability availability = 12 [(buf.validate.field).enum = {
+  Availability availability = 11 [(buf.validate.field).enum = {
     defined_only: true
     not_in: [0]
   }];
   // Service class; only certain combinations with availability are valid.
-  ServiceClass service_class = 13 [(buf.validate.field).enum = {
+  ServiceClass service_class = 12 [(buf.validate.field).enum = {
     defined_only: true
     not_in: [0]
   }];
@@ -515,12 +503,12 @@ message MVMServiceCreateRequest {
   oneof mvm_type {
     option (buf.validate.oneof).required = true;
     // Windows-specific settings (domain + disks).
-    MVMServiceCreateWindowsRequest windows = 14;
+    MVMServiceCreateWindowsRequest windows = 13;
     // Linux-specific settings (LDAP + disks).
-    MVMServiceCreateLinuxRequest linux = 15;
+    MVMServiceCreateLinuxRequest linux = 14;
   }
   // Provides the target VLAN for the initial IP address.
-  InitialIPAddress initial_ip_address = 16 [(buf.validate.field).required = true];
+  InitialIPAddress initial_ip_address = 15 [(buf.validate.field).required = true];
 }
 
 // Response for MVM create requests.
@@ -779,8 +767,6 @@ message MVMServiceReinstallRequest {
   optional string os_uuid = 4 [(buf.validate.field).string.uuid = true];
   // Backup configuration after the reinstall; unset keeps the current value.
   optional Backup backup = 5;
-  // Encryption configuration after the reinstall; unset keeps the current value.
-  optional Encryption encryption = 6;
 }
 
 // Response for Reinstall; an empty response means the reinstall was accepted.
