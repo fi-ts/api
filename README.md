@@ -111,6 +111,7 @@ These options specify the RBAC of the api-endpoint.
 |                  |                                              | OWNER       | project owner                                          |
 |                  |                                              | EDITOR      | project editor                                         |
 |                  |                                              | VIEWER      | project viewer                                         |
+|                  |                                              | GUEST       | project guest                                          |
 | `resource_roles` | Specifies the required resource role         | UNSPECIFIED |                                                        |
 |                  |                                              | ADMIN       | resource admin                                         |
 |                  |                                              | EDITOR      | resource editor                                        |
@@ -135,6 +136,17 @@ These options specify the RBAC of the api-endpoint.
 > Resource roles are used for methods acting on a single, existing resource (e.g. get, update, delete), project roles for methods without a single resource (e.g. create, list).
 > Resource-Requests must have the field **uuid** (or **id**), which identifies the resource instance.
 > The resource type is declared once on the service with `option (fits.api.v1.resource_type) = RESOURCE_TYPE_...;` and is required whenever a method of the service uses `resource_roles`.
+
+### Resource types
+
+`ResourceType` identifies the resource a service with `resource_roles` acts on. It is declared once per service with `option (fits.api.v1.resource_type) = ...;`.
+
+| Value                           | Resource                                                |
+| ------------------------------- | ------------------------------------------------------- |
+| `RESOURCE_TYPE_UNSPECIFIED`     | not specified                                           |
+| `RESOURCE_TYPE_MANAGED_VM`      | ManagedVM (`fits.api.mvm.v1.ManagedVM`)                 |
+| `RESOURCE_TYPE_PUBLIC_CLOUD_VM` | PublicCloudVM (`fits.api.pcvm.v1.PublicCloudVM`)        |
+| `RESOURCE_TYPE_TENANT_CONFIG`   | custom configs of a tenant (`fits.api.v1.TenantConfig`) |
 
 ### Auditing
 
