@@ -302,10 +302,9 @@ class MVMServiceValidateCreateResponse(_message.Message):
     def __init__(self) -> None: ...
 
 class MVMServiceUpdateRequest(_message.Message):
-    __slots__ = ("uuid", "project_uuid", "update_meta", "order_reference", "labels", "contact_uuid", "cpu", "ram_gb")
+    __slots__ = ("uuid", "project_uuid", "order_reference", "labels", "contact_uuid", "cpu", "ram_gb")
     UUID_FIELD_NUMBER: _ClassVar[int]
     PROJECT_UUID_FIELD_NUMBER: _ClassVar[int]
-    UPDATE_META_FIELD_NUMBER: _ClassVar[int]
     ORDER_REFERENCE_FIELD_NUMBER: _ClassVar[int]
     LABELS_FIELD_NUMBER: _ClassVar[int]
     CONTACT_UUID_FIELD_NUMBER: _ClassVar[int]
@@ -313,13 +312,12 @@ class MVMServiceUpdateRequest(_message.Message):
     RAM_GB_FIELD_NUMBER: _ClassVar[int]
     uuid: str
     project_uuid: str
-    update_meta: _common_pb2.UpdateMeta
     order_reference: str
     labels: _common_pb2.UpdateLabels
     contact_uuid: str
     cpu: int
     ram_gb: int
-    def __init__(self, uuid: _Optional[str] = ..., project_uuid: _Optional[str] = ..., update_meta: _Optional[_Union[_common_pb2.UpdateMeta, _Mapping]] = ..., order_reference: _Optional[str] = ..., labels: _Optional[_Union[_common_pb2.UpdateLabels, _Mapping]] = ..., contact_uuid: _Optional[str] = ..., cpu: _Optional[int] = ..., ram_gb: _Optional[int] = ...) -> None: ...
+    def __init__(self, uuid: _Optional[str] = ..., project_uuid: _Optional[str] = ..., order_reference: _Optional[str] = ..., labels: _Optional[_Union[_common_pb2.UpdateLabels, _Mapping]] = ..., contact_uuid: _Optional[str] = ..., cpu: _Optional[int] = ..., ram_gb: _Optional[int] = ...) -> None: ...
 
 class MVMServiceUpdateResponse(_message.Message):
     __slots__ = ()

@@ -758,8 +758,6 @@ type PublicCloudVMServiceUpdateRequest struct {
 	Uuid string `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
 	// UUID of the project this VM belongs to.
 	ProjectUuid string `protobuf:"bytes,2,opt,name=project_uuid,json=projectUuid,proto3" json:"project_uuid,omitempty"`
-	// UpdateMeta contains the timestamp and strategy to be used in this update request.
-	UpdateMeta *v1.UpdateMeta `protobuf:"bytes,3,opt,name=update_meta,json=updateMeta,proto3" json:"update_meta,omitempty"`
 	// The labels to update.
 	Labels *v1.UpdateLabels `protobuf:"bytes,4,opt,name=labels,proto3,oneof" json:"labels,omitempty"`
 	// Name of the VM.
@@ -813,13 +811,6 @@ func (x *PublicCloudVMServiceUpdateRequest) GetProjectUuid() string {
 		return x.ProjectUuid
 	}
 	return ""
-}
-
-func (x *PublicCloudVMServiceUpdateRequest) GetUpdateMeta() *v1.UpdateMeta {
-	if x != nil {
-		return x.UpdateMeta
-	}
-	return nil
 }
 
 func (x *PublicCloudVMServiceUpdateRequest) GetLabels() *v1.UpdateLabels {
@@ -1187,18 +1178,16 @@ const file_fits_api_pcvm_v1_pcvm_proto_rawDesc = "" +
 	"\x06paging\x18\x02 \x01(\v2\x13.fits.api.v1.PagingR\x06paging\x12:\n" +
 	"\x05query\x18\x03 \x01(\v2$.fits.api.pcvm.v1.PublicCloudVMQueryR\x05query\"U\n" +
 	" PublicCloudVMServiceListResponse\x121\n" +
-	"\x03vms\x18\x01 \x03(\v2\x1f.fits.api.pcvm.v1.PublicCloudVMR\x03vms\"\xdc\x02\n" +
+	"\x03vms\x18\x01 \x03(\v2\x1f.fits.api.pcvm.v1.PublicCloudVMR\x03vms\"\xad\x02\n" +
 	"!PublicCloudVMServiceUpdateRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12+\n" +
-	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x12@\n" +
-	"\vupdate_meta\x18\x03 \x01(\v2\x17.fits.api.v1.UpdateMetaB\x06\xbaH\x03\xc8\x01\x01R\n" +
-	"updateMeta\x126\n" +
+	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x126\n" +
 	"\x06labels\x18\x04 \x01(\v2\x19.fits.api.v1.UpdateLabelsH\x00R\x06labels\x88\x01\x01\x12$\n" +
 	"\x04name\x18\x05 \x01(\tB\v\xbaH\br\x06\xc0\x9b\xc1\xd7\x02\x01H\x01R\x04name\x88\x01\x01\x12/\n" +
 	"\x04size\x18\x06 \x01(\x0e2\x16.fits.api.pcvm.v1.SizeH\x02R\x04size\x88\x01\x01B\t\n" +
 	"\a_labelsB\a\n" +
 	"\x05_nameB\a\n" +
-	"\x05_size\"U\n" +
+	"\x05_sizeJ\x04\b\x03\x10\x04R\vupdate_meta\"U\n" +
 	"\"PublicCloudVMServiceUpdateResponse\x12/\n" +
 	"\x02vm\x18\x01 \x01(\v2\x1f.fits.api.pcvm.v1.PublicCloudVMR\x02vm\"n\n" +
 	"!PublicCloudVMServiceDeleteRequest\x12\x1c\n" +
@@ -1285,8 +1274,7 @@ var file_fits_api_pcvm_v1_pcvm_proto_goTypes = []any{
 	(*v1.Meta)(nil),                                    // 20: fits.api.v1.Meta
 	(*v1.Labels)(nil),                                  // 21: fits.api.v1.Labels
 	(*v1.Paging)(nil),                                  // 22: fits.api.v1.Paging
-	(*v1.UpdateMeta)(nil),                              // 23: fits.api.v1.UpdateMeta
-	(*v1.UpdateLabels)(nil),                            // 24: fits.api.v1.UpdateLabels
+	(*v1.UpdateLabels)(nil),                            // 23: fits.api.v1.UpdateLabels
 }
 var file_fits_api_pcvm_v1_pcvm_proto_depIdxs = []int32{
 	20, // 0: fits.api.pcvm.v1.PublicCloudVM.meta:type_name -> fits.api.v1.Meta
@@ -1302,31 +1290,30 @@ var file_fits_api_pcvm_v1_pcvm_proto_depIdxs = []int32{
 	22, // 10: fits.api.pcvm.v1.PublicCloudVMServiceListRequest.paging:type_name -> fits.api.v1.Paging
 	5,  // 11: fits.api.pcvm.v1.PublicCloudVMServiceListRequest.query:type_name -> fits.api.pcvm.v1.PublicCloudVMQuery
 	3,  // 12: fits.api.pcvm.v1.PublicCloudVMServiceListResponse.vms:type_name -> fits.api.pcvm.v1.PublicCloudVM
-	23, // 13: fits.api.pcvm.v1.PublicCloudVMServiceUpdateRequest.update_meta:type_name -> fits.api.v1.UpdateMeta
-	24, // 14: fits.api.pcvm.v1.PublicCloudVMServiceUpdateRequest.labels:type_name -> fits.api.v1.UpdateLabels
-	2,  // 15: fits.api.pcvm.v1.PublicCloudVMServiceUpdateRequest.size:type_name -> fits.api.pcvm.v1.Size
-	3,  // 16: fits.api.pcvm.v1.PublicCloudVMServiceUpdateResponse.vm:type_name -> fits.api.pcvm.v1.PublicCloudVM
-	8,  // 17: fits.api.pcvm.v1.PublicCloudVMServiceValidateCreateRequest.create:type_name -> fits.api.pcvm.v1.PublicCloudVMServiceCreateRequest
-	12, // 18: fits.api.pcvm.v1.PublicCloudVMServiceValidateUpdateRequest.update:type_name -> fits.api.pcvm.v1.PublicCloudVMServiceUpdateRequest
-	6,  // 19: fits.api.pcvm.v1.PublicCloudVMService.Get:input_type -> fits.api.pcvm.v1.PublicCloudVMServiceGetRequest
-	8,  // 20: fits.api.pcvm.v1.PublicCloudVMService.Create:input_type -> fits.api.pcvm.v1.PublicCloudVMServiceCreateRequest
-	10, // 21: fits.api.pcvm.v1.PublicCloudVMService.List:input_type -> fits.api.pcvm.v1.PublicCloudVMServiceListRequest
-	12, // 22: fits.api.pcvm.v1.PublicCloudVMService.Update:input_type -> fits.api.pcvm.v1.PublicCloudVMServiceUpdateRequest
-	14, // 23: fits.api.pcvm.v1.PublicCloudVMService.Delete:input_type -> fits.api.pcvm.v1.PublicCloudVMServiceDeleteRequest
-	16, // 24: fits.api.pcvm.v1.PublicCloudVMService.ValidateCreate:input_type -> fits.api.pcvm.v1.PublicCloudVMServiceValidateCreateRequest
-	18, // 25: fits.api.pcvm.v1.PublicCloudVMService.ValidateUpdate:input_type -> fits.api.pcvm.v1.PublicCloudVMServiceValidateUpdateRequest
-	7,  // 26: fits.api.pcvm.v1.PublicCloudVMService.Get:output_type -> fits.api.pcvm.v1.PublicCloudVMServiceGetResponse
-	9,  // 27: fits.api.pcvm.v1.PublicCloudVMService.Create:output_type -> fits.api.pcvm.v1.PublicCloudVMServiceCreateResponse
-	11, // 28: fits.api.pcvm.v1.PublicCloudVMService.List:output_type -> fits.api.pcvm.v1.PublicCloudVMServiceListResponse
-	13, // 29: fits.api.pcvm.v1.PublicCloudVMService.Update:output_type -> fits.api.pcvm.v1.PublicCloudVMServiceUpdateResponse
-	15, // 30: fits.api.pcvm.v1.PublicCloudVMService.Delete:output_type -> fits.api.pcvm.v1.PublicCloudVMServiceDeleteResponse
-	17, // 31: fits.api.pcvm.v1.PublicCloudVMService.ValidateCreate:output_type -> fits.api.pcvm.v1.PublicCloudVMServiceValidateCreateResponse
-	19, // 32: fits.api.pcvm.v1.PublicCloudVMService.ValidateUpdate:output_type -> fits.api.pcvm.v1.PublicCloudVMServiceValidateUpdateResponse
-	26, // [26:33] is the sub-list for method output_type
-	19, // [19:26] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
-	0,  // [0:19] is the sub-list for field type_name
+	23, // 13: fits.api.pcvm.v1.PublicCloudVMServiceUpdateRequest.labels:type_name -> fits.api.v1.UpdateLabels
+	2,  // 14: fits.api.pcvm.v1.PublicCloudVMServiceUpdateRequest.size:type_name -> fits.api.pcvm.v1.Size
+	3,  // 15: fits.api.pcvm.v1.PublicCloudVMServiceUpdateResponse.vm:type_name -> fits.api.pcvm.v1.PublicCloudVM
+	8,  // 16: fits.api.pcvm.v1.PublicCloudVMServiceValidateCreateRequest.create:type_name -> fits.api.pcvm.v1.PublicCloudVMServiceCreateRequest
+	12, // 17: fits.api.pcvm.v1.PublicCloudVMServiceValidateUpdateRequest.update:type_name -> fits.api.pcvm.v1.PublicCloudVMServiceUpdateRequest
+	6,  // 18: fits.api.pcvm.v1.PublicCloudVMService.Get:input_type -> fits.api.pcvm.v1.PublicCloudVMServiceGetRequest
+	8,  // 19: fits.api.pcvm.v1.PublicCloudVMService.Create:input_type -> fits.api.pcvm.v1.PublicCloudVMServiceCreateRequest
+	10, // 20: fits.api.pcvm.v1.PublicCloudVMService.List:input_type -> fits.api.pcvm.v1.PublicCloudVMServiceListRequest
+	12, // 21: fits.api.pcvm.v1.PublicCloudVMService.Update:input_type -> fits.api.pcvm.v1.PublicCloudVMServiceUpdateRequest
+	14, // 22: fits.api.pcvm.v1.PublicCloudVMService.Delete:input_type -> fits.api.pcvm.v1.PublicCloudVMServiceDeleteRequest
+	16, // 23: fits.api.pcvm.v1.PublicCloudVMService.ValidateCreate:input_type -> fits.api.pcvm.v1.PublicCloudVMServiceValidateCreateRequest
+	18, // 24: fits.api.pcvm.v1.PublicCloudVMService.ValidateUpdate:input_type -> fits.api.pcvm.v1.PublicCloudVMServiceValidateUpdateRequest
+	7,  // 25: fits.api.pcvm.v1.PublicCloudVMService.Get:output_type -> fits.api.pcvm.v1.PublicCloudVMServiceGetResponse
+	9,  // 26: fits.api.pcvm.v1.PublicCloudVMService.Create:output_type -> fits.api.pcvm.v1.PublicCloudVMServiceCreateResponse
+	11, // 27: fits.api.pcvm.v1.PublicCloudVMService.List:output_type -> fits.api.pcvm.v1.PublicCloudVMServiceListResponse
+	13, // 28: fits.api.pcvm.v1.PublicCloudVMService.Update:output_type -> fits.api.pcvm.v1.PublicCloudVMServiceUpdateResponse
+	15, // 29: fits.api.pcvm.v1.PublicCloudVMService.Delete:output_type -> fits.api.pcvm.v1.PublicCloudVMServiceDeleteResponse
+	17, // 30: fits.api.pcvm.v1.PublicCloudVMService.ValidateCreate:output_type -> fits.api.pcvm.v1.PublicCloudVMServiceValidateCreateResponse
+	19, // 31: fits.api.pcvm.v1.PublicCloudVMService.ValidateUpdate:output_type -> fits.api.pcvm.v1.PublicCloudVMServiceValidateUpdateResponse
+	25, // [25:32] is the sub-list for method output_type
+	18, // [18:25] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_fits_api_pcvm_v1_pcvm_proto_init() }
