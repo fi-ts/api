@@ -114,20 +114,22 @@ ENUM_STRING_VALUE_FIELD_NUMBER: _ClassVar[int]
 enum_string_value: _descriptor.FieldDescriptor
 
 class ResourceRoleAssignment(_message.Message):
-    __slots__ = ("resource_type", "resource_id", "role", "project_uuid", "namespace", "tenant")
+    __slots__ = ("resource_type", "resource_id", "role", "project_uuid", "namespace", "tenant", "context")
     RESOURCE_TYPE_FIELD_NUMBER: _ClassVar[int]
     RESOURCE_ID_FIELD_NUMBER: _ClassVar[int]
     ROLE_FIELD_NUMBER: _ClassVar[int]
     PROJECT_UUID_FIELD_NUMBER: _ClassVar[int]
     NAMESPACE_FIELD_NUMBER: _ClassVar[int]
     TENANT_FIELD_NUMBER: _ClassVar[int]
+    CONTEXT_FIELD_NUMBER: _ClassVar[int]
     resource_type: ResourceType
     resource_id: str
     role: ResourceRole
     project_uuid: str
     namespace: str
     tenant: str
-    def __init__(self, resource_type: _Optional[_Union[ResourceType, str]] = ..., resource_id: _Optional[str] = ..., role: _Optional[_Union[ResourceRole, str]] = ..., project_uuid: _Optional[str] = ..., namespace: _Optional[str] = ..., tenant: _Optional[str] = ...) -> None: ...
+    context: RoleContext
+    def __init__(self, resource_type: _Optional[_Union[ResourceType, str]] = ..., resource_id: _Optional[str] = ..., role: _Optional[_Union[ResourceRole, str]] = ..., project_uuid: _Optional[str] = ..., namespace: _Optional[str] = ..., tenant: _Optional[str] = ..., context: _Optional[_Union[RoleContext, str]] = ...) -> None: ...
 
 class Paging(_message.Message):
     __slots__ = ("page", "count")

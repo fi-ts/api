@@ -500,7 +500,11 @@ type ResourceRoleAssignment struct {
 	Scope isResourceRoleAssignment_Scope `protobuf_oneof:"scope"`
 	// Tenant the resource belongs to.
 	// Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant.
-	Tenant        string `protobuf:"bytes,6,opt,name=tenant,proto3" json:"tenant,omitempty"`
+	Tenant string `protobuf:"bytes,6,opt,name=tenant,proto3" json:"tenant,omitempty"`
+	// Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+	// role without provider or on-behalf context and is the least privileged value:
+	// it never satisfies a method that requires ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
+	Context       RoleContext `protobuf:"varint,7,opt,name=context,proto3,enum=fits.api.v1.RoleContext" json:"context,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -586,6 +590,13 @@ func (x *ResourceRoleAssignment) GetTenant() string {
 		return x.Tenant
 	}
 	return ""
+}
+
+func (x *ResourceRoleAssignment) GetContext() RoleContext {
+	if x != nil {
+		return x.Context
+	}
+	return RoleContext_ROLE_CONTEXT_UNSPECIFIED
 }
 
 type isResourceRoleAssignment_Scope interface {
@@ -1009,15 +1020,19 @@ var File_fits_api_v1_common_proto protoreflect.FileDescriptor
 
 const file_fits_api_v1_common_proto_rawDesc = "" +
 	"\n" +
-	"\x18fits/api/v1/common.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a google/protobuf/descriptor.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd6\x02\n" +
-	"\x16ResourceRoleAssignment\x12H\n" +
-	"\rresource_type\x18\x01 \x01(\x0e2\x19.fits.api.v1.ResourceTypeB\b\xbaH\x05\x82\x01\x02\x10\x01R\fresourceType\x12)\n" +
-	"\vresource_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\n" +
-	"resourceId\x127\n" +
-	"\x04role\x18\x03 \x01(\x0e2\x19.fits.api.v1.ResourceRoleB\b\xbaH\x05\x82\x01\x02\x10\x01R\x04role\x120\n" +
-	"\fproject_uuid\x18\x04 \x01(\tB\v\xbaH\br\x06\x98\xb4\xae\xb1\x02\x01H\x00R\vprojectUuid\x12'\n" +
-	"\tnamespace\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18-H\x00R\tnamespace\x12#\n" +
-	"\x06tenant\x18\x06 \x01(\tB\v\xbaH\br\x06\x90\xb4\xae\xb1\x02\x01R\x06tenantB\x0e\n" +
+	"\x18fits/api/v1/common.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a google/protobuf/descriptor.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x9c\x03\n" +
+	"\x16ResourceRoleAssignment\x12J\n" +
+	"\rresource_type\x18\x01 \x01(\x0e2\x19.fits.api.v1.ResourceTypeB\n" +
+	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\fresourceType\x12+\n" +
+	"\vresource_id\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x02R\n" +
+	"resourceId\x129\n" +
+	"\x04role\x18\x03 \x01(\x0e2\x19.fits.api.v1.ResourceRoleB\n" +
+	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\x04role\x120\n" +
+	"\fproject_uuid\x18\x04 \x01(\tB\v\xbaH\br\x06\x98\xb4\xae\xb1\x02\x01H\x00R\vprojectUuid\x12)\n" +
+	"\tnamespace\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18-H\x00R\tnamespace\x12#\n" +
+	"\x06tenant\x18\x06 \x01(\tB\v\xbaH\br\x06\x90\xb4\xae\xb1\x02\x01R\x06tenant\x12<\n" +
+	"\acontext\x18\a \x01(\x0e2\x18.fits.api.v1.RoleContextB\b\xbaH\x05\x82\x01\x02\x10\x01R\acontextB\x0e\n" +
 	"\x05scope\x12\x05\xbaH\x02\b\x01\"O\n" +
 	"\x06Paging\x12\x17\n" +
 	"\x04page\x18\x01 \x01(\x04H\x00R\x04page\x88\x01\x01\x12\x19\n" +
@@ -1137,33 +1152,34 @@ var file_fits_api_v1_common_proto_goTypes = []any{
 var file_fits_api_v1_common_proto_depIdxs = []int32{
 	2,  // 0: fits.api.v1.ResourceRoleAssignment.resource_type:type_name -> fits.api.v1.ResourceType
 	3,  // 1: fits.api.v1.ResourceRoleAssignment.role:type_name -> fits.api.v1.ResourceRole
-	14, // 2: fits.api.v1.Labels.labels:type_name -> fits.api.v1.Labels.LabelsEntry
-	10, // 3: fits.api.v1.Meta.labels:type_name -> fits.api.v1.Labels
-	15, // 4: fits.api.v1.Meta.created_at:type_name -> google.protobuf.Timestamp
-	15, // 5: fits.api.v1.Meta.updated_at:type_name -> google.protobuf.Timestamp
-	10, // 6: fits.api.v1.UpdateLabels.update:type_name -> fits.api.v1.Labels
-	15, // 7: fits.api.v1.UpdateMeta.updated_at:type_name -> google.protobuf.Timestamp
-	7,  // 8: fits.api.v1.UpdateMeta.locking_strategy:type_name -> fits.api.v1.OptimisticLockingStrategy
-	16, // 9: fits.api.v1.tenant_roles:extendee -> google.protobuf.MethodOptions
-	16, // 10: fits.api.v1.project_roles:extendee -> google.protobuf.MethodOptions
-	16, // 11: fits.api.v1.role_context:extendee -> google.protobuf.MethodOptions
-	16, // 12: fits.api.v1.visibility:extendee -> google.protobuf.MethodOptions
-	16, // 13: fits.api.v1.auditing:extendee -> google.protobuf.MethodOptions
-	16, // 14: fits.api.v1.resource_roles:extendee -> google.protobuf.MethodOptions
-	17, // 15: fits.api.v1.resource_type:extendee -> google.protobuf.ServiceOptions
-	18, // 16: fits.api.v1.enum_string_value:extendee -> google.protobuf.EnumValueOptions
-	0,  // 17: fits.api.v1.tenant_roles:type_name -> fits.api.v1.TenantRole
-	1,  // 18: fits.api.v1.project_roles:type_name -> fits.api.v1.ProjectRole
-	6,  // 19: fits.api.v1.role_context:type_name -> fits.api.v1.RoleContext
-	4,  // 20: fits.api.v1.visibility:type_name -> fits.api.v1.Visibility
-	5,  // 21: fits.api.v1.auditing:type_name -> fits.api.v1.Auditing
-	3,  // 22: fits.api.v1.resource_roles:type_name -> fits.api.v1.ResourceRole
-	2,  // 23: fits.api.v1.resource_type:type_name -> fits.api.v1.ResourceType
-	24, // [24:24] is the sub-list for method output_type
-	24, // [24:24] is the sub-list for method input_type
-	17, // [17:24] is the sub-list for extension type_name
-	9,  // [9:17] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	6,  // 2: fits.api.v1.ResourceRoleAssignment.context:type_name -> fits.api.v1.RoleContext
+	14, // 3: fits.api.v1.Labels.labels:type_name -> fits.api.v1.Labels.LabelsEntry
+	10, // 4: fits.api.v1.Meta.labels:type_name -> fits.api.v1.Labels
+	15, // 5: fits.api.v1.Meta.created_at:type_name -> google.protobuf.Timestamp
+	15, // 6: fits.api.v1.Meta.updated_at:type_name -> google.protobuf.Timestamp
+	10, // 7: fits.api.v1.UpdateLabels.update:type_name -> fits.api.v1.Labels
+	15, // 8: fits.api.v1.UpdateMeta.updated_at:type_name -> google.protobuf.Timestamp
+	7,  // 9: fits.api.v1.UpdateMeta.locking_strategy:type_name -> fits.api.v1.OptimisticLockingStrategy
+	16, // 10: fits.api.v1.tenant_roles:extendee -> google.protobuf.MethodOptions
+	16, // 11: fits.api.v1.project_roles:extendee -> google.protobuf.MethodOptions
+	16, // 12: fits.api.v1.role_context:extendee -> google.protobuf.MethodOptions
+	16, // 13: fits.api.v1.visibility:extendee -> google.protobuf.MethodOptions
+	16, // 14: fits.api.v1.auditing:extendee -> google.protobuf.MethodOptions
+	16, // 15: fits.api.v1.resource_roles:extendee -> google.protobuf.MethodOptions
+	17, // 16: fits.api.v1.resource_type:extendee -> google.protobuf.ServiceOptions
+	18, // 17: fits.api.v1.enum_string_value:extendee -> google.protobuf.EnumValueOptions
+	0,  // 18: fits.api.v1.tenant_roles:type_name -> fits.api.v1.TenantRole
+	1,  // 19: fits.api.v1.project_roles:type_name -> fits.api.v1.ProjectRole
+	6,  // 20: fits.api.v1.role_context:type_name -> fits.api.v1.RoleContext
+	4,  // 21: fits.api.v1.visibility:type_name -> fits.api.v1.Visibility
+	5,  // 22: fits.api.v1.auditing:type_name -> fits.api.v1.Auditing
+	3,  // 23: fits.api.v1.resource_roles:type_name -> fits.api.v1.ResourceRole
+	2,  // 24: fits.api.v1.resource_type:type_name -> fits.api.v1.ResourceType
+	25, // [25:25] is the sub-list for method output_type
+	25, // [25:25] is the sub-list for method input_type
+	18, // [18:25] is the sub-list for extension type_name
+	10, // [10:18] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_fits_api_v1_common_proto_init() }

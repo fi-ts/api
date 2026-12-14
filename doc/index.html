@@ -1870,6 +1870,15 @@ the list response contains then the page number for the next page. </p></td>
 Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant. </p></td>
                 </tr>
               
+                <tr>
+                  <td>context</td>
+                  <td><a href="#fits.api.v1.RoleContext">RoleContext</a></td>
+                  <td></td>
+                  <td><p>Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+role without provider or on-behalf context and is the least privileged value:
+it never satisfies a method that requires ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF. </p></td>
+                </tr>
+              
             </tbody>
           </table>
 

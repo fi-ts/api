@@ -61,6 +61,14 @@ export type ResourceRoleAssignment = Message<"fits.api.v1.ResourceRoleAssignment
      * @generated from field: string tenant = 6;
      */
     tenant: string;
+    /**
+     * Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+     * role without provider or on-behalf context and is the least privileged value:
+     * it never satisfies a method that requires ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
+     *
+     * @generated from field: fits.api.v1.RoleContext context = 7;
+     */
+    context: RoleContext;
 };
 /**
  * Describes the message fits.api.v1.ResourceRoleAssignment.

@@ -123,22 +123,38 @@ extend google.protobuf.ServiceOptions {
 // ResourceRoleAssignment grants a resource role on a single resource instance.
 message ResourceRoleAssignment {
   // ResourceType the role applies to.
-  ResourceType resource_type = 1 [(buf.validate.field).enum.defined_only = true];
+  ResourceType resource_type = 1 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
   // ID of the resource instance. Actual format differs by resource type.
-  string resource_id = 2 [(buf.validate.field).string = {max_len: 256}];
+  string resource_id = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 256
+  }];
   // Role granted on the resource.
-  ResourceRole role = 3 [(buf.validate.field).enum.defined_only = true];
+  ResourceRole role = 3 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
   // Scope of the resource role.
   oneof scope {
     option (buf.validate.oneof).required = true;
     // UUID of the project this resource belongs to. May be empty for resource types that are not scoped to a project.
     string project_uuid = 4 [(buf.validate.field).string.(fits.api.v1.is_project_subject_permission) = true];
     // Namespace is used when the resource has a different scope than a project.
-    string namespace = 5 [(buf.validate.field).string = {max_len: 45}];
+    string namespace = 5 [(buf.validate.field).string = {
+      min_len: 1
+      max_len: 45
+    }];
   }
   // Tenant the resource belongs to.
   // Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant.
   string tenant = 6 [(buf.validate.field).string.(fits.api.v1.is_tenant_subject_permission) = true];
+  // Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+  // role without provider or on-behalf context and is the least privileged value:
+  // it never satisfies a method that requires ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
+  RoleContext context = 7 [(buf.validate.field).enum = {defined_only: true}];
 }
 
 // EnumValueOptions, can be accessed with go/enum/GetFormatStringValue
