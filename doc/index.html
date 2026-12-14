@@ -544,10 +544,6 @@
                 </li>
               
                 <li>
-                  <a href="#fits.api.mvm.v1.Encryption"><span class="badge">M</span>Encryption</a>
-                </li>
-              
-                <li>
                   <a href="#fits.api.mvm.v1.IPAddress"><span class="badge">M</span>IPAddress</a>
                 </li>
               
@@ -2965,30 +2961,6 @@ whitespace, e.g. /data/app. Allowed paths are enforced upstream.</p></td>
 
         
       
-        <h3 id="fits.api.mvm.v1.Encryption">Encryption</h3>
-        <p>Encryption configuration of a MVM.</p><p>Modeled as a message so that encryption options (e.g. a key reference)</p><p>can be added later without breaking the API.</p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>enabled</td>
-                  <td><a href="#bool">bool</a></td>
-                  <td></td>
-                  <td><p>Whether the disks of the MVM are encrypted. </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
         <h3 id="fits.api.mvm.v1.IPAddress">IPAddress</h3>
         <p>An IPv4 address of a MVM. IPv4 only; IPv6 is not yet supported.</p>
 
@@ -3462,13 +3434,6 @@ one system disk plus any number of data disks (see DiskType). </p></td>
                   <td><a href="#fits.api.mvm.v1.Backup">Backup</a></td>
                   <td></td>
                   <td><p>Backup configuration of the MVM. </p></td>
-                </tr>
-              
-                <tr>
-                  <td>encryption</td>
-                  <td><a href="#fits.api.mvm.v1.Encryption">Encryption</a></td>
-                  <td></td>
-                  <td><p>Encryption configuration of the MVM. </p></td>
                 </tr>
               
                 <tr>
@@ -4029,13 +3994,6 @@ one system disk plus any number of data disks (see DiskType). </p></td>
                   <td><p>Backup configuration after the reinstall; unset keeps the current value. </p></td>
                 </tr>
               
-                <tr>
-                  <td>encryption</td>
-                  <td><a href="#fits.api.mvm.v1.Encryption">Encryption</a></td>
-                  <td>optional</td>
-                  <td><p>Encryption configuration after the reinstall; unset keeps the current value. </p></td>
-                </tr>
-              
             </tbody>
           </table>
 
@@ -4571,13 +4529,6 @@ one system disk plus any number of data disks (see DiskType). </p></td>
                   <td><a href="#fits.api.mvm.v1.Backup">Backup</a></td>
                   <td></td>
                   <td><p>Backup configuration of the MVM. </p></td>
-                </tr>
-              
-                <tr>
-                  <td>encryption</td>
-                  <td><a href="#fits.api.mvm.v1.Encryption">Encryption</a></td>
-                  <td></td>
-                  <td><p>Encryption configuration of the MVM. </p></td>
                 </tr>
               
                 <tr>

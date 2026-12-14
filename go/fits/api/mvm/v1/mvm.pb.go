@@ -968,54 +968,6 @@ func (x *Backup) GetEnabled() bool {
 	return false
 }
 
-// Encryption configuration of a MVM.
-// Modeled as a message so that encryption options (e.g. a key reference)
-// can be added later without breaking the API.
-type Encryption struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Whether the disks of the MVM are encrypted.
-	Enabled       bool `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Encryption) Reset() {
-	*x = Encryption{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Encryption) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Encryption) ProtoMessage() {}
-
-func (x *Encryption) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Encryption.ProtoReflect.Descriptor instead.
-func (*Encryption) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *Encryption) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
-	}
-	return false
-}
-
 // ManagedVM is a managed VM instance as returned by the API.
 type ManagedVM struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1041,14 +993,12 @@ type ManagedVM struct {
 	RamGb uint32 `protobuf:"varint,10,opt,name=ram_gb,json=ramGb,proto3" json:"ram_gb,omitempty"`
 	// Backup configuration of the MVM.
 	Backup *Backup `protobuf:"bytes,11,opt,name=backup,proto3" json:"backup,omitempty"`
-	// Encryption configuration of the MVM.
-	Encryption *Encryption `protobuf:"bytes,12,opt,name=encryption,proto3" json:"encryption,omitempty"`
 	// Status of the MVM.
-	Status *Status `protobuf:"bytes,13,opt,name=status,proto3" json:"status,omitempty"`
+	Status *Status `protobuf:"bytes,12,opt,name=status,proto3" json:"status,omitempty"`
 	// Availability level.
-	Availability Availability `protobuf:"varint,14,opt,name=availability,proto3,enum=fits.api.mvm.v1.Availability" json:"availability,omitempty"`
+	Availability Availability `protobuf:"varint,13,opt,name=availability,proto3,enum=fits.api.mvm.v1.Availability" json:"availability,omitempty"`
 	// Service class.
-	ServiceClass ServiceClass `protobuf:"varint,15,opt,name=service_class,json=serviceClass,proto3,enum=fits.api.mvm.v1.ServiceClass" json:"service_class,omitempty"`
+	ServiceClass ServiceClass `protobuf:"varint,14,opt,name=service_class,json=serviceClass,proto3,enum=fits.api.mvm.v1.ServiceClass" json:"service_class,omitempty"`
 	// OS-specific configuration.
 	//
 	// Types that are valid to be assigned to Details:
@@ -1059,18 +1009,18 @@ type ManagedVM struct {
 	// IP addresses attached to the MVM (IPv4 only).
 	// At least one of them is bound to a network interface with its own MAC
 	// address; additional IP addresses share an existing interface.
-	IpAddresses []*IPAddress `protobuf:"bytes,18,rep,name=ip_addresses,json=ipAddresses,proto3" json:"ip_addresses,omitempty"`
+	IpAddresses []*IPAddress `protobuf:"bytes,17,rep,name=ip_addresses,json=ipAddresses,proto3" json:"ip_addresses,omitempty"`
 	// Customer reference provided by the user, e.g. a ticket ID.
-	OrderReference string `protobuf:"bytes,19,opt,name=order_reference,json=orderReference,proto3" json:"order_reference,omitempty"`
+	OrderReference string `protobuf:"bytes,18,opt,name=order_reference,json=orderReference,proto3" json:"order_reference,omitempty"`
 	// Snapshots of the MVM.
-	Snapshots     []*Snapshot `protobuf:"bytes,20,rep,name=snapshots,proto3" json:"snapshots,omitempty"`
+	Snapshots     []*Snapshot `protobuf:"bytes,19,rep,name=snapshots,proto3" json:"snapshots,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ManagedVM) Reset() {
 	*x = ManagedVM{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[11]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1082,7 +1032,7 @@ func (x *ManagedVM) String() string {
 func (*ManagedVM) ProtoMessage() {}
 
 func (x *ManagedVM) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[11]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1095,7 +1045,7 @@ func (x *ManagedVM) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManagedVM.ProtoReflect.Descriptor instead.
 func (*ManagedVM) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{11}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ManagedVM) GetUuid() string {
@@ -1175,13 +1125,6 @@ func (x *ManagedVM) GetBackup() *Backup {
 	return nil
 }
 
-func (x *ManagedVM) GetEncryption() *Encryption {
-	if x != nil {
-		return x.Encryption
-	}
-	return nil
-}
-
 func (x *ManagedVM) GetStatus() *Status {
 	if x != nil {
 		return x.Status
@@ -1255,12 +1198,12 @@ type isManagedVM_Details interface {
 
 type ManagedVM_WindowsDetails struct {
 	// Windows-specific settings (domain + disks).
-	WindowsDetails *WindowsDetails `protobuf:"bytes,16,opt,name=windows_details,json=windowsDetails,proto3,oneof"`
+	WindowsDetails *WindowsDetails `protobuf:"bytes,15,opt,name=windows_details,json=windowsDetails,proto3,oneof"`
 }
 
 type ManagedVM_LinuxDetails struct {
 	// Linux-specific settings (LDAP + disks).
-	LinuxDetails *LinuxDetails `protobuf:"bytes,17,opt,name=linux_details,json=linuxDetails,proto3,oneof"`
+	LinuxDetails *LinuxDetails `protobuf:"bytes,16,opt,name=linux_details,json=linuxDetails,proto3,oneof"`
 }
 
 func (*ManagedVM_WindowsDetails) isManagedVM_Details() {}
@@ -1280,7 +1223,7 @@ type Snapshot struct {
 
 func (x *Snapshot) Reset() {
 	*x = Snapshot{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[12]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1292,7 +1235,7 @@ func (x *Snapshot) String() string {
 func (*Snapshot) ProtoMessage() {}
 
 func (x *Snapshot) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[12]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1305,7 +1248,7 @@ func (x *Snapshot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Snapshot.ProtoReflect.Descriptor instead.
 func (*Snapshot) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{12}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *Snapshot) GetUuid() string {
@@ -1335,7 +1278,7 @@ type MVMServiceGetRequest struct {
 
 func (x *MVMServiceGetRequest) Reset() {
 	*x = MVMServiceGetRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[13]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1347,7 +1290,7 @@ func (x *MVMServiceGetRequest) String() string {
 func (*MVMServiceGetRequest) ProtoMessage() {}
 
 func (x *MVMServiceGetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[13]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1360,7 +1303,7 @@ func (x *MVMServiceGetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceGetRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceGetRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{13}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *MVMServiceGetRequest) GetUuid() string {
@@ -1388,7 +1331,7 @@ type MVMServiceGetResponse struct {
 
 func (x *MVMServiceGetResponse) Reset() {
 	*x = MVMServiceGetResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[14]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1400,7 +1343,7 @@ func (x *MVMServiceGetResponse) String() string {
 func (*MVMServiceGetResponse) ProtoMessage() {}
 
 func (x *MVMServiceGetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[14]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1413,7 +1356,7 @@ func (x *MVMServiceGetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceGetResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceGetResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{14}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *MVMServiceGetResponse) GetMvm() *ManagedVM {
@@ -1434,7 +1377,7 @@ type MVMServiceListRequest struct {
 
 func (x *MVMServiceListRequest) Reset() {
 	*x = MVMServiceListRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[15]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1446,7 +1389,7 @@ func (x *MVMServiceListRequest) String() string {
 func (*MVMServiceListRequest) ProtoMessage() {}
 
 func (x *MVMServiceListRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[15]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1459,7 +1402,7 @@ func (x *MVMServiceListRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceListRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceListRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{15}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *MVMServiceListRequest) GetProjectUuid() string {
@@ -1480,7 +1423,7 @@ type MVMServiceListResponse struct {
 
 func (x *MVMServiceListResponse) Reset() {
 	*x = MVMServiceListResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[16]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1492,7 +1435,7 @@ func (x *MVMServiceListResponse) String() string {
 func (*MVMServiceListResponse) ProtoMessage() {}
 
 func (x *MVMServiceListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[16]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1505,7 +1448,7 @@ func (x *MVMServiceListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceListResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceListResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{16}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *MVMServiceListResponse) GetMvms() []*ManagedVM {
@@ -1529,7 +1472,7 @@ type MVMServiceCreateWindowsRequest struct {
 
 func (x *MVMServiceCreateWindowsRequest) Reset() {
 	*x = MVMServiceCreateWindowsRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[17]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1541,7 +1484,7 @@ func (x *MVMServiceCreateWindowsRequest) String() string {
 func (*MVMServiceCreateWindowsRequest) ProtoMessage() {}
 
 func (x *MVMServiceCreateWindowsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[17]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1554,7 +1497,7 @@ func (x *MVMServiceCreateWindowsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceCreateWindowsRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceCreateWindowsRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{17}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *MVMServiceCreateWindowsRequest) GetDomainUuid() string {
@@ -1585,7 +1528,7 @@ type MVMServiceCreateLinuxRequest struct {
 
 func (x *MVMServiceCreateLinuxRequest) Reset() {
 	*x = MVMServiceCreateLinuxRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[18]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1597,7 +1540,7 @@ func (x *MVMServiceCreateLinuxRequest) String() string {
 func (*MVMServiceCreateLinuxRequest) ProtoMessage() {}
 
 func (x *MVMServiceCreateLinuxRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[18]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1610,7 +1553,7 @@ func (x *MVMServiceCreateLinuxRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceCreateLinuxRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceCreateLinuxRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{18}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *MVMServiceCreateLinuxRequest) GetLdapUuid() string {
@@ -1650,12 +1593,10 @@ type MVMServiceCreateRequest struct {
 	Labels *v1.Labels `protobuf:"bytes,9,opt,name=labels,proto3" json:"labels,omitempty"`
 	// Backup configuration of the MVM.
 	Backup *Backup `protobuf:"bytes,10,opt,name=backup,proto3" json:"backup,omitempty"`
-	// Encryption configuration of the MVM.
-	Encryption *Encryption `protobuf:"bytes,11,opt,name=encryption,proto3" json:"encryption,omitempty"`
 	// Availability level.
-	Availability Availability `protobuf:"varint,12,opt,name=availability,proto3,enum=fits.api.mvm.v1.Availability" json:"availability,omitempty"`
+	Availability Availability `protobuf:"varint,11,opt,name=availability,proto3,enum=fits.api.mvm.v1.Availability" json:"availability,omitempty"`
 	// Service class; only certain combinations with availability are valid.
-	ServiceClass ServiceClass `protobuf:"varint,13,opt,name=service_class,json=serviceClass,proto3,enum=fits.api.mvm.v1.ServiceClass" json:"service_class,omitempty"`
+	ServiceClass ServiceClass `protobuf:"varint,12,opt,name=service_class,json=serviceClass,proto3,enum=fits.api.mvm.v1.ServiceClass" json:"service_class,omitempty"`
 	// OS type and its configuration.
 	//
 	// Types that are valid to be assigned to MvmType:
@@ -1664,14 +1605,14 @@ type MVMServiceCreateRequest struct {
 	//	*MVMServiceCreateRequest_Linux
 	MvmType isMVMServiceCreateRequest_MvmType `protobuf_oneof:"mvm_type"`
 	// Provides the target VLAN for the initial IP address.
-	InitialIpAddress *InitialIPAddress `protobuf:"bytes,16,opt,name=initial_ip_address,json=initialIpAddress,proto3" json:"initial_ip_address,omitempty"`
+	InitialIpAddress *InitialIPAddress `protobuf:"bytes,15,opt,name=initial_ip_address,json=initialIpAddress,proto3" json:"initial_ip_address,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
 
 func (x *MVMServiceCreateRequest) Reset() {
 	*x = MVMServiceCreateRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[19]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1683,7 +1624,7 @@ func (x *MVMServiceCreateRequest) String() string {
 func (*MVMServiceCreateRequest) ProtoMessage() {}
 
 func (x *MVMServiceCreateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[19]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1696,7 +1637,7 @@ func (x *MVMServiceCreateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceCreateRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceCreateRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{19}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *MVMServiceCreateRequest) GetProjectUuid() string {
@@ -1769,13 +1710,6 @@ func (x *MVMServiceCreateRequest) GetBackup() *Backup {
 	return nil
 }
 
-func (x *MVMServiceCreateRequest) GetEncryption() *Encryption {
-	if x != nil {
-		return x.Encryption
-	}
-	return nil
-}
-
 func (x *MVMServiceCreateRequest) GetAvailability() Availability {
 	if x != nil {
 		return x.Availability
@@ -1828,12 +1762,12 @@ type isMVMServiceCreateRequest_MvmType interface {
 
 type MVMServiceCreateRequest_Windows struct {
 	// Windows-specific settings (domain + disks).
-	Windows *MVMServiceCreateWindowsRequest `protobuf:"bytes,14,opt,name=windows,proto3,oneof"`
+	Windows *MVMServiceCreateWindowsRequest `protobuf:"bytes,13,opt,name=windows,proto3,oneof"`
 }
 
 type MVMServiceCreateRequest_Linux struct {
 	// Linux-specific settings (LDAP + disks).
-	Linux *MVMServiceCreateLinuxRequest `protobuf:"bytes,15,opt,name=linux,proto3,oneof"`
+	Linux *MVMServiceCreateLinuxRequest `protobuf:"bytes,14,opt,name=linux,proto3,oneof"`
 }
 
 func (*MVMServiceCreateRequest_Windows) isMVMServiceCreateRequest_MvmType() {}
@@ -1851,7 +1785,7 @@ type MVMServiceCreateResponse struct {
 
 func (x *MVMServiceCreateResponse) Reset() {
 	*x = MVMServiceCreateResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[20]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1863,7 +1797,7 @@ func (x *MVMServiceCreateResponse) String() string {
 func (*MVMServiceCreateResponse) ProtoMessage() {}
 
 func (x *MVMServiceCreateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[20]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1876,7 +1810,7 @@ func (x *MVMServiceCreateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceCreateResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceCreateResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{20}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *MVMServiceCreateResponse) GetUuid() string {
@@ -1897,7 +1831,7 @@ type MVMServiceValidateCreateRequest struct {
 
 func (x *MVMServiceValidateCreateRequest) Reset() {
 	*x = MVMServiceValidateCreateRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[21]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1909,7 +1843,7 @@ func (x *MVMServiceValidateCreateRequest) String() string {
 func (*MVMServiceValidateCreateRequest) ProtoMessage() {}
 
 func (x *MVMServiceValidateCreateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[21]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1922,7 +1856,7 @@ func (x *MVMServiceValidateCreateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceValidateCreateRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceValidateCreateRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{21}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *MVMServiceValidateCreateRequest) GetCreate() *MVMServiceCreateRequest {
@@ -1941,7 +1875,7 @@ type MVMServiceValidateCreateResponse struct {
 
 func (x *MVMServiceValidateCreateResponse) Reset() {
 	*x = MVMServiceValidateCreateResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[22]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1953,7 +1887,7 @@ func (x *MVMServiceValidateCreateResponse) String() string {
 func (*MVMServiceValidateCreateResponse) ProtoMessage() {}
 
 func (x *MVMServiceValidateCreateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[22]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1966,7 +1900,7 @@ func (x *MVMServiceValidateCreateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceValidateCreateResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceValidateCreateResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{22}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{21}
 }
 
 // Request to trigger the update of an existing MVM.
@@ -1994,7 +1928,7 @@ type MVMServiceUpdateRequest struct {
 
 func (x *MVMServiceUpdateRequest) Reset() {
 	*x = MVMServiceUpdateRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[23]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2006,7 +1940,7 @@ func (x *MVMServiceUpdateRequest) String() string {
 func (*MVMServiceUpdateRequest) ProtoMessage() {}
 
 func (x *MVMServiceUpdateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[23]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2019,7 +1953,7 @@ func (x *MVMServiceUpdateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceUpdateRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceUpdateRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{23}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *MVMServiceUpdateRequest) GetUuid() string {
@@ -2088,7 +2022,7 @@ type MVMServiceUpdateResponse struct {
 
 func (x *MVMServiceUpdateResponse) Reset() {
 	*x = MVMServiceUpdateResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[24]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2100,7 +2034,7 @@ func (x *MVMServiceUpdateResponse) String() string {
 func (*MVMServiceUpdateResponse) ProtoMessage() {}
 
 func (x *MVMServiceUpdateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[24]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2113,7 +2047,7 @@ func (x *MVMServiceUpdateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceUpdateResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceUpdateResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{24}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{23}
 }
 
 // Request to validate a MVM update without updating anything.
@@ -2127,7 +2061,7 @@ type MVMServiceValidateUpdateRequest struct {
 
 func (x *MVMServiceValidateUpdateRequest) Reset() {
 	*x = MVMServiceValidateUpdateRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[25]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2139,7 +2073,7 @@ func (x *MVMServiceValidateUpdateRequest) String() string {
 func (*MVMServiceValidateUpdateRequest) ProtoMessage() {}
 
 func (x *MVMServiceValidateUpdateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[25]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2152,7 +2086,7 @@ func (x *MVMServiceValidateUpdateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceValidateUpdateRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceValidateUpdateRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{25}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *MVMServiceValidateUpdateRequest) GetUpdate() *MVMServiceUpdateRequest {
@@ -2171,7 +2105,7 @@ type MVMServiceValidateUpdateResponse struct {
 
 func (x *MVMServiceValidateUpdateResponse) Reset() {
 	*x = MVMServiceValidateUpdateResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[26]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2183,7 +2117,7 @@ func (x *MVMServiceValidateUpdateResponse) String() string {
 func (*MVMServiceValidateUpdateResponse) ProtoMessage() {}
 
 func (x *MVMServiceValidateUpdateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[26]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2196,7 +2130,7 @@ func (x *MVMServiceValidateUpdateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceValidateUpdateResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceValidateUpdateResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{26}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{25}
 }
 
 // Deprecated: request for a service class update.
@@ -2219,7 +2153,7 @@ type MVMServiceUpdateServiceClassRequest struct {
 
 func (x *MVMServiceUpdateServiceClassRequest) Reset() {
 	*x = MVMServiceUpdateServiceClassRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[27]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2231,7 +2165,7 @@ func (x *MVMServiceUpdateServiceClassRequest) String() string {
 func (*MVMServiceUpdateServiceClassRequest) ProtoMessage() {}
 
 func (x *MVMServiceUpdateServiceClassRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[27]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2244,7 +2178,7 @@ func (x *MVMServiceUpdateServiceClassRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use MVMServiceUpdateServiceClassRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceUpdateServiceClassRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{27}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *MVMServiceUpdateServiceClassRequest) GetUuid() string {
@@ -2293,7 +2227,7 @@ type MVMServiceUpdateServiceClassResponse struct {
 
 func (x *MVMServiceUpdateServiceClassResponse) Reset() {
 	*x = MVMServiceUpdateServiceClassResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[28]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2305,7 +2239,7 @@ func (x *MVMServiceUpdateServiceClassResponse) String() string {
 func (*MVMServiceUpdateServiceClassResponse) ProtoMessage() {}
 
 func (x *MVMServiceUpdateServiceClassResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[28]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2318,7 +2252,7 @@ func (x *MVMServiceUpdateServiceClassResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use MVMServiceUpdateServiceClassResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceUpdateServiceClassResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{28}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{27}
 }
 
 // Deprecated: Request to validate a MVM service class update without updating anything.
@@ -2332,7 +2266,7 @@ type MVMServiceValidateUpdateServiceClassRequest struct {
 
 func (x *MVMServiceValidateUpdateServiceClassRequest) Reset() {
 	*x = MVMServiceValidateUpdateServiceClassRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[29]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2344,7 +2278,7 @@ func (x *MVMServiceValidateUpdateServiceClassRequest) String() string {
 func (*MVMServiceValidateUpdateServiceClassRequest) ProtoMessage() {}
 
 func (x *MVMServiceValidateUpdateServiceClassRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[29]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2357,7 +2291,7 @@ func (x *MVMServiceValidateUpdateServiceClassRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use MVMServiceValidateUpdateServiceClassRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceValidateUpdateServiceClassRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{29}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *MVMServiceValidateUpdateServiceClassRequest) GetUpdateServiceClass() *MVMServiceUpdateServiceClassRequest {
@@ -2376,7 +2310,7 @@ type MVMServiceValidateUpdateServiceClassResponse struct {
 
 func (x *MVMServiceValidateUpdateServiceClassResponse) Reset() {
 	*x = MVMServiceValidateUpdateServiceClassResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[30]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2388,7 +2322,7 @@ func (x *MVMServiceValidateUpdateServiceClassResponse) String() string {
 func (*MVMServiceValidateUpdateServiceClassResponse) ProtoMessage() {}
 
 func (x *MVMServiceValidateUpdateServiceClassResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[30]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2401,7 +2335,7 @@ func (x *MVMServiceValidateUpdateServiceClassResponse) ProtoReflect() protorefle
 
 // Deprecated: Use MVMServiceValidateUpdateServiceClassResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceValidateUpdateServiceClassResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{30}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{29}
 }
 
 // Request to cancel a MVM instance.
@@ -2419,7 +2353,7 @@ type MVMServiceDeleteRequest struct {
 
 func (x *MVMServiceDeleteRequest) Reset() {
 	*x = MVMServiceDeleteRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[31]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2431,7 +2365,7 @@ func (x *MVMServiceDeleteRequest) String() string {
 func (*MVMServiceDeleteRequest) ProtoMessage() {}
 
 func (x *MVMServiceDeleteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[31]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2444,7 +2378,7 @@ func (x *MVMServiceDeleteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceDeleteRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceDeleteRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{31}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *MVMServiceDeleteRequest) GetUuid() string {
@@ -2477,7 +2411,7 @@ type MVMServiceDeleteResponse struct {
 
 func (x *MVMServiceDeleteResponse) Reset() {
 	*x = MVMServiceDeleteResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[32]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2489,7 +2423,7 @@ func (x *MVMServiceDeleteResponse) String() string {
 func (*MVMServiceDeleteResponse) ProtoMessage() {}
 
 func (x *MVMServiceDeleteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[32]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2502,7 +2436,7 @@ func (x *MVMServiceDeleteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceDeleteResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceDeleteResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{32}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{31}
 }
 
 // Request to order additional data disks for a MVM.
@@ -2523,7 +2457,7 @@ type MVMServiceAddDisksRequest struct {
 
 func (x *MVMServiceAddDisksRequest) Reset() {
 	*x = MVMServiceAddDisksRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[33]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2535,7 +2469,7 @@ func (x *MVMServiceAddDisksRequest) String() string {
 func (*MVMServiceAddDisksRequest) ProtoMessage() {}
 
 func (x *MVMServiceAddDisksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[33]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2548,7 +2482,7 @@ func (x *MVMServiceAddDisksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceAddDisksRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceAddDisksRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{33}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *MVMServiceAddDisksRequest) GetUuid() string {
@@ -2590,7 +2524,7 @@ type MVMServiceAddDisksResponse struct {
 
 func (x *MVMServiceAddDisksResponse) Reset() {
 	*x = MVMServiceAddDisksResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[34]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2602,7 +2536,7 @@ func (x *MVMServiceAddDisksResponse) String() string {
 func (*MVMServiceAddDisksResponse) ProtoMessage() {}
 
 func (x *MVMServiceAddDisksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[34]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2615,7 +2549,7 @@ func (x *MVMServiceAddDisksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceAddDisksResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceAddDisksResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{34}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *MVMServiceAddDisksResponse) GetUuids() []string {
@@ -2636,7 +2570,7 @@ type MVMServiceValidateAddDisksRequest struct {
 
 func (x *MVMServiceValidateAddDisksRequest) Reset() {
 	*x = MVMServiceValidateAddDisksRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[35]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2648,7 +2582,7 @@ func (x *MVMServiceValidateAddDisksRequest) String() string {
 func (*MVMServiceValidateAddDisksRequest) ProtoMessage() {}
 
 func (x *MVMServiceValidateAddDisksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[35]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2661,7 +2595,7 @@ func (x *MVMServiceValidateAddDisksRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use MVMServiceValidateAddDisksRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceValidateAddDisksRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{35}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *MVMServiceValidateAddDisksRequest) GetAddDisks() *MVMServiceAddDisksRequest {
@@ -2680,7 +2614,7 @@ type MVMServiceValidateAddDisksResponse struct {
 
 func (x *MVMServiceValidateAddDisksResponse) Reset() {
 	*x = MVMServiceValidateAddDisksResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[36]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2692,7 +2626,7 @@ func (x *MVMServiceValidateAddDisksResponse) String() string {
 func (*MVMServiceValidateAddDisksResponse) ProtoMessage() {}
 
 func (x *MVMServiceValidateAddDisksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[36]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2705,7 +2639,7 @@ func (x *MVMServiceValidateAddDisksResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use MVMServiceValidateAddDisksResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceValidateAddDisksResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{36}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{35}
 }
 
 // Request to change an existing disk; only size and auto-extend are
@@ -2730,7 +2664,7 @@ type MVMServiceUpdateDiskRequest struct {
 
 func (x *MVMServiceUpdateDiskRequest) Reset() {
 	*x = MVMServiceUpdateDiskRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[37]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2742,7 +2676,7 @@ func (x *MVMServiceUpdateDiskRequest) String() string {
 func (*MVMServiceUpdateDiskRequest) ProtoMessage() {}
 
 func (x *MVMServiceUpdateDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[37]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2755,7 +2689,7 @@ func (x *MVMServiceUpdateDiskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceUpdateDiskRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceUpdateDiskRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{37}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *MVMServiceUpdateDiskRequest) GetUuid() string {
@@ -2809,7 +2743,7 @@ type MVMServiceUpdateDiskResponse struct {
 
 func (x *MVMServiceUpdateDiskResponse) Reset() {
 	*x = MVMServiceUpdateDiskResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[38]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2821,7 +2755,7 @@ func (x *MVMServiceUpdateDiskResponse) String() string {
 func (*MVMServiceUpdateDiskResponse) ProtoMessage() {}
 
 func (x *MVMServiceUpdateDiskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[38]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2834,7 +2768,7 @@ func (x *MVMServiceUpdateDiskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceUpdateDiskResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceUpdateDiskResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{38}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{37}
 }
 
 // Request to validate an UpdateDisk without changing anything.
@@ -2848,7 +2782,7 @@ type MVMServiceValidateUpdateDiskRequest struct {
 
 func (x *MVMServiceValidateUpdateDiskRequest) Reset() {
 	*x = MVMServiceValidateUpdateDiskRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[39]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2860,7 +2794,7 @@ func (x *MVMServiceValidateUpdateDiskRequest) String() string {
 func (*MVMServiceValidateUpdateDiskRequest) ProtoMessage() {}
 
 func (x *MVMServiceValidateUpdateDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[39]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2873,7 +2807,7 @@ func (x *MVMServiceValidateUpdateDiskRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use MVMServiceValidateUpdateDiskRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceValidateUpdateDiskRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{39}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *MVMServiceValidateUpdateDiskRequest) GetUpdateDisk() *MVMServiceUpdateDiskRequest {
@@ -2892,7 +2826,7 @@ type MVMServiceValidateUpdateDiskResponse struct {
 
 func (x *MVMServiceValidateUpdateDiskResponse) Reset() {
 	*x = MVMServiceValidateUpdateDiskResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[40]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2904,7 +2838,7 @@ func (x *MVMServiceValidateUpdateDiskResponse) String() string {
 func (*MVMServiceValidateUpdateDiskResponse) ProtoMessage() {}
 
 func (x *MVMServiceValidateUpdateDiskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[40]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2917,7 +2851,7 @@ func (x *MVMServiceValidateUpdateDiskResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use MVMServiceValidateUpdateDiskResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceValidateUpdateDiskResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{40}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{39}
 }
 
 // Request to cancel a data disk; OS and system disks are rejected by the
@@ -2938,7 +2872,7 @@ type MVMServiceDeleteDiskRequest struct {
 
 func (x *MVMServiceDeleteDiskRequest) Reset() {
 	*x = MVMServiceDeleteDiskRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[41]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2950,7 +2884,7 @@ func (x *MVMServiceDeleteDiskRequest) String() string {
 func (*MVMServiceDeleteDiskRequest) ProtoMessage() {}
 
 func (x *MVMServiceDeleteDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[41]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2963,7 +2897,7 @@ func (x *MVMServiceDeleteDiskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceDeleteDiskRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceDeleteDiskRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{41}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *MVMServiceDeleteDiskRequest) GetUuid() string {
@@ -3003,7 +2937,7 @@ type MVMServiceDeleteDiskResponse struct {
 
 func (x *MVMServiceDeleteDiskResponse) Reset() {
 	*x = MVMServiceDeleteDiskResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[42]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3015,7 +2949,7 @@ func (x *MVMServiceDeleteDiskResponse) String() string {
 func (*MVMServiceDeleteDiskResponse) ProtoMessage() {}
 
 func (x *MVMServiceDeleteDiskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[42]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3028,7 +2962,7 @@ func (x *MVMServiceDeleteDiskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceDeleteDiskResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceDeleteDiskResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{42}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{41}
 }
 
 // Request to order an additional IP address for a MVM.
@@ -3046,7 +2980,7 @@ type MVMServiceAddIPAddressRequest struct {
 
 func (x *MVMServiceAddIPAddressRequest) Reset() {
 	*x = MVMServiceAddIPAddressRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[43]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3058,7 +2992,7 @@ func (x *MVMServiceAddIPAddressRequest) String() string {
 func (*MVMServiceAddIPAddressRequest) ProtoMessage() {}
 
 func (x *MVMServiceAddIPAddressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[43]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3071,7 +3005,7 @@ func (x *MVMServiceAddIPAddressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceAddIPAddressRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceAddIPAddressRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{43}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *MVMServiceAddIPAddressRequest) GetUuid() string {
@@ -3106,7 +3040,7 @@ type MVMServiceAddIPAddressResponse struct {
 
 func (x *MVMServiceAddIPAddressResponse) Reset() {
 	*x = MVMServiceAddIPAddressResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[44]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3118,7 +3052,7 @@ func (x *MVMServiceAddIPAddressResponse) String() string {
 func (*MVMServiceAddIPAddressResponse) ProtoMessage() {}
 
 func (x *MVMServiceAddIPAddressResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[44]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3131,7 +3065,7 @@ func (x *MVMServiceAddIPAddressResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceAddIPAddressResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceAddIPAddressResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{44}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *MVMServiceAddIPAddressResponse) GetUuid() string {
@@ -3160,7 +3094,7 @@ type MVMServiceMoveIPAddressRequest struct {
 
 func (x *MVMServiceMoveIPAddressRequest) Reset() {
 	*x = MVMServiceMoveIPAddressRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[45]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3172,7 +3106,7 @@ func (x *MVMServiceMoveIPAddressRequest) String() string {
 func (*MVMServiceMoveIPAddressRequest) ProtoMessage() {}
 
 func (x *MVMServiceMoveIPAddressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[45]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3185,7 +3119,7 @@ func (x *MVMServiceMoveIPAddressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceMoveIPAddressRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceMoveIPAddressRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{45}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *MVMServiceMoveIPAddressRequest) GetUuid() string {
@@ -3232,7 +3166,7 @@ type MVMServiceMoveIPAddressResponse struct {
 
 func (x *MVMServiceMoveIPAddressResponse) Reset() {
 	*x = MVMServiceMoveIPAddressResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[46]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3244,7 +3178,7 @@ func (x *MVMServiceMoveIPAddressResponse) String() string {
 func (*MVMServiceMoveIPAddressResponse) ProtoMessage() {}
 
 func (x *MVMServiceMoveIPAddressResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[46]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3257,7 +3191,7 @@ func (x *MVMServiceMoveIPAddressResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceMoveIPAddressResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceMoveIPAddressResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{46}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{45}
 }
 
 // Request to delete an IP address from a MVM.
@@ -3277,7 +3211,7 @@ type MVMServiceDeleteIPAddressRequest struct {
 
 func (x *MVMServiceDeleteIPAddressRequest) Reset() {
 	*x = MVMServiceDeleteIPAddressRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[47]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3289,7 +3223,7 @@ func (x *MVMServiceDeleteIPAddressRequest) String() string {
 func (*MVMServiceDeleteIPAddressRequest) ProtoMessage() {}
 
 func (x *MVMServiceDeleteIPAddressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[47]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3302,7 +3236,7 @@ func (x *MVMServiceDeleteIPAddressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceDeleteIPAddressRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceDeleteIPAddressRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{47}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *MVMServiceDeleteIPAddressRequest) GetUuid() string {
@@ -3342,7 +3276,7 @@ type MVMServiceDeleteIPAddressResponse struct {
 
 func (x *MVMServiceDeleteIPAddressResponse) Reset() {
 	*x = MVMServiceDeleteIPAddressResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[48]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3354,7 +3288,7 @@ func (x *MVMServiceDeleteIPAddressResponse) String() string {
 func (*MVMServiceDeleteIPAddressResponse) ProtoMessage() {}
 
 func (x *MVMServiceDeleteIPAddressResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[48]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3367,7 +3301,7 @@ func (x *MVMServiceDeleteIPAddressResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use MVMServiceDeleteIPAddressResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceDeleteIPAddressResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{48}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{47}
 }
 
 // Request to restart a MVM.
@@ -3385,7 +3319,7 @@ type MVMServiceRestartRequest struct {
 
 func (x *MVMServiceRestartRequest) Reset() {
 	*x = MVMServiceRestartRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[49]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3397,7 +3331,7 @@ func (x *MVMServiceRestartRequest) String() string {
 func (*MVMServiceRestartRequest) ProtoMessage() {}
 
 func (x *MVMServiceRestartRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[49]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3410,7 +3344,7 @@ func (x *MVMServiceRestartRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceRestartRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceRestartRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{49}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *MVMServiceRestartRequest) GetUuid() string {
@@ -3444,7 +3378,7 @@ type MVMServiceRestartResponse struct {
 
 func (x *MVMServiceRestartResponse) Reset() {
 	*x = MVMServiceRestartResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[50]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3456,7 +3390,7 @@ func (x *MVMServiceRestartResponse) String() string {
 func (*MVMServiceRestartResponse) ProtoMessage() {}
 
 func (x *MVMServiceRestartResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[50]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3469,7 +3403,7 @@ func (x *MVMServiceRestartResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceRestartResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceRestartResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{50}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{49}
 }
 
 // Request to reinstall the operating system of a MVM.
@@ -3484,16 +3418,14 @@ type MVMServiceReinstallRequest struct {
 	// UUID of the operating system image to install.
 	OsUuid *string `protobuf:"bytes,4,opt,name=os_uuid,json=osUuid,proto3,oneof" json:"os_uuid,omitempty"`
 	// Backup configuration after the reinstall; unset keeps the current value.
-	Backup *Backup `protobuf:"bytes,5,opt,name=backup,proto3,oneof" json:"backup,omitempty"`
-	// Encryption configuration after the reinstall; unset keeps the current value.
-	Encryption    *Encryption `protobuf:"bytes,6,opt,name=encryption,proto3,oneof" json:"encryption,omitempty"`
+	Backup        *Backup `protobuf:"bytes,5,opt,name=backup,proto3,oneof" json:"backup,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MVMServiceReinstallRequest) Reset() {
 	*x = MVMServiceReinstallRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[51]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3505,7 +3437,7 @@ func (x *MVMServiceReinstallRequest) String() string {
 func (*MVMServiceReinstallRequest) ProtoMessage() {}
 
 func (x *MVMServiceReinstallRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[51]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3518,7 +3450,7 @@ func (x *MVMServiceReinstallRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceReinstallRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceReinstallRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{51}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *MVMServiceReinstallRequest) GetUuid() string {
@@ -3556,13 +3488,6 @@ func (x *MVMServiceReinstallRequest) GetBackup() *Backup {
 	return nil
 }
 
-func (x *MVMServiceReinstallRequest) GetEncryption() *Encryption {
-	if x != nil {
-		return x.Encryption
-	}
-	return nil
-}
-
 // Response for Reinstall; an empty response means the reinstall was accepted.
 // The reinstall is applied asynchronously; poll Get until the state settles.
 type MVMServiceReinstallResponse struct {
@@ -3573,7 +3498,7 @@ type MVMServiceReinstallResponse struct {
 
 func (x *MVMServiceReinstallResponse) Reset() {
 	*x = MVMServiceReinstallResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[52]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3585,7 +3510,7 @@ func (x *MVMServiceReinstallResponse) String() string {
 func (*MVMServiceReinstallResponse) ProtoMessage() {}
 
 func (x *MVMServiceReinstallResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[52]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3598,7 +3523,7 @@ func (x *MVMServiceReinstallResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceReinstallResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceReinstallResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{52}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{51}
 }
 
 // Request to validate a Reinstall without reinstalling anything.
@@ -3612,7 +3537,7 @@ type MVMServiceValidateReinstallRequest struct {
 
 func (x *MVMServiceValidateReinstallRequest) Reset() {
 	*x = MVMServiceValidateReinstallRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[53]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3624,7 +3549,7 @@ func (x *MVMServiceValidateReinstallRequest) String() string {
 func (*MVMServiceValidateReinstallRequest) ProtoMessage() {}
 
 func (x *MVMServiceValidateReinstallRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[53]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3637,7 +3562,7 @@ func (x *MVMServiceValidateReinstallRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use MVMServiceValidateReinstallRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceValidateReinstallRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{53}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *MVMServiceValidateReinstallRequest) GetReinstall() *MVMServiceReinstallRequest {
@@ -3656,7 +3581,7 @@ type MVMServiceValidateReinstallResponse struct {
 
 func (x *MVMServiceValidateReinstallResponse) Reset() {
 	*x = MVMServiceValidateReinstallResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[54]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3668,7 +3593,7 @@ func (x *MVMServiceValidateReinstallResponse) String() string {
 func (*MVMServiceValidateReinstallResponse) ProtoMessage() {}
 
 func (x *MVMServiceValidateReinstallResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[54]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3681,7 +3606,7 @@ func (x *MVMServiceValidateReinstallResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use MVMServiceValidateReinstallResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceValidateReinstallResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{54}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{53}
 }
 
 // Request to create a snapshot of a MVM.
@@ -3701,7 +3626,7 @@ type MVMServiceAddSnapshotRequest struct {
 
 func (x *MVMServiceAddSnapshotRequest) Reset() {
 	*x = MVMServiceAddSnapshotRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[55]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3713,7 +3638,7 @@ func (x *MVMServiceAddSnapshotRequest) String() string {
 func (*MVMServiceAddSnapshotRequest) ProtoMessage() {}
 
 func (x *MVMServiceAddSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[55]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3726,7 +3651,7 @@ func (x *MVMServiceAddSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceAddSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceAddSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{55}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *MVMServiceAddSnapshotRequest) GetUuid() string {
@@ -3768,7 +3693,7 @@ type MVMServiceAddSnapshotResponse struct {
 
 func (x *MVMServiceAddSnapshotResponse) Reset() {
 	*x = MVMServiceAddSnapshotResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[56]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3780,7 +3705,7 @@ func (x *MVMServiceAddSnapshotResponse) String() string {
 func (*MVMServiceAddSnapshotResponse) ProtoMessage() {}
 
 func (x *MVMServiceAddSnapshotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[56]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3793,7 +3718,7 @@ func (x *MVMServiceAddSnapshotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceAddSnapshotResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceAddSnapshotResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{56}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *MVMServiceAddSnapshotResponse) GetUuid() string {
@@ -3820,7 +3745,7 @@ type MVMServiceDeleteSnapshotRequest struct {
 
 func (x *MVMServiceDeleteSnapshotRequest) Reset() {
 	*x = MVMServiceDeleteSnapshotRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[57]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3832,7 +3757,7 @@ func (x *MVMServiceDeleteSnapshotRequest) String() string {
 func (*MVMServiceDeleteSnapshotRequest) ProtoMessage() {}
 
 func (x *MVMServiceDeleteSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[57]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3845,7 +3770,7 @@ func (x *MVMServiceDeleteSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceDeleteSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceDeleteSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{57}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *MVMServiceDeleteSnapshotRequest) GetUuid() string {
@@ -3885,7 +3810,7 @@ type MVMServiceDeleteSnapshotResponse struct {
 
 func (x *MVMServiceDeleteSnapshotResponse) Reset() {
 	*x = MVMServiceDeleteSnapshotResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[58]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3897,7 +3822,7 @@ func (x *MVMServiceDeleteSnapshotResponse) String() string {
 func (*MVMServiceDeleteSnapshotResponse) ProtoMessage() {}
 
 func (x *MVMServiceDeleteSnapshotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[58]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3910,7 +3835,7 @@ func (x *MVMServiceDeleteSnapshotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceDeleteSnapshotResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceDeleteSnapshotResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{58}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{57}
 }
 
 // Request to move a MVM from one datacenter to another.
@@ -3930,7 +3855,7 @@ type MVMServiceMoveRequest struct {
 
 func (x *MVMServiceMoveRequest) Reset() {
 	*x = MVMServiceMoveRequest{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[59]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3942,7 +3867,7 @@ func (x *MVMServiceMoveRequest) String() string {
 func (*MVMServiceMoveRequest) ProtoMessage() {}
 
 func (x *MVMServiceMoveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[59]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3955,7 +3880,7 @@ func (x *MVMServiceMoveRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceMoveRequest.ProtoReflect.Descriptor instead.
 func (*MVMServiceMoveRequest) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{59}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *MVMServiceMoveRequest) GetUuid() string {
@@ -3996,7 +3921,7 @@ type MVMServiceMoveResponse struct {
 
 func (x *MVMServiceMoveResponse) Reset() {
 	*x = MVMServiceMoveResponse{}
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[60]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4008,7 +3933,7 @@ func (x *MVMServiceMoveResponse) String() string {
 func (*MVMServiceMoveResponse) ProtoMessage() {}
 
 func (x *MVMServiceMoveResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[60]
+	mi := &file_fits_api_mvm_v1_mvm_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4021,7 +3946,7 @@ func (x *MVMServiceMoveResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MVMServiceMoveResponse.ProtoReflect.Descriptor instead.
 func (*MVMServiceMoveResponse) Descriptor() ([]byte, []int) {
-	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{60}
+	return file_fits_api_mvm_v1_mvm_proto_rawDescGZIP(), []int{59}
 }
 
 var File_fits_api_mvm_v1_mvm_proto protoreflect.FileDescriptor
@@ -4086,10 +4011,7 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x05state\x18\x01 \x01(\x0e2\x16.fits.api.mvm.v1.StateB\b\xbaH\x05\x82\x01\x02\x10\x01R\x05state\x12\x1f\n" +
 	"\x04info\x18\x02 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\x04info\"\"\n" +
 	"\x06Backup\x12\x18\n" +
-	"\aenabled\x18\x01 \x01(\bR\aenabled\"&\n" +
-	"\n" +
-	"Encryption\x12\x18\n" +
-	"\aenabled\x18\x01 \x01(\bR\aenabled\"\xb2\t\n" +
+	"\aenabled\x18\x01 \x01(\bR\aenabled\"\xf5\b\n" +
 	"\tManagedVM\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12%\n" +
 	"\x04meta\x18\x02 \x01(\v2\x11.fits.api.v1.MetaR\x04meta\x12\x1f\n" +
@@ -4102,21 +4024,18 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x03cpu\x18\t \x01(\rB\v\xbaH\b*\x06\xb8\x86\xbd\xb1\x02\x01R\x03cpu\x12\"\n" +
 	"\x06ram_gb\x18\n" +
 	" \x01(\rB\v\xbaH\b*\x06\xc0\x86\xbd\xb1\x02\x01R\x05ramGb\x12/\n" +
-	"\x06backup\x18\v \x01(\v2\x17.fits.api.mvm.v1.BackupR\x06backup\x12;\n" +
-	"\n" +
-	"encryption\x18\f \x01(\v2\x1b.fits.api.mvm.v1.EncryptionR\n" +
-	"encryption\x12/\n" +
-	"\x06status\x18\r \x01(\v2\x17.fits.api.mvm.v1.StatusR\x06status\x12M\n" +
-	"\favailability\x18\x0e \x01(\x0e2\x1d.fits.api.mvm.v1.AvailabilityB\n" +
+	"\x06backup\x18\v \x01(\v2\x17.fits.api.mvm.v1.BackupR\x06backup\x12/\n" +
+	"\x06status\x18\f \x01(\v2\x17.fits.api.mvm.v1.StatusR\x06status\x12M\n" +
+	"\favailability\x18\r \x01(\x0e2\x1d.fits.api.mvm.v1.AvailabilityB\n" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\favailability\x12N\n" +
-	"\rservice_class\x18\x0f \x01(\x0e2\x1d.fits.api.mvm.v1.ServiceClassB\n" +
+	"\rservice_class\x18\x0e \x01(\x0e2\x1d.fits.api.mvm.v1.ServiceClassB\n" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\fserviceClass\x12J\n" +
-	"\x0fwindows_details\x18\x10 \x01(\v2\x1f.fits.api.mvm.v1.WindowsDetailsH\x00R\x0ewindowsDetails\x12D\n" +
-	"\rlinux_details\x18\x11 \x01(\v2\x1d.fits.api.mvm.v1.LinuxDetailsH\x00R\flinuxDetails\x12\xd9\x01\n" +
-	"\fip_addresses\x18\x12 \x03(\v2\x1a.fits.api.mvm.v1.IPAddressB\x99\x01\xbaH\x95\x01\xba\x01\x91\x01\n" +
+	"\x0fwindows_details\x18\x0f \x01(\v2\x1f.fits.api.mvm.v1.WindowsDetailsH\x00R\x0ewindowsDetails\x12D\n" +
+	"\rlinux_details\x18\x10 \x01(\v2\x1d.fits.api.mvm.v1.LinuxDetailsH\x00R\flinuxDetails\x12\xd9\x01\n" +
+	"\fip_addresses\x18\x11 \x03(\v2\x1a.fits.api.mvm.v1.IPAddressB\x99\x01\xbaH\x95\x01\xba\x01\x91\x01\n" +
 	"\x1eip_addresses.network_interface\x127must contain at least one IP address with a MAC address\x1a6this.exists(ip, has(ip.network_interface.mac_address))R\vipAddresses\x124\n" +
-	"\x0forder_reference\x18\x13 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x127\n" +
-	"\tsnapshots\x18\x14 \x03(\v2\x19.fits.api.mvm.v1.SnapshotR\tsnapshotsB\x10\n" +
+	"\x0forder_reference\x18\x12 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x127\n" +
+	"\tsnapshots\x18\x13 \x03(\v2\x19.fits.api.mvm.v1.SnapshotR\tsnapshotsB\x10\n" +
 	"\adetails\x12\x05\xbaH\x02\b\x01\"I\n" +
 	"\bSnapshot\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12\x1f\n" +
@@ -4136,7 +4055,7 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x05disks\x18\x02 \x03(\v2\x1c.fits.api.mvm.v1.WindowsDiskB\x0e\xbaH\v\x92\x01\b\xb8\xe8Ʊ\x02\x01\b\x01R\x05disks\"\x87\x01\n" +
 	"\x1cMVMServiceCreateLinuxRequest\x12%\n" +
 	"\tldap_uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\bldapUuid\x12@\n" +
-	"\x05disks\x18\x02 \x03(\v2\x1a.fits.api.mvm.v1.LinuxDiskB\x0e\xbaH\v\x92\x01\b\xb8\xe8Ʊ\x02\x01\b\x01R\x05disks\"\xb2\a\n" +
+	"\x05disks\x18\x02 \x03(\v2\x1a.fits.api.mvm.v1.LinuxDiskB\x0e\xbaH\v\x92\x01\b\xb8\xe8Ʊ\x02\x01\b\x01R\x05disks\"\xed\x06\n" +
 	"\x17MVMServiceCreateRequest\x12+\n" +
 	"\fproject_uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x12(\n" +
 	"\tname_code\x18\x02 \x01(\tB\v\xbaH\br\x06\xb8\xd9˱\x02\x01R\bnameCode\x12!\n" +
@@ -4148,17 +4067,14 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x0forder_reference\x18\b \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x12+\n" +
 	"\x06labels\x18\t \x01(\v2\x13.fits.api.v1.LabelsR\x06labels\x127\n" +
 	"\x06backup\x18\n" +
-	" \x01(\v2\x17.fits.api.mvm.v1.BackupB\x06\xbaH\x03\xc8\x01\x01R\x06backup\x12C\n" +
-	"\n" +
-	"encryption\x18\v \x01(\v2\x1b.fits.api.mvm.v1.EncryptionB\x06\xbaH\x03\xc8\x01\x01R\n" +
-	"encryption\x12M\n" +
-	"\favailability\x18\f \x01(\x0e2\x1d.fits.api.mvm.v1.AvailabilityB\n" +
+	" \x01(\v2\x17.fits.api.mvm.v1.BackupB\x06\xbaH\x03\xc8\x01\x01R\x06backup\x12M\n" +
+	"\favailability\x18\v \x01(\x0e2\x1d.fits.api.mvm.v1.AvailabilityB\n" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\favailability\x12N\n" +
-	"\rservice_class\x18\r \x01(\x0e2\x1d.fits.api.mvm.v1.ServiceClassB\n" +
+	"\rservice_class\x18\f \x01(\x0e2\x1d.fits.api.mvm.v1.ServiceClassB\n" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\fserviceClass\x12K\n" +
-	"\awindows\x18\x0e \x01(\v2/.fits.api.mvm.v1.MVMServiceCreateWindowsRequestH\x00R\awindows\x12E\n" +
-	"\x05linux\x18\x0f \x01(\v2-.fits.api.mvm.v1.MVMServiceCreateLinuxRequestH\x00R\x05linux\x12W\n" +
-	"\x12initial_ip_address\x18\x10 \x01(\v2!.fits.api.mvm.v1.InitialIPAddressB\x06\xbaH\x03\xc8\x01\x01R\x10initialIpAddressB\x11\n" +
+	"\awindows\x18\r \x01(\v2/.fits.api.mvm.v1.MVMServiceCreateWindowsRequestH\x00R\awindows\x12E\n" +
+	"\x05linux\x18\x0e \x01(\v2-.fits.api.mvm.v1.MVMServiceCreateLinuxRequestH\x00R\x05linux\x12W\n" +
+	"\x12initial_ip_address\x18\x0f \x01(\v2!.fits.api.mvm.v1.InitialIPAddressB\x06\xbaH\x03\xc8\x01\x01R\x10initialIpAddressB\x11\n" +
 	"\bmvm_type\x12\x05\xbaH\x02\b\x01\"8\n" +
 	"\x18MVMServiceCreateResponse\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"k\n" +
@@ -4259,20 +4175,16 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12+\n" +
 	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
 	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\"\x1b\n" +
-	"\x19MVMServiceRestartResponse\"\xe3\x02\n" +
+	"\x19MVMServiceRestartResponse\"\x92\x02\n" +
 	"\x1aMVMServiceReinstallRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12+\n" +
 	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
 	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x12&\n" +
 	"\aos_uuid\x18\x04 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\x06osUuid\x88\x01\x01\x124\n" +
-	"\x06backup\x18\x05 \x01(\v2\x17.fits.api.mvm.v1.BackupH\x01R\x06backup\x88\x01\x01\x12@\n" +
-	"\n" +
-	"encryption\x18\x06 \x01(\v2\x1b.fits.api.mvm.v1.EncryptionH\x02R\n" +
-	"encryption\x88\x01\x01B\n" +
+	"\x06backup\x18\x05 \x01(\v2\x17.fits.api.mvm.v1.BackupH\x01R\x06backup\x88\x01\x01B\n" +
 	"\n" +
 	"\b_os_uuidB\t\n" +
-	"\a_backupB\r\n" +
-	"\v_encryption\"\x1d\n" +
+	"\a_backup\"\x1d\n" +
 	"\x1bMVMServiceReinstallResponse\"w\n" +
 	"\"MVMServiceValidateReinstallRequest\x12Q\n" +
 	"\treinstall\x18\x01 \x01(\v2+.fits.api.mvm.v1.MVMServiceReinstallRequestB\x06\xbaH\x03\xc8\x01\x01R\treinstall\"%\n" +
@@ -4379,7 +4291,7 @@ func file_fits_api_mvm_v1_mvm_proto_rawDescGZIP() []byte {
 }
 
 var file_fits_api_mvm_v1_mvm_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_fits_api_mvm_v1_mvm_proto_msgTypes = make([]protoimpl.MessageInfo, 61)
+var file_fits_api_mvm_v1_mvm_proto_msgTypes = make([]protoimpl.MessageInfo, 60)
 var file_fits_api_mvm_v1_mvm_proto_goTypes = []any{
 	(Availability)(0),                                    // 0: fits.api.mvm.v1.Availability
 	(ServiceClass)(0),                                    // 1: fits.api.mvm.v1.ServiceClass
@@ -4395,61 +4307,60 @@ var file_fits_api_mvm_v1_mvm_proto_goTypes = []any{
 	(*InitialIPAddress)(nil),                             // 11: fits.api.mvm.v1.InitialIPAddress
 	(*Status)(nil),                                       // 12: fits.api.mvm.v1.Status
 	(*Backup)(nil),                                       // 13: fits.api.mvm.v1.Backup
-	(*Encryption)(nil),                                   // 14: fits.api.mvm.v1.Encryption
-	(*ManagedVM)(nil),                                    // 15: fits.api.mvm.v1.ManagedVM
-	(*Snapshot)(nil),                                     // 16: fits.api.mvm.v1.Snapshot
-	(*MVMServiceGetRequest)(nil),                         // 17: fits.api.mvm.v1.MVMServiceGetRequest
-	(*MVMServiceGetResponse)(nil),                        // 18: fits.api.mvm.v1.MVMServiceGetResponse
-	(*MVMServiceListRequest)(nil),                        // 19: fits.api.mvm.v1.MVMServiceListRequest
-	(*MVMServiceListResponse)(nil),                       // 20: fits.api.mvm.v1.MVMServiceListResponse
-	(*MVMServiceCreateWindowsRequest)(nil),               // 21: fits.api.mvm.v1.MVMServiceCreateWindowsRequest
-	(*MVMServiceCreateLinuxRequest)(nil),                 // 22: fits.api.mvm.v1.MVMServiceCreateLinuxRequest
-	(*MVMServiceCreateRequest)(nil),                      // 23: fits.api.mvm.v1.MVMServiceCreateRequest
-	(*MVMServiceCreateResponse)(nil),                     // 24: fits.api.mvm.v1.MVMServiceCreateResponse
-	(*MVMServiceValidateCreateRequest)(nil),              // 25: fits.api.mvm.v1.MVMServiceValidateCreateRequest
-	(*MVMServiceValidateCreateResponse)(nil),             // 26: fits.api.mvm.v1.MVMServiceValidateCreateResponse
-	(*MVMServiceUpdateRequest)(nil),                      // 27: fits.api.mvm.v1.MVMServiceUpdateRequest
-	(*MVMServiceUpdateResponse)(nil),                     // 28: fits.api.mvm.v1.MVMServiceUpdateResponse
-	(*MVMServiceValidateUpdateRequest)(nil),              // 29: fits.api.mvm.v1.MVMServiceValidateUpdateRequest
-	(*MVMServiceValidateUpdateResponse)(nil),             // 30: fits.api.mvm.v1.MVMServiceValidateUpdateResponse
-	(*MVMServiceUpdateServiceClassRequest)(nil),          // 31: fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest
-	(*MVMServiceUpdateServiceClassResponse)(nil),         // 32: fits.api.mvm.v1.MVMServiceUpdateServiceClassResponse
-	(*MVMServiceValidateUpdateServiceClassRequest)(nil),  // 33: fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest
-	(*MVMServiceValidateUpdateServiceClassResponse)(nil), // 34: fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassResponse
-	(*MVMServiceDeleteRequest)(nil),                      // 35: fits.api.mvm.v1.MVMServiceDeleteRequest
-	(*MVMServiceDeleteResponse)(nil),                     // 36: fits.api.mvm.v1.MVMServiceDeleteResponse
-	(*MVMServiceAddDisksRequest)(nil),                    // 37: fits.api.mvm.v1.MVMServiceAddDisksRequest
-	(*MVMServiceAddDisksResponse)(nil),                   // 38: fits.api.mvm.v1.MVMServiceAddDisksResponse
-	(*MVMServiceValidateAddDisksRequest)(nil),            // 39: fits.api.mvm.v1.MVMServiceValidateAddDisksRequest
-	(*MVMServiceValidateAddDisksResponse)(nil),           // 40: fits.api.mvm.v1.MVMServiceValidateAddDisksResponse
-	(*MVMServiceUpdateDiskRequest)(nil),                  // 41: fits.api.mvm.v1.MVMServiceUpdateDiskRequest
-	(*MVMServiceUpdateDiskResponse)(nil),                 // 42: fits.api.mvm.v1.MVMServiceUpdateDiskResponse
-	(*MVMServiceValidateUpdateDiskRequest)(nil),          // 43: fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest
-	(*MVMServiceValidateUpdateDiskResponse)(nil),         // 44: fits.api.mvm.v1.MVMServiceValidateUpdateDiskResponse
-	(*MVMServiceDeleteDiskRequest)(nil),                  // 45: fits.api.mvm.v1.MVMServiceDeleteDiskRequest
-	(*MVMServiceDeleteDiskResponse)(nil),                 // 46: fits.api.mvm.v1.MVMServiceDeleteDiskResponse
-	(*MVMServiceAddIPAddressRequest)(nil),                // 47: fits.api.mvm.v1.MVMServiceAddIPAddressRequest
-	(*MVMServiceAddIPAddressResponse)(nil),               // 48: fits.api.mvm.v1.MVMServiceAddIPAddressResponse
-	(*MVMServiceMoveIPAddressRequest)(nil),               // 49: fits.api.mvm.v1.MVMServiceMoveIPAddressRequest
-	(*MVMServiceMoveIPAddressResponse)(nil),              // 50: fits.api.mvm.v1.MVMServiceMoveIPAddressResponse
-	(*MVMServiceDeleteIPAddressRequest)(nil),             // 51: fits.api.mvm.v1.MVMServiceDeleteIPAddressRequest
-	(*MVMServiceDeleteIPAddressResponse)(nil),            // 52: fits.api.mvm.v1.MVMServiceDeleteIPAddressResponse
-	(*MVMServiceRestartRequest)(nil),                     // 53: fits.api.mvm.v1.MVMServiceRestartRequest
-	(*MVMServiceRestartResponse)(nil),                    // 54: fits.api.mvm.v1.MVMServiceRestartResponse
-	(*MVMServiceReinstallRequest)(nil),                   // 55: fits.api.mvm.v1.MVMServiceReinstallRequest
-	(*MVMServiceReinstallResponse)(nil),                  // 56: fits.api.mvm.v1.MVMServiceReinstallResponse
-	(*MVMServiceValidateReinstallRequest)(nil),           // 57: fits.api.mvm.v1.MVMServiceValidateReinstallRequest
-	(*MVMServiceValidateReinstallResponse)(nil),          // 58: fits.api.mvm.v1.MVMServiceValidateReinstallResponse
-	(*MVMServiceAddSnapshotRequest)(nil),                 // 59: fits.api.mvm.v1.MVMServiceAddSnapshotRequest
-	(*MVMServiceAddSnapshotResponse)(nil),                // 60: fits.api.mvm.v1.MVMServiceAddSnapshotResponse
-	(*MVMServiceDeleteSnapshotRequest)(nil),              // 61: fits.api.mvm.v1.MVMServiceDeleteSnapshotRequest
-	(*MVMServiceDeleteSnapshotResponse)(nil),             // 62: fits.api.mvm.v1.MVMServiceDeleteSnapshotResponse
-	(*MVMServiceMoveRequest)(nil),                        // 63: fits.api.mvm.v1.MVMServiceMoveRequest
-	(*MVMServiceMoveResponse)(nil),                       // 64: fits.api.mvm.v1.MVMServiceMoveResponse
-	(*v1.Meta)(nil),                                      // 65: fits.api.v1.Meta
-	(*v1.Labels)(nil),                                    // 66: fits.api.v1.Labels
-	(*v1.UpdateMeta)(nil),                                // 67: fits.api.v1.UpdateMeta
-	(*v1.UpdateLabels)(nil),                              // 68: fits.api.v1.UpdateLabels
+	(*ManagedVM)(nil),                                    // 14: fits.api.mvm.v1.ManagedVM
+	(*Snapshot)(nil),                                     // 15: fits.api.mvm.v1.Snapshot
+	(*MVMServiceGetRequest)(nil),                         // 16: fits.api.mvm.v1.MVMServiceGetRequest
+	(*MVMServiceGetResponse)(nil),                        // 17: fits.api.mvm.v1.MVMServiceGetResponse
+	(*MVMServiceListRequest)(nil),                        // 18: fits.api.mvm.v1.MVMServiceListRequest
+	(*MVMServiceListResponse)(nil),                       // 19: fits.api.mvm.v1.MVMServiceListResponse
+	(*MVMServiceCreateWindowsRequest)(nil),               // 20: fits.api.mvm.v1.MVMServiceCreateWindowsRequest
+	(*MVMServiceCreateLinuxRequest)(nil),                 // 21: fits.api.mvm.v1.MVMServiceCreateLinuxRequest
+	(*MVMServiceCreateRequest)(nil),                      // 22: fits.api.mvm.v1.MVMServiceCreateRequest
+	(*MVMServiceCreateResponse)(nil),                     // 23: fits.api.mvm.v1.MVMServiceCreateResponse
+	(*MVMServiceValidateCreateRequest)(nil),              // 24: fits.api.mvm.v1.MVMServiceValidateCreateRequest
+	(*MVMServiceValidateCreateResponse)(nil),             // 25: fits.api.mvm.v1.MVMServiceValidateCreateResponse
+	(*MVMServiceUpdateRequest)(nil),                      // 26: fits.api.mvm.v1.MVMServiceUpdateRequest
+	(*MVMServiceUpdateResponse)(nil),                     // 27: fits.api.mvm.v1.MVMServiceUpdateResponse
+	(*MVMServiceValidateUpdateRequest)(nil),              // 28: fits.api.mvm.v1.MVMServiceValidateUpdateRequest
+	(*MVMServiceValidateUpdateResponse)(nil),             // 29: fits.api.mvm.v1.MVMServiceValidateUpdateResponse
+	(*MVMServiceUpdateServiceClassRequest)(nil),          // 30: fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest
+	(*MVMServiceUpdateServiceClassResponse)(nil),         // 31: fits.api.mvm.v1.MVMServiceUpdateServiceClassResponse
+	(*MVMServiceValidateUpdateServiceClassRequest)(nil),  // 32: fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest
+	(*MVMServiceValidateUpdateServiceClassResponse)(nil), // 33: fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassResponse
+	(*MVMServiceDeleteRequest)(nil),                      // 34: fits.api.mvm.v1.MVMServiceDeleteRequest
+	(*MVMServiceDeleteResponse)(nil),                     // 35: fits.api.mvm.v1.MVMServiceDeleteResponse
+	(*MVMServiceAddDisksRequest)(nil),                    // 36: fits.api.mvm.v1.MVMServiceAddDisksRequest
+	(*MVMServiceAddDisksResponse)(nil),                   // 37: fits.api.mvm.v1.MVMServiceAddDisksResponse
+	(*MVMServiceValidateAddDisksRequest)(nil),            // 38: fits.api.mvm.v1.MVMServiceValidateAddDisksRequest
+	(*MVMServiceValidateAddDisksResponse)(nil),           // 39: fits.api.mvm.v1.MVMServiceValidateAddDisksResponse
+	(*MVMServiceUpdateDiskRequest)(nil),                  // 40: fits.api.mvm.v1.MVMServiceUpdateDiskRequest
+	(*MVMServiceUpdateDiskResponse)(nil),                 // 41: fits.api.mvm.v1.MVMServiceUpdateDiskResponse
+	(*MVMServiceValidateUpdateDiskRequest)(nil),          // 42: fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest
+	(*MVMServiceValidateUpdateDiskResponse)(nil),         // 43: fits.api.mvm.v1.MVMServiceValidateUpdateDiskResponse
+	(*MVMServiceDeleteDiskRequest)(nil),                  // 44: fits.api.mvm.v1.MVMServiceDeleteDiskRequest
+	(*MVMServiceDeleteDiskResponse)(nil),                 // 45: fits.api.mvm.v1.MVMServiceDeleteDiskResponse
+	(*MVMServiceAddIPAddressRequest)(nil),                // 46: fits.api.mvm.v1.MVMServiceAddIPAddressRequest
+	(*MVMServiceAddIPAddressResponse)(nil),               // 47: fits.api.mvm.v1.MVMServiceAddIPAddressResponse
+	(*MVMServiceMoveIPAddressRequest)(nil),               // 48: fits.api.mvm.v1.MVMServiceMoveIPAddressRequest
+	(*MVMServiceMoveIPAddressResponse)(nil),              // 49: fits.api.mvm.v1.MVMServiceMoveIPAddressResponse
+	(*MVMServiceDeleteIPAddressRequest)(nil),             // 50: fits.api.mvm.v1.MVMServiceDeleteIPAddressRequest
+	(*MVMServiceDeleteIPAddressResponse)(nil),            // 51: fits.api.mvm.v1.MVMServiceDeleteIPAddressResponse
+	(*MVMServiceRestartRequest)(nil),                     // 52: fits.api.mvm.v1.MVMServiceRestartRequest
+	(*MVMServiceRestartResponse)(nil),                    // 53: fits.api.mvm.v1.MVMServiceRestartResponse
+	(*MVMServiceReinstallRequest)(nil),                   // 54: fits.api.mvm.v1.MVMServiceReinstallRequest
+	(*MVMServiceReinstallResponse)(nil),                  // 55: fits.api.mvm.v1.MVMServiceReinstallResponse
+	(*MVMServiceValidateReinstallRequest)(nil),           // 56: fits.api.mvm.v1.MVMServiceValidateReinstallRequest
+	(*MVMServiceValidateReinstallResponse)(nil),          // 57: fits.api.mvm.v1.MVMServiceValidateReinstallResponse
+	(*MVMServiceAddSnapshotRequest)(nil),                 // 58: fits.api.mvm.v1.MVMServiceAddSnapshotRequest
+	(*MVMServiceAddSnapshotResponse)(nil),                // 59: fits.api.mvm.v1.MVMServiceAddSnapshotResponse
+	(*MVMServiceDeleteSnapshotRequest)(nil),              // 60: fits.api.mvm.v1.MVMServiceDeleteSnapshotRequest
+	(*MVMServiceDeleteSnapshotResponse)(nil),             // 61: fits.api.mvm.v1.MVMServiceDeleteSnapshotResponse
+	(*MVMServiceMoveRequest)(nil),                        // 62: fits.api.mvm.v1.MVMServiceMoveRequest
+	(*MVMServiceMoveResponse)(nil),                       // 63: fits.api.mvm.v1.MVMServiceMoveResponse
+	(*v1.Meta)(nil),                                      // 64: fits.api.v1.Meta
+	(*v1.Labels)(nil),                                    // 65: fits.api.v1.Labels
+	(*v1.UpdateMeta)(nil),                                // 66: fits.api.v1.UpdateMeta
+	(*v1.UpdateLabels)(nil),                              // 67: fits.api.v1.UpdateLabels
 }
 var file_fits_api_mvm_v1_mvm_proto_depIdxs = []int32{
 	3,  // 0: fits.api.mvm.v1.LinuxDisk.disk_type:type_name -> fits.api.mvm.v1.DiskType
@@ -4460,92 +4371,89 @@ var file_fits_api_mvm_v1_mvm_proto_depIdxs = []int32{
 	5,  // 5: fits.api.mvm.v1.WindowsDetails.disks:type_name -> fits.api.mvm.v1.WindowsDisk
 	10, // 6: fits.api.mvm.v1.IPAddress.network_interface:type_name -> fits.api.mvm.v1.NetworkInterface
 	2,  // 7: fits.api.mvm.v1.Status.state:type_name -> fits.api.mvm.v1.State
-	65, // 8: fits.api.mvm.v1.ManagedVM.meta:type_name -> fits.api.v1.Meta
+	64, // 8: fits.api.mvm.v1.ManagedVM.meta:type_name -> fits.api.v1.Meta
 	13, // 9: fits.api.mvm.v1.ManagedVM.backup:type_name -> fits.api.mvm.v1.Backup
-	14, // 10: fits.api.mvm.v1.ManagedVM.encryption:type_name -> fits.api.mvm.v1.Encryption
-	12, // 11: fits.api.mvm.v1.ManagedVM.status:type_name -> fits.api.mvm.v1.Status
-	0,  // 12: fits.api.mvm.v1.ManagedVM.availability:type_name -> fits.api.mvm.v1.Availability
-	1,  // 13: fits.api.mvm.v1.ManagedVM.service_class:type_name -> fits.api.mvm.v1.ServiceClass
-	8,  // 14: fits.api.mvm.v1.ManagedVM.windows_details:type_name -> fits.api.mvm.v1.WindowsDetails
-	7,  // 15: fits.api.mvm.v1.ManagedVM.linux_details:type_name -> fits.api.mvm.v1.LinuxDetails
-	9,  // 16: fits.api.mvm.v1.ManagedVM.ip_addresses:type_name -> fits.api.mvm.v1.IPAddress
-	16, // 17: fits.api.mvm.v1.ManagedVM.snapshots:type_name -> fits.api.mvm.v1.Snapshot
-	15, // 18: fits.api.mvm.v1.MVMServiceGetResponse.mvm:type_name -> fits.api.mvm.v1.ManagedVM
-	15, // 19: fits.api.mvm.v1.MVMServiceListResponse.mvms:type_name -> fits.api.mvm.v1.ManagedVM
-	5,  // 20: fits.api.mvm.v1.MVMServiceCreateWindowsRequest.disks:type_name -> fits.api.mvm.v1.WindowsDisk
-	4,  // 21: fits.api.mvm.v1.MVMServiceCreateLinuxRequest.disks:type_name -> fits.api.mvm.v1.LinuxDisk
-	66, // 22: fits.api.mvm.v1.MVMServiceCreateRequest.labels:type_name -> fits.api.v1.Labels
-	13, // 23: fits.api.mvm.v1.MVMServiceCreateRequest.backup:type_name -> fits.api.mvm.v1.Backup
-	14, // 24: fits.api.mvm.v1.MVMServiceCreateRequest.encryption:type_name -> fits.api.mvm.v1.Encryption
-	0,  // 25: fits.api.mvm.v1.MVMServiceCreateRequest.availability:type_name -> fits.api.mvm.v1.Availability
-	1,  // 26: fits.api.mvm.v1.MVMServiceCreateRequest.service_class:type_name -> fits.api.mvm.v1.ServiceClass
-	21, // 27: fits.api.mvm.v1.MVMServiceCreateRequest.windows:type_name -> fits.api.mvm.v1.MVMServiceCreateWindowsRequest
-	22, // 28: fits.api.mvm.v1.MVMServiceCreateRequest.linux:type_name -> fits.api.mvm.v1.MVMServiceCreateLinuxRequest
-	11, // 29: fits.api.mvm.v1.MVMServiceCreateRequest.initial_ip_address:type_name -> fits.api.mvm.v1.InitialIPAddress
-	23, // 30: fits.api.mvm.v1.MVMServiceValidateCreateRequest.create:type_name -> fits.api.mvm.v1.MVMServiceCreateRequest
-	67, // 31: fits.api.mvm.v1.MVMServiceUpdateRequest.update_meta:type_name -> fits.api.v1.UpdateMeta
-	68, // 32: fits.api.mvm.v1.MVMServiceUpdateRequest.labels:type_name -> fits.api.v1.UpdateLabels
-	27, // 33: fits.api.mvm.v1.MVMServiceValidateUpdateRequest.update:type_name -> fits.api.mvm.v1.MVMServiceUpdateRequest
-	1,  // 34: fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest.service_class:type_name -> fits.api.mvm.v1.ServiceClass
-	0,  // 35: fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest.availability:type_name -> fits.api.mvm.v1.Availability
-	31, // 36: fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest.update_service_class:type_name -> fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest
-	6,  // 37: fits.api.mvm.v1.MVMServiceAddDisksRequest.disks:type_name -> fits.api.mvm.v1.Disk
-	37, // 38: fits.api.mvm.v1.MVMServiceValidateAddDisksRequest.add_disks:type_name -> fits.api.mvm.v1.MVMServiceAddDisksRequest
-	41, // 39: fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest.update_disk:type_name -> fits.api.mvm.v1.MVMServiceUpdateDiskRequest
-	13, // 40: fits.api.mvm.v1.MVMServiceReinstallRequest.backup:type_name -> fits.api.mvm.v1.Backup
-	14, // 41: fits.api.mvm.v1.MVMServiceReinstallRequest.encryption:type_name -> fits.api.mvm.v1.Encryption
-	55, // 42: fits.api.mvm.v1.MVMServiceValidateReinstallRequest.reinstall:type_name -> fits.api.mvm.v1.MVMServiceReinstallRequest
-	23, // 43: fits.api.mvm.v1.MVMService.Create:input_type -> fits.api.mvm.v1.MVMServiceCreateRequest
-	25, // 44: fits.api.mvm.v1.MVMService.ValidateCreate:input_type -> fits.api.mvm.v1.MVMServiceValidateCreateRequest
-	17, // 45: fits.api.mvm.v1.MVMService.Get:input_type -> fits.api.mvm.v1.MVMServiceGetRequest
-	19, // 46: fits.api.mvm.v1.MVMService.List:input_type -> fits.api.mvm.v1.MVMServiceListRequest
-	27, // 47: fits.api.mvm.v1.MVMService.Update:input_type -> fits.api.mvm.v1.MVMServiceUpdateRequest
-	29, // 48: fits.api.mvm.v1.MVMService.ValidateUpdate:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateRequest
-	31, // 49: fits.api.mvm.v1.MVMService.UpdateServiceClass:input_type -> fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest
-	33, // 50: fits.api.mvm.v1.MVMService.ValidateUpdateServiceClass:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest
-	35, // 51: fits.api.mvm.v1.MVMService.Delete:input_type -> fits.api.mvm.v1.MVMServiceDeleteRequest
-	37, // 52: fits.api.mvm.v1.MVMService.AddDisks:input_type -> fits.api.mvm.v1.MVMServiceAddDisksRequest
-	39, // 53: fits.api.mvm.v1.MVMService.ValidateAddDisks:input_type -> fits.api.mvm.v1.MVMServiceValidateAddDisksRequest
-	41, // 54: fits.api.mvm.v1.MVMService.UpdateDisk:input_type -> fits.api.mvm.v1.MVMServiceUpdateDiskRequest
-	43, // 55: fits.api.mvm.v1.MVMService.ValidateUpdateDisk:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest
-	45, // 56: fits.api.mvm.v1.MVMService.DeleteDisk:input_type -> fits.api.mvm.v1.MVMServiceDeleteDiskRequest
-	47, // 57: fits.api.mvm.v1.MVMService.AddIPAddress:input_type -> fits.api.mvm.v1.MVMServiceAddIPAddressRequest
-	49, // 58: fits.api.mvm.v1.MVMService.MoveIPAddress:input_type -> fits.api.mvm.v1.MVMServiceMoveIPAddressRequest
-	51, // 59: fits.api.mvm.v1.MVMService.DeleteIPAddress:input_type -> fits.api.mvm.v1.MVMServiceDeleteIPAddressRequest
-	53, // 60: fits.api.mvm.v1.MVMService.Restart:input_type -> fits.api.mvm.v1.MVMServiceRestartRequest
-	55, // 61: fits.api.mvm.v1.MVMService.Reinstall:input_type -> fits.api.mvm.v1.MVMServiceReinstallRequest
-	57, // 62: fits.api.mvm.v1.MVMService.ValidateReinstall:input_type -> fits.api.mvm.v1.MVMServiceValidateReinstallRequest
-	59, // 63: fits.api.mvm.v1.MVMService.AddSnapshot:input_type -> fits.api.mvm.v1.MVMServiceAddSnapshotRequest
-	61, // 64: fits.api.mvm.v1.MVMService.DeleteSnapshot:input_type -> fits.api.mvm.v1.MVMServiceDeleteSnapshotRequest
-	63, // 65: fits.api.mvm.v1.MVMService.Move:input_type -> fits.api.mvm.v1.MVMServiceMoveRequest
-	24, // 66: fits.api.mvm.v1.MVMService.Create:output_type -> fits.api.mvm.v1.MVMServiceCreateResponse
-	26, // 67: fits.api.mvm.v1.MVMService.ValidateCreate:output_type -> fits.api.mvm.v1.MVMServiceValidateCreateResponse
-	18, // 68: fits.api.mvm.v1.MVMService.Get:output_type -> fits.api.mvm.v1.MVMServiceGetResponse
-	20, // 69: fits.api.mvm.v1.MVMService.List:output_type -> fits.api.mvm.v1.MVMServiceListResponse
-	28, // 70: fits.api.mvm.v1.MVMService.Update:output_type -> fits.api.mvm.v1.MVMServiceUpdateResponse
-	30, // 71: fits.api.mvm.v1.MVMService.ValidateUpdate:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateResponse
-	32, // 72: fits.api.mvm.v1.MVMService.UpdateServiceClass:output_type -> fits.api.mvm.v1.MVMServiceUpdateServiceClassResponse
-	34, // 73: fits.api.mvm.v1.MVMService.ValidateUpdateServiceClass:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassResponse
-	36, // 74: fits.api.mvm.v1.MVMService.Delete:output_type -> fits.api.mvm.v1.MVMServiceDeleteResponse
-	38, // 75: fits.api.mvm.v1.MVMService.AddDisks:output_type -> fits.api.mvm.v1.MVMServiceAddDisksResponse
-	40, // 76: fits.api.mvm.v1.MVMService.ValidateAddDisks:output_type -> fits.api.mvm.v1.MVMServiceValidateAddDisksResponse
-	42, // 77: fits.api.mvm.v1.MVMService.UpdateDisk:output_type -> fits.api.mvm.v1.MVMServiceUpdateDiskResponse
-	44, // 78: fits.api.mvm.v1.MVMService.ValidateUpdateDisk:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateDiskResponse
-	46, // 79: fits.api.mvm.v1.MVMService.DeleteDisk:output_type -> fits.api.mvm.v1.MVMServiceDeleteDiskResponse
-	48, // 80: fits.api.mvm.v1.MVMService.AddIPAddress:output_type -> fits.api.mvm.v1.MVMServiceAddIPAddressResponse
-	50, // 81: fits.api.mvm.v1.MVMService.MoveIPAddress:output_type -> fits.api.mvm.v1.MVMServiceMoveIPAddressResponse
-	52, // 82: fits.api.mvm.v1.MVMService.DeleteIPAddress:output_type -> fits.api.mvm.v1.MVMServiceDeleteIPAddressResponse
-	54, // 83: fits.api.mvm.v1.MVMService.Restart:output_type -> fits.api.mvm.v1.MVMServiceRestartResponse
-	56, // 84: fits.api.mvm.v1.MVMService.Reinstall:output_type -> fits.api.mvm.v1.MVMServiceReinstallResponse
-	58, // 85: fits.api.mvm.v1.MVMService.ValidateReinstall:output_type -> fits.api.mvm.v1.MVMServiceValidateReinstallResponse
-	60, // 86: fits.api.mvm.v1.MVMService.AddSnapshot:output_type -> fits.api.mvm.v1.MVMServiceAddSnapshotResponse
-	62, // 87: fits.api.mvm.v1.MVMService.DeleteSnapshot:output_type -> fits.api.mvm.v1.MVMServiceDeleteSnapshotResponse
-	64, // 88: fits.api.mvm.v1.MVMService.Move:output_type -> fits.api.mvm.v1.MVMServiceMoveResponse
-	66, // [66:89] is the sub-list for method output_type
-	43, // [43:66] is the sub-list for method input_type
-	43, // [43:43] is the sub-list for extension type_name
-	43, // [43:43] is the sub-list for extension extendee
-	0,  // [0:43] is the sub-list for field type_name
+	12, // 10: fits.api.mvm.v1.ManagedVM.status:type_name -> fits.api.mvm.v1.Status
+	0,  // 11: fits.api.mvm.v1.ManagedVM.availability:type_name -> fits.api.mvm.v1.Availability
+	1,  // 12: fits.api.mvm.v1.ManagedVM.service_class:type_name -> fits.api.mvm.v1.ServiceClass
+	8,  // 13: fits.api.mvm.v1.ManagedVM.windows_details:type_name -> fits.api.mvm.v1.WindowsDetails
+	7,  // 14: fits.api.mvm.v1.ManagedVM.linux_details:type_name -> fits.api.mvm.v1.LinuxDetails
+	9,  // 15: fits.api.mvm.v1.ManagedVM.ip_addresses:type_name -> fits.api.mvm.v1.IPAddress
+	15, // 16: fits.api.mvm.v1.ManagedVM.snapshots:type_name -> fits.api.mvm.v1.Snapshot
+	14, // 17: fits.api.mvm.v1.MVMServiceGetResponse.mvm:type_name -> fits.api.mvm.v1.ManagedVM
+	14, // 18: fits.api.mvm.v1.MVMServiceListResponse.mvms:type_name -> fits.api.mvm.v1.ManagedVM
+	5,  // 19: fits.api.mvm.v1.MVMServiceCreateWindowsRequest.disks:type_name -> fits.api.mvm.v1.WindowsDisk
+	4,  // 20: fits.api.mvm.v1.MVMServiceCreateLinuxRequest.disks:type_name -> fits.api.mvm.v1.LinuxDisk
+	65, // 21: fits.api.mvm.v1.MVMServiceCreateRequest.labels:type_name -> fits.api.v1.Labels
+	13, // 22: fits.api.mvm.v1.MVMServiceCreateRequest.backup:type_name -> fits.api.mvm.v1.Backup
+	0,  // 23: fits.api.mvm.v1.MVMServiceCreateRequest.availability:type_name -> fits.api.mvm.v1.Availability
+	1,  // 24: fits.api.mvm.v1.MVMServiceCreateRequest.service_class:type_name -> fits.api.mvm.v1.ServiceClass
+	20, // 25: fits.api.mvm.v1.MVMServiceCreateRequest.windows:type_name -> fits.api.mvm.v1.MVMServiceCreateWindowsRequest
+	21, // 26: fits.api.mvm.v1.MVMServiceCreateRequest.linux:type_name -> fits.api.mvm.v1.MVMServiceCreateLinuxRequest
+	11, // 27: fits.api.mvm.v1.MVMServiceCreateRequest.initial_ip_address:type_name -> fits.api.mvm.v1.InitialIPAddress
+	22, // 28: fits.api.mvm.v1.MVMServiceValidateCreateRequest.create:type_name -> fits.api.mvm.v1.MVMServiceCreateRequest
+	66, // 29: fits.api.mvm.v1.MVMServiceUpdateRequest.update_meta:type_name -> fits.api.v1.UpdateMeta
+	67, // 30: fits.api.mvm.v1.MVMServiceUpdateRequest.labels:type_name -> fits.api.v1.UpdateLabels
+	26, // 31: fits.api.mvm.v1.MVMServiceValidateUpdateRequest.update:type_name -> fits.api.mvm.v1.MVMServiceUpdateRequest
+	1,  // 32: fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest.service_class:type_name -> fits.api.mvm.v1.ServiceClass
+	0,  // 33: fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest.availability:type_name -> fits.api.mvm.v1.Availability
+	30, // 34: fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest.update_service_class:type_name -> fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest
+	6,  // 35: fits.api.mvm.v1.MVMServiceAddDisksRequest.disks:type_name -> fits.api.mvm.v1.Disk
+	36, // 36: fits.api.mvm.v1.MVMServiceValidateAddDisksRequest.add_disks:type_name -> fits.api.mvm.v1.MVMServiceAddDisksRequest
+	40, // 37: fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest.update_disk:type_name -> fits.api.mvm.v1.MVMServiceUpdateDiskRequest
+	13, // 38: fits.api.mvm.v1.MVMServiceReinstallRequest.backup:type_name -> fits.api.mvm.v1.Backup
+	54, // 39: fits.api.mvm.v1.MVMServiceValidateReinstallRequest.reinstall:type_name -> fits.api.mvm.v1.MVMServiceReinstallRequest
+	22, // 40: fits.api.mvm.v1.MVMService.Create:input_type -> fits.api.mvm.v1.MVMServiceCreateRequest
+	24, // 41: fits.api.mvm.v1.MVMService.ValidateCreate:input_type -> fits.api.mvm.v1.MVMServiceValidateCreateRequest
+	16, // 42: fits.api.mvm.v1.MVMService.Get:input_type -> fits.api.mvm.v1.MVMServiceGetRequest
+	18, // 43: fits.api.mvm.v1.MVMService.List:input_type -> fits.api.mvm.v1.MVMServiceListRequest
+	26, // 44: fits.api.mvm.v1.MVMService.Update:input_type -> fits.api.mvm.v1.MVMServiceUpdateRequest
+	28, // 45: fits.api.mvm.v1.MVMService.ValidateUpdate:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateRequest
+	30, // 46: fits.api.mvm.v1.MVMService.UpdateServiceClass:input_type -> fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest
+	32, // 47: fits.api.mvm.v1.MVMService.ValidateUpdateServiceClass:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest
+	34, // 48: fits.api.mvm.v1.MVMService.Delete:input_type -> fits.api.mvm.v1.MVMServiceDeleteRequest
+	36, // 49: fits.api.mvm.v1.MVMService.AddDisks:input_type -> fits.api.mvm.v1.MVMServiceAddDisksRequest
+	38, // 50: fits.api.mvm.v1.MVMService.ValidateAddDisks:input_type -> fits.api.mvm.v1.MVMServiceValidateAddDisksRequest
+	40, // 51: fits.api.mvm.v1.MVMService.UpdateDisk:input_type -> fits.api.mvm.v1.MVMServiceUpdateDiskRequest
+	42, // 52: fits.api.mvm.v1.MVMService.ValidateUpdateDisk:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest
+	44, // 53: fits.api.mvm.v1.MVMService.DeleteDisk:input_type -> fits.api.mvm.v1.MVMServiceDeleteDiskRequest
+	46, // 54: fits.api.mvm.v1.MVMService.AddIPAddress:input_type -> fits.api.mvm.v1.MVMServiceAddIPAddressRequest
+	48, // 55: fits.api.mvm.v1.MVMService.MoveIPAddress:input_type -> fits.api.mvm.v1.MVMServiceMoveIPAddressRequest
+	50, // 56: fits.api.mvm.v1.MVMService.DeleteIPAddress:input_type -> fits.api.mvm.v1.MVMServiceDeleteIPAddressRequest
+	52, // 57: fits.api.mvm.v1.MVMService.Restart:input_type -> fits.api.mvm.v1.MVMServiceRestartRequest
+	54, // 58: fits.api.mvm.v1.MVMService.Reinstall:input_type -> fits.api.mvm.v1.MVMServiceReinstallRequest
+	56, // 59: fits.api.mvm.v1.MVMService.ValidateReinstall:input_type -> fits.api.mvm.v1.MVMServiceValidateReinstallRequest
+	58, // 60: fits.api.mvm.v1.MVMService.AddSnapshot:input_type -> fits.api.mvm.v1.MVMServiceAddSnapshotRequest
+	60, // 61: fits.api.mvm.v1.MVMService.DeleteSnapshot:input_type -> fits.api.mvm.v1.MVMServiceDeleteSnapshotRequest
+	62, // 62: fits.api.mvm.v1.MVMService.Move:input_type -> fits.api.mvm.v1.MVMServiceMoveRequest
+	23, // 63: fits.api.mvm.v1.MVMService.Create:output_type -> fits.api.mvm.v1.MVMServiceCreateResponse
+	25, // 64: fits.api.mvm.v1.MVMService.ValidateCreate:output_type -> fits.api.mvm.v1.MVMServiceValidateCreateResponse
+	17, // 65: fits.api.mvm.v1.MVMService.Get:output_type -> fits.api.mvm.v1.MVMServiceGetResponse
+	19, // 66: fits.api.mvm.v1.MVMService.List:output_type -> fits.api.mvm.v1.MVMServiceListResponse
+	27, // 67: fits.api.mvm.v1.MVMService.Update:output_type -> fits.api.mvm.v1.MVMServiceUpdateResponse
+	29, // 68: fits.api.mvm.v1.MVMService.ValidateUpdate:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateResponse
+	31, // 69: fits.api.mvm.v1.MVMService.UpdateServiceClass:output_type -> fits.api.mvm.v1.MVMServiceUpdateServiceClassResponse
+	33, // 70: fits.api.mvm.v1.MVMService.ValidateUpdateServiceClass:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassResponse
+	35, // 71: fits.api.mvm.v1.MVMService.Delete:output_type -> fits.api.mvm.v1.MVMServiceDeleteResponse
+	37, // 72: fits.api.mvm.v1.MVMService.AddDisks:output_type -> fits.api.mvm.v1.MVMServiceAddDisksResponse
+	39, // 73: fits.api.mvm.v1.MVMService.ValidateAddDisks:output_type -> fits.api.mvm.v1.MVMServiceValidateAddDisksResponse
+	41, // 74: fits.api.mvm.v1.MVMService.UpdateDisk:output_type -> fits.api.mvm.v1.MVMServiceUpdateDiskResponse
+	43, // 75: fits.api.mvm.v1.MVMService.ValidateUpdateDisk:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateDiskResponse
+	45, // 76: fits.api.mvm.v1.MVMService.DeleteDisk:output_type -> fits.api.mvm.v1.MVMServiceDeleteDiskResponse
+	47, // 77: fits.api.mvm.v1.MVMService.AddIPAddress:output_type -> fits.api.mvm.v1.MVMServiceAddIPAddressResponse
+	49, // 78: fits.api.mvm.v1.MVMService.MoveIPAddress:output_type -> fits.api.mvm.v1.MVMServiceMoveIPAddressResponse
+	51, // 79: fits.api.mvm.v1.MVMService.DeleteIPAddress:output_type -> fits.api.mvm.v1.MVMServiceDeleteIPAddressResponse
+	53, // 80: fits.api.mvm.v1.MVMService.Restart:output_type -> fits.api.mvm.v1.MVMServiceRestartResponse
+	55, // 81: fits.api.mvm.v1.MVMService.Reinstall:output_type -> fits.api.mvm.v1.MVMServiceReinstallResponse
+	57, // 82: fits.api.mvm.v1.MVMService.ValidateReinstall:output_type -> fits.api.mvm.v1.MVMServiceValidateReinstallResponse
+	59, // 83: fits.api.mvm.v1.MVMService.AddSnapshot:output_type -> fits.api.mvm.v1.MVMServiceAddSnapshotResponse
+	61, // 84: fits.api.mvm.v1.MVMService.DeleteSnapshot:output_type -> fits.api.mvm.v1.MVMServiceDeleteSnapshotResponse
+	63, // 85: fits.api.mvm.v1.MVMService.Move:output_type -> fits.api.mvm.v1.MVMServiceMoveResponse
+	63, // [63:86] is the sub-list for method output_type
+	40, // [40:63] is the sub-list for method input_type
+	40, // [40:40] is the sub-list for extension type_name
+	40, // [40:40] is the sub-list for extension extendee
+	0,  // [0:40] is the sub-list for field type_name
 }
 
 func init() { file_fits_api_mvm_v1_mvm_proto_init() }
@@ -4561,26 +4469,26 @@ func file_fits_api_mvm_v1_mvm_proto_init() {
 		(*Disk_Windows)(nil),
 	}
 	file_fits_api_mvm_v1_mvm_proto_msgTypes[6].OneofWrappers = []any{}
-	file_fits_api_mvm_v1_mvm_proto_msgTypes[11].OneofWrappers = []any{
+	file_fits_api_mvm_v1_mvm_proto_msgTypes[10].OneofWrappers = []any{
 		(*ManagedVM_WindowsDetails)(nil),
 		(*ManagedVM_LinuxDetails)(nil),
 	}
-	file_fits_api_mvm_v1_mvm_proto_msgTypes[19].OneofWrappers = []any{
+	file_fits_api_mvm_v1_mvm_proto_msgTypes[18].OneofWrappers = []any{
 		(*MVMServiceCreateRequest_Windows)(nil),
 		(*MVMServiceCreateRequest_Linux)(nil),
 	}
-	file_fits_api_mvm_v1_mvm_proto_msgTypes[23].OneofWrappers = []any{}
-	file_fits_api_mvm_v1_mvm_proto_msgTypes[27].OneofWrappers = []any{}
-	file_fits_api_mvm_v1_mvm_proto_msgTypes[37].OneofWrappers = []any{}
-	file_fits_api_mvm_v1_mvm_proto_msgTypes[51].OneofWrappers = []any{}
-	file_fits_api_mvm_v1_mvm_proto_msgTypes[59].OneofWrappers = []any{}
+	file_fits_api_mvm_v1_mvm_proto_msgTypes[22].OneofWrappers = []any{}
+	file_fits_api_mvm_v1_mvm_proto_msgTypes[26].OneofWrappers = []any{}
+	file_fits_api_mvm_v1_mvm_proto_msgTypes[36].OneofWrappers = []any{}
+	file_fits_api_mvm_v1_mvm_proto_msgTypes[50].OneofWrappers = []any{}
+	file_fits_api_mvm_v1_mvm_proto_msgTypes[58].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_fits_api_mvm_v1_mvm_proto_rawDesc), len(file_fits_api_mvm_v1_mvm_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   61,
+			NumMessages:   60,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
