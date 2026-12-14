@@ -1,5 +1,5 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { Meta, ProjectRole, TenantRole } from "./common_pb.js";
+import type { Meta, ProjectRole, RoleContext, TenantRole } from "./common_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 /**
@@ -74,18 +74,18 @@ export type Token = Message<"fits.api.v1.Token"> & {
     /**
      * ProjectRoles associates a project id with the corresponding role of the token owner
      *
-     * @generated from field: map<string, fits.api.v1.ProjectRole> project_roles = 9;
+     * @generated from field: map<string, fits.api.v1.ProjectAssignment> project_roles = 9;
      */
     projectRoles: {
-        [key: string]: ProjectRole;
+        [key: string]: ProjectAssignment;
     };
     /**
      * TenantRoles associates a tenant id with the corresponding role of the token owner.
      *
-     * @generated from field: map<string, fits.api.v1.TenantRole> tenant_roles = 10;
+     * @generated from field: map<string, fits.api.v1.TenantAssignment> tenant_roles = 10;
      */
     tenantRoles: {
-        [key: string]: TenantRole;
+        [key: string]: TenantAssignment;
     };
     /**
      * RawRoles are the normalized roles transmitted by the OIDC provider.
@@ -123,6 +123,60 @@ export type Token = Message<"fits.api.v1.Token"> & {
  * Use `create(TokenSchema)` to create a new message.
  */
 export declare const TokenSchema: GenMessage<Token>;
+/**
+ * ProjectAssignment is the role a token owner has in a project and the context it was granted in.
+ *
+ * @generated from message fits.api.v1.ProjectAssignment
+ */
+export type ProjectAssignment = Message<"fits.api.v1.ProjectAssignment"> & {
+    /**
+     * Role that the user has in this project.
+     *
+     * @generated from field: fits.api.v1.ProjectRole role = 1;
+     */
+    role: ProjectRole;
+    /**
+     * Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+     * tenant role without provider or on-behalf context and is the least
+     * privileged value: it never satisfies a method that requires
+     * ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
+     *
+     * @generated from field: fits.api.v1.RoleContext context = 2;
+     */
+    context: RoleContext;
+};
+/**
+ * Describes the message fits.api.v1.ProjectAssignment.
+ * Use `create(ProjectAssignmentSchema)` to create a new message.
+ */
+export declare const ProjectAssignmentSchema: GenMessage<ProjectAssignment>;
+/**
+ * TenantAssignment is the role a token owner has in a tenant and the context it was granted in.
+ *
+ * @generated from message fits.api.v1.TenantAssignment
+ */
+export type TenantAssignment = Message<"fits.api.v1.TenantAssignment"> & {
+    /**
+     * Role that the user has in this tenant.
+     *
+     * @generated from field: fits.api.v1.TenantRole role = 1;
+     */
+    role: TenantRole;
+    /**
+     * Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+     * tenant role without provider or on-behalf context and is the least
+     * privileged value: it never satisfies a method that requires
+     * ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
+     *
+     * @generated from field: fits.api.v1.RoleContext context = 2;
+     */
+    context: RoleContext;
+};
+/**
+ * Describes the message fits.api.v1.TenantAssignment.
+ * Use `create(TenantAssignmentSchema)` to create a new message.
+ */
+export declare const TenantAssignmentSchema: GenMessage<TenantAssignment>;
 /**
  * MethodPermission is a mapping from a subject/project to a service method
  *
