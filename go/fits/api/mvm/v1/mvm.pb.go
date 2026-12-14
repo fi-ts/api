@@ -1910,8 +1910,6 @@ type MVMServiceUpdateRequest struct {
 	Uuid string `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
 	// UUID of the project this MVM belongs to.
 	ProjectUuid string `protobuf:"bytes,2,opt,name=project_uuid,json=projectUuid,proto3" json:"project_uuid,omitempty"`
-	// Timestamp and strategy for this update.
-	UpdateMeta *v1.UpdateMeta `protobuf:"bytes,3,opt,name=update_meta,json=updateMeta,proto3" json:"update_meta,omitempty"`
 	// Customer reference for this operation, e.g. a ticket ID.
 	OrderReference string `protobuf:"bytes,4,opt,name=order_reference,json=orderReference,proto3" json:"order_reference,omitempty"`
 	// The labels to update.
@@ -1968,13 +1966,6 @@ func (x *MVMServiceUpdateRequest) GetProjectUuid() string {
 		return x.ProjectUuid
 	}
 	return ""
-}
-
-func (x *MVMServiceUpdateRequest) GetUpdateMeta() *v1.UpdateMeta {
-	if x != nil {
-		return x.UpdateMeta
-	}
-	return nil
 }
 
 func (x *MVMServiceUpdateRequest) GetOrderReference() string {
@@ -4080,12 +4071,10 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"k\n" +
 	"\x1fMVMServiceValidateCreateRequest\x12H\n" +
 	"\x06create\x18\x01 \x01(\v2(.fits.api.mvm.v1.MVMServiceCreateRequestB\x06\xbaH\x03\xc8\x01\x01R\x06create\"\"\n" +
-	" MVMServiceValidateCreateResponse\"\xeb\x03\n" +
+	" MVMServiceValidateCreateResponse\"\xbc\x03\n" +
 	"\x17MVMServiceUpdateRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12+\n" +
-	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x12@\n" +
-	"\vupdate_meta\x18\x03 \x01(\v2\x17.fits.api.v1.UpdateMetaB\x06\xbaH\x03\xc8\x01\x01R\n" +
-	"updateMeta\x124\n" +
+	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
 	"\x0forder_reference\x18\x04 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x126\n" +
 	"\x06labels\x18\x05 \x01(\v2\x19.fits.api.v1.UpdateLabelsH\x00R\x06labels\x88\x01\x01\x120\n" +
 	"\fcontact_uuid\x18\x06 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x01R\vcontactUuid\x88\x01\x01\x12\"\n" +
@@ -4094,9 +4083,9 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\a_labelsB\x0f\n" +
 	"\r_contact_uuidB\x06\n" +
 	"\x04_cpuB\t\n" +
-	"\a_ram_gbJ\x04\b\t\x10\n" +
+	"\a_ram_gbJ\x04\b\x03\x10\x04J\x04\b\t\x10\n" +
 	"J\x04\b\n" +
-	"\x10\vR\rservice_classR\favailability\"\x1a\n" +
+	"\x10\vR\vupdate_metaR\rservice_classR\favailability\"\x1a\n" +
 	"\x18MVMServiceUpdateResponse\"k\n" +
 	"\x1fMVMServiceValidateUpdateRequest\x12H\n" +
 	"\x06update\x18\x01 \x01(\v2(.fits.api.mvm.v1.MVMServiceUpdateRequestB\x06\xbaH\x03\xc8\x01\x01R\x06update\"\"\n" +
@@ -4359,8 +4348,7 @@ var file_fits_api_mvm_v1_mvm_proto_goTypes = []any{
 	(*MVMServiceMoveResponse)(nil),                       // 63: fits.api.mvm.v1.MVMServiceMoveResponse
 	(*v1.Meta)(nil),                                      // 64: fits.api.v1.Meta
 	(*v1.Labels)(nil),                                    // 65: fits.api.v1.Labels
-	(*v1.UpdateMeta)(nil),                                // 66: fits.api.v1.UpdateMeta
-	(*v1.UpdateLabels)(nil),                              // 67: fits.api.v1.UpdateLabels
+	(*v1.UpdateLabels)(nil),                              // 66: fits.api.v1.UpdateLabels
 }
 var file_fits_api_mvm_v1_mvm_proto_depIdxs = []int32{
 	3,  // 0: fits.api.mvm.v1.LinuxDisk.disk_type:type_name -> fits.api.mvm.v1.DiskType
@@ -4392,68 +4380,67 @@ var file_fits_api_mvm_v1_mvm_proto_depIdxs = []int32{
 	21, // 26: fits.api.mvm.v1.MVMServiceCreateRequest.linux:type_name -> fits.api.mvm.v1.MVMServiceCreateLinuxRequest
 	11, // 27: fits.api.mvm.v1.MVMServiceCreateRequest.initial_ip_address:type_name -> fits.api.mvm.v1.InitialIPAddress
 	22, // 28: fits.api.mvm.v1.MVMServiceValidateCreateRequest.create:type_name -> fits.api.mvm.v1.MVMServiceCreateRequest
-	66, // 29: fits.api.mvm.v1.MVMServiceUpdateRequest.update_meta:type_name -> fits.api.v1.UpdateMeta
-	67, // 30: fits.api.mvm.v1.MVMServiceUpdateRequest.labels:type_name -> fits.api.v1.UpdateLabels
-	26, // 31: fits.api.mvm.v1.MVMServiceValidateUpdateRequest.update:type_name -> fits.api.mvm.v1.MVMServiceUpdateRequest
-	1,  // 32: fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest.service_class:type_name -> fits.api.mvm.v1.ServiceClass
-	0,  // 33: fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest.availability:type_name -> fits.api.mvm.v1.Availability
-	30, // 34: fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest.update_service_class:type_name -> fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest
-	6,  // 35: fits.api.mvm.v1.MVMServiceAddDisksRequest.disks:type_name -> fits.api.mvm.v1.Disk
-	36, // 36: fits.api.mvm.v1.MVMServiceValidateAddDisksRequest.add_disks:type_name -> fits.api.mvm.v1.MVMServiceAddDisksRequest
-	40, // 37: fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest.update_disk:type_name -> fits.api.mvm.v1.MVMServiceUpdateDiskRequest
-	13, // 38: fits.api.mvm.v1.MVMServiceReinstallRequest.backup:type_name -> fits.api.mvm.v1.Backup
-	54, // 39: fits.api.mvm.v1.MVMServiceValidateReinstallRequest.reinstall:type_name -> fits.api.mvm.v1.MVMServiceReinstallRequest
-	22, // 40: fits.api.mvm.v1.MVMService.Create:input_type -> fits.api.mvm.v1.MVMServiceCreateRequest
-	24, // 41: fits.api.mvm.v1.MVMService.ValidateCreate:input_type -> fits.api.mvm.v1.MVMServiceValidateCreateRequest
-	16, // 42: fits.api.mvm.v1.MVMService.Get:input_type -> fits.api.mvm.v1.MVMServiceGetRequest
-	18, // 43: fits.api.mvm.v1.MVMService.List:input_type -> fits.api.mvm.v1.MVMServiceListRequest
-	26, // 44: fits.api.mvm.v1.MVMService.Update:input_type -> fits.api.mvm.v1.MVMServiceUpdateRequest
-	28, // 45: fits.api.mvm.v1.MVMService.ValidateUpdate:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateRequest
-	30, // 46: fits.api.mvm.v1.MVMService.UpdateServiceClass:input_type -> fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest
-	32, // 47: fits.api.mvm.v1.MVMService.ValidateUpdateServiceClass:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest
-	34, // 48: fits.api.mvm.v1.MVMService.Delete:input_type -> fits.api.mvm.v1.MVMServiceDeleteRequest
-	36, // 49: fits.api.mvm.v1.MVMService.AddDisks:input_type -> fits.api.mvm.v1.MVMServiceAddDisksRequest
-	38, // 50: fits.api.mvm.v1.MVMService.ValidateAddDisks:input_type -> fits.api.mvm.v1.MVMServiceValidateAddDisksRequest
-	40, // 51: fits.api.mvm.v1.MVMService.UpdateDisk:input_type -> fits.api.mvm.v1.MVMServiceUpdateDiskRequest
-	42, // 52: fits.api.mvm.v1.MVMService.ValidateUpdateDisk:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest
-	44, // 53: fits.api.mvm.v1.MVMService.DeleteDisk:input_type -> fits.api.mvm.v1.MVMServiceDeleteDiskRequest
-	46, // 54: fits.api.mvm.v1.MVMService.AddIPAddress:input_type -> fits.api.mvm.v1.MVMServiceAddIPAddressRequest
-	48, // 55: fits.api.mvm.v1.MVMService.MoveIPAddress:input_type -> fits.api.mvm.v1.MVMServiceMoveIPAddressRequest
-	50, // 56: fits.api.mvm.v1.MVMService.DeleteIPAddress:input_type -> fits.api.mvm.v1.MVMServiceDeleteIPAddressRequest
-	52, // 57: fits.api.mvm.v1.MVMService.Restart:input_type -> fits.api.mvm.v1.MVMServiceRestartRequest
-	54, // 58: fits.api.mvm.v1.MVMService.Reinstall:input_type -> fits.api.mvm.v1.MVMServiceReinstallRequest
-	56, // 59: fits.api.mvm.v1.MVMService.ValidateReinstall:input_type -> fits.api.mvm.v1.MVMServiceValidateReinstallRequest
-	58, // 60: fits.api.mvm.v1.MVMService.AddSnapshot:input_type -> fits.api.mvm.v1.MVMServiceAddSnapshotRequest
-	60, // 61: fits.api.mvm.v1.MVMService.DeleteSnapshot:input_type -> fits.api.mvm.v1.MVMServiceDeleteSnapshotRequest
-	62, // 62: fits.api.mvm.v1.MVMService.Move:input_type -> fits.api.mvm.v1.MVMServiceMoveRequest
-	23, // 63: fits.api.mvm.v1.MVMService.Create:output_type -> fits.api.mvm.v1.MVMServiceCreateResponse
-	25, // 64: fits.api.mvm.v1.MVMService.ValidateCreate:output_type -> fits.api.mvm.v1.MVMServiceValidateCreateResponse
-	17, // 65: fits.api.mvm.v1.MVMService.Get:output_type -> fits.api.mvm.v1.MVMServiceGetResponse
-	19, // 66: fits.api.mvm.v1.MVMService.List:output_type -> fits.api.mvm.v1.MVMServiceListResponse
-	27, // 67: fits.api.mvm.v1.MVMService.Update:output_type -> fits.api.mvm.v1.MVMServiceUpdateResponse
-	29, // 68: fits.api.mvm.v1.MVMService.ValidateUpdate:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateResponse
-	31, // 69: fits.api.mvm.v1.MVMService.UpdateServiceClass:output_type -> fits.api.mvm.v1.MVMServiceUpdateServiceClassResponse
-	33, // 70: fits.api.mvm.v1.MVMService.ValidateUpdateServiceClass:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassResponse
-	35, // 71: fits.api.mvm.v1.MVMService.Delete:output_type -> fits.api.mvm.v1.MVMServiceDeleteResponse
-	37, // 72: fits.api.mvm.v1.MVMService.AddDisks:output_type -> fits.api.mvm.v1.MVMServiceAddDisksResponse
-	39, // 73: fits.api.mvm.v1.MVMService.ValidateAddDisks:output_type -> fits.api.mvm.v1.MVMServiceValidateAddDisksResponse
-	41, // 74: fits.api.mvm.v1.MVMService.UpdateDisk:output_type -> fits.api.mvm.v1.MVMServiceUpdateDiskResponse
-	43, // 75: fits.api.mvm.v1.MVMService.ValidateUpdateDisk:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateDiskResponse
-	45, // 76: fits.api.mvm.v1.MVMService.DeleteDisk:output_type -> fits.api.mvm.v1.MVMServiceDeleteDiskResponse
-	47, // 77: fits.api.mvm.v1.MVMService.AddIPAddress:output_type -> fits.api.mvm.v1.MVMServiceAddIPAddressResponse
-	49, // 78: fits.api.mvm.v1.MVMService.MoveIPAddress:output_type -> fits.api.mvm.v1.MVMServiceMoveIPAddressResponse
-	51, // 79: fits.api.mvm.v1.MVMService.DeleteIPAddress:output_type -> fits.api.mvm.v1.MVMServiceDeleteIPAddressResponse
-	53, // 80: fits.api.mvm.v1.MVMService.Restart:output_type -> fits.api.mvm.v1.MVMServiceRestartResponse
-	55, // 81: fits.api.mvm.v1.MVMService.Reinstall:output_type -> fits.api.mvm.v1.MVMServiceReinstallResponse
-	57, // 82: fits.api.mvm.v1.MVMService.ValidateReinstall:output_type -> fits.api.mvm.v1.MVMServiceValidateReinstallResponse
-	59, // 83: fits.api.mvm.v1.MVMService.AddSnapshot:output_type -> fits.api.mvm.v1.MVMServiceAddSnapshotResponse
-	61, // 84: fits.api.mvm.v1.MVMService.DeleteSnapshot:output_type -> fits.api.mvm.v1.MVMServiceDeleteSnapshotResponse
-	63, // 85: fits.api.mvm.v1.MVMService.Move:output_type -> fits.api.mvm.v1.MVMServiceMoveResponse
-	63, // [63:86] is the sub-list for method output_type
-	40, // [40:63] is the sub-list for method input_type
-	40, // [40:40] is the sub-list for extension type_name
-	40, // [40:40] is the sub-list for extension extendee
-	0,  // [0:40] is the sub-list for field type_name
+	66, // 29: fits.api.mvm.v1.MVMServiceUpdateRequest.labels:type_name -> fits.api.v1.UpdateLabels
+	26, // 30: fits.api.mvm.v1.MVMServiceValidateUpdateRequest.update:type_name -> fits.api.mvm.v1.MVMServiceUpdateRequest
+	1,  // 31: fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest.service_class:type_name -> fits.api.mvm.v1.ServiceClass
+	0,  // 32: fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest.availability:type_name -> fits.api.mvm.v1.Availability
+	30, // 33: fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest.update_service_class:type_name -> fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest
+	6,  // 34: fits.api.mvm.v1.MVMServiceAddDisksRequest.disks:type_name -> fits.api.mvm.v1.Disk
+	36, // 35: fits.api.mvm.v1.MVMServiceValidateAddDisksRequest.add_disks:type_name -> fits.api.mvm.v1.MVMServiceAddDisksRequest
+	40, // 36: fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest.update_disk:type_name -> fits.api.mvm.v1.MVMServiceUpdateDiskRequest
+	13, // 37: fits.api.mvm.v1.MVMServiceReinstallRequest.backup:type_name -> fits.api.mvm.v1.Backup
+	54, // 38: fits.api.mvm.v1.MVMServiceValidateReinstallRequest.reinstall:type_name -> fits.api.mvm.v1.MVMServiceReinstallRequest
+	22, // 39: fits.api.mvm.v1.MVMService.Create:input_type -> fits.api.mvm.v1.MVMServiceCreateRequest
+	24, // 40: fits.api.mvm.v1.MVMService.ValidateCreate:input_type -> fits.api.mvm.v1.MVMServiceValidateCreateRequest
+	16, // 41: fits.api.mvm.v1.MVMService.Get:input_type -> fits.api.mvm.v1.MVMServiceGetRequest
+	18, // 42: fits.api.mvm.v1.MVMService.List:input_type -> fits.api.mvm.v1.MVMServiceListRequest
+	26, // 43: fits.api.mvm.v1.MVMService.Update:input_type -> fits.api.mvm.v1.MVMServiceUpdateRequest
+	28, // 44: fits.api.mvm.v1.MVMService.ValidateUpdate:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateRequest
+	30, // 45: fits.api.mvm.v1.MVMService.UpdateServiceClass:input_type -> fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest
+	32, // 46: fits.api.mvm.v1.MVMService.ValidateUpdateServiceClass:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest
+	34, // 47: fits.api.mvm.v1.MVMService.Delete:input_type -> fits.api.mvm.v1.MVMServiceDeleteRequest
+	36, // 48: fits.api.mvm.v1.MVMService.AddDisks:input_type -> fits.api.mvm.v1.MVMServiceAddDisksRequest
+	38, // 49: fits.api.mvm.v1.MVMService.ValidateAddDisks:input_type -> fits.api.mvm.v1.MVMServiceValidateAddDisksRequest
+	40, // 50: fits.api.mvm.v1.MVMService.UpdateDisk:input_type -> fits.api.mvm.v1.MVMServiceUpdateDiskRequest
+	42, // 51: fits.api.mvm.v1.MVMService.ValidateUpdateDisk:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest
+	44, // 52: fits.api.mvm.v1.MVMService.DeleteDisk:input_type -> fits.api.mvm.v1.MVMServiceDeleteDiskRequest
+	46, // 53: fits.api.mvm.v1.MVMService.AddIPAddress:input_type -> fits.api.mvm.v1.MVMServiceAddIPAddressRequest
+	48, // 54: fits.api.mvm.v1.MVMService.MoveIPAddress:input_type -> fits.api.mvm.v1.MVMServiceMoveIPAddressRequest
+	50, // 55: fits.api.mvm.v1.MVMService.DeleteIPAddress:input_type -> fits.api.mvm.v1.MVMServiceDeleteIPAddressRequest
+	52, // 56: fits.api.mvm.v1.MVMService.Restart:input_type -> fits.api.mvm.v1.MVMServiceRestartRequest
+	54, // 57: fits.api.mvm.v1.MVMService.Reinstall:input_type -> fits.api.mvm.v1.MVMServiceReinstallRequest
+	56, // 58: fits.api.mvm.v1.MVMService.ValidateReinstall:input_type -> fits.api.mvm.v1.MVMServiceValidateReinstallRequest
+	58, // 59: fits.api.mvm.v1.MVMService.AddSnapshot:input_type -> fits.api.mvm.v1.MVMServiceAddSnapshotRequest
+	60, // 60: fits.api.mvm.v1.MVMService.DeleteSnapshot:input_type -> fits.api.mvm.v1.MVMServiceDeleteSnapshotRequest
+	62, // 61: fits.api.mvm.v1.MVMService.Move:input_type -> fits.api.mvm.v1.MVMServiceMoveRequest
+	23, // 62: fits.api.mvm.v1.MVMService.Create:output_type -> fits.api.mvm.v1.MVMServiceCreateResponse
+	25, // 63: fits.api.mvm.v1.MVMService.ValidateCreate:output_type -> fits.api.mvm.v1.MVMServiceValidateCreateResponse
+	17, // 64: fits.api.mvm.v1.MVMService.Get:output_type -> fits.api.mvm.v1.MVMServiceGetResponse
+	19, // 65: fits.api.mvm.v1.MVMService.List:output_type -> fits.api.mvm.v1.MVMServiceListResponse
+	27, // 66: fits.api.mvm.v1.MVMService.Update:output_type -> fits.api.mvm.v1.MVMServiceUpdateResponse
+	29, // 67: fits.api.mvm.v1.MVMService.ValidateUpdate:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateResponse
+	31, // 68: fits.api.mvm.v1.MVMService.UpdateServiceClass:output_type -> fits.api.mvm.v1.MVMServiceUpdateServiceClassResponse
+	33, // 69: fits.api.mvm.v1.MVMService.ValidateUpdateServiceClass:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassResponse
+	35, // 70: fits.api.mvm.v1.MVMService.Delete:output_type -> fits.api.mvm.v1.MVMServiceDeleteResponse
+	37, // 71: fits.api.mvm.v1.MVMService.AddDisks:output_type -> fits.api.mvm.v1.MVMServiceAddDisksResponse
+	39, // 72: fits.api.mvm.v1.MVMService.ValidateAddDisks:output_type -> fits.api.mvm.v1.MVMServiceValidateAddDisksResponse
+	41, // 73: fits.api.mvm.v1.MVMService.UpdateDisk:output_type -> fits.api.mvm.v1.MVMServiceUpdateDiskResponse
+	43, // 74: fits.api.mvm.v1.MVMService.ValidateUpdateDisk:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateDiskResponse
+	45, // 75: fits.api.mvm.v1.MVMService.DeleteDisk:output_type -> fits.api.mvm.v1.MVMServiceDeleteDiskResponse
+	47, // 76: fits.api.mvm.v1.MVMService.AddIPAddress:output_type -> fits.api.mvm.v1.MVMServiceAddIPAddressResponse
+	49, // 77: fits.api.mvm.v1.MVMService.MoveIPAddress:output_type -> fits.api.mvm.v1.MVMServiceMoveIPAddressResponse
+	51, // 78: fits.api.mvm.v1.MVMService.DeleteIPAddress:output_type -> fits.api.mvm.v1.MVMServiceDeleteIPAddressResponse
+	53, // 79: fits.api.mvm.v1.MVMService.Restart:output_type -> fits.api.mvm.v1.MVMServiceRestartResponse
+	55, // 80: fits.api.mvm.v1.MVMService.Reinstall:output_type -> fits.api.mvm.v1.MVMServiceReinstallResponse
+	57, // 81: fits.api.mvm.v1.MVMService.ValidateReinstall:output_type -> fits.api.mvm.v1.MVMServiceValidateReinstallResponse
+	59, // 82: fits.api.mvm.v1.MVMService.AddSnapshot:output_type -> fits.api.mvm.v1.MVMServiceAddSnapshotResponse
+	61, // 83: fits.api.mvm.v1.MVMService.DeleteSnapshot:output_type -> fits.api.mvm.v1.MVMServiceDeleteSnapshotResponse
+	63, // 84: fits.api.mvm.v1.MVMService.Move:output_type -> fits.api.mvm.v1.MVMServiceMoveResponse
+	62, // [62:85] is the sub-list for method output_type
+	39, // [39:62] is the sub-list for method input_type
+	39, // [39:39] is the sub-list for extension type_name
+	39, // [39:39] is the sub-list for extension extendee
+	0,  // [0:39] is the sub-list for field type_name
 }
 
 func init() { file_fits_api_mvm_v1_mvm_proto_init() }
