@@ -87,6 +87,11 @@ func GetServicePermissions() *ServicePermissions {
 	"{{ $key }}": v1.ResourceType_{{ $value }} ,
 {{- end }}
 		},
+		RoleContext: map[string]v1.RoleContext{
+{{- range $key, $value := .RoleContext }}
+	"{{ $key }}": v1.RoleContext_{{ $value }},
+{{- end }}
+		},
 	}
 }
 
@@ -124,6 +129,12 @@ func GetResourceType(req connect.AnyRequest) (v1.ResourceType, bool) {
 func IsAuditable(req connect.AnyRequest) bool {
 	_, ok := GetServicePermissions().Auditable[req.Spec().Procedure]
 	return ok
+}
+
+// GetRoleContext returns the role context the method's roles apply in.
+// Methods without an explicit role context return ROLE_CONTEXT_UNSPECIFIED.
+func GetRoleContext(req connect.AnyRequest) v1.RoleContext {
+	return GetServicePermissions().RoleContext[req.Spec().Procedure]
 }
 
 // GetTenantFromRequest returns the tenant of a tenant, project or resource scoped request.

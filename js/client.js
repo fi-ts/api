@@ -25,7 +25,7 @@ import { HealthService as Apiv1HealthService } from "./fits/api/v1/health_pb";
 import { MethodService as Apiv1MethodService } from "./fits/api/v1/method_pb";
 import { ProjectService as Apiv1ProjectService } from "./fits/api/v1/project_pb";
 import { TenantService as Apiv1TenantService } from "./fits/api/v1/tenant_pb";
-import { TenantConfigService as Apiv1TenantConfigService } from "./fits/api/v1/tenant_config_provider_pb";
+import { ProviderTenantConfigService as Apiv1ProviderTenantConfigService } from "./fits/api/v1/tenant_config_provider_pb";
 import { TokenService as Apiv1TokenService } from "./fits/api/v1/token_pb";
 import { VersionService as Apiv1VersionService } from "./fits/api/v1/version_pb";
 function authInterceptor(token) {
@@ -179,11 +179,11 @@ class Apiv1Impl {
         }
         return this._tenant;
     }
-    tenantConfig() {
-        if (!this._tenantConfig) {
-            this._tenantConfig = createClient(Apiv1TenantConfigService, this.transport);
+    providerTenantConfig() {
+        if (!this._providerTenantConfig) {
+            this._providerTenantConfig = createClient(Apiv1ProviderTenantConfigService, this.transport);
         }
-        return this._tenantConfig;
+        return this._providerTenantConfig;
     }
     token() {
         if (!this._token) {

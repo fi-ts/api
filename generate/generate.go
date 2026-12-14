@@ -132,9 +132,10 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 			Project:  map[string]bool{},
 			Resource: map[string]bool{},
 		}
-		auditable = permissions.Auditable{}
-		services  = []string{}
-		resources = permissions.Resources{}
+		auditable   = permissions.Auditable{}
+		services    = []string{}
+		resources   = permissions.Resources{}
+		roleContext = permissions.RoleContext{}
 	)
 
 	files, err := walk(root)
@@ -212,10 +213,10 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 							auditable[methodName] = true
 						case v1.Auditing_AUDITING_UNSPECIFIED.String():
 							auditable[methodName] = true
-						// RoleContext is enforced separately in the authorize interceptor, so it is a noop here.
-						case v1.RoleContext_ROLE_CONTEXT_PROVIDER.String(),
-							v1.RoleContext_ROLE_CONTEXT_ON_BEHALF.String(),
-							v1.RoleContext_ROLE_CONTEXT_UNSPECIFIED.String():
+						// RoleContext
+						case v1.RoleContext_ROLE_CONTEXT_PROVIDER.String(), v1.RoleContext_ROLE_CONTEXT_ON_BEHALF.String():
+							roleContext[methodName] = v1.RoleContext(v1.RoleContext_value[role])
+						case v1.RoleContext_ROLE_CONTEXT_UNSPECIFIED.String():
 							// noop
 						default:
 							return nil, fmt.Errorf("unknown method identifier value detected:%s", *methodOpt.IdentifierValue)
@@ -235,12 +236,13 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 
 	slices.Sort(services)
 	sp := &permissions.ServicePermissions{
-		Roles:      roles,
-		Methods:    methods,
-		Visibility: visibility,
-		Auditable:  auditable,
-		Services:   services,
-		Resources:  resources,
+		Roles:       roles,
+		Methods:     methods,
+		Visibility:  visibility,
+		Auditable:   auditable,
+		Services:    services,
+		Resources:   resources,
+		RoleContext: roleContext,
 	}
 
 	return sp, nil

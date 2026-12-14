@@ -39,7 +39,7 @@ import { ProjectService as Apiv1ProjectService } from "./fits/api/v1/project_pb"
 
 import { TenantService as Apiv1TenantService } from "./fits/api/v1/tenant_pb";
 
-import { TenantConfigService as Apiv1TenantConfigService } from "./fits/api/v1/tenant_config_provider_pb";
+import { ProviderTenantConfigService as Apiv1ProviderTenantConfigService } from "./fits/api/v1/tenant_config_provider_pb";
 
 import { TokenService as Apiv1TokenService } from "./fits/api/v1/token_pb";
 
@@ -106,7 +106,7 @@ export interface Apiv1 {
 
   tenant(): ConnectClient<typeof Apiv1TenantService>;
 
-  tenantConfig(): ConnectClient<typeof Apiv1TenantConfigService>;
+  providerTenantConfig(): ConnectClient<typeof Apiv1ProviderTenantConfigService>;
 
   token(): ConnectClient<typeof Apiv1TokenService>;
 
@@ -316,7 +316,7 @@ class Apiv1Impl implements Apiv1 {
 
   private _tenant?: ConnectClient<typeof Apiv1TenantService>;
 
-  private _tenantConfig?: ConnectClient<typeof Apiv1TenantConfigService>;
+  private _providerTenantConfig?: ConnectClient<typeof Apiv1ProviderTenantConfigService>;
 
   private _token?: ConnectClient<typeof Apiv1TokenService>;
 
@@ -363,11 +363,11 @@ class Apiv1Impl implements Apiv1 {
     return this._tenant;
   }
 
-  tenantConfig(): ConnectClient<typeof Apiv1TenantConfigService> {
-    if (!this._tenantConfig) {
-      this._tenantConfig = createClient(Apiv1TenantConfigService, this.transport);
+  providerTenantConfig(): ConnectClient<typeof Apiv1ProviderTenantConfigService> {
+    if (!this._providerTenantConfig) {
+      this._providerTenantConfig = createClient(Apiv1ProviderTenantConfigService, this.transport);
     }
-    return this._tenantConfig;
+    return this._providerTenantConfig;
   }
 
   token(): ConnectClient<typeof Apiv1TokenService> {
