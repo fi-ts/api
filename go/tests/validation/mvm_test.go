@@ -4,7 +4,6 @@ import (
 	"testing"
 
 	mvmv1 "github.com/fi-ts/api/go/fits/api/mvm/v1"
-	v1 "github.com/fi-ts/api/go/fits/api/v1"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -81,7 +80,6 @@ func validUpdateRequest(modify ...func(*mvmv1.MVMServiceUpdateRequest)) *mvmv1.M
 	req := &mvmv1.MVMServiceUpdateRequest{
 		Uuid:           testUUID,
 		ProjectUuid:    testUUID,
-		UpdateMeta:     &v1.UpdateMeta{LockingStrategy: v1.OptimisticLockingStrategy_OPTIMISTIC_LOCKING_STRATEGY_SERVER},
 		OrderReference: "TICKET-1",
 	}
 	for _, m := range modify {

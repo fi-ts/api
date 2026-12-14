@@ -202,6 +202,8 @@ func validateProto(root string) error {
 	// messagesByFQN is keyed by fully qualified name with a leading dot, matching the TypeName format.
 	var fds []*descriptorpb.FileDescriptorProto
 	messagesByFQN := map[string][]*descriptorpb.FieldDescriptorProto{}
+	// updateMetaReserved holds the messages which explicitly opt out of optimistic locking by reserving update_meta.
+	updateMetaReserved := map[string]bool{}
 	for _, filename := range files {
 		fd, err := protoparser.Parse(filename)
 		if err != nil {
@@ -211,6 +213,9 @@ func validateProto(root string) error {
 		pkg := fd.GetPackage()
 		for _, mt := range fd.GetMessageType() {
 			messagesByFQN["."+pkg+"."+mt.GetName()] = mt.GetField()
+			if slices.Contains(mt.GetReservedName(), "update_meta") {
+				updateMetaReserved["."+pkg+"."+mt.GetName()] = true
+			}
 		}
 	}
 
@@ -250,6 +255,8 @@ func validateProto(root string) error {
 				slices.Sort(allScopeNames)
 
 				// inputFields collects request payload fields including nested messages across files, so wrapped requests are checked too.
+				// updateMetaOptOut is set if the request or a nested message reserves update_meta.
+				var updateMetaOptOut bool
 				inputFields := func() (fields []*descriptorpb.FieldDescriptorProto) {
 					// fqn normalizes a type reference to a fully qualified name with a leading dot.
 					fqn := func(name string) string {
@@ -266,6 +273,9 @@ func validateProto(root string) error {
 							return
 						}
 						visited[key] = true
+						if updateMetaReserved[key] {
+							updateMetaOptOut = true
+						}
 						for _, f := range messagesByFQN[key] {
 							fields = append(fields, f)
 							if tn := f.GetTypeName(); tn != "" {
@@ -284,7 +294,7 @@ func validateProto(root string) error {
 					var (
 						updateRequest string
 					)
-					if strings.Contains(mt.GetName(), "UpdateRequest") {
+					if strings.Contains(mt.GetName(), "UpdateRequest") && !updateMetaOptOut {
 						var (
 							hasUpdatedAtField bool
 						)
@@ -292,6 +302,7 @@ func validateProto(root string) error {
 						// Validate*UpdateRequest wrappers that embed the real
 						// UpdateRequest are accepted as long as the nested message
 						// carries the update_meta field.
+						// Requests without optimistic locking support opt out by reserving update_meta.
 						for _, field := range inputFields {
 							if field.GetName() == "update_meta" {
 								hasUpdatedAtField = true
