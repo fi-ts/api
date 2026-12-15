@@ -947,6 +947,22 @@
             <ul>
               
                 <li>
+                  <a href="#fits.api.mvmc.v1.Backup"><span class="badge">M</span>Backup</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.Disk"><span class="badge">M</span>Disk</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.IPAddress"><span class="badge">M</span>IPAddress</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.InitialIPAddress"><span class="badge">M</span>InitialIPAddress</a>
+                </li>
+              
+                <li>
                   <a href="#fits.api.mvmc.v1.MVMCServiceCreateRequest"><span class="badge">M</span>MVMCServiceCreateRequest</a>
                 </li>
               
@@ -998,6 +1014,30 @@
                   <a href="#fits.api.mvmc.v1.ManagedVMContainer"><span class="badge">M</span>ManagedVMContainer</a>
                 </li>
               
+                <li>
+                  <a href="#fits.api.mvmc.v1.NetworkInterface"><span class="badge">M</span>NetworkInterface</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.Status"><span class="badge">M</span>Status</a>
+                </li>
+              
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.Availability"><span class="badge">E</span>Availability</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.DiskType"><span class="badge">E</span>DiskType</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.ServiceClass"><span class="badge">E</span>ServiceClass</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.State"><span class="badge">E</span>State</a>
+                </li>
               
               
               
@@ -5958,6 +5998,154 @@ Only additional IP addresses (without a MAC address) can be deleted.</p></td>
       <p></p>
 
       
+        <h3 id="fits.api.mvmc.v1.Backup">Backup</h3>
+        <p>Backup configuration of a MVMC.</p><p>Modeled as a message so that backup options (e.g. retention or schedule)</p><p>can be added later without breaking the API.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>enabled</td>
+                  <td><a href="#bool">bool</a></td>
+                  <td></td>
+                  <td><p>Whether backup is enabled. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.Disk">Disk</h3>
+        <p>Disk configuration of a MVMC. MVMCs run on Linux, so a disk has a mount</p><p>point. See DiskType for the kinds of disks (os, system, data) and their</p><p>lifecycle rules.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td>optional</td>
+                  <td><p>UUID of the disk; set for existing disks, unset for new ones. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>name</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Name of the disk. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>size_gb</td>
+                  <td><a href="#uint64">uint64</a></td>
+                  <td></td>
+                  <td><p>Size of the disk in GiB. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>auto_extend</td>
+                  <td><a href="#bool">bool</a></td>
+                  <td>optional</td>
+                  <td><p>Whether the disk grows automatically when space runs low. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>mount_point</td>
+                  <td><a href="#string">string</a></td>
+                  <td>optional</td>
+                  <td><p>Mount point (e.g. &#34;/data/app&#34;). Fixed to &#34;/appdata&#34; for the system disk;
+any absolute path allowed by the upstream for data disks. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>disk_type</td>
+                  <td><a href="#fits.api.mvmc.v1.DiskType">DiskType</a></td>
+                  <td>optional</td>
+                  <td><p>Kind of the disk; determines which operations are allowed on it.
+Provided by the client in create requests and populated by the API in
+responses. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.IPAddress">IPAddress</h3>
+        <p>An IPv4 address of a MVMC. IPv4 only; IPv6 is not yet supported.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of this IP address. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>ip_address</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>The IPv4 address. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>network_interface</td>
+                  <td><a href="#fits.api.mvmc.v1.NetworkInterface">NetworkInterface</a></td>
+                  <td></td>
+                  <td><p>The network interface this IP address is bound to. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.InitialIPAddress">InitialIPAddress</h3>
+        <p>The InitialIPAddress needs to be provided at creation of a MVMC.</p><p>It provides the UUID of the target VLAN for the MVMC's first IP address.</p><p>The created MVMC comes with an IPAddress on a network interface connected</p><p>to this VLAN.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>vlan_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the VLAN. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="fits.api.mvmc.v1.MVMCServiceCreateRequest">MVMCServiceCreateRequest</h3>
         <p>Request to create a new MVMC.</p>
 
@@ -6033,21 +6221,21 @@ Only additional IP addresses (without a MAC address) can be deleted.</p></td>
               
                 <tr>
                   <td>backup</td>
-                  <td><a href="#fits.api.mvm.v1.Backup">fits.api.mvm.v1.Backup</a></td>
+                  <td><a href="#fits.api.mvmc.v1.Backup">Backup</a></td>
                   <td></td>
                   <td><p>Backup configuration of the MVMC. </p></td>
                 </tr>
               
                 <tr>
                   <td>availability</td>
-                  <td><a href="#fits.api.mvm.v1.Availability">fits.api.mvm.v1.Availability</a></td>
+                  <td><a href="#fits.api.mvmc.v1.Availability">Availability</a></td>
                   <td></td>
                   <td><p>Availability level. </p></td>
                 </tr>
               
                 <tr>
                   <td>service_class</td>
-                  <td><a href="#fits.api.mvm.v1.ServiceClass">fits.api.mvm.v1.ServiceClass</a></td>
+                  <td><a href="#fits.api.mvmc.v1.ServiceClass">ServiceClass</a></td>
                   <td></td>
                   <td><p>Service class; only certain combinations with availability are valid. </p></td>
                 </tr>
@@ -6061,15 +6249,15 @@ Only additional IP addresses (without a MAC address) can be deleted.</p></td>
               
                 <tr>
                   <td>disks</td>
-                  <td><a href="#fits.api.mvm.v1.LinuxDisk">fits.api.mvm.v1.LinuxDisk</a></td>
+                  <td><a href="#fits.api.mvmc.v1.Disk">Disk</a></td>
                   <td>repeated</td>
                   <td><p>Disks for the MVMC, excluding the OS disk; must contain exactly one
-system disk plus any number of data disks (see fits.api.mvm.v1.DiskType). </p></td>
+system disk plus any number of data disks (see DiskType). </p></td>
                 </tr>
               
                 <tr>
                   <td>initial_ip_address</td>
-                  <td><a href="#fits.api.mvm.v1.InitialIPAddress">fits.api.mvm.v1.InitialIPAddress</a></td>
+                  <td><a href="#fits.api.mvmc.v1.InitialIPAddress">InitialIPAddress</a></td>
                   <td></td>
                   <td><p>Provides the target VLAN for the initial IP address. </p></td>
                 </tr>
@@ -6397,28 +6585,28 @@ system disk plus any number of data disks (see fits.api.mvm.v1.DiskType). </p></
               
                 <tr>
                   <td>backup</td>
-                  <td><a href="#fits.api.mvm.v1.Backup">fits.api.mvm.v1.Backup</a></td>
+                  <td><a href="#fits.api.mvmc.v1.Backup">Backup</a></td>
                   <td></td>
                   <td><p>Backup configuration of the MVMC. </p></td>
                 </tr>
               
                 <tr>
                   <td>status</td>
-                  <td><a href="#fits.api.mvm.v1.Status">fits.api.mvm.v1.Status</a></td>
+                  <td><a href="#fits.api.mvmc.v1.Status">Status</a></td>
                   <td></td>
                   <td><p>Status of the MVMC. </p></td>
                 </tr>
               
                 <tr>
                   <td>availability</td>
-                  <td><a href="#fits.api.mvm.v1.Availability">fits.api.mvm.v1.Availability</a></td>
+                  <td><a href="#fits.api.mvmc.v1.Availability">Availability</a></td>
                   <td></td>
                   <td><p>Availability level. </p></td>
                 </tr>
               
                 <tr>
                   <td>service_class</td>
-                  <td><a href="#fits.api.mvm.v1.ServiceClass">fits.api.mvm.v1.ServiceClass</a></td>
+                  <td><a href="#fits.api.mvmc.v1.ServiceClass">ServiceClass</a></td>
                   <td></td>
                   <td><p>Service class. </p></td>
                 </tr>
@@ -6439,14 +6627,14 @@ system disk plus any number of data disks (see fits.api.mvm.v1.DiskType). </p></
               
                 <tr>
                   <td>disks</td>
-                  <td><a href="#fits.api.mvm.v1.LinuxDisk">fits.api.mvm.v1.LinuxDisk</a></td>
+                  <td><a href="#fits.api.mvmc.v1.Disk">Disk</a></td>
                   <td>repeated</td>
-                  <td><p>Disks configured on the MVMC. See fits.api.mvm.v1.DiskType for the kinds of disks. </p></td>
+                  <td><p>Disks configured on the MVMC. See DiskType for the kinds of disks. </p></td>
                 </tr>
               
                 <tr>
                   <td>ip_addresses</td>
-                  <td><a href="#fits.api.mvm.v1.IPAddress">fits.api.mvm.v1.IPAddress</a></td>
+                  <td><a href="#fits.api.mvmc.v1.IPAddress">IPAddress</a></td>
                   <td>repeated</td>
                   <td><p>IP addresses attached to the MVMC (IPv4 only).
 At least one of them is bound to a network interface with its own MAC
@@ -6467,14 +6655,237 @@ address; additional IP addresses share an existing interface. </p></td>
 
         
       
+        <h3 id="fits.api.mvmc.v1.NetworkInterface">NetworkInterface</h3>
+        <p>A network interface of a MVMC.</p>
 
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>vlan_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the VLAN. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>mac_address</td>
+                  <td><a href="#string">string</a></td>
+                  <td>optional</td>
+                  <td><p>MAC address of this interface.
+Unset for additional IP addresses that share an existing interface. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.Status">Status</h3>
+        <p>The status of the MVMC.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>state</td>
+                  <td><a href="#fits.api.mvmc.v1.State">State</a></td>
+                  <td></td>
+                  <td><p>State of the MVMC. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>info</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Additional information about the current status. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+
+      
+        <h3 id="fits.api.mvmc.v1.Availability">Availability</h3>
+        <p>Availability specifies the availability level of a MVMC; higher value = higher availability.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Name</td><td>Number</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>AVAILABILITY_UNSPECIFIED</td>
+                <td>0</td>
+                <td><p>AVAILABILITY_UNSPECIFIED is not specified.</p></td>
+              </tr>
+            
+              <tr>
+                <td>AVAILABILITY_V0</td>
+                <td>1</td>
+                <td><p>AVAILABILITY_V0 is availability level V0.</p></td>
+              </tr>
+            
+              <tr>
+                <td>AVAILABILITY_V1</td>
+                <td>2</td>
+                <td><p>AVAILABILITY_V1 is availability level V1.</p></td>
+              </tr>
+            
+              <tr>
+                <td>AVAILABILITY_V2</td>
+                <td>3</td>
+                <td><p>AVAILABILITY_V2 is availability level V2.</p></td>
+              </tr>
+            
+              <tr>
+                <td>AVAILABILITY_V3</td>
+                <td>4</td>
+                <td><p>AVAILABILITY_V3 is availability level V3.</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
+        <h3 id="fits.api.mvmc.v1.DiskType">DiskType</h3>
+        <p>DiskType classifies a MVMC disk by its lifecycle rules.</p><p>The upstream API returns every disk of a MVMC, including the</p><p>backend-provisioned OS disk, so that oversized OS disks stay billable.</p><p>Lifecycle per kind:</p><p>- OS: provisioned by the backend and never part of a create request;</p><p>never deletable.</p><p>- SYSTEM: exactly one per MVMC, with the fixed mount point /appdata; must</p><p>be included in the create request; never deletable.</p><p>- DATA: fully controllable (mount point, size, auto-extend); may be</p><p>included in the create request.</p><p>These rules are enforced by the upstream API (e.g. duplicate mount points,</p><p>deleting a system disk); fco-api does not re-validate them locally and</p><p>surfaces upstream violations as InvalidArgument errors. Use the Validate*</p><p>RPCs to pre-check a request against the upstream rules.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Name</td><td>Number</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>DISK_TYPE_UNSPECIFIED</td>
+                <td>0</td>
+                <td><p>DISK_TYPE_UNSPECIFIED is not specified.</p></td>
+              </tr>
+            
+              <tr>
+                <td>DISK_TYPE_OS</td>
+                <td>1</td>
+                <td><p>DISK_TYPE_OS is the operating system disk; provisioned by the backend,
+never deletable.</p></td>
+              </tr>
+            
+              <tr>
+                <td>DISK_TYPE_SYSTEM</td>
+                <td>2</td>
+                <td><p>DISK_TYPE_SYSTEM is the additional system disk (/appdata); the mount
+point is fixed, never deletable.</p></td>
+              </tr>
+            
+              <tr>
+                <td>DISK_TYPE_DATA</td>
+                <td>3</td>
+                <td><p>DISK_TYPE_DATA is a user-managed data disk; fully controllable.</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
+        <h3 id="fits.api.mvmc.v1.ServiceClass">ServiceClass</h3>
+        <p>ServiceClass specifies the service tier of a MVMC; higher value = higher tier.</p><p>Only certain combinations with Availability are valid.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Name</td><td>Number</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>SERVICE_CLASS_UNSPECIFIED</td>
+                <td>0</td>
+                <td><p>SERVICE_CLASS_UNSPECIFIED is not specified.</p></td>
+              </tr>
+            
+              <tr>
+                <td>SERVICE_CLASS_SZ1</td>
+                <td>1</td>
+                <td><p>SERVICE_CLASS_SZ1 is service class SZ1.</p></td>
+              </tr>
+            
+              <tr>
+                <td>SERVICE_CLASS_SZ2</td>
+                <td>2</td>
+                <td><p>SERVICE_CLASS_SZ2 is service class SZ2.</p></td>
+              </tr>
+            
+              <tr>
+                <td>SERVICE_CLASS_SZ3</td>
+                <td>3</td>
+                <td><p>SERVICE_CLASS_SZ3 is service class SZ3.</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
+        <h3 id="fits.api.mvmc.v1.State">State</h3>
+        <p>State specifies the current state of a MVMC.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Name</td><td>Number</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>STATE_UNSPECIFIED</td>
+                <td>0</td>
+                <td><p>STATE_UNSPECIFIED is not specified.</p></td>
+              </tr>
+            
+              <tr>
+                <td>STATE_CREATING</td>
+                <td>1</td>
+                <td><p>STATE_CREATING: the MVMC hostname is reserved and provisioning has started.</p></td>
+              </tr>
+            
+              <tr>
+                <td>STATE_ACTIVE</td>
+                <td>2</td>
+                <td><p>STATE_ACTIVE: the MVMC is active.</p></td>
+              </tr>
+            
+              <tr>
+                <td>STATE_UPDATING</td>
+                <td>3</td>
+                <td><p>STATE_UPDATING: there is an ongoing operation for the MVMC.</p></td>
+              </tr>
+            
+              <tr>
+                <td>STATE_DELETED</td>
+                <td>4</td>
+                <td><p>STATE_DELETED: the MVMC is deleted.</p></td>
+              </tr>
+            
+              <tr>
+                <td>STATE_ERROR</td>
+                <td>5</td>
+                <td><p>STATE_ERROR: the exact error status is derived from the request type.</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
       
 
       
 
       
         <h3 id="fits.api.mvmc.v1.MVMCService">MVMCService</h3>
-        <p>MVMCService provides managed VM container (MVMC) operations.</p><p>A MVMC is a managed Linux host that runs containers. Enums, disks, IP</p><p>addresses and the validation rules are shared with the managed VM (MVM)</p><p>API in fits.api.mvm.v1; so are the lookup services for OS images,</p><p>locations, VLANs, LDAP directories and contacts.</p>
+        <p>MVMCService provides managed VM container (MVMC) operations.</p><p>A MVMC is a managed Linux host that runs containers. It is its own product</p><p>with its own types. The lookup services for OS images, locations, VLANs,</p><p>LDAP directories and contacts are shared with the managed VM (MVM) API in</p><p>fits.api.mvm.v1, and so are its predefined validation rules.</p>
         <table class="enum-table">
           <thead>
             <tr><td>Method Name</td><td>Request Type</td><td>Response Type</td><td>Description</td></tr>

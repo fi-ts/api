@@ -2,11 +2,9 @@
 // @generated from file fits/api/mvmc/v1/mvmc.proto (package fits.api.mvmc.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
+import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../../../buf/validate/validate_pb.js";
-import type { Availability, Backup, InitialIPAddress, IPAddress, LinuxDisk, ServiceClass, Status } from "../../mvm/v1/mvm_pb.js";
-import { file_fits_api_mvm_v1_mvm } from "../../mvm/v1/mvm_pb.js";
 import { file_fits_api_mvm_v1_predefined_rules } from "../../mvm/v1/predefined_rules_pb.js";
 import type { Labels, Meta } from "../../v1/common_pb.js";
 import { file_fits_api_v1_common } from "../../v1/common_pb.js";
@@ -17,7 +15,207 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file fits/api/mvmc/v1/mvmc.proto.
  */
 export const file_fits_api_mvmc_v1_mvmc: GenFile = /*@__PURE__*/
-  fileDesc("ChtmaXRzL2FwaS9tdm1jL3YxL212bWMucHJvdG8SEGZpdHMuYXBpLm12bWMudjEi6gYKEk1hbmFnZWRWTUNvbnRhaW5lchIWCgR1dWlkGAEgASgJQgi6SAVyA7ABARIfCgRtZXRhGAIgASgLMhEuZml0cy5hcGkudjEuTWV0YRIZCgRmcWRuGAMgASgJQgu6SAhyBsDZy7ECARIbCgZ0ZW5hbnQYBCABKAlCC7pICHIGwLOusQIBEh4KDHByb2plY3RfdXVpZBgFIAEoCUIIukgFcgOwAQESGQoHb3NfdXVpZBgGIAEoCUIIukgFcgOwAQESHwoNbG9jYXRpb25fdXVpZBgHIAEoCUIIukgFcgOwAQESHgoMY29udGFjdF91dWlkGAggASgJQgi6SAVyA7ABARIYCgNjcHUYCSABKA1CC7pICCoGuIa9sQIBEhsKBnJhbV9nYhgKIAEoDUILukgIKgbAhr2xAgESJwoGYmFja3VwGAsgASgLMhcuZml0cy5hcGkubXZtLnYxLkJhY2t1cBInCgZzdGF0dXMYDCABKAsyFy5maXRzLmFwaS5tdm0udjEuU3RhdHVzEj8KDGF2YWlsYWJpbGl0eRgNIAEoDjIdLmZpdHMuYXBpLm12bS52MS5BdmFpbGFiaWxpdHlCCrpIB4IBBBABIAASQAoNc2VydmljZV9jbGFzcxgOIAEoDjIdLmZpdHMuYXBpLm12bS52MS5TZXJ2aWNlQ2xhc3NCCrpIB4IBBBABIAASGwoJbGRhcF91dWlkGA8gASgJQgi6SAVyA7ABARIeCglsZGFwX2ZxZG4YECABKAlCC7pICHIGwNnLsQIBEikKBWRpc2tzGBEgAygLMhouZml0cy5hcGkubXZtLnYxLkxpbnV4RGlzaxLMAQoMaXBfYWRkcmVzc2VzGBIgAygLMhouZml0cy5hcGkubXZtLnYxLklQQWRkcmVzc0KZAbpIlQG6AZEBCh5pcF9hZGRyZXNzZXMubmV0d29ya19pbnRlcmZhY2USN211c3QgY29udGFpbiBhdCBsZWFzdCBvbmUgSVAgYWRkcmVzcyB3aXRoIGEgTUFDIGFkZHJlc3MaNnRoaXMuZXhpc3RzKGlwLCBoYXMoaXAubmV0d29ya19pbnRlcmZhY2UubWFjX2FkZHJlc3MpKRIkCg9vcmRlcl9yZWZlcmVuY2UYEyABKAlCC7pICHIGyNnLsQIBIk8KFU1WTUNTZXJ2aWNlR2V0UmVxdWVzdBIWCgR1dWlkGAEgASgJQgi6SAVyA7ABARIeCgxwcm9qZWN0X3V1aWQYAiABKAlCCLpIBXIDsAEBIkwKFk1WTUNTZXJ2aWNlR2V0UmVzcG9uc2USMgoEbXZtYxgBIAEoCzIkLmZpdHMuYXBpLm12bWMudjEuTWFuYWdlZFZNQ29udGFpbmVyIjgKFk1WTUNTZXJ2aWNlTGlzdFJlcXVlc3QSHgoMcHJvamVjdF91dWlkGAEgASgJQgi6SAVyA7ABASJOChdNVk1DU2VydmljZUxpc3RSZXNwb25zZRIzCgVtdm1jcxgBIAMoCzIkLmZpdHMuYXBpLm12bWMudjEuTWFuYWdlZFZNQ29udGFpbmVyIosFChhNVk1DU2VydmljZUNyZWF0ZVJlcXVlc3QSHgoMcHJvamVjdF91dWlkGAEgASgJQgi6SAVyA7ABARIeCgluYW1lX2NvZGUYAiABKAlCC7pICHIGuNnLsQIBEhkKB29zX3V1aWQYAyABKAlCCLpIBXIDsAEBEh8KDWxvY2F0aW9uX3V1aWQYBCABKAlCCLpIBXIDsAEBEh4KDGNvbnRhY3RfdXVpZBgFIAEoCUIIukgFcgOwAQESGAoDY3B1GAYgASgNQgu6SAgqBriGvbECARIbCgZyYW1fZ2IYByABKA1CC7pICCoGwIa9sQIBEiQKD29yZGVyX3JlZmVyZW5jZRgIIAEoCUILukgIcgbI2cuxAgESIwoGbGFiZWxzGAkgASgLMhMuZml0cy5hcGkudjEuTGFiZWxzEi8KBmJhY2t1cBgKIAEoCzIXLmZpdHMuYXBpLm12bS52MS5CYWNrdXBCBrpIA8gBARI/CgxhdmFpbGFiaWxpdHkYCyABKA4yHS5maXRzLmFwaS5tdm0udjEuQXZhaWxhYmlsaXR5Qgq6SAeCAQQQASAAEkAKDXNlcnZpY2VfY2xhc3MYDCABKA4yHS5maXRzLmFwaS5tdm0udjEuU2VydmljZUNsYXNzQgq6SAeCAQQQASAAEhsKCWxkYXBfdXVpZBgNIAEoCUIIukgFcgOwAQESOQoFZGlza3MYDiADKAsyGi5maXRzLmFwaS5tdm0udjEuTGludXhEaXNrQg66SAuSAQi46MaxAgEIARJFChJpbml0aWFsX2lwX2FkZHJlc3MYDyABKAsyIS5maXRzLmFwaS5tdm0udjEuSW5pdGlhbElQQWRkcmVzc0IGukgDyAEBIjMKGU1WTUNTZXJ2aWNlQ3JlYXRlUmVzcG9uc2USFgoEdXVpZBgBIAEoCUIIukgFcgOwAQEiZgogTVZNQ1NlcnZpY2VWYWxpZGF0ZUNyZWF0ZVJlcXVlc3QSQgoGY3JlYXRlGAEgASgLMiouZml0cy5hcGkubXZtYy52MS5NVk1DU2VydmljZUNyZWF0ZVJlcXVlc3RCBrpIA8gBASIjCiFNVk1DU2VydmljZVZhbGlkYXRlQ3JlYXRlUmVzcG9uc2UieAoYTVZNQ1NlcnZpY2VEZWxldGVSZXF1ZXN0EhYKBHV1aWQYASABKAlCCLpIBXIDsAEBEh4KDHByb2plY3RfdXVpZBgCIAEoCUIIukgFcgOwAQESJAoPb3JkZXJfcmVmZXJlbmNlGAMgASgJQgu6SAhyBsjZy7ECASIbChlNVk1DU2VydmljZURlbGV0ZVJlc3BvbnNlImYKIE1WTUNTZXJ2aWNlVmFsaWRhdGVEZWxldGVSZXF1ZXN0EkIKBmRlbGV0ZRgBIAEoCzIqLmZpdHMuYXBpLm12bWMudjEuTVZNQ1NlcnZpY2VEZWxldGVSZXF1ZXN0Qga6SAPIAQEiIwohTVZNQ1NlcnZpY2VWYWxpZGF0ZURlbGV0ZVJlc3BvbnNlMsoFCgtNVk1DU2VydmljZRJtCgZDcmVhdGUSKi5maXRzLmFwaS5tdm1jLnYxLk1WTUNTZXJ2aWNlQ3JlYXRlUmVxdWVzdBorLmZpdHMuYXBpLm12bWMudjEuTVZNQ1NlcnZpY2VDcmVhdGVSZXNwb25zZSIKyvMYAgEC4PMYARKFAQoOVmFsaWRhdGVDcmVhdGUSMi5maXRzLmFwaS5tdm1jLnYxLk1WTUNTZXJ2aWNlVmFsaWRhdGVDcmVhdGVSZXF1ZXN0GjMuZml0cy5hcGkubXZtYy52MS5NVk1DU2VydmljZVZhbGlkYXRlQ3JlYXRlUmVzcG9uc2UiCsrzGAIBAuDzGAISZQoDR2V0EicuZml0cy5hcGkubXZtYy52MS5NVk1DU2VydmljZUdldFJlcXVlc3QaKC5maXRzLmFwaS5tdm1jLnYxLk1WTUNTZXJ2aWNlR2V0UmVzcG9uc2UiC8rzGAMBAgPg8xgCEmgKBExpc3QSKC5maXRzLmFwaS5tdm1jLnYxLk1WTUNTZXJ2aWNlTGlzdFJlcXVlc3QaKS5maXRzLmFwaS5tdm1jLnYxLk1WTUNTZXJ2aWNlTGlzdFJlc3BvbnNlIgvK8xgDAQID4PMYAhJsCgZEZWxldGUSKi5maXRzLmFwaS5tdm1jLnYxLk1WTUNTZXJ2aWNlRGVsZXRlUmVxdWVzdBorLmZpdHMuYXBpLm12bWMudjEuTVZNQ1NlcnZpY2VEZWxldGVSZXNwb25zZSIJyvMYAQHg8xgBEoQBCg5WYWxpZGF0ZURlbGV0ZRIyLmZpdHMuYXBpLm12bWMudjEuTVZNQ1NlcnZpY2VWYWxpZGF0ZURlbGV0ZVJlcXVlc3QaMy5maXRzLmFwaS5tdm1jLnYxLk1WTUNTZXJ2aWNlVmFsaWRhdGVEZWxldGVSZXNwb25zZSIJyvMYAQHg8xgCQrUBChRjb20uZml0cy5hcGkubXZtYy52MUIJTXZtY1Byb3RvUAFaL2dpdGh1Yi5jb20vZmktdHMvYXBpL2dvL2ZpdHMvYXBpL212bWMvdjE7bXZtY3YxogIDRkFNqgIQRml0cy5BcGkuTXZtYy5WMcoCEEZpdHNcQXBpXE12bWNcVjHiAhxGaXRzXEFwaVxNdm1jXFYxXEdQQk1ldGFkYXRh6gITRml0czo6QXBpOjpNdm1jOjpWMWIGcHJvdG8z", [file_buf_validate_validate, file_fits_api_mvm_v1_mvm, file_fits_api_mvm_v1_predefined_rules, file_fits_api_v1_common, file_fits_api_v1_predefined_rules]);
+  fileDesc("ChtmaXRzL2FwaS9tdm1jL3YxL212bWMucHJvdG8SEGZpdHMuYXBpLm12bWMudjEikgIKBERpc2sSGwoEdXVpZBgBIAEoCUIIukgFcgOwAQFIAIgBARIZCgRuYW1lGAIgASgJQgu6SAhyBsCzrrECARIcCgdzaXplX2diGAMgASgEQgu6SAgyBrj3wbECARIYCgthdXRvX2V4dGVuZBgEIAEoCEgBiAEBEiUKC21vdW50X3BvaW50GAUgASgJQgu6SAhyBtDZy7ECAUgCiAEBEjwKCWRpc2tfdHlwZRgGIAEoDjIaLmZpdHMuYXBpLm12bWMudjEuRGlza1R5cGVCCLpIBYIBAhABSAOIAQFCBwoFX3V1aWRCDgoMX2F1dG9fZXh0ZW5kQg4KDF9tb3VudF9wb2ludEIMCgpfZGlza190eXBlIocBCglJUEFkZHJlc3MSFgoEdXVpZBgBIAEoCUIIukgFcgOwAQESGwoKaXBfYWRkcmVzcxgCIAEoCUIHukgEcgJ4ARJFChFuZXR3b3JrX2ludGVyZmFjZRgDIAEoCzIiLmZpdHMuYXBpLm12bWMudjEuTmV0d29ya0ludGVyZmFjZUIGukgDyAEBImYKEE5ldHdvcmtJbnRlcmZhY2USGwoJdmxhbl91dWlkGAEgASgJQgi6SAVyA7ABARIlCgttYWNfYWRkcmVzcxgCIAEoCUILukgIcga4s66xAgFIAIgBAUIOCgxfbWFjX2FkZHJlc3MiLwoQSW5pdGlhbElQQWRkcmVzcxIbCgl2bGFuX3V1aWQYASABKAlCCLpIBXIDsAEBIlUKBlN0YXR1cxIwCgVzdGF0ZRgBIAEoDjIXLmZpdHMuYXBpLm12bWMudjEuU3RhdGVCCLpIBYIBAhABEhkKBGluZm8YAiABKAlCC7pICHIGyLOusQIBIhkKBkJhY2t1cBIPCgdlbmFibGVkGAEgASgIIusGChJNYW5hZ2VkVk1Db250YWluZXISFgoEdXVpZBgBIAEoCUIIukgFcgOwAQESHwoEbWV0YRgCIAEoCzIRLmZpdHMuYXBpLnYxLk1ldGESGQoEZnFkbhgDIAEoCUILukgIcgbA2cuxAgESGwoGdGVuYW50GAQgASgJQgu6SAhyBsCzrrECARIeCgxwcm9qZWN0X3V1aWQYBSABKAlCCLpIBXIDsAEBEhkKB29zX3V1aWQYBiABKAlCCLpIBXIDsAEBEh8KDWxvY2F0aW9uX3V1aWQYByABKAlCCLpIBXIDsAEBEh4KDGNvbnRhY3RfdXVpZBgIIAEoCUIIukgFcgOwAQESGAoDY3B1GAkgASgNQgu6SAgqBriGvbECARIbCgZyYW1fZ2IYCiABKA1CC7pICCoGwIa9sQIBEigKBmJhY2t1cBgLIAEoCzIYLmZpdHMuYXBpLm12bWMudjEuQmFja3VwEigKBnN0YXR1cxgMIAEoCzIYLmZpdHMuYXBpLm12bWMudjEuU3RhdHVzEkAKDGF2YWlsYWJpbGl0eRgNIAEoDjIeLmZpdHMuYXBpLm12bWMudjEuQXZhaWxhYmlsaXR5Qgq6SAeCAQQQASAAEkEKDXNlcnZpY2VfY2xhc3MYDiABKA4yHi5maXRzLmFwaS5tdm1jLnYxLlNlcnZpY2VDbGFzc0IKukgHggEEEAEgABIbCglsZGFwX3V1aWQYDyABKAlCCLpIBXIDsAEBEh4KCWxkYXBfZnFkbhgQIAEoCUILukgIcgbA2cuxAgESJQoFZGlza3MYESADKAsyFi5maXRzLmFwaS5tdm1jLnYxLkRpc2sSzQEKDGlwX2FkZHJlc3NlcxgSIAMoCzIbLmZpdHMuYXBpLm12bWMudjEuSVBBZGRyZXNzQpkBukiVAboBkQEKHmlwX2FkZHJlc3Nlcy5uZXR3b3JrX2ludGVyZmFjZRI3bXVzdCBjb250YWluIGF0IGxlYXN0IG9uZSBJUCBhZGRyZXNzIHdpdGggYSBNQUMgYWRkcmVzcxo2dGhpcy5leGlzdHMoaXAsIGhhcyhpcC5uZXR3b3JrX2ludGVyZmFjZS5tYWNfYWRkcmVzcykpEiQKD29yZGVyX3JlZmVyZW5jZRgTIAEoCUILukgIcgbI2cuxAgEiTwoVTVZNQ1NlcnZpY2VHZXRSZXF1ZXN0EhYKBHV1aWQYASABKAlCCLpIBXIDsAEBEh4KDHByb2plY3RfdXVpZBgCIAEoCUIIukgFcgOwAQEiTAoWTVZNQ1NlcnZpY2VHZXRSZXNwb25zZRIyCgRtdm1jGAEgASgLMiQuZml0cy5hcGkubXZtYy52MS5NYW5hZ2VkVk1Db250YWluZXIiOAoWTVZNQ1NlcnZpY2VMaXN0UmVxdWVzdBIeCgxwcm9qZWN0X3V1aWQYASABKAlCCLpIBXIDsAEBIk4KF01WTUNTZXJ2aWNlTGlzdFJlc3BvbnNlEjMKBW12bWNzGAEgAygLMiQuZml0cy5hcGkubXZtYy52MS5NYW5hZ2VkVk1Db250YWluZXIiiwUKGE1WTUNTZXJ2aWNlQ3JlYXRlUmVxdWVzdBIeCgxwcm9qZWN0X3V1aWQYASABKAlCCLpIBXIDsAEBEh4KCW5hbWVfY29kZRgCIAEoCUILukgIcga42cuxAgESGQoHb3NfdXVpZBgDIAEoCUIIukgFcgOwAQESHwoNbG9jYXRpb25fdXVpZBgEIAEoCUIIukgFcgOwAQESHgoMY29udGFjdF91dWlkGAUgASgJQgi6SAVyA7ABARIYCgNjcHUYBiABKA1CC7pICCoGuIa9sQIBEhsKBnJhbV9nYhgHIAEoDUILukgIKgbAhr2xAgESJAoPb3JkZXJfcmVmZXJlbmNlGAggASgJQgu6SAhyBsjZy7ECARIjCgZsYWJlbHMYCSABKAsyEy5maXRzLmFwaS52MS5MYWJlbHMSMAoGYmFja3VwGAogASgLMhguZml0cy5hcGkubXZtYy52MS5CYWNrdXBCBrpIA8gBARJACgxhdmFpbGFiaWxpdHkYCyABKA4yHi5maXRzLmFwaS5tdm1jLnYxLkF2YWlsYWJpbGl0eUIKukgHggEEEAEgABJBCg1zZXJ2aWNlX2NsYXNzGAwgASgOMh4uZml0cy5hcGkubXZtYy52MS5TZXJ2aWNlQ2xhc3NCCrpIB4IBBBABIAASGwoJbGRhcF91dWlkGA0gASgJQgi6SAVyA7ABARI1CgVkaXNrcxgOIAMoCzIWLmZpdHMuYXBpLm12bWMudjEuRGlza0IOukgLkgEIuOjGsQIBCAESRgoSaW5pdGlhbF9pcF9hZGRyZXNzGA8gASgLMiIuZml0cy5hcGkubXZtYy52MS5Jbml0aWFsSVBBZGRyZXNzQga6SAPIAQEiMwoZTVZNQ1NlcnZpY2VDcmVhdGVSZXNwb25zZRIWCgR1dWlkGAEgASgJQgi6SAVyA7ABASJmCiBNVk1DU2VydmljZVZhbGlkYXRlQ3JlYXRlUmVxdWVzdBJCCgZjcmVhdGUYASABKAsyKi5maXRzLmFwaS5tdm1jLnYxLk1WTUNTZXJ2aWNlQ3JlYXRlUmVxdWVzdEIGukgDyAEBIiMKIU1WTUNTZXJ2aWNlVmFsaWRhdGVDcmVhdGVSZXNwb25zZSJ4ChhNVk1DU2VydmljZURlbGV0ZVJlcXVlc3QSFgoEdXVpZBgBIAEoCUIIukgFcgOwAQESHgoMcHJvamVjdF91dWlkGAIgASgJQgi6SAVyA7ABARIkCg9vcmRlcl9yZWZlcmVuY2UYAyABKAlCC7pICHIGyNnLsQIBIhsKGU1WTUNTZXJ2aWNlRGVsZXRlUmVzcG9uc2UiZgogTVZNQ1NlcnZpY2VWYWxpZGF0ZURlbGV0ZVJlcXVlc3QSQgoGZGVsZXRlGAEgASgLMiouZml0cy5hcGkubXZtYy52MS5NVk1DU2VydmljZURlbGV0ZVJlcXVlc3RCBrpIA8gBASIjCiFNVk1DU2VydmljZVZhbGlkYXRlRGVsZXRlUmVzcG9uc2UqpgEKDEF2YWlsYWJpbGl0eRIiChhBVkFJTEFCSUxJVFlfVU5TUEVDSUZJRUQQABoEgrIZABIbCg9BVkFJTEFCSUxJVFlfVjAQARoGgrIZAnYwEhsKD0FWQUlMQUJJTElUWV9WMRACGgaCshkCdjESGwoPQVZBSUxBQklMSVRZX1YyEAMaBoKyGQJ2MhIbCg9BVkFJTEFCSUxJVFlfVjMQBBoGgrIZAnYzKpMBCgxTZXJ2aWNlQ2xhc3MSIwoZU0VSVklDRV9DTEFTU19VTlNQRUNJRklFRBAAGgSCshkAEh4KEVNFUlZJQ0VfQ0xBU1NfU1oxEAEaB4KyGQNzejESHgoRU0VSVklDRV9DTEFTU19TWjIQAhoHgrIZA3N6MhIeChFTRVJWSUNFX0NMQVNTX1NaMxADGgeCshkDc3ozKsIBCgVTdGF0ZRIbChFTVEFURV9VTlNQRUNJRklFRBAAGgSCshkAEiAKDlNUQVRFX0NSRUFUSU5HEAEaDIKyGQhjcmVhdGluZxIcCgxTVEFURV9BQ1RJVkUQAhoKgrIZBmFjdGl2ZRIgCg5TVEFURV9VUERBVElORxADGgyCshkIdXBkYXRpbmcSHgoNU1RBVEVfREVMRVRFRBAEGguCshkHZGVsZXRlZBIaCgtTVEFURV9FUlJPUhAFGgmCshkFZXJyb3IqhQEKCERpc2tUeXBlEh8KFURJU0tfVFlQRV9VTlNQRUNJRklFRBAAGgSCshkAEhgKDERJU0tfVFlQRV9PUxABGgaCshkCb3MSIAoQRElTS19UWVBFX1NZU1RFTRACGgqCshkGc3lzdGVtEhwKDkRJU0tfVFlQRV9EQVRBEAMaCIKyGQRkYXRhMsoFCgtNVk1DU2VydmljZRJtCgZDcmVhdGUSKi5maXRzLmFwaS5tdm1jLnYxLk1WTUNTZXJ2aWNlQ3JlYXRlUmVxdWVzdBorLmZpdHMuYXBpLm12bWMudjEuTVZNQ1NlcnZpY2VDcmVhdGVSZXNwb25zZSIKyvMYAgEC4PMYARKFAQoOVmFsaWRhdGVDcmVhdGUSMi5maXRzLmFwaS5tdm1jLnYxLk1WTUNTZXJ2aWNlVmFsaWRhdGVDcmVhdGVSZXF1ZXN0GjMuZml0cy5hcGkubXZtYy52MS5NVk1DU2VydmljZVZhbGlkYXRlQ3JlYXRlUmVzcG9uc2UiCsrzGAIBAuDzGAISZQoDR2V0EicuZml0cy5hcGkubXZtYy52MS5NVk1DU2VydmljZUdldFJlcXVlc3QaKC5maXRzLmFwaS5tdm1jLnYxLk1WTUNTZXJ2aWNlR2V0UmVzcG9uc2UiC8rzGAMBAgPg8xgCEmgKBExpc3QSKC5maXRzLmFwaS5tdm1jLnYxLk1WTUNTZXJ2aWNlTGlzdFJlcXVlc3QaKS5maXRzLmFwaS5tdm1jLnYxLk1WTUNTZXJ2aWNlTGlzdFJlc3BvbnNlIgvK8xgDAQID4PMYAhJsCgZEZWxldGUSKi5maXRzLmFwaS5tdm1jLnYxLk1WTUNTZXJ2aWNlRGVsZXRlUmVxdWVzdBorLmZpdHMuYXBpLm12bWMudjEuTVZNQ1NlcnZpY2VEZWxldGVSZXNwb25zZSIJyvMYAQHg8xgBEoQBCg5WYWxpZGF0ZURlbGV0ZRIyLmZpdHMuYXBpLm12bWMudjEuTVZNQ1NlcnZpY2VWYWxpZGF0ZURlbGV0ZVJlcXVlc3QaMy5maXRzLmFwaS5tdm1jLnYxLk1WTUNTZXJ2aWNlVmFsaWRhdGVEZWxldGVSZXNwb25zZSIJyvMYAQHg8xgCQrUBChRjb20uZml0cy5hcGkubXZtYy52MUIJTXZtY1Byb3RvUAFaL2dpdGh1Yi5jb20vZmktdHMvYXBpL2dvL2ZpdHMvYXBpL212bWMvdjE7bXZtY3YxogIDRkFNqgIQRml0cy5BcGkuTXZtYy5WMcoCEEZpdHNcQXBpXE12bWNcVjHiAhxGaXRzXEFwaVxNdm1jXFYxXEdQQk1ldGFkYXRh6gITRml0czo6QXBpOjpNdm1jOjpWMWIGcHJvdG8z", [file_buf_validate_validate, file_fits_api_mvm_v1_predefined_rules, file_fits_api_v1_common, file_fits_api_v1_predefined_rules]);
+
+/**
+ * Disk configuration of a MVMC. MVMCs run on Linux, so a disk has a mount
+ * point. See DiskType for the kinds of disks (os, system, data) and their
+ * lifecycle rules.
+ *
+ * @generated from message fits.api.mvmc.v1.Disk
+ */
+export type Disk = Message<"fits.api.mvmc.v1.Disk"> & {
+  /**
+   * UUID of the disk; set for existing disks, unset for new ones.
+   *
+   * @generated from field: optional string uuid = 1;
+   */
+  uuid?: string | undefined;
+
+  /**
+   * Name of the disk.
+   *
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * Size of the disk in GiB.
+   *
+   * @generated from field: uint64 size_gb = 3;
+   */
+  sizeGb: bigint;
+
+  /**
+   * Whether the disk grows automatically when space runs low.
+   *
+   * @generated from field: optional bool auto_extend = 4;
+   */
+  autoExtend?: boolean | undefined;
+
+  /**
+   * Mount point (e.g. "/data/app"). Fixed to "/appdata" for the system disk;
+   * any absolute path allowed by the upstream for data disks.
+   *
+   * @generated from field: optional string mount_point = 5;
+   */
+  mountPoint?: string | undefined;
+
+  /**
+   * Kind of the disk; determines which operations are allowed on it.
+   * Provided by the client in create requests and populated by the API in
+   * responses.
+   *
+   * @generated from field: optional fits.api.mvmc.v1.DiskType disk_type = 6;
+   */
+  diskType?: DiskType | undefined;
+};
+
+/**
+ * Describes the message fits.api.mvmc.v1.Disk.
+ * Use `create(DiskSchema)` to create a new message.
+ */
+export const DiskSchema: GenMessage<Disk> = /*@__PURE__*/
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 0);
+
+/**
+ * An IPv4 address of a MVMC. IPv4 only; IPv6 is not yet supported.
+ *
+ * @generated from message fits.api.mvmc.v1.IPAddress
+ */
+export type IPAddress = Message<"fits.api.mvmc.v1.IPAddress"> & {
+  /**
+   * UUID of this IP address.
+   *
+   * @generated from field: string uuid = 1;
+   */
+  uuid: string;
+
+  /**
+   * The IPv4 address.
+   *
+   * @generated from field: string ip_address = 2;
+   */
+  ipAddress: string;
+
+  /**
+   * The network interface this IP address is bound to.
+   *
+   * @generated from field: fits.api.mvmc.v1.NetworkInterface network_interface = 3;
+   */
+  networkInterface?: NetworkInterface | undefined;
+};
+
+/**
+ * Describes the message fits.api.mvmc.v1.IPAddress.
+ * Use `create(IPAddressSchema)` to create a new message.
+ */
+export const IPAddressSchema: GenMessage<IPAddress> = /*@__PURE__*/
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 1);
+
+/**
+ * A network interface of a MVMC.
+ *
+ * @generated from message fits.api.mvmc.v1.NetworkInterface
+ */
+export type NetworkInterface = Message<"fits.api.mvmc.v1.NetworkInterface"> & {
+  /**
+   * UUID of the VLAN.
+   *
+   * @generated from field: string vlan_uuid = 1;
+   */
+  vlanUuid: string;
+
+  /**
+   * MAC address of this interface.
+   * Unset for additional IP addresses that share an existing interface.
+   *
+   * @generated from field: optional string mac_address = 2;
+   */
+  macAddress?: string | undefined;
+};
+
+/**
+ * Describes the message fits.api.mvmc.v1.NetworkInterface.
+ * Use `create(NetworkInterfaceSchema)` to create a new message.
+ */
+export const NetworkInterfaceSchema: GenMessage<NetworkInterface> = /*@__PURE__*/
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 2);
+
+/**
+ * The InitialIPAddress needs to be provided at creation of a MVMC.
+ * It provides the UUID of the target VLAN for the MVMC's first IP address.
+ * The created MVMC comes with an IPAddress on a network interface connected
+ * to this VLAN.
+ *
+ * @generated from message fits.api.mvmc.v1.InitialIPAddress
+ */
+export type InitialIPAddress = Message<"fits.api.mvmc.v1.InitialIPAddress"> & {
+  /**
+   * UUID of the VLAN.
+   *
+   * @generated from field: string vlan_uuid = 1;
+   */
+  vlanUuid: string;
+};
+
+/**
+ * Describes the message fits.api.mvmc.v1.InitialIPAddress.
+ * Use `create(InitialIPAddressSchema)` to create a new message.
+ */
+export const InitialIPAddressSchema: GenMessage<InitialIPAddress> = /*@__PURE__*/
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 3);
+
+/**
+ * The status of the MVMC.
+ *
+ * @generated from message fits.api.mvmc.v1.Status
+ */
+export type Status = Message<"fits.api.mvmc.v1.Status"> & {
+  /**
+   * State of the MVMC.
+   *
+   * @generated from field: fits.api.mvmc.v1.State state = 1;
+   */
+  state: State;
+
+  /**
+   * Additional information about the current status.
+   *
+   * @generated from field: string info = 2;
+   */
+  info: string;
+};
+
+/**
+ * Describes the message fits.api.mvmc.v1.Status.
+ * Use `create(StatusSchema)` to create a new message.
+ */
+export const StatusSchema: GenMessage<Status> = /*@__PURE__*/
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 4);
+
+/**
+ * Backup configuration of a MVMC.
+ * Modeled as a message so that backup options (e.g. retention or schedule)
+ * can be added later without breaking the API.
+ *
+ * @generated from message fits.api.mvmc.v1.Backup
+ */
+export type Backup = Message<"fits.api.mvmc.v1.Backup"> & {
+  /**
+   * Whether backup is enabled.
+   *
+   * @generated from field: bool enabled = 1;
+   */
+  enabled: boolean;
+};
+
+/**
+ * Describes the message fits.api.mvmc.v1.Backup.
+ * Use `create(BackupSchema)` to create a new message.
+ */
+export const BackupSchema: GenMessage<Backup> = /*@__PURE__*/
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 5);
 
 /**
  * ManagedVMContainer is a managed VM container as returned by the API.
@@ -98,28 +296,28 @@ export type ManagedVMContainer = Message<"fits.api.mvmc.v1.ManagedVMContainer"> 
   /**
    * Backup configuration of the MVMC.
    *
-   * @generated from field: fits.api.mvm.v1.Backup backup = 11;
+   * @generated from field: fits.api.mvmc.v1.Backup backup = 11;
    */
   backup?: Backup | undefined;
 
   /**
    * Status of the MVMC.
    *
-   * @generated from field: fits.api.mvm.v1.Status status = 12;
+   * @generated from field: fits.api.mvmc.v1.Status status = 12;
    */
   status?: Status | undefined;
 
   /**
    * Availability level.
    *
-   * @generated from field: fits.api.mvm.v1.Availability availability = 13;
+   * @generated from field: fits.api.mvmc.v1.Availability availability = 13;
    */
   availability: Availability;
 
   /**
    * Service class.
    *
-   * @generated from field: fits.api.mvm.v1.ServiceClass service_class = 14;
+   * @generated from field: fits.api.mvmc.v1.ServiceClass service_class = 14;
    */
   serviceClass: ServiceClass;
 
@@ -138,18 +336,18 @@ export type ManagedVMContainer = Message<"fits.api.mvmc.v1.ManagedVMContainer"> 
   ldapFqdn: string;
 
   /**
-   * Disks configured on the MVMC. See fits.api.mvm.v1.DiskType for the kinds of disks.
+   * Disks configured on the MVMC. See DiskType for the kinds of disks.
    *
-   * @generated from field: repeated fits.api.mvm.v1.LinuxDisk disks = 17;
+   * @generated from field: repeated fits.api.mvmc.v1.Disk disks = 17;
    */
-  disks: LinuxDisk[];
+  disks: Disk[];
 
   /**
    * IP addresses attached to the MVMC (IPv4 only).
    * At least one of them is bound to a network interface with its own MAC
    * address; additional IP addresses share an existing interface.
    *
-   * @generated from field: repeated fits.api.mvm.v1.IPAddress ip_addresses = 18;
+   * @generated from field: repeated fits.api.mvmc.v1.IPAddress ip_addresses = 18;
    */
   ipAddresses: IPAddress[];
 
@@ -166,7 +364,7 @@ export type ManagedVMContainer = Message<"fits.api.mvmc.v1.ManagedVMContainer"> 
  * Use `create(ManagedVMContainerSchema)` to create a new message.
  */
 export const ManagedVMContainerSchema: GenMessage<ManagedVMContainer> = /*@__PURE__*/
-  messageDesc(file_fits_api_mvmc_v1_mvmc, 0);
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 6);
 
 /**
  * Request to get a MVMC by UUID.
@@ -194,7 +392,7 @@ export type MVMCServiceGetRequest = Message<"fits.api.mvmc.v1.MVMCServiceGetRequ
  * Use `create(MVMCServiceGetRequestSchema)` to create a new message.
  */
 export const MVMCServiceGetRequestSchema: GenMessage<MVMCServiceGetRequest> = /*@__PURE__*/
-  messageDesc(file_fits_api_mvmc_v1_mvmc, 1);
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 7);
 
 /**
  * Response containing the requested MVMC.
@@ -215,7 +413,7 @@ export type MVMCServiceGetResponse = Message<"fits.api.mvmc.v1.MVMCServiceGetRes
  * Use `create(MVMCServiceGetResponseSchema)` to create a new message.
  */
 export const MVMCServiceGetResponseSchema: GenMessage<MVMCServiceGetResponse> = /*@__PURE__*/
-  messageDesc(file_fits_api_mvmc_v1_mvmc, 2);
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 8);
 
 /**
  * Request to list MVMCs.
@@ -236,7 +434,7 @@ export type MVMCServiceListRequest = Message<"fits.api.mvmc.v1.MVMCServiceListRe
  * Use `create(MVMCServiceListRequestSchema)` to create a new message.
  */
 export const MVMCServiceListRequestSchema: GenMessage<MVMCServiceListRequest> = /*@__PURE__*/
-  messageDesc(file_fits_api_mvmc_v1_mvmc, 3);
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 9);
 
 /**
  * Response containing the list of MVMCs.
@@ -257,7 +455,7 @@ export type MVMCServiceListResponse = Message<"fits.api.mvmc.v1.MVMCServiceListR
  * Use `create(MVMCServiceListResponseSchema)` to create a new message.
  */
 export const MVMCServiceListResponseSchema: GenMessage<MVMCServiceListResponse> = /*@__PURE__*/
-  messageDesc(file_fits_api_mvmc_v1_mvmc, 4);
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 10);
 
 /**
  * Request to create a new MVMC.
@@ -331,21 +529,21 @@ export type MVMCServiceCreateRequest = Message<"fits.api.mvmc.v1.MVMCServiceCrea
   /**
    * Backup configuration of the MVMC.
    *
-   * @generated from field: fits.api.mvm.v1.Backup backup = 10;
+   * @generated from field: fits.api.mvmc.v1.Backup backup = 10;
    */
   backup?: Backup | undefined;
 
   /**
    * Availability level.
    *
-   * @generated from field: fits.api.mvm.v1.Availability availability = 11;
+   * @generated from field: fits.api.mvmc.v1.Availability availability = 11;
    */
   availability: Availability;
 
   /**
    * Service class; only certain combinations with availability are valid.
    *
-   * @generated from field: fits.api.mvm.v1.ServiceClass service_class = 12;
+   * @generated from field: fits.api.mvmc.v1.ServiceClass service_class = 12;
    */
   serviceClass: ServiceClass;
 
@@ -358,16 +556,16 @@ export type MVMCServiceCreateRequest = Message<"fits.api.mvmc.v1.MVMCServiceCrea
 
   /**
    * Disks for the MVMC, excluding the OS disk; must contain exactly one
-   * system disk plus any number of data disks (see fits.api.mvm.v1.DiskType).
+   * system disk plus any number of data disks (see DiskType).
    *
-   * @generated from field: repeated fits.api.mvm.v1.LinuxDisk disks = 14;
+   * @generated from field: repeated fits.api.mvmc.v1.Disk disks = 14;
    */
-  disks: LinuxDisk[];
+  disks: Disk[];
 
   /**
    * Provides the target VLAN for the initial IP address.
    *
-   * @generated from field: fits.api.mvm.v1.InitialIPAddress initial_ip_address = 15;
+   * @generated from field: fits.api.mvmc.v1.InitialIPAddress initial_ip_address = 15;
    */
   initialIpAddress?: InitialIPAddress | undefined;
 };
@@ -377,7 +575,7 @@ export type MVMCServiceCreateRequest = Message<"fits.api.mvmc.v1.MVMCServiceCrea
  * Use `create(MVMCServiceCreateRequestSchema)` to create a new message.
  */
 export const MVMCServiceCreateRequestSchema: GenMessage<MVMCServiceCreateRequest> = /*@__PURE__*/
-  messageDesc(file_fits_api_mvmc_v1_mvmc, 5);
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 11);
 
 /**
  * Response for MVMC create requests.
@@ -398,7 +596,7 @@ export type MVMCServiceCreateResponse = Message<"fits.api.mvmc.v1.MVMCServiceCre
  * Use `create(MVMCServiceCreateResponseSchema)` to create a new message.
  */
 export const MVMCServiceCreateResponseSchema: GenMessage<MVMCServiceCreateResponse> = /*@__PURE__*/
-  messageDesc(file_fits_api_mvmc_v1_mvmc, 6);
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 12);
 
 /**
  * Request to validate a MVMC create without creating anything.
@@ -419,7 +617,7 @@ export type MVMCServiceValidateCreateRequest = Message<"fits.api.mvmc.v1.MVMCSer
  * Use `create(MVMCServiceValidateCreateRequestSchema)` to create a new message.
  */
 export const MVMCServiceValidateCreateRequestSchema: GenMessage<MVMCServiceValidateCreateRequest> = /*@__PURE__*/
-  messageDesc(file_fits_api_mvmc_v1_mvmc, 7);
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 13);
 
 /**
  * Response for ValidateCreate; violations are returned as an InvalidArgument error.
@@ -434,7 +632,7 @@ export type MVMCServiceValidateCreateResponse = Message<"fits.api.mvmc.v1.MVMCSe
  * Use `create(MVMCServiceValidateCreateResponseSchema)` to create a new message.
  */
 export const MVMCServiceValidateCreateResponseSchema: GenMessage<MVMCServiceValidateCreateResponse> = /*@__PURE__*/
-  messageDesc(file_fits_api_mvmc_v1_mvmc, 8);
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 14);
 
 /**
  * Request to delete a MVMC instance.
@@ -469,7 +667,7 @@ export type MVMCServiceDeleteRequest = Message<"fits.api.mvmc.v1.MVMCServiceDele
  * Use `create(MVMCServiceDeleteRequestSchema)` to create a new message.
  */
 export const MVMCServiceDeleteRequestSchema: GenMessage<MVMCServiceDeleteRequest> = /*@__PURE__*/
-  messageDesc(file_fits_api_mvmc_v1_mvmc, 9);
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 15);
 
 /**
  * Response for Delete; an empty response means the deletion was accepted.
@@ -484,7 +682,7 @@ export type MVMCServiceDeleteResponse = Message<"fits.api.mvmc.v1.MVMCServiceDel
  * Use `create(MVMCServiceDeleteResponseSchema)` to create a new message.
  */
 export const MVMCServiceDeleteResponseSchema: GenMessage<MVMCServiceDeleteResponse> = /*@__PURE__*/
-  messageDesc(file_fits_api_mvmc_v1_mvmc, 10);
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 16);
 
 /**
  * Request to validate a MVMC delete without deleting anything.
@@ -505,7 +703,7 @@ export type MVMCServiceValidateDeleteRequest = Message<"fits.api.mvmc.v1.MVMCSer
  * Use `create(MVMCServiceValidateDeleteRequestSchema)` to create a new message.
  */
 export const MVMCServiceValidateDeleteRequestSchema: GenMessage<MVMCServiceValidateDeleteRequest> = /*@__PURE__*/
-  messageDesc(file_fits_api_mvmc_v1_mvmc, 11);
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 17);
 
 /**
  * Response for ValidateDelete; violations are returned as an InvalidArgument error.
@@ -520,15 +718,218 @@ export type MVMCServiceValidateDeleteResponse = Message<"fits.api.mvmc.v1.MVMCSe
  * Use `create(MVMCServiceValidateDeleteResponseSchema)` to create a new message.
  */
 export const MVMCServiceValidateDeleteResponseSchema: GenMessage<MVMCServiceValidateDeleteResponse> = /*@__PURE__*/
-  messageDesc(file_fits_api_mvmc_v1_mvmc, 12);
+  messageDesc(file_fits_api_mvmc_v1_mvmc, 18);
+
+/**
+ * Availability specifies the availability level of a MVMC; higher value = higher availability.
+ *
+ * @generated from enum fits.api.mvmc.v1.Availability
+ */
+export enum Availability {
+  /**
+   * AVAILABILITY_UNSPECIFIED is not specified.
+   *
+   * @generated from enum value: AVAILABILITY_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * AVAILABILITY_V0 is availability level V0.
+   *
+   * @generated from enum value: AVAILABILITY_V0 = 1;
+   */
+  V0 = 1,
+
+  /**
+   * AVAILABILITY_V1 is availability level V1.
+   *
+   * @generated from enum value: AVAILABILITY_V1 = 2;
+   */
+  V1 = 2,
+
+  /**
+   * AVAILABILITY_V2 is availability level V2.
+   *
+   * @generated from enum value: AVAILABILITY_V2 = 3;
+   */
+  V2 = 3,
+
+  /**
+   * AVAILABILITY_V3 is availability level V3.
+   *
+   * @generated from enum value: AVAILABILITY_V3 = 4;
+   */
+  V3 = 4,
+}
+
+/**
+ * Describes the enum fits.api.mvmc.v1.Availability.
+ */
+export const AvailabilitySchema: GenEnum<Availability> = /*@__PURE__*/
+  enumDesc(file_fits_api_mvmc_v1_mvmc, 0);
+
+/**
+ * ServiceClass specifies the service tier of a MVMC; higher value = higher tier.
+ * Only certain combinations with Availability are valid.
+ *
+ * @generated from enum fits.api.mvmc.v1.ServiceClass
+ */
+export enum ServiceClass {
+  /**
+   * SERVICE_CLASS_UNSPECIFIED is not specified.
+   *
+   * @generated from enum value: SERVICE_CLASS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * SERVICE_CLASS_SZ1 is service class SZ1.
+   *
+   * @generated from enum value: SERVICE_CLASS_SZ1 = 1;
+   */
+  SZ1 = 1,
+
+  /**
+   * SERVICE_CLASS_SZ2 is service class SZ2.
+   *
+   * @generated from enum value: SERVICE_CLASS_SZ2 = 2;
+   */
+  SZ2 = 2,
+
+  /**
+   * SERVICE_CLASS_SZ3 is service class SZ3.
+   *
+   * @generated from enum value: SERVICE_CLASS_SZ3 = 3;
+   */
+  SZ3 = 3,
+}
+
+/**
+ * Describes the enum fits.api.mvmc.v1.ServiceClass.
+ */
+export const ServiceClassSchema: GenEnum<ServiceClass> = /*@__PURE__*/
+  enumDesc(file_fits_api_mvmc_v1_mvmc, 1);
+
+/**
+ * State specifies the current state of a MVMC.
+ *
+ * @generated from enum fits.api.mvmc.v1.State
+ */
+export enum State {
+  /**
+   * STATE_UNSPECIFIED is not specified.
+   *
+   * @generated from enum value: STATE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * STATE_CREATING: the MVMC hostname is reserved and provisioning has started.
+   *
+   * @generated from enum value: STATE_CREATING = 1;
+   */
+  CREATING = 1,
+
+  /**
+   * STATE_ACTIVE: the MVMC is active.
+   *
+   * @generated from enum value: STATE_ACTIVE = 2;
+   */
+  ACTIVE = 2,
+
+  /**
+   * STATE_UPDATING: there is an ongoing operation for the MVMC.
+   *
+   * @generated from enum value: STATE_UPDATING = 3;
+   */
+  UPDATING = 3,
+
+  /**
+   * STATE_DELETED: the MVMC is deleted.
+   *
+   * @generated from enum value: STATE_DELETED = 4;
+   */
+  DELETED = 4,
+
+  /**
+   * STATE_ERROR: the exact error status is derived from the request type.
+   *
+   * @generated from enum value: STATE_ERROR = 5;
+   */
+  ERROR = 5,
+}
+
+/**
+ * Describes the enum fits.api.mvmc.v1.State.
+ */
+export const StateSchema: GenEnum<State> = /*@__PURE__*/
+  enumDesc(file_fits_api_mvmc_v1_mvmc, 2);
+
+/**
+ * DiskType classifies a MVMC disk by its lifecycle rules.
+ * The upstream API returns every disk of a MVMC, including the
+ * backend-provisioned OS disk, so that oversized OS disks stay billable.
+ *
+ * Lifecycle per kind:
+ *   - OS: provisioned by the backend and never part of a create request;
+ *     never deletable.
+ *   - SYSTEM: exactly one per MVMC, with the fixed mount point /appdata; must
+ *     be included in the create request; never deletable.
+ *   - DATA: fully controllable (mount point, size, auto-extend); may be
+ *     included in the create request.
+ *
+ * These rules are enforced by the upstream API (e.g. duplicate mount points,
+ * deleting a system disk); fco-api does not re-validate them locally and
+ * surfaces upstream violations as InvalidArgument errors. Use the Validate*
+ * RPCs to pre-check a request against the upstream rules.
+ *
+ * @generated from enum fits.api.mvmc.v1.DiskType
+ */
+export enum DiskType {
+  /**
+   * DISK_TYPE_UNSPECIFIED is not specified.
+   *
+   * @generated from enum value: DISK_TYPE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * DISK_TYPE_OS is the operating system disk; provisioned by the backend,
+   * never deletable.
+   *
+   * @generated from enum value: DISK_TYPE_OS = 1;
+   */
+  OS = 1,
+
+  /**
+   * DISK_TYPE_SYSTEM is the additional system disk (/appdata); the mount
+   * point is fixed, never deletable.
+   *
+   * @generated from enum value: DISK_TYPE_SYSTEM = 2;
+   */
+  SYSTEM = 2,
+
+  /**
+   * DISK_TYPE_DATA is a user-managed data disk; fully controllable.
+   *
+   * @generated from enum value: DISK_TYPE_DATA = 3;
+   */
+  DATA = 3,
+}
+
+/**
+ * Describes the enum fits.api.mvmc.v1.DiskType.
+ */
+export const DiskTypeSchema: GenEnum<DiskType> = /*@__PURE__*/
+  enumDesc(file_fits_api_mvmc_v1_mvmc, 3);
 
 /**
  * MVMCService provides managed VM container (MVMC) operations.
  *
- * A MVMC is a managed Linux host that runs containers. Enums, disks, IP
- * addresses and the validation rules are shared with the managed VM (MVM)
- * API in fits.api.mvm.v1; so are the lookup services for OS images,
- * locations, VLANs, LDAP directories and contacts.
+ * A MVMC is a managed Linux host that runs containers. It is its own product
+ * with its own types. The lookup services for OS images, locations, VLANs,
+ * LDAP directories and contacts are shared with the managed VM (MVM) API in
+ * fits.api.mvm.v1, and so are its predefined validation rules.
  *
  * @generated from service fits.api.mvmc.v1.MVMCService
  */

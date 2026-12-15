@@ -3,10 +3,26 @@ package validation
 import (
 	"testing"
 
-	mvmv1 "github.com/fi-ts/api/go/fits/api/mvm/v1"
 	mvmcv1 "github.com/fi-ts/api/go/fits/api/mvmc/v1"
 	"google.golang.org/protobuf/proto"
 )
+
+func validMVMCDisk() *mvmcv1.Disk {
+	return &mvmcv1.Disk{
+		Name:       "appdata",
+		SizeGb:     50,
+		MountPoint: proto.String("/appdata"),
+		DiskType:   mvmcv1.DiskType_DISK_TYPE_SYSTEM.Enum(),
+	}
+}
+
+func mvmcDisks(n int) []*mvmcv1.Disk {
+	disks := make([]*mvmcv1.Disk, 0, n)
+	for range n {
+		disks = append(disks, validMVMCDisk())
+	}
+	return disks
+}
 
 func validMVMCCreateRequest(modify ...func(*mvmcv1.MVMCServiceCreateRequest)) *mvmcv1.MVMCServiceCreateRequest {
 	req := &mvmcv1.MVMCServiceCreateRequest{
@@ -18,12 +34,12 @@ func validMVMCCreateRequest(modify ...func(*mvmcv1.MVMCServiceCreateRequest)) *m
 		Cpu:              2,
 		RamGb:            8,
 		OrderReference:   "TICKET-1",
-		Backup:           &mvmv1.Backup{Enabled: true},
-		Availability:     mvmv1.Availability_AVAILABILITY_V1,
-		ServiceClass:     mvmv1.ServiceClass_SERVICE_CLASS_SZ1,
+		Backup:           &mvmcv1.Backup{Enabled: true},
+		Availability:     mvmcv1.Availability_AVAILABILITY_V1,
+		ServiceClass:     mvmcv1.ServiceClass_SERVICE_CLASS_SZ1,
 		LdapUuid:         testUUID,
-		Disks:            []*mvmv1.LinuxDisk{validLinuxDisk()},
-		InitialIpAddress: &mvmv1.InitialIPAddress{VlanUuid: testUUID},
+		Disks:            []*mvmcv1.Disk{validMVMCDisk()},
+		InitialIpAddress: &mvmcv1.InitialIPAddress{VlanUuid: testUUID},
 	}
 	for _, m := range modify {
 		m(req)
@@ -85,7 +101,7 @@ func TestValidateMVMCServiceCreateRequest(t *testing.T) {
 		{
 			name: "unspecified availability",
 			msg: validMVMCCreateRequest(func(r *mvmcv1.MVMCServiceCreateRequest) {
-				r.Availability = mvmv1.Availability_AVAILABILITY_UNSPECIFIED
+				r.Availability = mvmcv1.Availability_AVAILABILITY_UNSPECIFIED
 			}),
 			wantErr:          true,
 			wantErrorMessage: "validation error: availability: " + msgNotUnspecified,
@@ -93,7 +109,7 @@ func TestValidateMVMCServiceCreateRequest(t *testing.T) {
 		{
 			name: "unspecified service class",
 			msg: validMVMCCreateRequest(func(r *mvmcv1.MVMCServiceCreateRequest) {
-				r.ServiceClass = mvmv1.ServiceClass_SERVICE_CLASS_UNSPECIFIED
+				r.ServiceClass = mvmcv1.ServiceClass_SERVICE_CLASS_UNSPECIFIED
 			}),
 			wantErr:          true,
 			wantErrorMessage: "validation error: service_class: " + msgNotUnspecified,
@@ -113,7 +129,7 @@ func TestValidateMVMCServiceCreateRequest(t *testing.T) {
 		{
 			name: "too many disks",
 			msg: validMVMCCreateRequest(func(r *mvmcv1.MVMCServiceCreateRequest) {
-				r.Disks = linuxDisks(9)
+				r.Disks = mvmcDisks(9)
 			}),
 			wantErr:          true,
 			wantErrorMessage: "validation error: disks: " + msgDiskCount,
@@ -262,14 +278,14 @@ func TestValidateManagedVMContainer(t *testing.T) {
 			ContactUuid:  testUUID,
 			Cpu:          4,
 			RamGb:        8,
-			Availability: mvmv1.Availability_AVAILABILITY_V2,
-			ServiceClass: mvmv1.ServiceClass_SERVICE_CLASS_SZ2,
+			Availability: mvmcv1.Availability_AVAILABILITY_V2,
+			ServiceClass: mvmcv1.ServiceClass_SERVICE_CLASS_SZ2,
 			LdapUuid:     testUUID,
 			LdapFqdn:     "ldap.example.com",
-			IpAddresses: []*mvmv1.IPAddress{{
+			IpAddresses: []*mvmcv1.IPAddress{{
 				Uuid:      testUUID,
 				IpAddress: "10.0.0.31",
-				NetworkInterface: &mvmv1.NetworkInterface{
+				NetworkInterface: &mvmcv1.NetworkInterface{
 					VlanUuid:   testUUID,
 					MacAddress: proto.String("AA:BB:CC:DD:EE:01"),
 				},

@@ -1,15 +1,119 @@
 from buf.validate import validate_pb2 as _validate_pb2
-from fits.api.mvm.v1 import mvm_pb2 as _mvm_pb2
 from fits.api.mvm.v1 import predefined_rules_pb2 as _predefined_rules_pb2
 from fits.api.v1 import common_pb2 as _common_pb2
 from fits.api.v1 import predefined_rules_pb2 as _predefined_rules_pb2_1
 from google.protobuf.internal import containers as _containers
+from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
 from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
+
+class Availability(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    AVAILABILITY_UNSPECIFIED: _ClassVar[Availability]
+    AVAILABILITY_V0: _ClassVar[Availability]
+    AVAILABILITY_V1: _ClassVar[Availability]
+    AVAILABILITY_V2: _ClassVar[Availability]
+    AVAILABILITY_V3: _ClassVar[Availability]
+
+class ServiceClass(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    SERVICE_CLASS_UNSPECIFIED: _ClassVar[ServiceClass]
+    SERVICE_CLASS_SZ1: _ClassVar[ServiceClass]
+    SERVICE_CLASS_SZ2: _ClassVar[ServiceClass]
+    SERVICE_CLASS_SZ3: _ClassVar[ServiceClass]
+
+class State(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    STATE_UNSPECIFIED: _ClassVar[State]
+    STATE_CREATING: _ClassVar[State]
+    STATE_ACTIVE: _ClassVar[State]
+    STATE_UPDATING: _ClassVar[State]
+    STATE_DELETED: _ClassVar[State]
+    STATE_ERROR: _ClassVar[State]
+
+class DiskType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    DISK_TYPE_UNSPECIFIED: _ClassVar[DiskType]
+    DISK_TYPE_OS: _ClassVar[DiskType]
+    DISK_TYPE_SYSTEM: _ClassVar[DiskType]
+    DISK_TYPE_DATA: _ClassVar[DiskType]
+AVAILABILITY_UNSPECIFIED: Availability
+AVAILABILITY_V0: Availability
+AVAILABILITY_V1: Availability
+AVAILABILITY_V2: Availability
+AVAILABILITY_V3: Availability
+SERVICE_CLASS_UNSPECIFIED: ServiceClass
+SERVICE_CLASS_SZ1: ServiceClass
+SERVICE_CLASS_SZ2: ServiceClass
+SERVICE_CLASS_SZ3: ServiceClass
+STATE_UNSPECIFIED: State
+STATE_CREATING: State
+STATE_ACTIVE: State
+STATE_UPDATING: State
+STATE_DELETED: State
+STATE_ERROR: State
+DISK_TYPE_UNSPECIFIED: DiskType
+DISK_TYPE_OS: DiskType
+DISK_TYPE_SYSTEM: DiskType
+DISK_TYPE_DATA: DiskType
+
+class Disk(_message.Message):
+    __slots__ = ("uuid", "name", "size_gb", "auto_extend", "mount_point", "disk_type")
+    UUID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    SIZE_GB_FIELD_NUMBER: _ClassVar[int]
+    AUTO_EXTEND_FIELD_NUMBER: _ClassVar[int]
+    MOUNT_POINT_FIELD_NUMBER: _ClassVar[int]
+    DISK_TYPE_FIELD_NUMBER: _ClassVar[int]
+    uuid: str
+    name: str
+    size_gb: int
+    auto_extend: bool
+    mount_point: str
+    disk_type: DiskType
+    def __init__(self, uuid: _Optional[str] = ..., name: _Optional[str] = ..., size_gb: _Optional[int] = ..., auto_extend: _Optional[bool] = ..., mount_point: _Optional[str] = ..., disk_type: _Optional[_Union[DiskType, str]] = ...) -> None: ...
+
+class IPAddress(_message.Message):
+    __slots__ = ("uuid", "ip_address", "network_interface")
+    UUID_FIELD_NUMBER: _ClassVar[int]
+    IP_ADDRESS_FIELD_NUMBER: _ClassVar[int]
+    NETWORK_INTERFACE_FIELD_NUMBER: _ClassVar[int]
+    uuid: str
+    ip_address: str
+    network_interface: NetworkInterface
+    def __init__(self, uuid: _Optional[str] = ..., ip_address: _Optional[str] = ..., network_interface: _Optional[_Union[NetworkInterface, _Mapping]] = ...) -> None: ...
+
+class NetworkInterface(_message.Message):
+    __slots__ = ("vlan_uuid", "mac_address")
+    VLAN_UUID_FIELD_NUMBER: _ClassVar[int]
+    MAC_ADDRESS_FIELD_NUMBER: _ClassVar[int]
+    vlan_uuid: str
+    mac_address: str
+    def __init__(self, vlan_uuid: _Optional[str] = ..., mac_address: _Optional[str] = ...) -> None: ...
+
+class InitialIPAddress(_message.Message):
+    __slots__ = ("vlan_uuid",)
+    VLAN_UUID_FIELD_NUMBER: _ClassVar[int]
+    vlan_uuid: str
+    def __init__(self, vlan_uuid: _Optional[str] = ...) -> None: ...
+
+class Status(_message.Message):
+    __slots__ = ("state", "info")
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    INFO_FIELD_NUMBER: _ClassVar[int]
+    state: State
+    info: str
+    def __init__(self, state: _Optional[_Union[State, str]] = ..., info: _Optional[str] = ...) -> None: ...
+
+class Backup(_message.Message):
+    __slots__ = ("enabled",)
+    ENABLED_FIELD_NUMBER: _ClassVar[int]
+    enabled: bool
+    def __init__(self, enabled: _Optional[bool] = ...) -> None: ...
 
 class ManagedVMContainer(_message.Message):
     __slots__ = ("uuid", "meta", "fqdn", "tenant", "project_uuid", "os_uuid", "location_uuid", "contact_uuid", "cpu", "ram_gb", "backup", "status", "availability", "service_class", "ldap_uuid", "ldap_fqdn", "disks", "ip_addresses", "order_reference")
@@ -42,16 +146,16 @@ class ManagedVMContainer(_message.Message):
     contact_uuid: str
     cpu: int
     ram_gb: int
-    backup: _mvm_pb2.Backup
-    status: _mvm_pb2.Status
-    availability: _mvm_pb2.Availability
-    service_class: _mvm_pb2.ServiceClass
+    backup: Backup
+    status: Status
+    availability: Availability
+    service_class: ServiceClass
     ldap_uuid: str
     ldap_fqdn: str
-    disks: _containers.RepeatedCompositeFieldContainer[_mvm_pb2.LinuxDisk]
-    ip_addresses: _containers.RepeatedCompositeFieldContainer[_mvm_pb2.IPAddress]
+    disks: _containers.RepeatedCompositeFieldContainer[Disk]
+    ip_addresses: _containers.RepeatedCompositeFieldContainer[IPAddress]
     order_reference: str
-    def __init__(self, uuid: _Optional[str] = ..., meta: _Optional[_Union[_common_pb2.Meta, _Mapping]] = ..., fqdn: _Optional[str] = ..., tenant: _Optional[str] = ..., project_uuid: _Optional[str] = ..., os_uuid: _Optional[str] = ..., location_uuid: _Optional[str] = ..., contact_uuid: _Optional[str] = ..., cpu: _Optional[int] = ..., ram_gb: _Optional[int] = ..., backup: _Optional[_Union[_mvm_pb2.Backup, _Mapping]] = ..., status: _Optional[_Union[_mvm_pb2.Status, _Mapping]] = ..., availability: _Optional[_Union[_mvm_pb2.Availability, str]] = ..., service_class: _Optional[_Union[_mvm_pb2.ServiceClass, str]] = ..., ldap_uuid: _Optional[str] = ..., ldap_fqdn: _Optional[str] = ..., disks: _Optional[_Iterable[_Union[_mvm_pb2.LinuxDisk, _Mapping]]] = ..., ip_addresses: _Optional[_Iterable[_Union[_mvm_pb2.IPAddress, _Mapping]]] = ..., order_reference: _Optional[str] = ...) -> None: ...
+    def __init__(self, uuid: _Optional[str] = ..., meta: _Optional[_Union[_common_pb2.Meta, _Mapping]] = ..., fqdn: _Optional[str] = ..., tenant: _Optional[str] = ..., project_uuid: _Optional[str] = ..., os_uuid: _Optional[str] = ..., location_uuid: _Optional[str] = ..., contact_uuid: _Optional[str] = ..., cpu: _Optional[int] = ..., ram_gb: _Optional[int] = ..., backup: _Optional[_Union[Backup, _Mapping]] = ..., status: _Optional[_Union[Status, _Mapping]] = ..., availability: _Optional[_Union[Availability, str]] = ..., service_class: _Optional[_Union[ServiceClass, str]] = ..., ldap_uuid: _Optional[str] = ..., ldap_fqdn: _Optional[str] = ..., disks: _Optional[_Iterable[_Union[Disk, _Mapping]]] = ..., ip_addresses: _Optional[_Iterable[_Union[IPAddress, _Mapping]]] = ..., order_reference: _Optional[str] = ...) -> None: ...
 
 class MVMCServiceGetRequest(_message.Message):
     __slots__ = ("uuid", "project_uuid")
@@ -105,13 +209,13 @@ class MVMCServiceCreateRequest(_message.Message):
     ram_gb: int
     order_reference: str
     labels: _common_pb2.Labels
-    backup: _mvm_pb2.Backup
-    availability: _mvm_pb2.Availability
-    service_class: _mvm_pb2.ServiceClass
+    backup: Backup
+    availability: Availability
+    service_class: ServiceClass
     ldap_uuid: str
-    disks: _containers.RepeatedCompositeFieldContainer[_mvm_pb2.LinuxDisk]
-    initial_ip_address: _mvm_pb2.InitialIPAddress
-    def __init__(self, project_uuid: _Optional[str] = ..., name_code: _Optional[str] = ..., os_uuid: _Optional[str] = ..., location_uuid: _Optional[str] = ..., contact_uuid: _Optional[str] = ..., cpu: _Optional[int] = ..., ram_gb: _Optional[int] = ..., order_reference: _Optional[str] = ..., labels: _Optional[_Union[_common_pb2.Labels, _Mapping]] = ..., backup: _Optional[_Union[_mvm_pb2.Backup, _Mapping]] = ..., availability: _Optional[_Union[_mvm_pb2.Availability, str]] = ..., service_class: _Optional[_Union[_mvm_pb2.ServiceClass, str]] = ..., ldap_uuid: _Optional[str] = ..., disks: _Optional[_Iterable[_Union[_mvm_pb2.LinuxDisk, _Mapping]]] = ..., initial_ip_address: _Optional[_Union[_mvm_pb2.InitialIPAddress, _Mapping]] = ...) -> None: ...
+    disks: _containers.RepeatedCompositeFieldContainer[Disk]
+    initial_ip_address: InitialIPAddress
+    def __init__(self, project_uuid: _Optional[str] = ..., name_code: _Optional[str] = ..., os_uuid: _Optional[str] = ..., location_uuid: _Optional[str] = ..., contact_uuid: _Optional[str] = ..., cpu: _Optional[int] = ..., ram_gb: _Optional[int] = ..., order_reference: _Optional[str] = ..., labels: _Optional[_Union[_common_pb2.Labels, _Mapping]] = ..., backup: _Optional[_Union[Backup, _Mapping]] = ..., availability: _Optional[_Union[Availability, str]] = ..., service_class: _Optional[_Union[ServiceClass, str]] = ..., ldap_uuid: _Optional[str] = ..., disks: _Optional[_Iterable[_Union[Disk, _Mapping]]] = ..., initial_ip_address: _Optional[_Union[InitialIPAddress, _Mapping]] = ...) -> None: ...
 
 class MVMCServiceCreateResponse(_message.Message):
     __slots__ = ("uuid",)
