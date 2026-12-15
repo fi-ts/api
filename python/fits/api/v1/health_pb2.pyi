@@ -20,6 +20,7 @@ class Service(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     SERVICE_UNSPECIFIED: _ClassVar[Service]
     SERVICE_MVM: _ClassVar[Service]
     SERVICE_PCVM: _ClassVar[Service]
+    SERVICE_MVMC: _ClassVar[Service]
 SERVICE_STATUS_UNSPECIFIED: ServiceStatus
 SERVICE_STATUS_DEGRADED: ServiceStatus
 SERVICE_STATUS_UNHEALTHY: ServiceStatus
@@ -27,6 +28,7 @@ SERVICE_STATUS_HEALTHY: ServiceStatus
 SERVICE_UNSPECIFIED: Service
 SERVICE_MVM: Service
 SERVICE_PCVM: Service
+SERVICE_MVMC: Service
 
 class Health(_message.Message):
     __slots__ = ("services",)

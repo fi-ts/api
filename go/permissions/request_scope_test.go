@@ -15,6 +15,7 @@ import (
 	// A new API package must be added here, otherwise the tests below fail
 	// because its services cannot be found.
 	_ "github.com/fi-ts/api/go/fits/api/mvm/v1"
+	_ "github.com/fi-ts/api/go/fits/api/mvmc/v1"
 	_ "github.com/fi-ts/api/go/fits/api/pcvm/v1"
 	_ "github.com/fi-ts/api/go/fits/api/v1"
 )

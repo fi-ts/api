@@ -10,6 +10,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 };
 import { createClient } from "@connectrpc/connect";
 import { createConnectTransport } from "@connectrpc/connect-web";
+import { MVMCService as Apimvmcv1MVMCService } from "./fits/api/mvmc/v1/mvmc_pb";
 import { ContactService as Apimvmv1ContactService } from "./fits/api/mvm/v1/contact_pb";
 import { DomainService as Apimvmv1DomainService } from "./fits/api/mvm/v1/domain_pb";
 import { LDAPService as Apimvmv1LDAPService } from "./fits/api/mvm/v1/ldap_pb";
@@ -56,6 +57,12 @@ class ClientImpl {
     constructor(transport) {
         this.transport = transport;
     }
+    apimvmcv1() {
+        if (!this._apimvmcv1) {
+            this._apimvmcv1 = new Apimvmcv1Impl(this.transport);
+        }
+        return this._apimvmcv1;
+    }
     apimvmv1() {
         if (!this._apimvmv1) {
             this._apimvmv1 = new Apimvmv1Impl(this.transport);
@@ -73,6 +80,17 @@ class ClientImpl {
             this._apiv1 = new Apiv1Impl(this.transport);
         }
         return this._apiv1;
+    }
+}
+class Apimvmcv1Impl {
+    constructor(transport) {
+        this.transport = transport;
+    }
+    mvmc() {
+        if (!this._mvmc) {
+            this._mvmc = createClient(Apimvmcv1MVMCService, this.transport);
+        }
+        return this._mvmc;
     }
 }
 class Apimvmv1Impl {

@@ -8,6 +8,8 @@ import (
 
 	"github.com/fi-ts/api/go/fits/api/mvm/v1/mvmv1connect"
 	"github.com/fi-ts/api/go/fits/api/mvm/v1/mvmv1mcp"
+	"github.com/fi-ts/api/go/fits/api/mvmc/v1/mvmcv1connect"
+	"github.com/fi-ts/api/go/fits/api/mvmc/v1/mvmcv1mcp"
 	"github.com/fi-ts/api/go/fits/api/pcvm/v1/pcvmv1connect"
 	"github.com/fi-ts/api/go/fits/api/pcvm/v1/pcvmv1mcp"
 	"github.com/fi-ts/api/go/fits/api/v1/apiv1connect"
@@ -16,6 +18,7 @@ import (
 
 type (
 	Client interface {
+		Apimvmcv1() Apimvmcv1
 		Apimvmv1() Apimvmv1
 		Apipcvmv1() Apipcvmv1
 		Apiv1() Apiv1
@@ -25,6 +28,16 @@ type (
 
 		interceptors []connect.Interceptor
 	}
+	Apimvmcv1 interface {
+		MVMC() mvmcv1connect.MVMCServiceClient
+
+		EnableMCP(mcps runtime.MCPServer, opts ...runtime.Option)
+	}
+
+	apimvmcv1 struct {
+		mvmcservice mvmcv1connect.MVMCServiceClient
+	}
+
 	Apimvmv1 interface {
 		Contact() mvmv1connect.ContactServiceClient
 		Domain() mvmv1connect.DomainServiceClient
@@ -85,6 +98,22 @@ type (
 		versionservice              apiv1connect.VersionServiceClient
 	}
 )
+
+func (c *client) Apimvmcv1() Apimvmcv1 {
+	a := &apimvmcv1{
+		mvmcservice: mvmcv1connect.NewMVMCServiceClient(
+			c.config.HttpClient(),
+			c.config.BaseURL,
+			connect.WithInterceptors(c.interceptors...),
+			compress.WithAll(compress.LevelBalanced),
+		),
+	}
+	return a
+}
+
+func (c *apimvmcv1) MVMC() mvmcv1connect.MVMCServiceClient {
+	return c.mvmcservice
+}
 
 func (c *client) Apimvmv1() Apimvmv1 {
 	a := &apimvmv1{
@@ -267,6 +296,10 @@ func (c *apiv1) Token() apiv1connect.TokenServiceClient {
 }
 func (c *apiv1) Version() apiv1connect.VersionServiceClient {
 	return c.versionservice
+}
+
+func (c *apimvmcv1) EnableMCP(mcps runtime.MCPServer, opts ...runtime.Option) {
+	mvmcv1mcp.ForwardToMVMCServiceClient(mcps, c.MVMC(), opts...)
 }
 
 func (c *apimvmv1) EnableMCP(mcps runtime.MCPServer, opts ...runtime.Option) {

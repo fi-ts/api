@@ -943,6 +943,73 @@
         
           
           <li>
+            <a href="#fits%2fapi%2fmvmc%2fv1%2fmvmc.proto">fits/api/mvmc/v1/mvmc.proto</a>
+            <ul>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.MVMCServiceCreateRequest"><span class="badge">M</span>MVMCServiceCreateRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.MVMCServiceCreateResponse"><span class="badge">M</span>MVMCServiceCreateResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.MVMCServiceDeleteRequest"><span class="badge">M</span>MVMCServiceDeleteRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.MVMCServiceDeleteResponse"><span class="badge">M</span>MVMCServiceDeleteResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.MVMCServiceGetRequest"><span class="badge">M</span>MVMCServiceGetRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.MVMCServiceGetResponse"><span class="badge">M</span>MVMCServiceGetResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.MVMCServiceListRequest"><span class="badge">M</span>MVMCServiceListRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.MVMCServiceListResponse"><span class="badge">M</span>MVMCServiceListResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.MVMCServiceValidateCreateRequest"><span class="badge">M</span>MVMCServiceValidateCreateRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.MVMCServiceValidateCreateResponse"><span class="badge">M</span>MVMCServiceValidateCreateResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.MVMCServiceValidateDeleteRequest"><span class="badge">M</span>MVMCServiceValidateDeleteRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.MVMCServiceValidateDeleteResponse"><span class="badge">M</span>MVMCServiceValidateDeleteResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.ManagedVMContainer"><span class="badge">M</span>ManagedVMContainer</a>
+                </li>
+              
+              
+              
+              
+                <li>
+                  <a href="#fits.api.mvmc.v1.MVMCService"><span class="badge">S</span>MVMCService</a>
+                </li>
+              
+            </ul>
+          </li>
+        
+          
+          <li>
             <a href="#fits%2fapi%2fpcvm%2fv1%2fpcvm.proto">fits/api/pcvm/v1/pcvm.proto</a>
             <ul>
               
@@ -5886,6 +5953,583 @@ Only additional IP addresses (without a MAC address) can be deleted.</p></td>
     
       
       <div class="file-heading">
+        <h2 id="fits/api/mvmc/v1/mvmc.proto">fits/api/mvmc/v1/mvmc.proto</h2><a href="#title">Top</a>
+      </div>
+      <p></p>
+
+      
+        <h3 id="fits.api.mvmc.v1.MVMCServiceCreateRequest">MVMCServiceCreateRequest</h3>
+        <p>Request to create a new MVMC.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>project_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the project this MVMC belongs to. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>name_code</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Required 4-character code (digits and letters); the FQDN is derived from it. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>os_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the operating system image to install. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>location_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the datacenter location; the MVMC is scheduled into one data center within it. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>contact_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the contact person responsible for this MVMC. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>cpu</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>Number of CPU cores. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>ram_gb</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>RAM in GiB. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>order_reference</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Customer reference for this operation, e.g. a ticket ID. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>labels</td>
+                  <td><a href="#fits.api.v1.Labels">fits.api.v1.Labels</a></td>
+                  <td></td>
+                  <td><p>Optional key-value labels for this MVMC. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>backup</td>
+                  <td><a href="#fits.api.mvm.v1.Backup">fits.api.mvm.v1.Backup</a></td>
+                  <td></td>
+                  <td><p>Backup configuration of the MVMC. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>availability</td>
+                  <td><a href="#fits.api.mvm.v1.Availability">fits.api.mvm.v1.Availability</a></td>
+                  <td></td>
+                  <td><p>Availability level. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>service_class</td>
+                  <td><a href="#fits.api.mvm.v1.ServiceClass">fits.api.mvm.v1.ServiceClass</a></td>
+                  <td></td>
+                  <td><p>Service class; only certain combinations with availability are valid. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>ldap_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the LDAP directory the MVMC should integrate with. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>disks</td>
+                  <td><a href="#fits.api.mvm.v1.LinuxDisk">fits.api.mvm.v1.LinuxDisk</a></td>
+                  <td>repeated</td>
+                  <td><p>Disks for the MVMC, excluding the OS disk; must contain exactly one
+system disk plus any number of data disks (see fits.api.mvm.v1.DiskType). </p></td>
+                </tr>
+              
+                <tr>
+                  <td>initial_ip_address</td>
+                  <td><a href="#fits.api.mvm.v1.InitialIPAddress">fits.api.mvm.v1.InitialIPAddress</a></td>
+                  <td></td>
+                  <td><p>Provides the target VLAN for the initial IP address. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.MVMCServiceCreateResponse">MVMCServiceCreateResponse</h3>
+        <p>Response for MVMC create requests.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the created MVMC. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.MVMCServiceDeleteRequest">MVMCServiceDeleteRequest</h3>
+        <p>Request to delete a MVMC instance.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the MVMC to delete. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>project_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the project the MVMC belongs to. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>order_reference</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Customer reference for this operation, e.g. a ticket ID. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.MVMCServiceDeleteResponse">MVMCServiceDeleteResponse</h3>
+        <p>Response for Delete; an empty response means the deletion was accepted.</p>
+
+        
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.MVMCServiceGetRequest">MVMCServiceGetRequest</h3>
+        <p>Request to get a MVMC by UUID.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the MVMC. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>project_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the project this MVMC belongs to. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.MVMCServiceGetResponse">MVMCServiceGetResponse</h3>
+        <p>Response containing the requested MVMC.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>mvmc</td>
+                  <td><a href="#fits.api.mvmc.v1.ManagedVMContainer">ManagedVMContainer</a></td>
+                  <td></td>
+                  <td><p>The MVMC. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.MVMCServiceListRequest">MVMCServiceListRequest</h3>
+        <p>Request to list MVMCs.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>project_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the project to list MVMCs for. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.MVMCServiceListResponse">MVMCServiceListResponse</h3>
+        <p>Response containing the list of MVMCs.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>mvmcs</td>
+                  <td><a href="#fits.api.mvmc.v1.ManagedVMContainer">ManagedVMContainer</a></td>
+                  <td>repeated</td>
+                  <td><p>The MVMC instances. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.MVMCServiceValidateCreateRequest">MVMCServiceValidateCreateRequest</h3>
+        <p>Request to validate a MVMC create without creating anything.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>create</td>
+                  <td><a href="#fits.api.mvmc.v1.MVMCServiceCreateRequest">MVMCServiceCreateRequest</a></td>
+                  <td></td>
+                  <td><p>The create request to validate. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.MVMCServiceValidateCreateResponse">MVMCServiceValidateCreateResponse</h3>
+        <p>Response for ValidateCreate; violations are returned as an InvalidArgument error.</p>
+
+        
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.MVMCServiceValidateDeleteRequest">MVMCServiceValidateDeleteRequest</h3>
+        <p>Request to validate a MVMC delete without deleting anything.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>delete</td>
+                  <td><a href="#fits.api.mvmc.v1.MVMCServiceDeleteRequest">MVMCServiceDeleteRequest</a></td>
+                  <td></td>
+                  <td><p>The delete request to validate. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.MVMCServiceValidateDeleteResponse">MVMCServiceValidateDeleteResponse</h3>
+        <p>Response for ValidateDelete; violations are returned as an InvalidArgument error.</p>
+
+        
+
+        
+      
+        <h3 id="fits.api.mvmc.v1.ManagedVMContainer">ManagedVMContainer</h3>
+        <p>ManagedVMContainer is a managed VM container as returned by the API.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of this MVMC. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>meta</td>
+                  <td><a href="#fits.api.v1.Meta">fits.api.v1.Meta</a></td>
+                  <td></td>
+                  <td><p>Metadata for this MVMC. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>fqdn</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>FQDN of the MVMC, derived from the name at creation or generated by the backend. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>tenant</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Tenant this MVMC belongs to. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>project_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the project this MVMC belongs to. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>os_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the OS image installed on the MVMC; resolve the title via the OS endpoint. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>location_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the datacenter location. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>contact_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the contact person responsible for this MVMC. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>cpu</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>Number of CPU cores. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>ram_gb</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>RAM in GiB. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>backup</td>
+                  <td><a href="#fits.api.mvm.v1.Backup">fits.api.mvm.v1.Backup</a></td>
+                  <td></td>
+                  <td><p>Backup configuration of the MVMC. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>status</td>
+                  <td><a href="#fits.api.mvm.v1.Status">fits.api.mvm.v1.Status</a></td>
+                  <td></td>
+                  <td><p>Status of the MVMC. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>availability</td>
+                  <td><a href="#fits.api.mvm.v1.Availability">fits.api.mvm.v1.Availability</a></td>
+                  <td></td>
+                  <td><p>Availability level. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>service_class</td>
+                  <td><a href="#fits.api.mvm.v1.ServiceClass">fits.api.mvm.v1.ServiceClass</a></td>
+                  <td></td>
+                  <td><p>Service class. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>ldap_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the LDAP directory the MVMC is integrated with. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>ldap_fqdn</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>FQDN of the LDAP directory the MVMC is integrated with. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>disks</td>
+                  <td><a href="#fits.api.mvm.v1.LinuxDisk">fits.api.mvm.v1.LinuxDisk</a></td>
+                  <td>repeated</td>
+                  <td><p>Disks configured on the MVMC. See fits.api.mvm.v1.DiskType for the kinds of disks. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>ip_addresses</td>
+                  <td><a href="#fits.api.mvm.v1.IPAddress">fits.api.mvm.v1.IPAddress</a></td>
+                  <td>repeated</td>
+                  <td><p>IP addresses attached to the MVMC (IPv4 only).
+At least one of them is bound to a network interface with its own MAC
+address; additional IP addresses share an existing interface. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>order_reference</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Customer reference provided by the user, e.g. a ticket ID. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+
+      
+
+      
+
+      
+        <h3 id="fits.api.mvmc.v1.MVMCService">MVMCService</h3>
+        <p>MVMCService provides managed VM container (MVMC) operations.</p><p>A MVMC is a managed Linux host that runs containers. Enums, disks, IP</p><p>addresses and the validation rules are shared with the managed VM (MVM)</p><p>API in fits.api.mvm.v1; so are the lookup services for OS images,</p><p>locations, VLANs, LDAP directories and contacts.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Method Name</td><td>Request Type</td><td>Response Type</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>Create</td>
+                <td><a href="#fits.api.mvmc.v1.MVMCServiceCreateRequest">MVMCServiceCreateRequest</a></td>
+                <td><a href="#fits.api.mvmc.v1.MVMCServiceCreateResponse">MVMCServiceCreateResponse</a></td>
+                <td><p>Creates a new MVMC.</p></td>
+              </tr>
+            
+              <tr>
+                <td>ValidateCreate</td>
+                <td><a href="#fits.api.mvmc.v1.MVMCServiceValidateCreateRequest">MVMCServiceValidateCreateRequest</a></td>
+                <td><a href="#fits.api.mvmc.v1.MVMCServiceValidateCreateResponse">MVMCServiceValidateCreateResponse</a></td>
+                <td><p>Validates a MVMC create request without creating anything (dry-run).</p></td>
+              </tr>
+            
+              <tr>
+                <td>Get</td>
+                <td><a href="#fits.api.mvmc.v1.MVMCServiceGetRequest">MVMCServiceGetRequest</a></td>
+                <td><a href="#fits.api.mvmc.v1.MVMCServiceGetResponse">MVMCServiceGetResponse</a></td>
+                <td><p>Returns the MVMC with the specified UUID.</p></td>
+              </tr>
+            
+              <tr>
+                <td>List</td>
+                <td><a href="#fits.api.mvmc.v1.MVMCServiceListRequest">MVMCServiceListRequest</a></td>
+                <td><a href="#fits.api.mvmc.v1.MVMCServiceListResponse">MVMCServiceListResponse</a></td>
+                <td><p>Returns the list of all MVMCs of a project.</p></td>
+              </tr>
+            
+              <tr>
+                <td>Delete</td>
+                <td><a href="#fits.api.mvmc.v1.MVMCServiceDeleteRequest">MVMCServiceDeleteRequest</a></td>
+                <td><a href="#fits.api.mvmc.v1.MVMCServiceDeleteResponse">MVMCServiceDeleteResponse</a></td>
+                <td><p>Deletes a MVMC.</p></td>
+              </tr>
+            
+              <tr>
+                <td>ValidateDelete</td>
+                <td><a href="#fits.api.mvmc.v1.MVMCServiceValidateDeleteRequest">MVMCServiceValidateDeleteRequest</a></td>
+                <td><a href="#fits.api.mvmc.v1.MVMCServiceValidateDeleteResponse">MVMCServiceValidateDeleteResponse</a></td>
+                <td><p>Validates a MVMC delete request without deleting anything (dry-run).</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+
+        
+    
+      
+      <div class="file-heading">
         <h2 id="fits/api/pcvm/v1/pcvm.proto">fits/api/pcvm/v1/pcvm.proto</h2><a href="#title">Top</a>
       </div>
       <p></p>
@@ -7738,6 +8382,12 @@ returned exactly once and never stored by the api server. </p></td>
                 <td>SERVICE_PCVM</td>
                 <td>2</td>
                 <td><p>SERVICE_PCVM the public cloud vm service</p></td>
+              </tr>
+            
+              <tr>
+                <td>SERVICE_MVMC</td>
+                <td>3</td>
+                <td><p>SERVICE_MVMC the managed VM container service</p></td>
               </tr>
             
           </tbody>

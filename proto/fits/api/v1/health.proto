@@ -33,6 +33,8 @@ enum Service {
   SERVICE_MVM = 1 [(enum_string_value) = "mvm"];
   // SERVICE_PCVM the public cloud vm service
   SERVICE_PCVM = 2 [(enum_string_value) = "pcvm"];
+  // SERVICE_MVMC the managed VM container service
+  SERVICE_MVMC = 3 [(enum_string_value) = "mvmc"];
 }
 
 // Health reports the health status of all services.
