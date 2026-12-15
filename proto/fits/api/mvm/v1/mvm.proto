@@ -362,7 +362,8 @@ message ManagedVM {
   // UUID of the OS image installed on the MVM; resolve the title via the OS endpoint.
   string os_uuid = 6 [(buf.validate.field).string.uuid = true];
   // UUID of the datacenter location.
-  string location_uuid = 7 [(buf.validate.field).string.uuid = true];
+  // Unset while the MVM is in transition (e.g. being provisioned or moved).
+  optional string location_uuid = 7 [(buf.validate.field).string.uuid = true];
   // UUID of the contact person responsible for this MVM.
   string contact_uuid = 8 [(buf.validate.field).string.uuid = true];
   // Number of CPU cores.
