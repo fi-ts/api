@@ -228,7 +228,6 @@ func TestValidateManagedVM(t *testing.T) {
  - tenant: must be within 2 and 128 characters
  - project_uuid: value is empty, which is not a valid UUID
  - os_uuid: value is empty, which is not a valid UUID
- - location_uuid: value is empty, which is not a valid UUID
  - contact_uuid: value is empty, which is not a valid UUID
  - cpu: must be within 1 and 64 CPU cores
  - ram_gb: must be within 4 and 512 GiB

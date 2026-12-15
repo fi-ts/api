@@ -984,7 +984,8 @@ type ManagedVM struct {
 	// UUID of the OS image installed on the MVM; resolve the title via the OS endpoint.
 	OsUuid string `protobuf:"bytes,6,opt,name=os_uuid,json=osUuid,proto3" json:"os_uuid,omitempty"`
 	// UUID of the datacenter location.
-	LocationUuid string `protobuf:"bytes,7,opt,name=location_uuid,json=locationUuid,proto3" json:"location_uuid,omitempty"`
+	// Unset while the MVM is in transition (e.g. being provisioned or moved).
+	LocationUuid *string `protobuf:"bytes,7,opt,name=location_uuid,json=locationUuid,proto3,oneof" json:"location_uuid,omitempty"`
 	// UUID of the contact person responsible for this MVM.
 	ContactUuid string `protobuf:"bytes,8,opt,name=contact_uuid,json=contactUuid,proto3" json:"contact_uuid,omitempty"`
 	// Number of CPU cores.
@@ -1091,8 +1092,8 @@ func (x *ManagedVM) GetOsUuid() string {
 }
 
 func (x *ManagedVM) GetLocationUuid() string {
-	if x != nil {
-		return x.LocationUuid
+	if x != nil && x.LocationUuid != nil {
+		return *x.LocationUuid
 	}
 	return ""
 }
@@ -4011,15 +4012,15 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x05state\x18\x01 \x01(\x0e2\x16.fits.api.mvm.v1.StateB\b\xbaH\x05\x82\x01\x02\x10\x01R\x05state\x12\x1f\n" +
 	"\x04info\x18\x02 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\x04info\"\"\n" +
 	"\x06Backup\x12\x18\n" +
-	"\aenabled\x18\x01 \x01(\bR\aenabled\"\xf5\b\n" +
+	"\aenabled\x18\x01 \x01(\bR\aenabled\"\x8c\t\n" +
 	"\tManagedVM\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12%\n" +
 	"\x04meta\x18\x02 \x01(\v2\x11.fits.api.v1.MetaR\x04meta\x12\x1f\n" +
 	"\x04fqdn\x18\x03 \x01(\tB\v\xbaH\br\x06\xc0\xd9˱\x02\x01R\x04fqdn\x12#\n" +
 	"\x06tenant\x18\x04 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x06tenant\x12+\n" +
 	"\fproject_uuid\x18\x05 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x12!\n" +
-	"\aos_uuid\x18\x06 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x06osUuid\x12-\n" +
-	"\rlocation_uuid\x18\a \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\flocationUuid\x12+\n" +
+	"\aos_uuid\x18\x06 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x06osUuid\x122\n" +
+	"\rlocation_uuid\x18\a \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x01R\flocationUuid\x88\x01\x01\x12+\n" +
 	"\fcontact_uuid\x18\b \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vcontactUuid\x12\x1d\n" +
 	"\x03cpu\x18\t \x01(\rB\v\xbaH\b*\x06\xb8\x86\xbd\xb1\x02\x01R\x03cpu\x12\"\n" +
 	"\x06ram_gb\x18\n" +
@@ -4036,7 +4037,8 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x1eip_addresses.network_interface\x127must contain at least one IP address with a MAC address\x1a6this.exists(ip, has(ip.network_interface.mac_address))R\vipAddresses\x124\n" +
 	"\x0forder_reference\x18\x12 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x127\n" +
 	"\tsnapshots\x18\x13 \x03(\v2\x19.fits.api.mvm.v1.SnapshotR\tsnapshotsB\x10\n" +
-	"\adetails\x12\x05\xbaH\x02\b\x01\"I\n" +
+	"\adetails\x12\x05\xbaH\x02\b\x01B\x10\n" +
+	"\x0e_location_uuid\"I\n" +
 	"\bSnapshot\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\v\xbaH\br\x06\xe0\xd9˱\x02\x01R\x04name\"a\n" +
