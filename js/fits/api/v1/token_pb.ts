@@ -5,7 +5,7 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../../buf/validate/validate_pb.js";
-import type { Meta, ProjectRole, RoleContext, TenantRole } from "./common_pb.js";
+import type { Meta, ProjectRole, ResourceRoleAssignment, ResourceType, RoleContext, TenantRole } from "./common_pb.js";
 import { file_fits_api_v1_common } from "./common_pb.js";
 import { file_fits_api_v1_predefined_rules } from "./predefined_rules_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
@@ -16,7 +16,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file fits/api/v1/token.proto.
  */
 export const file_fits_api_v1_token: GenFile = /*@__PURE__*/
-  fileDesc("ChdmaXRzL2FwaS92MS90b2tlbi5wcm90bxILZml0cy5hcGkudjEi0wcKBVRva2VuEhYKBHV1aWQYASABKAlCCLpIBXIDsAEBEhgKBHVzZXIYAiABKAlCCrpIB3IFEAIYgAQSHwoEbWV0YRgDIAEoCzIRLmZpdHMuYXBpLnYxLk1ldGESIAoLZGVzY3JpcHRpb24YBCABKAlCC7pICHIGyLOusQIBEkQKC3Blcm1pc3Npb25zGAUgAygLMiQuZml0cy5hcGkudjEuUGVybWlzc2lvbnNCeVZpc2liaWxpdHlCCbpIBpIBAxD0AxIrCgdleHBpcmVzGAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBItCglpc3N1ZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjQKCnRva2VuX3R5cGUYCCABKA4yFi5maXRzLmFwaS52MS5Ub2tlblR5cGVCCLpIBYIBAhABEk8KDXByb2plY3Rfcm9sZXMYCSADKAsyJC5maXRzLmFwaS52MS5Ub2tlbi5Qcm9qZWN0Um9sZXNFbnRyeUISukgPmgEMwJW4sQIByJW4sQIBEk0KDHRlbmFudF9yb2xlcxgKIAMoCzIjLmZpdHMuYXBpLnYxLlRva2VuLlRlbmFudFJvbGVzRW50cnlCErpID5oBDMCVuLECAdCVuLECARInCglyYXdfcm9sZXMYCyADKAlCFLpIEZIBDtCks7ECAdiks7ECARgBEhYKBG5hbWUYDCABKAlCCLpIBXIDGIACEhcKBWVtYWlsGA0gASgJQgi6SAVyAxiAAhIcCgpmaXJzdF9uYW1lGA4gASgJQgi6SAVyAxiAAhIbCglsYXN0X25hbWUYDyABKAlCCLpIBXIDGIACGlMKEVByb2plY3RSb2xlc0VudHJ5EgsKA2tleRgBIAEoCRItCgV2YWx1ZRgCIAEoCzIeLmZpdHMuYXBpLnYxLlByb2plY3RBc3NpZ25tZW50OgI4ARpRChBUZW5hbnRSb2xlc0VudHJ5EgsKA2tleRgBIAEoCRIsCgV2YWx1ZRgCIAEoCzIdLmZpdHMuYXBpLnYxLlRlbmFudEFzc2lnbm1lbnQ6AjgBOp8BukibARqYAQobdG9rZW4ucGVybWlzc2lvbnMudXNlcnRva2VuEil0b2tlbiB0eXBlIHVzZXIgbXVzdCBub3QgaGF2ZSBwZXJtaXNzaW9ucxpOKHRoaXMudG9rZW5fdHlwZSA9PSAyICYmIHRoaXMucGVybWlzc2lvbnMuc2l6ZSgpID09IDApIHx8IHRoaXMudG9rZW5fdHlwZSAhPSAyInoKEVByb2plY3RBc3NpZ25tZW50EjAKBHJvbGUYASABKA4yGC5maXRzLmFwaS52MS5Qcm9qZWN0Um9sZUIIukgFggECEAESMwoHY29udGV4dBgCIAEoDjIYLmZpdHMuYXBpLnYxLlJvbGVDb250ZXh0Qgi6SAWCAQIQASJ4ChBUZW5hbnRBc3NpZ25tZW50Ei8KBHJvbGUYASABKA4yFy5maXRzLmFwaS52MS5UZW5hbnRSb2xlQgi6SAWCAQIQARIzCgdjb250ZXh0GAIgASgOMhguZml0cy5hcGkudjEuUm9sZUNvbnRleHRCCLpIBYIBAhABIkkKEE1ldGhvZFBlcm1pc3Npb24SGQoHc3ViamVjdBgBIAEoCUIIukgFcgMYgAISGgoHbWV0aG9kcxgCIAMoCUIJukgGkgEDEPQDIu0BChdQZXJtaXNzaW9uc0J5VmlzaWJpbGl0eRIwCgZwdWJsaWMYASABKAsyHi5maXRzLmFwaS52MS5QdWJsaWNQZXJtaXNzaW9uc0gAEiwKBHNlbGYYAiABKAsyHC5maXRzLmFwaS52MS5TZWxmUGVybWlzc2lvbnNIABIyCgdwcm9qZWN0GAMgASgLMh8uZml0cy5hcGkudjEuUHJvamVjdFBlcm1pc3Npb25zSAASMAoGdGVuYW50GAQgASgLMh4uZml0cy5hcGkudjEuVGVuYW50UGVybWlzc2lvbnNIAEIMCgp2aXNpYmlsaXR5Ii8KEVB1YmxpY1Blcm1pc3Npb25zEhoKB21ldGhvZHMYASADKAlCCbpIBpIBAxD0AyItCg9TZWxmUGVybWlzc2lvbnMSGgoHbWV0aG9kcxgBIAMoCUIJukgGkgEDEPQDIk4KElByb2plY3RQZXJtaXNzaW9ucxIcCgdwcm9qZWN0GAEgASgJQgu6SAhyBpi0rrECARIaCgdtZXRob2RzGAIgAygJQgm6SAaSAQMQ9AMiSwoRVGVuYW50UGVybWlzc2lvbnMSGgoFbG9naW4YASABKAlCC7pICHIGkLSusQIBEhoKB21ldGhvZHMYAiADKAlCCbpIBpIBAxD0AyIZChdUb2tlblNlcnZpY2VMaXN0UmVxdWVzdCI+ChhUb2tlblNlcnZpY2VMaXN0UmVzcG9uc2USIgoGdG9rZW5zGAEgAygLMhIuZml0cy5hcGkudjEuVG9rZW4iMwoZVG9rZW5TZXJ2aWNlUmV2b2tlUmVxdWVzdBIWCgR1dWlkGAEgASgJQgi6SAVyA7ABASIcChpUb2tlblNlcnZpY2VSZXZva2VSZXNwb25zZSIwChZUb2tlblNlcnZpY2VHZXRSZXF1ZXN0EhYKBHV1aWQYASABKAlCCLpIBXIDsAEBIjwKF1Rva2VuU2VydmljZUdldFJlc3BvbnNlEiEKBXRva2VuGAEgASgLMhIuZml0cy5hcGkudjEuVG9rZW4qUAoJVG9rZW5UeXBlEhoKFlRPS0VOX1RZUEVfVU5TUEVDSUZJRUQQABISCg5UT0tFTl9UWVBFX0FQSRABEhMKD1RPS0VOX1RZUEVfVVNFUhACMq4CCgxUb2tlblNlcnZpY2USWgoDR2V0EiMuZml0cy5hcGkudjEuVG9rZW5TZXJ2aWNlR2V0UmVxdWVzdBokLmZpdHMuYXBpLnYxLlRva2VuU2VydmljZUdldFJlc3BvbnNlIgjY8xgC4PMYARJdCgRMaXN0EiQuZml0cy5hcGkudjEuVG9rZW5TZXJ2aWNlTGlzdFJlcXVlc3QaJS5maXRzLmFwaS52MS5Ub2tlblNlcnZpY2VMaXN0UmVzcG9uc2UiCNjzGALg8xgBEmMKBlJldm9rZRImLmZpdHMuYXBpLnYxLlRva2VuU2VydmljZVJldm9rZVJlcXVlc3QaJy5maXRzLmFwaS52MS5Ub2tlblNlcnZpY2VSZXZva2VSZXNwb25zZSII2PMYAuDzGAFClgEKD2NvbS5maXRzLmFwaS52MUIKVG9rZW5Qcm90b1ABWilnaXRodWIuY29tL2ZpLXRzL2FwaS9nby9maXRzL2FwaS92MTthcGl2MaICA0ZBWKoCC0ZpdHMuQXBpLlYxygILRml0c1xBcGlcVjHiAhdGaXRzXEFwaVxWMVxHUEJNZXRhZGF0YeoCDUZpdHM6OkFwaTo6VjFiBnByb3RvMw", [file_buf_validate_validate, file_fits_api_v1_common, file_fits_api_v1_predefined_rules, file_google_protobuf_timestamp]);
+  fileDesc("ChdmaXRzL2FwaS92MS90b2tlbi5wcm90bxILZml0cy5hcGkudjEikAgKBVRva2VuEhYKBHV1aWQYASABKAlCCLpIBXIDsAEBEhgKBHVzZXIYAiABKAlCCrpIB3IFEAIYgAQSHwoEbWV0YRgDIAEoCzIRLmZpdHMuYXBpLnYxLk1ldGESIAoLZGVzY3JpcHRpb24YBCABKAlCC7pICHIGyLOusQIBEkQKC3Blcm1pc3Npb25zGAUgAygLMiQuZml0cy5hcGkudjEuUGVybWlzc2lvbnNCeVZpc2liaWxpdHlCCbpIBpIBAxD0AxIrCgdleHBpcmVzGAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBItCglpc3N1ZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjQKCnRva2VuX3R5cGUYCCABKA4yFi5maXRzLmFwaS52MS5Ub2tlblR5cGVCCLpIBYIBAhABEk8KDXByb2plY3Rfcm9sZXMYCSADKAsyJC5maXRzLmFwaS52MS5Ub2tlbi5Qcm9qZWN0Um9sZXNFbnRyeUISukgPmgEMwJW4sQIByJW4sQIBEk0KDHRlbmFudF9yb2xlcxgKIAMoCzIjLmZpdHMuYXBpLnYxLlRva2VuLlRlbmFudFJvbGVzRW50cnlCErpID5oBDMCVuLECAdCVuLECARInCglyYXdfcm9sZXMYCyADKAlCFLpIEZIBDtCks7ECAdiks7ECARgBEhYKBG5hbWUYDCABKAlCCLpIBXIDGIACEhcKBWVtYWlsGA0gASgJQgi6SAVyAxiAAhIcCgpmaXJzdF9uYW1lGA4gASgJQgi6SAVyAxiAAhIbCglsYXN0X25hbWUYDyABKAlCCLpIBXIDGIACEjsKDnJlc291cmNlX3JvbGVzGBAgAygLMiMuZml0cy5hcGkudjEuUmVzb3VyY2VSb2xlQXNzaWdubWVudBpTChFQcm9qZWN0Um9sZXNFbnRyeRILCgNrZXkYASABKAkSLQoFdmFsdWUYAiABKAsyHi5maXRzLmFwaS52MS5Qcm9qZWN0QXNzaWdubWVudDoCOAEaUQoQVGVuYW50Um9sZXNFbnRyeRILCgNrZXkYASABKAkSLAoFdmFsdWUYAiABKAsyHS5maXRzLmFwaS52MS5UZW5hbnRBc3NpZ25tZW50OgI4ATqfAbpImwEamAEKG3Rva2VuLnBlcm1pc3Npb25zLnVzZXJ0b2tlbhIpdG9rZW4gdHlwZSB1c2VyIG11c3Qgbm90IGhhdmUgcGVybWlzc2lvbnMaTih0aGlzLnRva2VuX3R5cGUgPT0gMiAmJiB0aGlzLnBlcm1pc3Npb25zLnNpemUoKSA9PSAwKSB8fCB0aGlzLnRva2VuX3R5cGUgIT0gMiJ6ChFQcm9qZWN0QXNzaWdubWVudBIwCgRyb2xlGAEgASgOMhguZml0cy5hcGkudjEuUHJvamVjdFJvbGVCCLpIBYIBAhABEjMKB2NvbnRleHQYAiABKA4yGC5maXRzLmFwaS52MS5Sb2xlQ29udGV4dEIIukgFggECEAEieAoQVGVuYW50QXNzaWdubWVudBIvCgRyb2xlGAEgASgOMhcuZml0cy5hcGkudjEuVGVuYW50Um9sZUIIukgFggECEAESMwoHY29udGV4dBgCIAEoDjIYLmZpdHMuYXBpLnYxLlJvbGVDb250ZXh0Qgi6SAWCAQIQASJJChBNZXRob2RQZXJtaXNzaW9uEhkKB3N1YmplY3QYASABKAlCCLpIBXIDGIACEhoKB21ldGhvZHMYAiADKAlCCbpIBpIBAxD0AyKjAgoXUGVybWlzc2lvbnNCeVZpc2liaWxpdHkSMAoGcHVibGljGAEgASgLMh4uZml0cy5hcGkudjEuUHVibGljUGVybWlzc2lvbnNIABIsCgRzZWxmGAIgASgLMhwuZml0cy5hcGkudjEuU2VsZlBlcm1pc3Npb25zSAASMgoHcHJvamVjdBgDIAEoCzIfLmZpdHMuYXBpLnYxLlByb2plY3RQZXJtaXNzaW9uc0gAEjAKBnRlbmFudBgEIAEoCzIeLmZpdHMuYXBpLnYxLlRlbmFudFBlcm1pc3Npb25zSAASNAoIcmVzb3VyY2UYBSABKAsyIC5maXRzLmFwaS52MS5SZXNvdXJjZVBlcm1pc3Npb25zSABCDAoKdmlzaWJpbGl0eSIvChFQdWJsaWNQZXJtaXNzaW9ucxIaCgdtZXRob2RzGAEgAygJQgm6SAaSAQMQ9AMiLQoPU2VsZlBlcm1pc3Npb25zEhoKB21ldGhvZHMYASADKAlCCbpIBpIBAxD0AyJOChJQcm9qZWN0UGVybWlzc2lvbnMSHAoHcHJvamVjdBgBIAEoCUILukgIcgaYtK6xAgESGgoHbWV0aG9kcxgCIAMoCUIJukgGkgEDEPQDIksKEVRlbmFudFBlcm1pc3Npb25zEhoKBWxvZ2luGAEgASgJQgu6SAhyBpC0rrECARIaCgdtZXRob2RzGAIgAygJQgm6SAaSAQMQ9AMiggIKE1Jlc291cmNlUGVybWlzc2lvbnMSPAoNcmVzb3VyY2VfdHlwZRgBIAEoDjIZLmZpdHMuYXBpLnYxLlJlc291cmNlVHlwZUIKukgHggEEEAEgABIfCgtyZXNvdXJjZV9pZBgCIAEoCUIKukgHcgUQARiAAhIjCgxwcm9qZWN0X3V1aWQYAyABKAlCC7pICHIGmLSusQIBSAASHgoJbmFtZXNwYWNlGAQgASgJQgm6SAZyBBABGC1IABIaCgdtZXRob2RzGAUgAygJQgm6SAaSAQMQ9AMSGwoGdGVuYW50GAYgASgJQgu6SAhyBpC0rrECAUIOCgVzY29wZRIFukgCCAEiGQoXVG9rZW5TZXJ2aWNlTGlzdFJlcXVlc3QiPgoYVG9rZW5TZXJ2aWNlTGlzdFJlc3BvbnNlEiIKBnRva2VucxgBIAMoCzISLmZpdHMuYXBpLnYxLlRva2VuIjMKGVRva2VuU2VydmljZVJldm9rZVJlcXVlc3QSFgoEdXVpZBgBIAEoCUIIukgFcgOwAQEiHAoaVG9rZW5TZXJ2aWNlUmV2b2tlUmVzcG9uc2UiMAoWVG9rZW5TZXJ2aWNlR2V0UmVxdWVzdBIWCgR1dWlkGAEgASgJQgi6SAVyA7ABASI8ChdUb2tlblNlcnZpY2VHZXRSZXNwb25zZRIhCgV0b2tlbhgBIAEoCzISLmZpdHMuYXBpLnYxLlRva2VuKlAKCVRva2VuVHlwZRIaChZUT0tFTl9UWVBFX1VOU1BFQ0lGSUVEEAASEgoOVE9LRU5fVFlQRV9BUEkQARITCg9UT0tFTl9UWVBFX1VTRVIQAjKuAgoMVG9rZW5TZXJ2aWNlEloKA0dldBIjLmZpdHMuYXBpLnYxLlRva2VuU2VydmljZUdldFJlcXVlc3QaJC5maXRzLmFwaS52MS5Ub2tlblNlcnZpY2VHZXRSZXNwb25zZSII2PMYAuDzGAESXQoETGlzdBIkLmZpdHMuYXBpLnYxLlRva2VuU2VydmljZUxpc3RSZXF1ZXN0GiUuZml0cy5hcGkudjEuVG9rZW5TZXJ2aWNlTGlzdFJlc3BvbnNlIgjY8xgC4PMYARJjCgZSZXZva2USJi5maXRzLmFwaS52MS5Ub2tlblNlcnZpY2VSZXZva2VSZXF1ZXN0GicuZml0cy5hcGkudjEuVG9rZW5TZXJ2aWNlUmV2b2tlUmVzcG9uc2UiCNjzGALg8xgBQpYBCg9jb20uZml0cy5hcGkudjFCClRva2VuUHJvdG9QAVopZ2l0aHViLmNvbS9maS10cy9hcGkvZ28vZml0cy9hcGkvdjE7YXBpdjGiAgNGQViqAgtGaXRzLkFwaS5WMcoCC0ZpdHNcQXBpXFYx4gIXRml0c1xBcGlcVjFcR1BCTWV0YWRhdGHqAg1GaXRzOjpBcGk6OlYxYgZwcm90bzM", [file_buf_validate_validate, file_fits_api_v1_common, file_fits_api_v1_predefined_rules, file_google_protobuf_timestamp]);
 
 /**
  * Token generates a jwt authentication token to access the api
@@ -139,6 +139,13 @@ export type Token = Message<"fits.api.v1.Token"> & {
    * @generated from field: string last_name = 15;
    */
   lastName: string;
+
+  /**
+   * ResourceRoles lists each resource instance together with its assigned roles.
+   *
+   * @generated from field: repeated fits.api.v1.ResourceRoleAssignment resource_roles = 16;
+   */
+  resourceRoles: ResourceRoleAssignment[];
 };
 
 /**
@@ -286,6 +293,14 @@ export type PermissionsByVisibility = Message<"fits.api.v1.PermissionsByVisibili
      */
     value: TenantPermissions;
     case: "tenant";
+  } | {
+    /**
+     * ResourcePermissions carries resource method permissions.
+     *
+     * @generated from field: fits.api.v1.ResourcePermissions resource = 5;
+     */
+    value: ResourcePermissions;
+    case: "resource";
   } | { case: undefined; value?: undefined };
 };
 
@@ -397,6 +412,76 @@ export const TenantPermissionsSchema: GenMessage<TenantPermissions> = /*@__PURE_
   messageDesc(file_fits_api_v1_token, 8);
 
 /**
+ * ResourcePermissions carries resource method permissions.
+ * The caller still needs a resource role on the resource, which project and tenant roles grant on all resources underneath.
+ *
+ * @generated from message fits.api.v1.ResourcePermissions
+ */
+export type ResourcePermissions = Message<"fits.api.v1.ResourcePermissions"> & {
+  /**
+   * ResourceType of the resources the methods act on, must match the resource_type of the methods' service.
+   *
+   * @generated from field: fits.api.v1.ResourceType resource_type = 1;
+   */
+  resourceType: ResourceType;
+
+  /**
+   * ResourceId of the resource.
+   * Asterisk (*) can be specified to match any resource within the scope.
+   *
+   * @generated from field: string resource_id = 2;
+   */
+  resourceId: string;
+
+  /**
+   * Scope of the resources.
+   *
+   * @generated from oneof fits.api.v1.ResourcePermissions.scope
+   */
+  scope: {
+    /**
+     * ProjectUuid of the project the resources belong to.
+     * Asterisk (*) can be specified to match any project.
+     *
+     * @generated from field: string project_uuid = 3;
+     */
+    value: string;
+    case: "projectUuid";
+  } | {
+    /**
+     * Namespace the resources belong to, for resources not scoped to a project.
+     * Asterisk (*) can be specified to match any namespace.
+     *
+     * @generated from field: string namespace = 4;
+     */
+    value: string;
+    case: "namespace";
+  } | { case: undefined; value?: undefined };
+
+  /**
+   * Methods which should be accessible.
+   *
+   * @generated from field: repeated string methods = 5;
+   */
+  methods: string[];
+
+  /**
+   * Tenant the resources belong to.
+   * Asterisk (*) can be specified to match any tenant.
+   *
+   * @generated from field: string tenant = 6;
+   */
+  tenant: string;
+};
+
+/**
+ * Describes the message fits.api.v1.ResourcePermissions.
+ * Use `create(ResourcePermissionsSchema)` to create a new message.
+ */
+export const ResourcePermissionsSchema: GenMessage<ResourcePermissions> = /*@__PURE__*/
+  messageDesc(file_fits_api_v1_token, 9);
+
+/**
  * TokenServiceListRequest is the request payload to list tokens
  *
  * @generated from message fits.api.v1.TokenServiceListRequest
@@ -409,7 +494,7 @@ export type TokenServiceListRequest = Message<"fits.api.v1.TokenServiceListReque
  * Use `create(TokenServiceListRequestSchema)` to create a new message.
  */
 export const TokenServiceListRequestSchema: GenMessage<TokenServiceListRequest> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 9);
+  messageDesc(file_fits_api_v1_token, 10);
 
 /**
  * TokenServiceListResponse is the response payload of a token list request
@@ -430,7 +515,7 @@ export type TokenServiceListResponse = Message<"fits.api.v1.TokenServiceListResp
  * Use `create(TokenServiceListResponseSchema)` to create a new message.
  */
 export const TokenServiceListResponseSchema: GenMessage<TokenServiceListResponse> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 10);
+  messageDesc(file_fits_api_v1_token, 11);
 
 /**
  * TokenServiceRevokeRequest is the request payload of a token revoke request
@@ -451,7 +536,7 @@ export type TokenServiceRevokeRequest = Message<"fits.api.v1.TokenServiceRevokeR
  * Use `create(TokenServiceRevokeRequestSchema)` to create a new message.
  */
 export const TokenServiceRevokeRequestSchema: GenMessage<TokenServiceRevokeRequest> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 11);
+  messageDesc(file_fits_api_v1_token, 12);
 
 /**
  * TokenServiceRevokeResponse is the response payload of a token revoke request
@@ -466,7 +551,7 @@ export type TokenServiceRevokeResponse = Message<"fits.api.v1.TokenServiceRevoke
  * Use `create(TokenServiceRevokeResponseSchema)` to create a new message.
  */
 export const TokenServiceRevokeResponseSchema: GenMessage<TokenServiceRevokeResponse> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 12);
+  messageDesc(file_fits_api_v1_token, 13);
 
 /**
  * TokenServiceGetRequest is the request payload of a token get request
@@ -487,7 +572,7 @@ export type TokenServiceGetRequest = Message<"fits.api.v1.TokenServiceGetRequest
  * Use `create(TokenServiceGetRequestSchema)` to create a new message.
  */
 export const TokenServiceGetRequestSchema: GenMessage<TokenServiceGetRequest> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 13);
+  messageDesc(file_fits_api_v1_token, 14);
 
 /**
  * TokenServiceGetResponse is the response payload of a token get request
@@ -508,7 +593,7 @@ export type TokenServiceGetResponse = Message<"fits.api.v1.TokenServiceGetRespon
  * Use `create(TokenServiceGetResponseSchema)` to create a new message.
  */
 export const TokenServiceGetResponseSchema: GenMessage<TokenServiceGetResponse> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 14);
+  messageDesc(file_fits_api_v1_token, 15);
 
 /**
  * TokenType specifies different use cases of tokens

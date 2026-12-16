@@ -371,10 +371,11 @@ export type ManagedVM = Message<"fits.api.mvm.v1.ManagedVM"> & {
     osUuid: string;
     /**
      * UUID of the datacenter location.
+     * Unset while the MVM is in transition (e.g. being provisioned or moved).
      *
-     * @generated from field: string location_uuid = 7;
+     * @generated from field: optional string location_uuid = 7;
      */
-    locationUuid: string;
+    locationUuid?: string | undefined;
     /**
      * UUID of the contact person responsible for this MVM.
      *
@@ -1875,6 +1876,7 @@ export declare const MVMService: GenService<{
     };
     /**
      * Returns the list of all MVMs.
+     * Guests only get the MVMs they hold a resource role on.
      *
      * @generated from rpc fits.api.mvm.v1.MVMService.List
      */
