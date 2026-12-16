@@ -46,6 +46,29 @@ func TestTenantScopedRequestsExposeTenant(t *testing.T) {
 	checkScopedRequests(t, GetServicePermissions().Visibility.Tenant, tenantFields, getTenantFromMessage)
 }
 
+// TestProjectAndResourceScopedRequestsExposeTenant checks that project and
+// resource scoped requests carrying a tenant (e.g. TenantConfigService/Get)
+// expose it, so GetTenantFromRequest finds it for them too.
+func TestProjectAndResourceScopedRequestsExposeTenant(t *testing.T) {
+	perms := GetServicePermissions()
+	withTenant := map[string]bool{}
+	for _, methods := range []map[string]bool{perms.Visibility.Project, perms.Visibility.Resource} {
+		for method := range methods {
+			msg, err := requestMessage(method)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(scopeFieldPaths(msg.Descriptor(), tenantFields)) > 0 {
+				withTenant[method] = true
+			}
+		}
+	}
+	if len(withTenant) == 0 {
+		t.Skip("no project or resource scoped request carries a tenant")
+	}
+	checkScopedRequests(t, withTenant, tenantFields, getTenantFromMessage)
+}
+
 // TestScopeLookupWithoutGetter makes sure the lookups report a message
 // without a getter, which is what the tests above rely on.
 func TestScopeLookupWithoutGetter(t *testing.T) {

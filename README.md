@@ -100,23 +100,31 @@ Further explanations are explained in the following.
 
 These options specify the RBAC of the api-endpoint.
 
-| Option          | Description                                    | Values      | Explanation                                             |
-| --------------- | ---------------------------------------------- | ----------- | ------------------------------------------------------- |
-| `tenant_roles`  | Specifies the required tenant role             | UNSPECIFIED |                                                         |
-|                 |                                                | ADMIN       | tenant admin                                            |
-|                 |                                                | EDITOR      | tenant editor                                           |
-|                 |                                                | VIEWER      | tenant viewer                                           |
-|                 |                                                | GUEST       | tenant guest                                            |
-| `project_roles` | Specifies the required project role            | UNSPECIFIED |                                                         |
-|                 |                                                | ADMIN       | project admin                                           |
-|                 |                                                | EDITOR      | project editor                                          |
-|                 |                                                | VIEWER      | project viewer                                          |
-| `role_context`  | Specifies the context in which the roles apply | UNSPECIFIED | default, any context is accepted                        |
-|                 |                                                | PROVIDER    | the caller must be in the provider tenant               |
-|                 |                                                | ON_BEHALF   | a provider user acts on behalf of another tenant        |
-| `visibility`    | Specifies the visibility of the api-endpoint   | UNSPECIFIED |                                                         |
-|                 |                                                | PUBLIC      | api-method is visible to public, a token is not needed  |
-|                 |                                                | SELF        | api-method can only be called by the authenticated user |
+| Option           | Description                                    | Values      | Explanation                                            |
+| ---------------- | ---------------------------------------------- | ----------- | ------------------------------------------------------ |
+| `tenant_roles`   | Specifies the required tenant role             | UNSPECIFIED |                                                        |
+|                  |                                                | OWNER       | tenant owner                                           |
+|                  |                                                | EDITOR      | tenant editor                                          |
+|                  |                                                | VIEWER      | tenant viewer                                          |
+|                  |                                                | GUEST       | tenant guest                                           |
+| `project_roles`  | Specifies the required project role            | UNSPECIFIED |                                                        |
+|                  |                                                | OWNER       | project owner                                          |
+|                  |                                                | EDITOR      | project editor                                         |
+|                  |                                                | VIEWER      | project viewer                                         |
+|                  |                                                | GUEST       | project guest                                          |
+| `resource_roles` | Specifies the required resource role           | UNSPECIFIED |                                                        |
+|                  |                                                | ADMIN       | resource admin                                         |
+|                  |                                                | EDITOR      | resource editor                                        |
+|                  |                                                | VIEWER      | resource viewer                                        |
+| `operator_roles` | Specifies the required operator role           | UNSPECIFIED |                                                        |
+|                  |                                                | EDITOR      | operator editor                                        |
+|                  |                                                | VIEWER      | operator viewer                                        |
+| `visibility`     | Specifies the visibility of the api-endpoint   | UNSPECIFIED |                                                        |
+|                  |                                                | PUBLIC      | api-method is visible to public, a token is not needed |
+|                  |                                                | SELF        | api-method is scoped to owner resources                |
+| `role_context`   | Specifies the context in which the roles apply | UNSPECIFIED | default, any context is accepted                       |
+|                  |                                                | PROVIDER    | the caller must be in the provider tenant              |
+|                  |                                                | ON_BEHALF   | a provider user acts on behalf of another tenant       |
 
 > [!IMPORTANT]
 >
@@ -128,10 +136,25 @@ These options specify the RBAC of the api-endpoint.
 > If we use a Tenant or Project role, the request will be respectively scoped as Tenant or Project request.
 > Tenant-Requests must have the field **tenant**, which is the tenant id and specifies the tenant on which the service-method is scoped.
 > Project-Requests must have the field **project_uuid**, which is the project id and specifies the project on which the service-method is scoped.
+>
+> Resource roles are used for methods acting on a single, existing resource (e.g. get, update, delete), project roles for methods without a single resource (e.g. create, list).
+> Resource-Requests must have the field **uuid** (or **id**), which identifies the resource instance.
+> The resource type is declared once on the service with `option (fits.api.v1.resource_type) = RESOURCE_TYPE_...;` and is required whenever a method of the service uses `resource_roles`.
 
 > [!NOTE]
 >
 > `PROVIDER` may only be used in `*_provider.proto` files and `ON_BEHALF` only in `*_on_behalf.proto` files, e.g. `mvm_on_behalf.proto`.
+
+### Resource types
+
+`ResourceType` identifies the resource a service with `resource_roles` acts on. It is declared once per service with `option (fits.api.v1.resource_type) = ...;`.
+
+| Value                           | Resource                                                |
+| ------------------------------- | ------------------------------------------------------- |
+| `RESOURCE_TYPE_UNSPECIFIED`     | not specified                                           |
+| `RESOURCE_TYPE_MANAGED_VM`      | ManagedVM (`fits.api.mvm.v1.ManagedVM`)                 |
+| `RESOURCE_TYPE_PUBLIC_CLOUD_VM` | PublicCloudVM (`fits.api.pcvm.v1.PublicCloudVM`)        |
+| `RESOURCE_TYPE_TENANT_CONFIG`   | custom configs of a tenant (`fits.api.v1.TenantConfig`) |
 
 ### Auditing
 

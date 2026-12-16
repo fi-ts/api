@@ -63,6 +63,7 @@ type PublicCloudVMServiceClient interface {
 	// Creates a new VM.
 	Create(context.Context, *v1.PublicCloudVMServiceCreateRequest) (*v1.PublicCloudVMServiceCreateResponse, error)
 	// Returns the list of all VMs.
+	// Guests only get the VMs they hold a resource role on.
 	List(context.Context, *v1.PublicCloudVMServiceListRequest) (*v1.PublicCloudVMServiceListResponse, error)
 	// Updates a VM.
 	Update(context.Context, *v1.PublicCloudVMServiceUpdateRequest) (*v1.PublicCloudVMServiceUpdateResponse, error)
@@ -214,6 +215,7 @@ type PublicCloudVMServiceHandler interface {
 	// Creates a new VM.
 	Create(context.Context, *v1.PublicCloudVMServiceCreateRequest) (*v1.PublicCloudVMServiceCreateResponse, error)
 	// Returns the list of all VMs.
+	// Guests only get the VMs they hold a resource role on.
 	List(context.Context, *v1.PublicCloudVMServiceListRequest) (*v1.PublicCloudVMServiceListResponse, error)
 	// Updates a VM.
 	Update(context.Context, *v1.PublicCloudVMServiceUpdateRequest) (*v1.PublicCloudVMServiceUpdateResponse, error)

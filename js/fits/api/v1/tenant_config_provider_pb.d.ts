@@ -343,6 +343,7 @@ export declare const ProviderTenantConfigServiceDeleteResponseSchema: GenMessage
 export declare const ProviderTenantConfigService: GenService<{
     /**
      * List returns the configs belonging to a tenant.
+     * Guests only get the configs they hold a resource role on.
      *
      * @generated from rpc fits.api.v1.ProviderTenantConfigService.List
      */

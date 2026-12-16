@@ -149,7 +149,9 @@ type MethodServiceTokenScopedListResponse struct {
 	// ProjectRoles associates a project ID with the corresponding role of the token owner
 	ProjectRoles map[string]ProjectRole `protobuf:"bytes,2,rep,name=project_roles,json=projectRoles,proto3" json:"project_roles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value,enum=fits.api.v1.ProjectRole"`
 	// TenantRoles associates a tenant ID with the corresponding role of the token owner
-	TenantRoles   map[string]TenantRole `protobuf:"bytes,3,rep,name=tenant_roles,json=tenantRoles,proto3" json:"tenant_roles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value,enum=fits.api.v1.TenantRole"`
+	TenantRoles map[string]TenantRole `protobuf:"bytes,3,rep,name=tenant_roles,json=tenantRoles,proto3" json:"tenant_roles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value,enum=fits.api.v1.TenantRole"`
+	// ResourceRoles lists the resource roles of the token owner
+	ResourceRoles []*ResourceRoleAssignment `protobuf:"bytes,4,rep,name=resource_roles,json=resourceRoles,proto3" json:"resource_roles,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -205,6 +207,13 @@ func (x *MethodServiceTokenScopedListResponse) GetTenantRoles() map[string]Tenan
 	return nil
 }
 
+func (x *MethodServiceTokenScopedListResponse) GetResourceRoles() []*ResourceRoleAssignment {
+	if x != nil {
+		return x.ResourceRoles
+	}
+	return nil
+}
+
 var File_fits_api_v1_method_proto protoreflect.FileDescriptor
 
 const file_fits_api_v1_method_proto_rawDesc = "" +
@@ -213,11 +222,12 @@ const file_fits_api_v1_method_proto_rawDesc = "" +
 	"\x18MethodServiceListRequest\"5\n" +
 	"\x19MethodServiceListResponse\x12\x18\n" +
 	"\amethods\x18\x01 \x03(\tR\amethods\"%\n" +
-	"#MethodServiceTokenScopedListRequest\"\xec\x03\n" +
+	"#MethodServiceTokenScopedListRequest\"\xb8\x04\n" +
 	"$MethodServiceTokenScopedListResponse\x12?\n" +
 	"\vpermissions\x18\x01 \x03(\v2\x1d.fits.api.v1.MethodPermissionR\vpermissions\x12h\n" +
 	"\rproject_roles\x18\x02 \x03(\v2C.fits.api.v1.MethodServiceTokenScopedListResponse.ProjectRolesEntryR\fprojectRoles\x12e\n" +
-	"\ftenant_roles\x18\x03 \x03(\v2B.fits.api.v1.MethodServiceTokenScopedListResponse.TenantRolesEntryR\vtenantRoles\x1aY\n" +
+	"\ftenant_roles\x18\x03 \x03(\v2B.fits.api.v1.MethodServiceTokenScopedListResponse.TenantRolesEntryR\vtenantRoles\x12J\n" +
+	"\x0eresource_roles\x18\x04 \x03(\v2#.fits.api.v1.ResourceRoleAssignmentR\rresourceRoles\x1aY\n" +
 	"\x11ProjectRolesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12.\n" +
 	"\x05value\x18\x02 \x01(\x0e2\x18.fits.api.v1.ProjectRoleR\x05value:\x028\x01\x1aW\n" +
@@ -247,27 +257,29 @@ var file_fits_api_v1_method_proto_goTypes = []any{
 	(*MethodServiceListResponse)(nil),            // 1: fits.api.v1.MethodServiceListResponse
 	(*MethodServiceTokenScopedListRequest)(nil),  // 2: fits.api.v1.MethodServiceTokenScopedListRequest
 	(*MethodServiceTokenScopedListResponse)(nil), // 3: fits.api.v1.MethodServiceTokenScopedListResponse
-	nil,                      // 4: fits.api.v1.MethodServiceTokenScopedListResponse.ProjectRolesEntry
-	nil,                      // 5: fits.api.v1.MethodServiceTokenScopedListResponse.TenantRolesEntry
-	(*MethodPermission)(nil), // 6: fits.api.v1.MethodPermission
-	(ProjectRole)(0),         // 7: fits.api.v1.ProjectRole
-	(TenantRole)(0),          // 8: fits.api.v1.TenantRole
+	nil,                            // 4: fits.api.v1.MethodServiceTokenScopedListResponse.ProjectRolesEntry
+	nil,                            // 5: fits.api.v1.MethodServiceTokenScopedListResponse.TenantRolesEntry
+	(*MethodPermission)(nil),       // 6: fits.api.v1.MethodPermission
+	(*ResourceRoleAssignment)(nil), // 7: fits.api.v1.ResourceRoleAssignment
+	(ProjectRole)(0),               // 8: fits.api.v1.ProjectRole
+	(TenantRole)(0),                // 9: fits.api.v1.TenantRole
 }
 var file_fits_api_v1_method_proto_depIdxs = []int32{
 	6, // 0: fits.api.v1.MethodServiceTokenScopedListResponse.permissions:type_name -> fits.api.v1.MethodPermission
 	4, // 1: fits.api.v1.MethodServiceTokenScopedListResponse.project_roles:type_name -> fits.api.v1.MethodServiceTokenScopedListResponse.ProjectRolesEntry
 	5, // 2: fits.api.v1.MethodServiceTokenScopedListResponse.tenant_roles:type_name -> fits.api.v1.MethodServiceTokenScopedListResponse.TenantRolesEntry
-	7, // 3: fits.api.v1.MethodServiceTokenScopedListResponse.ProjectRolesEntry.value:type_name -> fits.api.v1.ProjectRole
-	8, // 4: fits.api.v1.MethodServiceTokenScopedListResponse.TenantRolesEntry.value:type_name -> fits.api.v1.TenantRole
-	0, // 5: fits.api.v1.MethodService.List:input_type -> fits.api.v1.MethodServiceListRequest
-	2, // 6: fits.api.v1.MethodService.TokenScopedList:input_type -> fits.api.v1.MethodServiceTokenScopedListRequest
-	1, // 7: fits.api.v1.MethodService.List:output_type -> fits.api.v1.MethodServiceListResponse
-	3, // 8: fits.api.v1.MethodService.TokenScopedList:output_type -> fits.api.v1.MethodServiceTokenScopedListResponse
-	7, // [7:9] is the sub-list for method output_type
-	5, // [5:7] is the sub-list for method input_type
-	5, // [5:5] is the sub-list for extension type_name
-	5, // [5:5] is the sub-list for extension extendee
-	0, // [0:5] is the sub-list for field type_name
+	7, // 3: fits.api.v1.MethodServiceTokenScopedListResponse.resource_roles:type_name -> fits.api.v1.ResourceRoleAssignment
+	8, // 4: fits.api.v1.MethodServiceTokenScopedListResponse.ProjectRolesEntry.value:type_name -> fits.api.v1.ProjectRole
+	9, // 5: fits.api.v1.MethodServiceTokenScopedListResponse.TenantRolesEntry.value:type_name -> fits.api.v1.TenantRole
+	0, // 6: fits.api.v1.MethodService.List:input_type -> fits.api.v1.MethodServiceListRequest
+	2, // 7: fits.api.v1.MethodService.TokenScopedList:input_type -> fits.api.v1.MethodServiceTokenScopedListRequest
+	1, // 8: fits.api.v1.MethodService.List:output_type -> fits.api.v1.MethodServiceListResponse
+	3, // 9: fits.api.v1.MethodService.TokenScopedList:output_type -> fits.api.v1.MethodServiceTokenScopedListResponse
+	8, // [8:10] is the sub-list for method output_type
+	6, // [6:8] is the sub-list for method input_type
+	6, // [6:6] is the sub-list for extension type_name
+	6, // [6:6] is the sub-list for extension extendee
+	0, // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_fits_api_v1_method_proto_init() }

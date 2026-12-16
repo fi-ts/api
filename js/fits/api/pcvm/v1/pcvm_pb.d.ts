@@ -563,6 +563,7 @@ export declare const PublicCloudVMService: GenService<{
     };
     /**
      * Returns the list of all VMs.
+     * Guests only get the VMs they hold a resource role on.
      *
      * @generated from rpc fits.api.pcvm.v1.PublicCloudVMService.List
      */

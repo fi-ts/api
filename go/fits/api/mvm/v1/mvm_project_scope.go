@@ -96,3 +96,70 @@ func (x *OnBehalfMVMServiceDeleteRequest) GetProjectUuid() string {
 	}
 	return x.GetRequest().GetProjectUuid()
 }
+
+// Resource scoped requests are resolved via interface{ GetUuid() string } on
+// the top-level request message (see fits/api/permissions.GetResourceFromRequest).
+// The wrapping requests below expose the uuid of the wrapped request.
+
+// GetUuid returns the MVM uuid of the wrapped update request so the
+// request satisfies the resource-scope resolution used by authorization.
+func (x *MVMServiceValidateUpdateRequest) GetUuid() string {
+	if x == nil {
+		return ""
+	}
+	return x.GetUpdate().GetUuid()
+}
+
+// GetUuid returns the MVM uuid of the wrapped update-service-class request so the
+// request satisfies the resource-scope resolution used by authorization.
+func (x *MVMServiceValidateUpdateServiceClassRequest) GetUuid() string {
+	if x == nil {
+		return ""
+	}
+	return x.GetUpdateServiceClass().GetUuid()
+}
+
+// GetUuid returns the MVM uuid of the wrapped add-disks request so the
+// request satisfies the resource-scope resolution used by authorization.
+func (x *MVMServiceValidateAddDisksRequest) GetUuid() string {
+	if x == nil {
+		return ""
+	}
+	return x.GetAddDisks().GetUuid()
+}
+
+// GetUuid returns the MVM uuid of the wrapped update-disk request so the
+// request satisfies the resource-scope resolution used by authorization.
+func (x *MVMServiceValidateUpdateDiskRequest) GetUuid() string {
+	if x == nil {
+		return ""
+	}
+	return x.GetUpdateDisk().GetUuid()
+}
+
+// GetUuid returns the MVM uuid of the wrapped reinstall request so the
+// request satisfies the resource-scope resolution used by authorization.
+func (x *MVMServiceValidateReinstallRequest) GetUuid() string {
+	if x == nil {
+		return ""
+	}
+	return x.GetReinstall().GetUuid()
+}
+
+// GetUuid returns the MVM uuid of the wrapped get request so the
+// request satisfies the resource-scope resolution used by authorization.
+func (x *OnBehalfMVMServiceGetRequest) GetUuid() string {
+	if x == nil {
+		return ""
+	}
+	return x.GetRequest().GetUuid()
+}
+
+// GetUuid returns the MVM uuid of the wrapped delete request so the
+// request satisfies the resource-scope resolution used by authorization.
+func (x *OnBehalfMVMServiceDeleteRequest) GetUuid() string {
+	if x == nil {
+		return ""
+	}
+	return x.GetRequest().GetUuid()
+}

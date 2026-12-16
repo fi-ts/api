@@ -40,4 +40,6 @@ message MethodServiceTokenScopedListResponse {
   map<string, ProjectRole> project_roles = 2;
   // TenantRoles associates a tenant ID with the corresponding role of the token owner
   map<string, TenantRole> tenant_roles = 3;
+  // ResourceRoles lists the resource roles of the token owner
+  repeated ResourceRoleAssignment resource_roles = 4;
 }
