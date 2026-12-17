@@ -274,7 +274,7 @@ func TestValidateManagedVMContainer(t *testing.T) {
 			Tenant:       "ftap",
 			ProjectUuid:  testUUID,
 			OsUuid:       testUUID,
-			LocationUuid: testUUID,
+			LocationUuid: proto.String(testUUID),
 			ContactUuid:  testUUID,
 			Cpu:          4,
 			RamGb:        8,
@@ -298,6 +298,25 @@ func TestValidateManagedVMContainer(t *testing.T) {
 			name:    "valid",
 			msg:     valid(),
 			wantErr: false,
+		},
+		{
+			name: "valid without location while in transition",
+			msg: func() *mvmcv1.ManagedVMContainer {
+				m := valid()
+				m.LocationUuid = nil
+				return m
+			}(),
+			wantErr: false,
+		},
+		{
+			name: "invalid location uuid",
+			msg: func() *mvmcv1.ManagedVMContainer {
+				m := valid()
+				m.LocationUuid = proto.String("location")
+				return m
+			}(),
+			wantErr:          true,
+			wantErrorMessage: "validation error: location_uuid: must be a valid UUID",
 		},
 		{
 			name: "no ip address with mac address",
