@@ -322,7 +322,13 @@ export declare enum ResourceType {
      *
      * @generated from enum value: RESOURCE_TYPE_TENANT_CONFIG = 3;
      */
-    TENANT_CONFIG = 3
+    TENANT_CONFIG = 3,
+    /**
+     * RESOURCE_TYPE_MANAGED_VM_CONTAINER identifies a ManagedVMContainer (fits.api.mvmc.v1.ManagedVMContainer)
+     *
+     * @generated from enum value: RESOURCE_TYPE_MANAGED_VM_CONTAINER = 4;
+     */
+    MANAGED_VM_CONTAINER = 4
 }
 /**
  * Describes the enum fits.api.v1.ResourceType.

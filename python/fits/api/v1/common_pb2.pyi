@@ -35,6 +35,7 @@ class ResourceType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     RESOURCE_TYPE_MANAGED_VM: _ClassVar[ResourceType]
     RESOURCE_TYPE_PUBLIC_CLOUD_VM: _ClassVar[ResourceType]
     RESOURCE_TYPE_TENANT_CONFIG: _ClassVar[ResourceType]
+    RESOURCE_TYPE_MANAGED_VM_CONTAINER: _ClassVar[ResourceType]
 
 class ResourceRole(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -80,6 +81,7 @@ RESOURCE_TYPE_UNSPECIFIED: ResourceType
 RESOURCE_TYPE_MANAGED_VM: ResourceType
 RESOURCE_TYPE_PUBLIC_CLOUD_VM: ResourceType
 RESOURCE_TYPE_TENANT_CONFIG: ResourceType
+RESOURCE_TYPE_MANAGED_VM_CONTAINER: ResourceType
 RESOURCE_ROLE_UNSPECIFIED: ResourceRole
 RESOURCE_ROLE_ADMIN: ResourceRole
 RESOURCE_ROLE_EDITOR: ResourceRole
