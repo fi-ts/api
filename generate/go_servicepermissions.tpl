@@ -92,6 +92,16 @@ func GetServicePermissions() *ServicePermissions {
 	"{{ $key }}": v1.RoleContext_{{ $value }},
 {{- end }}
 		},
+		Products: map[string]v1.Product{
+{{- range $key, $value := .Products }}
+	"{{ $key }}": v1.Product_{{ $value }},
+{{- end }}
+		},
+		ResourceProducts: map[v1.ResourceType]v1.Product{
+{{- range $key, $value := .ResourceProducts }}
+	v1.ResourceType_{{ $key }}: v1.Product_{{ $value }},
+{{- end }}
+		},
 	}
 }
 
@@ -135,6 +145,12 @@ func IsAuditable(req connect.AnyRequest) bool {
 // Methods without an explicit role context return ROLE_CONTEXT_UNSPECIFIED.
 func GetRoleContext(req connect.AnyRequest) v1.RoleContext {
 	return GetServicePermissions().RoleContext[req.Spec().Procedure]
+}
+
+// GetProduct returns the product the method's service belongs to.
+// Methods of core services return PRODUCT_UNSPECIFIED.
+func GetProduct(req connect.AnyRequest) v1.Product {
+	return GetServicePermissions().Products[req.Spec().Procedure]
 }
 
 // GetTenantFromRequest returns the tenant of a tenant, project or resource scoped request.

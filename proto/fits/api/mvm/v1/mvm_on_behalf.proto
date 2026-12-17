@@ -9,6 +9,7 @@ import "google/protobuf/timestamp.proto";
 // OnBehalfMVMService offers MVM operations on behalf of a customer tenant.
 service OnBehalfMVMService {
   option (fits.api.v1.resource_type) = RESOURCE_TYPE_MANAGED_VM;
+  option (fits.api.v1.product) = PRODUCT_MVM;
 
   // Get returns an MVM with additional fields.
   rpc Get(OnBehalfMVMServiceGetRequest) returns (OnBehalfMVMServiceGetResponse) {

@@ -1,5 +1,5 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { ProjectRole, ResourceRoleAssignment, TenantRole } from "./common_pb.js";
+import type { ProductRoleAssignment, ProjectRole, ResourceRoleAssignment, TenantRole } from "./common_pb.js";
 import type { MethodPermission } from "./token_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 /**
@@ -59,7 +59,7 @@ export type MethodServiceTokenScopedListResponse = Message<"fits.api.v1.MethodSe
      */
     permissions: MethodPermission[];
     /**
-     * ProjectRoles associates a project ID with the corresponding role of the token owner
+     * ProjectRoles associates a project ID with the corresponding core role of the token owner, it implies all products
      *
      * @generated from field: map<string, fits.api.v1.ProjectRole> project_roles = 2;
      */
@@ -67,7 +67,7 @@ export type MethodServiceTokenScopedListResponse = Message<"fits.api.v1.MethodSe
         [key: string]: ProjectRole;
     };
     /**
-     * TenantRoles associates a tenant ID with the corresponding role of the token owner
+     * TenantRoles associates a tenant ID with the corresponding core role of the token owner, it implies all products
      *
      * @generated from field: map<string, fits.api.v1.TenantRole> tenant_roles = 3;
      */
@@ -80,6 +80,12 @@ export type MethodServiceTokenScopedListResponse = Message<"fits.api.v1.MethodSe
      * @generated from field: repeated fits.api.v1.ResourceRoleAssignment resource_roles = 4;
      */
     resourceRoles: ResourceRoleAssignment[];
+    /**
+     * ProductRoles lists the product roles of the token owner, each scoped to a tenant or project
+     *
+     * @generated from field: repeated fits.api.v1.ProductRoleAssignment product_roles = 5;
+     */
+    productRoles: ProductRoleAssignment[];
 };
 /**
  * Describes the message fits.api.v1.MethodServiceTokenScopedListResponse.

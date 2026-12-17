@@ -90,9 +90,13 @@ message Token {
   string last_name = 15 [(buf.validate.field).string = {max_len: 256}];
   // ResourceRoles lists each resource instance together with its assigned roles.
   repeated ResourceRoleAssignment resource_roles = 16;
+  // ProductRoles lists the product roles of the token owner, each scoped to a tenant or project.
+  // In contrast to project_roles and tenant_roles they only apply to the methods and resources of their product.
+  repeated ProductRoleAssignment product_roles = 17;
 }
 
-// ProjectAssignment is the role a token owner has in a project and the context it was granted in.
+// ProjectAssignment is the core role a token owner has in a project and the context it was granted in.
+// Core roles are not bound to a product, they imply the role on all products in the project.
 message ProjectAssignment {
   // Role that the user has in this project.
   ProjectRole role = 1 [(buf.validate.field).enum = {defined_only: true}];
@@ -103,7 +107,8 @@ message ProjectAssignment {
   RoleContext context = 2 [(buf.validate.field).enum = {defined_only: true}];
 }
 
-// TenantAssignment is the role a token owner has in a tenant and the context it was granted in.
+// TenantAssignment is the core role a token owner has in a tenant and the context it was granted in.
+// Core roles are not bound to a product, they imply the role on all products in the tenant.
 message TenantAssignment {
   // Role that the user has in this tenant.
   TenantRole role = 1 [(buf.validate.field).enum = {defined_only: true}];

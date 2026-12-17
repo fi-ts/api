@@ -9,6 +9,7 @@ import "fits/api/v1/predefined_rules.proto";
 // VMService provides VM operations.
 service PublicCloudVMService {
   option (fits.api.v1.resource_type) = RESOURCE_TYPE_PUBLIC_CLOUD_VM;
+  option (fits.api.v1.product) = PRODUCT_PCVM;
 
   // Returns the VM with the specified UUID.
   rpc Get(PublicCloudVMServiceGetRequest) returns (PublicCloudVMServiceGetResponse) {

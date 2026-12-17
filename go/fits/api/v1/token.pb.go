@@ -122,6 +122,9 @@ type Token struct {
 	LastName string `protobuf:"bytes,15,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
 	// ResourceRoles lists each resource instance together with its assigned roles.
 	ResourceRoles []*ResourceRoleAssignment `protobuf:"bytes,16,rep,name=resource_roles,json=resourceRoles,proto3" json:"resource_roles,omitempty"`
+	// ProductRoles lists the product roles of the token owner, each scoped to a tenant or project.
+	// In contrast to project_roles and tenant_roles they only apply to the methods and resources of their product.
+	ProductRoles  []*ProductRoleAssignment `protobuf:"bytes,17,rep,name=product_roles,json=productRoles,proto3" json:"product_roles,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -268,7 +271,15 @@ func (x *Token) GetResourceRoles() []*ResourceRoleAssignment {
 	return nil
 }
 
-// ProjectAssignment is the role a token owner has in a project and the context it was granted in.
+func (x *Token) GetProductRoles() []*ProductRoleAssignment {
+	if x != nil {
+		return x.ProductRoles
+	}
+	return nil
+}
+
+// ProjectAssignment is the core role a token owner has in a project and the context it was granted in.
+// Core roles are not bound to a product, they imply the role on all products in the project.
 type ProjectAssignment struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Role that the user has in this project.
@@ -326,7 +337,8 @@ func (x *ProjectAssignment) GetContext() RoleContext {
 	return RoleContext_ROLE_CONTEXT_UNSPECIFIED
 }
 
-// TenantAssignment is the role a token owner has in a tenant and the context it was granted in.
+// TenantAssignment is the core role a token owner has in a tenant and the context it was granted in.
+// Core roles are not bound to a product, they imply the role on all products in the tenant.
 type TenantAssignment struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Role that the user has in this tenant.
@@ -1176,7 +1188,8 @@ var File_fits_api_v1_token_proto protoreflect.FileDescriptor
 
 const file_fits_api_v1_token_proto_rawDesc = "" +
 	"\n" +
-	"\x17fits/api/v1/token.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc8\t\n" +
+	"\x17fits/api/v1/token.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x91\n" +
+	"\n" +
 	"\x05Token\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12\x1e\n" +
 	"\x04user\x18\x02 \x01(\tB\n" +
@@ -1197,7 +1210,8 @@ const file_fits_api_v1_token_proto_rawDesc = "" +
 	"\n" +
 	"first_name\x18\x0e \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\tfirstName\x12%\n" +
 	"\tlast_name\x18\x0f \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\blastName\x12J\n" +
-	"\x0eresource_roles\x18\x10 \x03(\v2#.fits.api.v1.ResourceRoleAssignmentR\rresourceRoles\x1a_\n" +
+	"\x0eresource_roles\x18\x10 \x03(\v2#.fits.api.v1.ResourceRoleAssignmentR\rresourceRoles\x12G\n" +
+	"\rproduct_roles\x18\x11 \x03(\v2\".fits.api.v1.ProductRoleAssignmentR\fproductRoles\x1a_\n" +
 	"\x11ProjectRolesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x124\n" +
 	"\x05value\x18\x02 \x01(\v2\x1e.fits.api.v1.ProjectAssignmentR\x05value:\x028\x01\x1a]\n" +
@@ -1301,10 +1315,11 @@ var file_fits_api_v1_token_proto_goTypes = []any{
 	(*Meta)(nil),                       // 19: fits.api.v1.Meta
 	(*timestamppb.Timestamp)(nil),      // 20: google.protobuf.Timestamp
 	(*ResourceRoleAssignment)(nil),     // 21: fits.api.v1.ResourceRoleAssignment
-	(ProjectRole)(0),                   // 22: fits.api.v1.ProjectRole
-	(RoleContext)(0),                   // 23: fits.api.v1.RoleContext
-	(TenantRole)(0),                    // 24: fits.api.v1.TenantRole
-	(ResourceType)(0),                  // 25: fits.api.v1.ResourceType
+	(*ProductRoleAssignment)(nil),      // 22: fits.api.v1.ProductRoleAssignment
+	(ProjectRole)(0),                   // 23: fits.api.v1.ProjectRole
+	(RoleContext)(0),                   // 24: fits.api.v1.RoleContext
+	(TenantRole)(0),                    // 25: fits.api.v1.TenantRole
+	(ResourceType)(0),                  // 26: fits.api.v1.ResourceType
 }
 var file_fits_api_v1_token_proto_depIdxs = []int32{
 	19, // 0: fits.api.v1.Token.meta:type_name -> fits.api.v1.Meta
@@ -1315,31 +1330,32 @@ var file_fits_api_v1_token_proto_depIdxs = []int32{
 	17, // 5: fits.api.v1.Token.project_roles:type_name -> fits.api.v1.Token.ProjectRolesEntry
 	18, // 6: fits.api.v1.Token.tenant_roles:type_name -> fits.api.v1.Token.TenantRolesEntry
 	21, // 7: fits.api.v1.Token.resource_roles:type_name -> fits.api.v1.ResourceRoleAssignment
-	22, // 8: fits.api.v1.ProjectAssignment.role:type_name -> fits.api.v1.ProjectRole
-	23, // 9: fits.api.v1.ProjectAssignment.context:type_name -> fits.api.v1.RoleContext
-	24, // 10: fits.api.v1.TenantAssignment.role:type_name -> fits.api.v1.TenantRole
-	23, // 11: fits.api.v1.TenantAssignment.context:type_name -> fits.api.v1.RoleContext
-	6,  // 12: fits.api.v1.PermissionsByVisibility.public:type_name -> fits.api.v1.PublicPermissions
-	7,  // 13: fits.api.v1.PermissionsByVisibility.self:type_name -> fits.api.v1.SelfPermissions
-	8,  // 14: fits.api.v1.PermissionsByVisibility.project:type_name -> fits.api.v1.ProjectPermissions
-	9,  // 15: fits.api.v1.PermissionsByVisibility.tenant:type_name -> fits.api.v1.TenantPermissions
-	10, // 16: fits.api.v1.PermissionsByVisibility.resource:type_name -> fits.api.v1.ResourcePermissions
-	25, // 17: fits.api.v1.ResourcePermissions.resource_type:type_name -> fits.api.v1.ResourceType
-	1,  // 18: fits.api.v1.TokenServiceListResponse.tokens:type_name -> fits.api.v1.Token
-	1,  // 19: fits.api.v1.TokenServiceGetResponse.token:type_name -> fits.api.v1.Token
-	2,  // 20: fits.api.v1.Token.ProjectRolesEntry.value:type_name -> fits.api.v1.ProjectAssignment
-	3,  // 21: fits.api.v1.Token.TenantRolesEntry.value:type_name -> fits.api.v1.TenantAssignment
-	15, // 22: fits.api.v1.TokenService.Get:input_type -> fits.api.v1.TokenServiceGetRequest
-	11, // 23: fits.api.v1.TokenService.List:input_type -> fits.api.v1.TokenServiceListRequest
-	13, // 24: fits.api.v1.TokenService.Revoke:input_type -> fits.api.v1.TokenServiceRevokeRequest
-	16, // 25: fits.api.v1.TokenService.Get:output_type -> fits.api.v1.TokenServiceGetResponse
-	12, // 26: fits.api.v1.TokenService.List:output_type -> fits.api.v1.TokenServiceListResponse
-	14, // 27: fits.api.v1.TokenService.Revoke:output_type -> fits.api.v1.TokenServiceRevokeResponse
-	25, // [25:28] is the sub-list for method output_type
-	22, // [22:25] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	22, // 8: fits.api.v1.Token.product_roles:type_name -> fits.api.v1.ProductRoleAssignment
+	23, // 9: fits.api.v1.ProjectAssignment.role:type_name -> fits.api.v1.ProjectRole
+	24, // 10: fits.api.v1.ProjectAssignment.context:type_name -> fits.api.v1.RoleContext
+	25, // 11: fits.api.v1.TenantAssignment.role:type_name -> fits.api.v1.TenantRole
+	24, // 12: fits.api.v1.TenantAssignment.context:type_name -> fits.api.v1.RoleContext
+	6,  // 13: fits.api.v1.PermissionsByVisibility.public:type_name -> fits.api.v1.PublicPermissions
+	7,  // 14: fits.api.v1.PermissionsByVisibility.self:type_name -> fits.api.v1.SelfPermissions
+	8,  // 15: fits.api.v1.PermissionsByVisibility.project:type_name -> fits.api.v1.ProjectPermissions
+	9,  // 16: fits.api.v1.PermissionsByVisibility.tenant:type_name -> fits.api.v1.TenantPermissions
+	10, // 17: fits.api.v1.PermissionsByVisibility.resource:type_name -> fits.api.v1.ResourcePermissions
+	26, // 18: fits.api.v1.ResourcePermissions.resource_type:type_name -> fits.api.v1.ResourceType
+	1,  // 19: fits.api.v1.TokenServiceListResponse.tokens:type_name -> fits.api.v1.Token
+	1,  // 20: fits.api.v1.TokenServiceGetResponse.token:type_name -> fits.api.v1.Token
+	2,  // 21: fits.api.v1.Token.ProjectRolesEntry.value:type_name -> fits.api.v1.ProjectAssignment
+	3,  // 22: fits.api.v1.Token.TenantRolesEntry.value:type_name -> fits.api.v1.TenantAssignment
+	15, // 23: fits.api.v1.TokenService.Get:input_type -> fits.api.v1.TokenServiceGetRequest
+	11, // 24: fits.api.v1.TokenService.List:input_type -> fits.api.v1.TokenServiceListRequest
+	13, // 25: fits.api.v1.TokenService.Revoke:input_type -> fits.api.v1.TokenServiceRevokeRequest
+	16, // 26: fits.api.v1.TokenService.Get:output_type -> fits.api.v1.TokenServiceGetResponse
+	12, // 27: fits.api.v1.TokenService.List:output_type -> fits.api.v1.TokenServiceListResponse
+	14, // 28: fits.api.v1.TokenService.Revoke:output_type -> fits.api.v1.TokenServiceRevokeResponse
+	26, // [26:29] is the sub-list for method output_type
+	23, // [23:26] is the sub-list for method input_type
+	23, // [23:23] is the sub-list for extension type_name
+	23, // [23:23] is the sub-list for extension extendee
+	0,  // [0:23] is the sub-list for field type_name
 }
 
 func init() { file_fits_api_v1_token_proto_init() }

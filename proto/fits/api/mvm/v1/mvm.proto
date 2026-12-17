@@ -10,6 +10,7 @@ import "fits/api/v1/predefined_rules.proto";
 // MVMService provides managed VM (MVM) operations.
 service MVMService {
   option (fits.api.v1.resource_type) = RESOURCE_TYPE_MANAGED_VM;
+  option (fits.api.v1.product) = PRODUCT_MVM;
 
   // Creates a new MVM.
   rpc Create(MVMServiceCreateRequest) returns (MVMServiceCreateResponse) {

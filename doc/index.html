@@ -290,6 +290,10 @@
                 </li>
               
                 <li>
+                  <a href="#fits.api.v1.ProductRoleAssignment"><span class="badge">M</span>ProductRoleAssignment</a>
+                </li>
+              
+                <li>
                   <a href="#fits.api.v1.ResourceRoleAssignment"><span class="badge">M</span>ResourceRoleAssignment</a>
                 </li>
               
@@ -308,6 +312,14 @@
               
                 <li>
                   <a href="#fits.api.v1.OptimisticLockingStrategy"><span class="badge">E</span>OptimisticLockingStrategy</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.v1.Product"><span class="badge">E</span>Product</a>
+                </li>
+              
+                <li>
+                  <a href="#fits.api.v1.ProductRole"><span class="badge">E</span>ProductRole</a>
                 </li>
               
                 <li>
@@ -334,6 +346,10 @@
                   <a href="#fits.api.v1.Visibility"><span class="badge">E</span>Visibility</a>
                 </li>
               
+              
+                <li>
+                  <a href="#fits%2fapi%2fv1%2fcommon.proto-extensions"><span class="badge">X</span>File-level Extensions</a>
+                </li>
               
                 <li>
                   <a href="#fits%2fapi%2fv1%2fcommon.proto-extensions"><span class="badge">X</span>File-level Extensions</a>
@@ -1920,6 +1936,62 @@ the list response contains then the page number for the next page. </p></td>
 
         
       
+        <h3 id="fits.api.v1.ProductRoleAssignment">ProductRoleAssignment</h3>
+        <p>ProductRoleAssignment grants a product role on all methods and resources of a product within a tenant or project.</p><p>A tenant scoped assignment grants the product's tenant scoped methods of the tenant and the product's</p><p>project and resource scoped methods in all projects of the tenant, including projects created later.</p><p>A project scoped assignment grants the product's project and resource scoped methods in the project.</p><p>It also makes the user a guest of the project's tenant, which grants the product's tenant scoped methods</p><p>allowing TENANT_ROLE_GUEST (e.g. the lookup fits.api.mvm.v1.ContactService/List), see TENANT_ROLE_GUEST.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>product</td>
+                  <td><a href="#fits.api.v1.Product">Product</a></td>
+                  <td></td>
+                  <td><p>Product the role applies to. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>role</td>
+                  <td><a href="#fits.api.v1.ProductRole">ProductRole</a></td>
+                  <td></td>
+                  <td><p>Role granted on the product. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>tenant</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Tenant the product role applies to, it also covers all projects of the tenant.
+Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>project_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of the project the product role applies to. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>context</td>
+                  <td><a href="#fits.api.v1.RoleContext">RoleContext</a></td>
+                  <td></td>
+                  <td><p>Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
+role without provider or on-behalf context and is the least privileged value:
+it never satisfies a method that requires ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
+ROLE_CONTEXT_ON_BEHALF grants the role for acting on behalf of the tenant. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="fits.api.v1.ResourceRoleAssignment">ResourceRoleAssignment</h3>
         <p>ResourceRoleAssignment grants a resource role on a single resource instance.</p>
 
@@ -2113,6 +2185,76 @@ and fetches the most recent entity before updating with the given values with th
           </tbody>
         </table>
       
+        <h3 id="fits.api.v1.Product">Product</h3>
+        <p>Product identifies the product a service belongs to, declared with the product service option.</p><p>The enum_string_value is the application prefix of the product in realm role groups, e.g. "abc_mvm-all-all-view".</p><p>PRODUCT_UNSPECIFIED is the core platform, group prefix "fco". Services without a product option are core services.</p><p>Core tenant and project roles (TenantRole, ProjectRole) imply all products.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Name</td><td>Number</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>PRODUCT_UNSPECIFIED</td>
+                <td>0</td>
+                <td><p>PRODUCT_UNSPECIFIED is the core platform.</p></td>
+              </tr>
+            
+              <tr>
+                <td>PRODUCT_MVM</td>
+                <td>1</td>
+                <td><p>PRODUCT_MVM is the managed VM product (fits.api.mvm.v1).</p></td>
+              </tr>
+            
+              <tr>
+                <td>PRODUCT_PCVM</td>
+                <td>2</td>
+                <td><p>PRODUCT_PCVM is the public cloud VM product (fits.api.pcvm.v1).</p></td>
+              </tr>
+            
+              <tr>
+                <td>PRODUCT_MVMC</td>
+                <td>3</td>
+                <td><p>PRODUCT_MVMC is the managed VM container product (fits.api.mvmc.v1).</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
+        <h3 id="fits.api.v1.ProductRole">ProductRole</h3>
+        <p>ProductRole is the role granted on all methods and resources of a product within a tenant or project.</p><p>Product roles are granted with ProductRoleAssignment and map to the tenant, project and resource roles</p><p>a method requires: admin to admin, editor to editor and viewer to viewer.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Name</td><td>Number</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>PRODUCT_ROLE_UNSPECIFIED</td>
+                <td>0</td>
+                <td><p>PRODUCT_ROLE_UNSPECIFIED is not specified</p></td>
+              </tr>
+            
+              <tr>
+                <td>PRODUCT_ROLE_ADMIN</td>
+                <td>1</td>
+                <td><p>PRODUCT_ROLE_ADMIN grants the admin role on the product</p></td>
+              </tr>
+            
+              <tr>
+                <td>PRODUCT_ROLE_EDITOR</td>
+                <td>2</td>
+                <td><p>PRODUCT_ROLE_EDITOR grants the editor role on the product</p></td>
+              </tr>
+            
+              <tr>
+                <td>PRODUCT_ROLE_VIEWER</td>
+                <td>3</td>
+                <td><p>PRODUCT_ROLE_VIEWER grants the viewer role on the product</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
         <h3 id="fits.api.v1.ProjectRole">ProjectRole</h3>
         <p>ProjectRole specifies what role a logged in user needs to call this project scoped service</p>
         <table class="enum-table">
@@ -2149,8 +2291,12 @@ and fetches the most recent entity before updating with the given values with th
                 <td>PROJECT_ROLE_GUEST</td>
                 <td>4</td>
                 <td><p>PROJECT_ROLE_GUEST the logged in user needs at least guest role to call this method
-The guest role is assumed by users who only hold resource roles on resources of the project,
-methods allowing guests only return the resources the user has a resource role on.</p></td>
+The guest role is assumed by users who only hold product or resource roles within the project,
+methods allowing guests only return the resources the user has a resource role on.
+
+For methods of a product the guest role only counts if the user holds a product role of that product in the project,
+or a resource role on a resource of that product in the project. E.g. a managed VM only user may not call
+fits.api.pcvm.v1.PublicCloudVMService/List.</p></td>
               </tr>
             
           </tbody>
@@ -2292,7 +2438,10 @@ methods allowing guests only return the resources the user has a resource role o
                 <td>4</td>
                 <td><p>TENANT_ROLE_GUEST the logged in user needs at least guest role to call this method
 The guest role is assumed by users who are invited to a tenant&#39;s project without them
-having a direct membership within the tenant, or who only hold resource roles on resources of the tenant.</p></td>
+having a direct membership within the tenant, or who only hold product or resource roles within the tenant.
+
+For methods of a product the guest role only counts if the user holds a product role of that product in the tenant
+or one of its projects, or a resource role on a resource of that product in the tenant.</p></td>
               </tr>
             
           </tbody>
@@ -2390,6 +2539,15 @@ having a direct membership within the tenant, or who only hold resource roles on
                 <td><a href="#google.protobuf.MethodOptions">.google.protobuf.MethodOptions</a></td>
                 <td>51003</td>
                 <td><p>Visibility defines the visibility of this method, this is used to have public or self visible methods</p></td>
+              </tr>
+            
+              <tr>
+                <td>product</td>
+                <td><a href="#fits.api.v1.Product">Product</a></td>
+                <td><a href="#google.protobuf.ServiceOptions">.google.protobuf.ServiceOptions</a></td>
+                <td>51101</td>
+                <td><p>Product defines the product all methods of this service belong to.
+Services without a product are core services.</p></td>
               </tr>
             
               <tr>
@@ -7926,7 +8084,7 @@ otherwise either a projectid or a tenant login should be specified </p></td>
         
       
         <h3 id="fits.api.v1.ProjectAssignment">ProjectAssignment</h3>
-        <p>ProjectAssignment is the role a token owner has in a project and the context it was granted in.</p>
+        <p>ProjectAssignment is the core role a token owner has in a project and the context it was granted in.</p><p>Core roles are not bound to a product, they imply the role on all products in the project.</p>
 
         
           <table class="field-table">
@@ -8103,7 +8261,7 @@ Asterisk (*) can be specified to match any tenant. </p></td>
         
       
         <h3 id="fits.api.v1.TenantAssignment">TenantAssignment</h3>
-        <p>TenantAssignment is the role a token owner has in a tenant and the context it was granted in.</p>
+        <p>TenantAssignment is the core role a token owner has in a tenant and the context it was granted in.</p><p>Core roles are not bound to a product, they imply the role on all products in the tenant.</p>
 
         
           <table class="field-table">
@@ -8288,6 +8446,14 @@ Asterisk (*) can be specified to match any subject. </p></td>
                   <td><a href="#fits.api.v1.ResourceRoleAssignment">ResourceRoleAssignment</a></td>
                   <td>repeated</td>
                   <td><p>ResourceRoles lists each resource instance together with its assigned roles. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>product_roles</td>
+                  <td><a href="#fits.api.v1.ProductRoleAssignment">ProductRoleAssignment</a></td>
+                  <td>repeated</td>
+                  <td><p>ProductRoles lists the product roles of the token owner, each scoped to a tenant or project.
+In contrast to project_roles and tenant_roles they only apply to the methods and resources of their product. </p></td>
                 </tr>
               
             </tbody>
@@ -9198,14 +9364,14 @@ returned exactly once and never stored by the api server. </p></td>
                   <td>project_roles</td>
                   <td><a href="#fits.api.v1.MethodServiceTokenScopedListResponse.ProjectRolesEntry">MethodServiceTokenScopedListResponse.ProjectRolesEntry</a></td>
                   <td>repeated</td>
-                  <td><p>ProjectRoles associates a project ID with the corresponding role of the token owner </p></td>
+                  <td><p>ProjectRoles associates a project ID with the corresponding core role of the token owner, it implies all products </p></td>
                 </tr>
               
                 <tr>
                   <td>tenant_roles</td>
                   <td><a href="#fits.api.v1.MethodServiceTokenScopedListResponse.TenantRolesEntry">MethodServiceTokenScopedListResponse.TenantRolesEntry</a></td>
                   <td>repeated</td>
-                  <td><p>TenantRoles associates a tenant ID with the corresponding role of the token owner </p></td>
+                  <td><p>TenantRoles associates a tenant ID with the corresponding core role of the token owner, it implies all products </p></td>
                 </tr>
               
                 <tr>
@@ -9213,6 +9379,13 @@ returned exactly once and never stored by the api server. </p></td>
                   <td><a href="#fits.api.v1.ResourceRoleAssignment">ResourceRoleAssignment</a></td>
                   <td>repeated</td>
                   <td><p>ResourceRoles lists the resource roles of the token owner </p></td>
+                </tr>
+              
+                <tr>
+                  <td>product_roles</td>
+                  <td><a href="#fits.api.v1.ProductRoleAssignment">ProductRoleAssignment</a></td>
+                  <td>repeated</td>
+                  <td><p>ProductRoles lists the product roles of the token owner, each scoped to a tenant or project </p></td>
                 </tr>
               
             </tbody>

@@ -28,7 +28,7 @@ from google.protobuf import descriptor_pb2 as google_dot_protobuf_dot_descriptor
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x18\x66its/api/v1/common.proto\x12\x0b\x66its.api.v1\x1a\x1b\x62uf/validate/validate.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a google/protobuf/descriptor.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x9c\x03\n\x16ResourceRoleAssignment\x12J\n\rresource_type\x18\x01 \x01(\x0e\x32\x19.fits.api.v1.ResourceTypeB\n\xbaH\x07\x82\x01\x04\x10\x01 \x00R\x0cresourceType\x12+\n\x0bresource_id\x18\x02 \x01(\tB\n\xbaH\x07r\x05\x10\x01\x18\x80\x02R\nresourceId\x12\x39\n\x04role\x18\x03 \x01(\x0e\x32\x19.fits.api.v1.ResourceRoleB\n\xbaH\x07\x82\x01\x04\x10\x01 \x00R\x04role\x12\x30\n\x0cproject_uuid\x18\x04 \x01(\tB\x0b\xbaH\x08r\x06\x98\xb4\xae\xb1\x02\x01H\x00R\x0bprojectUuid\x12)\n\tnamespace\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18-H\x00R\tnamespace\x12#\n\x06tenant\x18\x06 \x01(\tB\x0b\xbaH\x08r\x06\x90\xb4\xae\xb1\x02\x01R\x06tenant\x12<\n\x07\x63ontext\x18\x07 \x01(\x0e\x32\x18.fits.api.v1.RoleContextB\x08\xbaH\x05\x82\x01\x02\x10\x01R\x07\x63ontextB\x0e\n\x05scope\x12\x05\xbaH\x02\x08\x01\"O\n\x06Paging\x12\x17\n\x04page\x18\x01 \x01(\x04H\x00R\x04page\x88\x01\x01\x12\x19\n\x05\x63ount\x18\x02 \x01(\x04H\x01R\x05\x63ount\x88\x01\x01\x42\x07\n\x05_pageB\x08\n\x06_count\"\x9c\x01\n\x06Labels\x12W\n\x06labels\x18\x01 \x03(\x0b\x32\x1f.fits.api.v1.Labels.LabelsEntryB\x1e\xbaH\x1b\x9a\x01\x18\"\x07r\x05\x10\x01\x18\x80\x02*\x07r\x05\x10\x00\x18\x80\x02\xb8\x95\xb8\xb1\x02\x01R\x06labels\x1a\x39\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x02\x38\x01\"\xd9\x01\n\x04Meta\x12\x30\n\x06labels\x18\x01 \x01(\x0b\x32\x13.fits.api.v1.LabelsH\x00R\x06labels\x88\x01\x01\x12\x39\n\ncreated_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x39\n\nupdated_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1e\n\ngeneration\x18\x04 \x01(\x04R\ngenerationB\t\n\x07_labels\"S\n\x0cUpdateLabels\x12+\n\x06update\x18\x01 \x01(\x0b\x32\x13.fits.api.v1.LabelsR\x06update\x12\x16\n\x06remove\x18\x02 \x03(\tR\x06remove\"\xa4\x01\n\nUpdateMeta\x12\x39\n\nupdated_at\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12[\n\x10locking_strategy\x18\x02 \x01(\x0e\x32&.fits.api.v1.OptimisticLockingStrategyB\x08\xbaH\x05\x82\x01\x02\x10\x01R\x0flockingStrategy*\x87\x01\n\nTenantRole\x12\x1b\n\x17TENANT_ROLE_UNSPECIFIED\x10\x00\x12\x15\n\x11TENANT_ROLE_ADMIN\x10\x01\x12\x16\n\x12TENANT_ROLE_EDITOR\x10\x02\x12\x16\n\x12TENANT_ROLE_VIEWER\x10\x03\x12\x15\n\x11TENANT_ROLE_GUEST\x10\x04*\x8d\x01\n\x0bProjectRole\x12\x1c\n\x18PROJECT_ROLE_UNSPECIFIED\x10\x00\x12\x16\n\x12PROJECT_ROLE_ADMIN\x10\x01\x12\x17\n\x13PROJECT_ROLE_EDITOR\x10\x02\x12\x17\n\x13PROJECT_ROLE_VIEWER\x10\x03\x12\x16\n\x12PROJECT_ROLE_GUEST\x10\x04*\x8f\x01\n\x0cResourceType\x12\x1d\n\x19RESOURCE_TYPE_UNSPECIFIED\x10\x00\x12\x1c\n\x18RESOURCE_TYPE_MANAGED_VM\x10\x01\x12!\n\x1dRESOURCE_TYPE_PUBLIC_CLOUD_VM\x10\x02\x12\x1f\n\x1bRESOURCE_TYPE_TENANT_CONFIG\x10\x03*z\n\x0cResourceRole\x12\x1d\n\x19RESOURCE_ROLE_UNSPECIFIED\x10\x00\x12\x17\n\x13RESOURCE_ROLE_ADMIN\x10\x01\x12\x18\n\x14RESOURCE_ROLE_EDITOR\x10\x02\x12\x18\n\x14RESOURCE_ROLE_VIEWER\x10\x03*T\n\nVisibility\x12\x1a\n\x16VISIBILITY_UNSPECIFIED\x10\x00\x12\x15\n\x11VISIBILITY_PUBLIC\x10\x01\x12\x13\n\x0fVISIBILITY_SELF\x10\x02*R\n\x08\x41uditing\x12\x18\n\x14\x41UDITING_UNSPECIFIED\x10\x00\x12\x15\n\x11\x41UDITING_INCLUDED\x10\x01\x12\x15\n\x11\x41UDITING_EXCLUDED\x10\x02*b\n\x0bRoleContext\x12\x1c\n\x18ROLE_CONTEXT_UNSPECIFIED\x10\x00\x12\x19\n\x15ROLE_CONTEXT_PROVIDER\x10\x01\x12\x1a\n\x16ROLE_CONTEXT_ON_BEHALF\x10\x02*\x98\x01\n\x19OptimisticLockingStrategy\x12+\n\'OPTIMISTIC_LOCKING_STRATEGY_UNSPECIFIED\x10\x00\x12&\n\"OPTIMISTIC_LOCKING_STRATEGY_CLIENT\x10\x01\x12&\n\"OPTIMISTIC_LOCKING_STRATEGY_SERVER\x10\x02:\\\n\x0ctenant_roles\x12\x1e.google.protobuf.MethodOptions\x18\xb8\x8e\x03 \x03(\x0e\x32\x17.fits.api.v1.TenantRoleR\x0btenantRoles:_\n\rproject_roles\x12\x1e.google.protobuf.MethodOptions\x18\xb9\x8e\x03 \x03(\x0e\x32\x18.fits.api.v1.ProjectRoleR\x0cprojectRoles:]\n\x0crole_context\x12\x1e.google.protobuf.MethodOptions\x18\xba\x8e\x03 \x01(\x0e\x32\x18.fits.api.v1.RoleContextR\x0broleContext:Y\n\nvisibility\x12\x1e.google.protobuf.MethodOptions\x18\xbb\x8e\x03 \x01(\x0e\x32\x17.fits.api.v1.VisibilityR\nvisibility:S\n\x08\x61uditing\x12\x1e.google.protobuf.MethodOptions\x18\xbc\x8e\x03 \x01(\x0e\x32\x15.fits.api.v1.AuditingR\x08\x61uditing:b\n\x0eresource_roles\x12\x1e.google.protobuf.MethodOptions\x18\xbd\x8e\x03 \x03(\x0e\x32\x19.fits.api.v1.ResourceRoleR\rresourceRoles:a\n\rresource_type\x12\x1f.google.protobuf.ServiceOptions\x18\x9c\x8f\x03 \x01(\x0e\x32\x19.fits.api.v1.ResourceTypeR\x0cresourceType:O\n\x11\x65num_string_value\x12!.google.protobuf.EnumValueOptions\x18\xa0\x96\x03 \x01(\tR\x0f\x65numStringValueB\x97\x01\n\x0f\x63om.fits.api.v1B\x0b\x43ommonProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03\x46\x41X\xaa\x02\x0b\x46its.Api.V1\xca\x02\x0b\x46its\\Api\\V1\xe2\x02\x17\x46its\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x18\x66its/api/v1/common.proto\x12\x0b\x66its.api.v1\x1a\x1b\x62uf/validate/validate.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a google/protobuf/descriptor.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb4\x02\n\x15ProductRoleAssignment\x12:\n\x07product\x18\x01 \x01(\x0e\x32\x14.fits.api.v1.ProductB\n\xbaH\x07\x82\x01\x04\x10\x01 \x00R\x07product\x12\x38\n\x04role\x18\x02 \x01(\x0e\x32\x18.fits.api.v1.ProductRoleB\n\xbaH\x07\x82\x01\x04\x10\x01 \x00R\x04role\x12%\n\x06tenant\x18\x03 \x01(\tB\x0b\xbaH\x08r\x06\x90\xb4\xae\xb1\x02\x01H\x00R\x06tenant\x12\x30\n\x0cproject_uuid\x18\x04 \x01(\tB\x0b\xbaH\x08r\x06\x98\xb4\xae\xb1\x02\x01H\x00R\x0bprojectUuid\x12<\n\x07\x63ontext\x18\x05 \x01(\x0e\x32\x18.fits.api.v1.RoleContextB\x08\xbaH\x05\x82\x01\x02\x10\x01R\x07\x63ontextB\x0e\n\x05scope\x12\x05\xbaH\x02\x08\x01\"\x9c\x03\n\x16ResourceRoleAssignment\x12J\n\rresource_type\x18\x01 \x01(\x0e\x32\x19.fits.api.v1.ResourceTypeB\n\xbaH\x07\x82\x01\x04\x10\x01 \x00R\x0cresourceType\x12+\n\x0bresource_id\x18\x02 \x01(\tB\n\xbaH\x07r\x05\x10\x01\x18\x80\x02R\nresourceId\x12\x39\n\x04role\x18\x03 \x01(\x0e\x32\x19.fits.api.v1.ResourceRoleB\n\xbaH\x07\x82\x01\x04\x10\x01 \x00R\x04role\x12\x30\n\x0cproject_uuid\x18\x04 \x01(\tB\x0b\xbaH\x08r\x06\x98\xb4\xae\xb1\x02\x01H\x00R\x0bprojectUuid\x12)\n\tnamespace\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18-H\x00R\tnamespace\x12#\n\x06tenant\x18\x06 \x01(\tB\x0b\xbaH\x08r\x06\x90\xb4\xae\xb1\x02\x01R\x06tenant\x12<\n\x07\x63ontext\x18\x07 \x01(\x0e\x32\x18.fits.api.v1.RoleContextB\x08\xbaH\x05\x82\x01\x02\x10\x01R\x07\x63ontextB\x0e\n\x05scope\x12\x05\xbaH\x02\x08\x01\"O\n\x06Paging\x12\x17\n\x04page\x18\x01 \x01(\x04H\x00R\x04page\x88\x01\x01\x12\x19\n\x05\x63ount\x18\x02 \x01(\x04H\x01R\x05\x63ount\x88\x01\x01\x42\x07\n\x05_pageB\x08\n\x06_count\"\x9c\x01\n\x06Labels\x12W\n\x06labels\x18\x01 \x03(\x0b\x32\x1f.fits.api.v1.Labels.LabelsEntryB\x1e\xbaH\x1b\x9a\x01\x18\"\x07r\x05\x10\x01\x18\x80\x02*\x07r\x05\x10\x00\x18\x80\x02\xb8\x95\xb8\xb1\x02\x01R\x06labels\x1a\x39\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x02\x38\x01\"\xd9\x01\n\x04Meta\x12\x30\n\x06labels\x18\x01 \x01(\x0b\x32\x13.fits.api.v1.LabelsH\x00R\x06labels\x88\x01\x01\x12\x39\n\ncreated_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x39\n\nupdated_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1e\n\ngeneration\x18\x04 \x01(\x04R\ngenerationB\t\n\x07_labels\"S\n\x0cUpdateLabels\x12+\n\x06update\x18\x01 \x01(\x0b\x32\x13.fits.api.v1.LabelsR\x06update\x12\x16\n\x06remove\x18\x02 \x03(\tR\x06remove\"\xa4\x01\n\nUpdateMeta\x12\x39\n\nupdated_at\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12[\n\x10locking_strategy\x18\x02 \x01(\x0e\x32&.fits.api.v1.OptimisticLockingStrategyB\x08\xbaH\x05\x82\x01\x02\x10\x01R\x0flockingStrategy*\x87\x01\n\nTenantRole\x12\x1b\n\x17TENANT_ROLE_UNSPECIFIED\x10\x00\x12\x15\n\x11TENANT_ROLE_ADMIN\x10\x01\x12\x16\n\x12TENANT_ROLE_EDITOR\x10\x02\x12\x16\n\x12TENANT_ROLE_VIEWER\x10\x03\x12\x15\n\x11TENANT_ROLE_GUEST\x10\x04*\x8d\x01\n\x0bProjectRole\x12\x1c\n\x18PROJECT_ROLE_UNSPECIFIED\x10\x00\x12\x16\n\x12PROJECT_ROLE_ADMIN\x10\x01\x12\x17\n\x13PROJECT_ROLE_EDITOR\x10\x02\x12\x17\n\x13PROJECT_ROLE_VIEWER\x10\x03\x12\x16\n\x12PROJECT_ROLE_GUEST\x10\x04*t\n\x07Product\x12\x17\n\x13PRODUCT_UNSPECIFIED\x10\x00\x12\x18\n\x0bPRODUCT_MVM\x10\x01\x1a\x07\x82\xb2\x19\x03mvm\x12\x1a\n\x0cPRODUCT_PCVM\x10\x02\x1a\x08\x82\xb2\x19\x04pcvm\x12\x1a\n\x0cPRODUCT_MVMC\x10\x03\x1a\x08\x82\xb2\x19\x04mvmc*u\n\x0bProductRole\x12\x1c\n\x18PRODUCT_ROLE_UNSPECIFIED\x10\x00\x12\x16\n\x12PRODUCT_ROLE_ADMIN\x10\x01\x12\x17\n\x13PRODUCT_ROLE_EDITOR\x10\x02\x12\x17\n\x13PRODUCT_ROLE_VIEWER\x10\x03*\x8f\x01\n\x0cResourceType\x12\x1d\n\x19RESOURCE_TYPE_UNSPECIFIED\x10\x00\x12\x1c\n\x18RESOURCE_TYPE_MANAGED_VM\x10\x01\x12!\n\x1dRESOURCE_TYPE_PUBLIC_CLOUD_VM\x10\x02\x12\x1f\n\x1bRESOURCE_TYPE_TENANT_CONFIG\x10\x03*z\n\x0cResourceRole\x12\x1d\n\x19RESOURCE_ROLE_UNSPECIFIED\x10\x00\x12\x17\n\x13RESOURCE_ROLE_ADMIN\x10\x01\x12\x18\n\x14RESOURCE_ROLE_EDITOR\x10\x02\x12\x18\n\x14RESOURCE_ROLE_VIEWER\x10\x03*T\n\nVisibility\x12\x1a\n\x16VISIBILITY_UNSPECIFIED\x10\x00\x12\x15\n\x11VISIBILITY_PUBLIC\x10\x01\x12\x13\n\x0fVISIBILITY_SELF\x10\x02*R\n\x08\x41uditing\x12\x18\n\x14\x41UDITING_UNSPECIFIED\x10\x00\x12\x15\n\x11\x41UDITING_INCLUDED\x10\x01\x12\x15\n\x11\x41UDITING_EXCLUDED\x10\x02*b\n\x0bRoleContext\x12\x1c\n\x18ROLE_CONTEXT_UNSPECIFIED\x10\x00\x12\x19\n\x15ROLE_CONTEXT_PROVIDER\x10\x01\x12\x1a\n\x16ROLE_CONTEXT_ON_BEHALF\x10\x02*\x98\x01\n\x19OptimisticLockingStrategy\x12+\n\'OPTIMISTIC_LOCKING_STRATEGY_UNSPECIFIED\x10\x00\x12&\n\"OPTIMISTIC_LOCKING_STRATEGY_CLIENT\x10\x01\x12&\n\"OPTIMISTIC_LOCKING_STRATEGY_SERVER\x10\x02:\\\n\x0ctenant_roles\x12\x1e.google.protobuf.MethodOptions\x18\xb8\x8e\x03 \x03(\x0e\x32\x17.fits.api.v1.TenantRoleR\x0btenantRoles:_\n\rproject_roles\x12\x1e.google.protobuf.MethodOptions\x18\xb9\x8e\x03 \x03(\x0e\x32\x18.fits.api.v1.ProjectRoleR\x0cprojectRoles:]\n\x0crole_context\x12\x1e.google.protobuf.MethodOptions\x18\xba\x8e\x03 \x01(\x0e\x32\x18.fits.api.v1.RoleContextR\x0broleContext:Y\n\nvisibility\x12\x1e.google.protobuf.MethodOptions\x18\xbb\x8e\x03 \x01(\x0e\x32\x17.fits.api.v1.VisibilityR\nvisibility:S\n\x08\x61uditing\x12\x1e.google.protobuf.MethodOptions\x18\xbc\x8e\x03 \x01(\x0e\x32\x15.fits.api.v1.AuditingR\x08\x61uditing:b\n\x0eresource_roles\x12\x1e.google.protobuf.MethodOptions\x18\xbd\x8e\x03 \x03(\x0e\x32\x19.fits.api.v1.ResourceRoleR\rresourceRoles:a\n\rresource_type\x12\x1f.google.protobuf.ServiceOptions\x18\x9c\x8f\x03 \x01(\x0e\x32\x19.fits.api.v1.ResourceTypeR\x0cresourceType:Q\n\x07product\x12\x1f.google.protobuf.ServiceOptions\x18\x9d\x8f\x03 \x01(\x0e\x32\x14.fits.api.v1.ProductR\x07product:O\n\x11\x65num_string_value\x12!.google.protobuf.EnumValueOptions\x18\xa0\x96\x03 \x01(\tR\x0f\x65numStringValueB\x97\x01\n\x0f\x63om.fits.api.v1B\x0b\x43ommonProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03\x46\x41X\xaa\x02\x0b\x46its.Api.V1\xca\x02\x0b\x46its\\Api\\V1\xe2\x02\x17\x46its\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -36,6 +36,24 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'fits.api.v1.common_pb2', _g
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\017com.fits.api.v1B\013CommonProtoP\001Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\242\002\003FAX\252\002\013Fits.Api.V1\312\002\013Fits\\Api\\V1\342\002\027Fits\\Api\\V1\\GPBMetadata\352\002\rFits::Api::V1'
+  _globals['_PRODUCT'].values_by_name["PRODUCT_MVM"]._loaded_options = None
+  _globals['_PRODUCT'].values_by_name["PRODUCT_MVM"]._serialized_options = b'\202\262\031\003mvm'
+  _globals['_PRODUCT'].values_by_name["PRODUCT_PCVM"]._loaded_options = None
+  _globals['_PRODUCT'].values_by_name["PRODUCT_PCVM"]._serialized_options = b'\202\262\031\004pcvm'
+  _globals['_PRODUCT'].values_by_name["PRODUCT_MVMC"]._loaded_options = None
+  _globals['_PRODUCT'].values_by_name["PRODUCT_MVMC"]._serialized_options = b'\202\262\031\004mvmc'
+  _globals['_PRODUCTROLEASSIGNMENT'].oneofs_by_name['scope']._loaded_options = None
+  _globals['_PRODUCTROLEASSIGNMENT'].oneofs_by_name['scope']._serialized_options = b'\272H\002\010\001'
+  _globals['_PRODUCTROLEASSIGNMENT'].fields_by_name['product']._loaded_options = None
+  _globals['_PRODUCTROLEASSIGNMENT'].fields_by_name['product']._serialized_options = b'\272H\007\202\001\004\020\001 \000'
+  _globals['_PRODUCTROLEASSIGNMENT'].fields_by_name['role']._loaded_options = None
+  _globals['_PRODUCTROLEASSIGNMENT'].fields_by_name['role']._serialized_options = b'\272H\007\202\001\004\020\001 \000'
+  _globals['_PRODUCTROLEASSIGNMENT'].fields_by_name['tenant']._loaded_options = None
+  _globals['_PRODUCTROLEASSIGNMENT'].fields_by_name['tenant']._serialized_options = b'\272H\010r\006\220\264\256\261\002\001'
+  _globals['_PRODUCTROLEASSIGNMENT'].fields_by_name['project_uuid']._loaded_options = None
+  _globals['_PRODUCTROLEASSIGNMENT'].fields_by_name['project_uuid']._serialized_options = b'\272H\010r\006\230\264\256\261\002\001'
+  _globals['_PRODUCTROLEASSIGNMENT'].fields_by_name['context']._loaded_options = None
+  _globals['_PRODUCTROLEASSIGNMENT'].fields_by_name['context']._serialized_options = b'\272H\005\202\001\002\020\001'
   _globals['_RESOURCEROLEASSIGNMENT'].oneofs_by_name['scope']._loaded_options = None
   _globals['_RESOURCEROLEASSIGNMENT'].oneofs_by_name['scope']._serialized_options = b'\272H\002\010\001'
   _globals['_RESOURCEROLEASSIGNMENT'].fields_by_name['resource_type']._loaded_options = None
@@ -58,34 +76,40 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_LABELS'].fields_by_name['labels']._serialized_options = b'\272H\033\232\001\030\"\007r\005\020\001\030\200\002*\007r\005\020\000\030\200\002\270\225\270\261\002\001'
   _globals['_UPDATEMETA'].fields_by_name['locking_strategy']._loaded_options = None
   _globals['_UPDATEMETA'].fields_by_name['locking_strategy']._serialized_options = b'\272H\005\202\001\002\020\001'
-  _globals['_TENANTROLE']._serialized_start=1301
-  _globals['_TENANTROLE']._serialized_end=1436
-  _globals['_PROJECTROLE']._serialized_start=1439
-  _globals['_PROJECTROLE']._serialized_end=1580
-  _globals['_RESOURCETYPE']._serialized_start=1583
-  _globals['_RESOURCETYPE']._serialized_end=1726
-  _globals['_RESOURCEROLE']._serialized_start=1728
-  _globals['_RESOURCEROLE']._serialized_end=1850
-  _globals['_VISIBILITY']._serialized_start=1852
-  _globals['_VISIBILITY']._serialized_end=1936
-  _globals['_AUDITING']._serialized_start=1938
-  _globals['_AUDITING']._serialized_end=2020
-  _globals['_ROLECONTEXT']._serialized_start=2022
-  _globals['_ROLECONTEXT']._serialized_end=2120
-  _globals['_OPTIMISTICLOCKINGSTRATEGY']._serialized_start=2123
-  _globals['_OPTIMISTICLOCKINGSTRATEGY']._serialized_end=2275
-  _globals['_RESOURCEROLEASSIGNMENT']._serialized_start=174
-  _globals['_RESOURCEROLEASSIGNMENT']._serialized_end=586
-  _globals['_PAGING']._serialized_start=588
-  _globals['_PAGING']._serialized_end=667
-  _globals['_LABELS']._serialized_start=670
-  _globals['_LABELS']._serialized_end=826
-  _globals['_LABELS_LABELSENTRY']._serialized_start=769
-  _globals['_LABELS_LABELSENTRY']._serialized_end=826
-  _globals['_META']._serialized_start=829
-  _globals['_META']._serialized_end=1046
-  _globals['_UPDATELABELS']._serialized_start=1048
-  _globals['_UPDATELABELS']._serialized_end=1131
-  _globals['_UPDATEMETA']._serialized_start=1134
-  _globals['_UPDATEMETA']._serialized_end=1298
+  _globals['_TENANTROLE']._serialized_start=1612
+  _globals['_TENANTROLE']._serialized_end=1747
+  _globals['_PROJECTROLE']._serialized_start=1750
+  _globals['_PROJECTROLE']._serialized_end=1891
+  _globals['_PRODUCT']._serialized_start=1893
+  _globals['_PRODUCT']._serialized_end=2009
+  _globals['_PRODUCTROLE']._serialized_start=2011
+  _globals['_PRODUCTROLE']._serialized_end=2128
+  _globals['_RESOURCETYPE']._serialized_start=2131
+  _globals['_RESOURCETYPE']._serialized_end=2274
+  _globals['_RESOURCEROLE']._serialized_start=2276
+  _globals['_RESOURCEROLE']._serialized_end=2398
+  _globals['_VISIBILITY']._serialized_start=2400
+  _globals['_VISIBILITY']._serialized_end=2484
+  _globals['_AUDITING']._serialized_start=2486
+  _globals['_AUDITING']._serialized_end=2568
+  _globals['_ROLECONTEXT']._serialized_start=2570
+  _globals['_ROLECONTEXT']._serialized_end=2668
+  _globals['_OPTIMISTICLOCKINGSTRATEGY']._serialized_start=2671
+  _globals['_OPTIMISTICLOCKINGSTRATEGY']._serialized_end=2823
+  _globals['_PRODUCTROLEASSIGNMENT']._serialized_start=174
+  _globals['_PRODUCTROLEASSIGNMENT']._serialized_end=482
+  _globals['_RESOURCEROLEASSIGNMENT']._serialized_start=485
+  _globals['_RESOURCEROLEASSIGNMENT']._serialized_end=897
+  _globals['_PAGING']._serialized_start=899
+  _globals['_PAGING']._serialized_end=978
+  _globals['_LABELS']._serialized_start=981
+  _globals['_LABELS']._serialized_end=1137
+  _globals['_LABELS_LABELSENTRY']._serialized_start=1080
+  _globals['_LABELS_LABELSENTRY']._serialized_end=1137
+  _globals['_META']._serialized_start=1140
+  _globals['_META']._serialized_end=1357
+  _globals['_UPDATELABELS']._serialized_start=1359
+  _globals['_UPDATELABELS']._serialized_end=1442
+  _globals['_UPDATEMETA']._serialized_start=1445
+  _globals['_UPDATEMETA']._serialized_end=1609
 # @@protoc_insertion_point(module_scope)

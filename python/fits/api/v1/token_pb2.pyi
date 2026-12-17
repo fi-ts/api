@@ -23,7 +23,7 @@ TOKEN_TYPE_API: TokenType
 TOKEN_TYPE_USER: TokenType
 
 class Token(_message.Message):
-    __slots__ = ("uuid", "user", "meta", "description", "permissions", "expires", "issued_at", "token_type", "project_roles", "tenant_roles", "raw_roles", "name", "email", "first_name", "last_name", "resource_roles")
+    __slots__ = ("uuid", "user", "meta", "description", "permissions", "expires", "issued_at", "token_type", "project_roles", "tenant_roles", "raw_roles", "name", "email", "first_name", "last_name", "resource_roles", "product_roles")
     class ProjectRolesEntry(_message.Message):
         __slots__ = ("key", "value")
         KEY_FIELD_NUMBER: _ClassVar[int]
@@ -54,6 +54,7 @@ class Token(_message.Message):
     FIRST_NAME_FIELD_NUMBER: _ClassVar[int]
     LAST_NAME_FIELD_NUMBER: _ClassVar[int]
     RESOURCE_ROLES_FIELD_NUMBER: _ClassVar[int]
+    PRODUCT_ROLES_FIELD_NUMBER: _ClassVar[int]
     uuid: str
     user: str
     meta: _common_pb2.Meta
@@ -70,7 +71,8 @@ class Token(_message.Message):
     first_name: str
     last_name: str
     resource_roles: _containers.RepeatedCompositeFieldContainer[_common_pb2.ResourceRoleAssignment]
-    def __init__(self, uuid: _Optional[str] = ..., user: _Optional[str] = ..., meta: _Optional[_Union[_common_pb2.Meta, _Mapping]] = ..., description: _Optional[str] = ..., permissions: _Optional[_Iterable[_Union[PermissionsByVisibility, _Mapping]]] = ..., expires: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., issued_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., token_type: _Optional[_Union[TokenType, str]] = ..., project_roles: _Optional[_Mapping[str, ProjectAssignment]] = ..., tenant_roles: _Optional[_Mapping[str, TenantAssignment]] = ..., raw_roles: _Optional[_Iterable[str]] = ..., name: _Optional[str] = ..., email: _Optional[str] = ..., first_name: _Optional[str] = ..., last_name: _Optional[str] = ..., resource_roles: _Optional[_Iterable[_Union[_common_pb2.ResourceRoleAssignment, _Mapping]]] = ...) -> None: ...
+    product_roles: _containers.RepeatedCompositeFieldContainer[_common_pb2.ProductRoleAssignment]
+    def __init__(self, uuid: _Optional[str] = ..., user: _Optional[str] = ..., meta: _Optional[_Union[_common_pb2.Meta, _Mapping]] = ..., description: _Optional[str] = ..., permissions: _Optional[_Iterable[_Union[PermissionsByVisibility, _Mapping]]] = ..., expires: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., issued_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., token_type: _Optional[_Union[TokenType, str]] = ..., project_roles: _Optional[_Mapping[str, ProjectAssignment]] = ..., tenant_roles: _Optional[_Mapping[str, TenantAssignment]] = ..., raw_roles: _Optional[_Iterable[str]] = ..., name: _Optional[str] = ..., email: _Optional[str] = ..., first_name: _Optional[str] = ..., last_name: _Optional[str] = ..., resource_roles: _Optional[_Iterable[_Union[_common_pb2.ResourceRoleAssignment, _Mapping]]] = ..., product_roles: _Optional[_Iterable[_Union[_common_pb2.ProductRoleAssignment, _Mapping]]] = ...) -> None: ...
 
 class ProjectAssignment(_message.Message):
     __slots__ = ("role", "context")

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"go/format"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -36,6 +37,8 @@ var (
 	tsClientTpl string
 	//go:embed python_client.tpl
 	pythonClientTpl string
+	//go:embed permission_matrix.tpl
+	permissionMatrixTpl string
 )
 
 type api struct {
@@ -57,6 +60,13 @@ func main() {
 	}
 
 	err = writeTemplate("../go/permissions/servicepermissions.go", servicePermissionsTpl, perms, sprig.FuncMap())
+	if err != nil {
+		panic(err)
+	}
+
+	fmt.Println("generating permission matrix")
+
+	err = writeTemplate("../doc/permissions.md", permissionMatrixTpl, permissionMatrix(perms), sprig.FuncMap())
 	if err != nil {
 		panic(err)
 	}
@@ -132,10 +142,12 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 			Project:  map[string]bool{},
 			Resource: map[string]bool{},
 		}
-		auditable   = permissions.Auditable{}
-		services    = []string{}
-		resources   = permissions.Resources{}
-		roleContext = permissions.RoleContext{}
+		auditable        = permissions.Auditable{}
+		services         = []string{}
+		resources        = permissions.Resources{}
+		roleContext      = permissions.RoleContext{}
+		products         = permissions.Products{}
+		resourceProducts = permissions.ResourceProducts{}
 	)
 
 	files, err := walk(root)
@@ -149,17 +161,25 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 			return nil, err
 		}
 		for _, serviceDesc := range fd.GetService() {
-			services = append(services, fmt.Sprintf("%s.%s", *fd.Package, *serviceDesc.Name))
+			serviceName := fmt.Sprintf("%s.%s", *fd.Package, *serviceDesc.Name)
+			services = append(services, serviceName)
 
-			serviceResource, err := serviceResourceType(serviceDesc)
+			serviceResource, serviceProduct, err := serviceOptions(serviceDesc)
 			if err != nil {
-				return nil, fmt.Errorf("service %s.%s: %w", *fd.Package, *serviceDesc.Name, err)
+				return nil, fmt.Errorf("service %s: %w", serviceName, err)
+			}
+
+			if err := addResourceProduct(resourceProducts, serviceResource, serviceProduct); err != nil {
+				return nil, fmt.Errorf("service %s: %w", serviceName, err)
 			}
 
 			for _, method := range serviceDesc.GetMethod() {
 				methodName := fmt.Sprintf("/%s.%s/%s", *fd.Package, *serviceDesc.Name, *method.Name)
 				if serviceResource != v1.ResourceType_RESOURCE_TYPE_UNSPECIFIED {
 					resources[methodName] = serviceResource
+				}
+				if serviceProduct != v1.Product_PRODUCT_UNSPECIFIED {
+					products[methodName] = serviceProduct
 				}
 				methodOpts := method.Options.GetUninterpretedOption()
 				for _, methodOpt := range methodOpts {
@@ -235,35 +255,85 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 	}
 
 	slices.Sort(services)
+	// core resource types were only recorded to detect conflicts with product services
+	maps.DeleteFunc(resourceProducts, func(_ v1.ResourceType, product v1.Product) bool {
+		return product == v1.Product_PRODUCT_UNSPECIFIED
+	})
+
 	sp := &permissions.ServicePermissions{
-		Roles:       roles,
-		Methods:     methods,
-		Visibility:  visibility,
-		Auditable:   auditable,
-		Services:    services,
-		Resources:   resources,
-		RoleContext: roleContext,
+		Roles:            roles,
+		Methods:          methods,
+		Visibility:       visibility,
+		Auditable:        auditable,
+		Services:         services,
+		Resources:        resources,
+		RoleContext:      roleContext,
+		Products:         products,
+		ResourceProducts: resourceProducts,
 	}
 
 	return sp, nil
 }
 
-// serviceResourceType returns the resource type declared on a service with the resource_type option.
-func serviceResourceType(serviceDesc *descriptorpb.ServiceDescriptorProto) (v1.ResourceType, error) {
-	resource := v1.ResourceType_RESOURCE_TYPE_UNSPECIFIED
+const (
+	serviceOptionResourceType = "resource_type"
+	serviceOptionProduct      = "product"
+)
+
+// serviceOptions returns the resource type and the product declared on a service with the resource_type and product options.
+func serviceOptions(serviceDesc *descriptorpb.ServiceDescriptorProto) (v1.ResourceType, v1.Product, error) {
+	var (
+		resource = v1.ResourceType_RESOURCE_TYPE_UNSPECIFIED
+		product  = v1.Product_PRODUCT_UNSPECIFIED
+	)
 	for _, opt := range serviceDesc.GetOptions().GetUninterpretedOption() {
 		for _, namePart := range opt.Name {
 			if !namePart.GetIsExtension() {
 				continue
 			}
-			value, ok := v1.ResourceType_value[opt.GetIdentifierValue()]
-			if !ok {
-				return resource, fmt.Errorf("unknown service identifier value detected:%s", opt.GetIdentifierValue())
+			// the option is either referenced fully qualified, e.g. (fits.api.v1.product), or within the package, e.g. (product)
+			name := namePart.GetNamePart()
+			if i := strings.LastIndex(name, "."); i >= 0 {
+				name = name[i+1:]
 			}
-			resource = v1.ResourceType(value)
+
+			switch name {
+			case serviceOptionResourceType:
+				value, ok := v1.ResourceType_value[opt.GetIdentifierValue()]
+				if !ok {
+					return resource, product, fmt.Errorf("unknown resource_type value detected:%s", opt.GetIdentifierValue())
+				}
+				resource = v1.ResourceType(value)
+			case serviceOptionProduct:
+				value, ok := v1.Product_value[opt.GetIdentifierValue()]
+				if !ok {
+					return resource, product, fmt.Errorf("unknown product value detected:%s", opt.GetIdentifierValue())
+				}
+				product = v1.Product(value)
+			default:
+				return resource, product, fmt.Errorf("unknown service option detected:%s", namePart.GetNamePart())
+			}
 		}
 	}
-	return resource, nil
+	return resource, product, nil
+}
+
+// addResourceProduct records the product of a resource type, a resource type must belong to exactly one product.
+// A resource type of a core service must not be used by a product service and vice versa.
+func addResourceProduct(resourceProducts permissions.ResourceProducts, resource v1.ResourceType, product v1.Product) error {
+	if resource == v1.ResourceType_RESOURCE_TYPE_UNSPECIFIED {
+		return nil
+	}
+
+	existing, seen := resourceProducts[resource]
+	if !seen {
+		resourceProducts[resource] = product
+		return nil
+	}
+	if existing != product {
+		return fmt.Errorf("resource type %s belongs to product %s and %s, a resource type must belong to exactly one product", resource, existing, product)
+	}
+	return nil
 }
 
 func svcs(root string) (map[string]api, error) {

@@ -72,6 +72,11 @@ func GetServicePermissions() *ServicePermissions {
 					"/fits.api.v1.TenantService/Get":                {},
 				},
 				v1.TenantRole_TENANT_ROLE_GUEST: map[string]struct{}{
+					"/fits.api.mvm.v1.ContactService/List":          {},
+					"/fits.api.mvm.v1.DomainService/List":           {},
+					"/fits.api.mvm.v1.LDAPService/List":             {},
+					"/fits.api.mvm.v1.OSService/List":               {},
+					"/fits.api.mvm.v1.VLANService/List":             {},
 					"/fits.api.v1.ProviderTenantConfigService/List": {},
 					"/fits.api.v1.TenantService/Get":                {},
 				},
@@ -482,6 +487,61 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.v1.ProviderTenantConfigService/List":   v1.RoleContext_ROLE_CONTEXT_PROVIDER,
 			"/fits.api.v1.ProviderTenantConfigService/Update": v1.RoleContext_ROLE_CONTEXT_PROVIDER,
 		},
+		Products: map[string]v1.Product{
+			"/fits.api.mvm.v1.ContactService/Create":                 v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.ContactService/List":                   v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.ContactService/Update":                 v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.DomainService/List":                    v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.LDAPService/List":                      v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.LocationService/List":                  v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/AddDisks":                   v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/AddIPAddress":               v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/AddSnapshot":                v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/Create":                     v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/Delete":                     v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/DeleteDisk":                 v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/DeleteIPAddress":            v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/DeleteSnapshot":             v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/Get":                        v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/List":                       v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/Move":                       v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/MoveIPAddress":              v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/Reinstall":                  v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/Restart":                    v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/Update":                     v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/UpdateDisk":                 v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/UpdateServiceClass":         v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/ValidateAddDisks":           v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/ValidateCreate":             v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/ValidateReinstall":          v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/ValidateUpdate":             v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/ValidateUpdateDisk":         v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.MVMService/ValidateUpdateServiceClass": v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.OSService/List":                        v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Create":             v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Delete":             v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.OnBehalfMVMService/Get":                v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.OnBehalfMVMService/List":               v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.StageService/List":                     v1.Product_PRODUCT_MVM,
+			"/fits.api.mvm.v1.VLANService/List":                      v1.Product_PRODUCT_MVM,
+			"/fits.api.mvmc.v1.MVMCService/Create":                   v1.Product_PRODUCT_MVMC,
+			"/fits.api.mvmc.v1.MVMCService/Delete":                   v1.Product_PRODUCT_MVMC,
+			"/fits.api.mvmc.v1.MVMCService/Get":                      v1.Product_PRODUCT_MVMC,
+			"/fits.api.mvmc.v1.MVMCService/List":                     v1.Product_PRODUCT_MVMC,
+			"/fits.api.mvmc.v1.MVMCService/ValidateCreate":           v1.Product_PRODUCT_MVMC,
+			"/fits.api.mvmc.v1.MVMCService/ValidateDelete":           v1.Product_PRODUCT_MVMC,
+			"/fits.api.pcvm.v1.PublicCloudVMService/Create":          v1.Product_PRODUCT_PCVM,
+			"/fits.api.pcvm.v1.PublicCloudVMService/Delete":          v1.Product_PRODUCT_PCVM,
+			"/fits.api.pcvm.v1.PublicCloudVMService/Get":             v1.Product_PRODUCT_PCVM,
+			"/fits.api.pcvm.v1.PublicCloudVMService/List":            v1.Product_PRODUCT_PCVM,
+			"/fits.api.pcvm.v1.PublicCloudVMService/Update":          v1.Product_PRODUCT_PCVM,
+			"/fits.api.pcvm.v1.PublicCloudVMService/ValidateCreate":  v1.Product_PRODUCT_PCVM,
+			"/fits.api.pcvm.v1.PublicCloudVMService/ValidateUpdate":  v1.Product_PRODUCT_PCVM,
+		},
+		ResourceProducts: map[v1.ResourceType]v1.Product{
+			v1.ResourceType_RESOURCE_TYPE_MANAGED_VM:      v1.Product_PRODUCT_MVM,
+			v1.ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM: v1.Product_PRODUCT_PCVM,
+		},
 	}
 }
 
@@ -525,6 +585,12 @@ func IsAuditable(req connect.AnyRequest) bool {
 // Methods without an explicit role context return ROLE_CONTEXT_UNSPECIFIED.
 func GetRoleContext(req connect.AnyRequest) v1.RoleContext {
 	return GetServicePermissions().RoleContext[req.Spec().Procedure]
+}
+
+// GetProduct returns the product the method's service belongs to.
+// Methods of core services return PRODUCT_UNSPECIFIED.
+func GetProduct(req connect.AnyRequest) v1.Product {
+	return GetServicePermissions().Products[req.Spec().Procedure]
 }
 
 // GetTenantFromRequest returns the tenant of a tenant, project or resource scoped request.

@@ -14,6 +14,8 @@ import "fits/api/v1/predefined_rules.proto";
 // LDAP directories and contacts are shared with the managed VM (MVM) API in
 // fits.api.mvm.v1, and so are its predefined validation rules.
 service MVMCService {
+  option (fits.api.v1.product) = PRODUCT_MVMC;
+
   // Creates a new MVMC.
   rpc Create(MVMCServiceCreateRequest) returns (MVMCServiceCreateResponse) {
     option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;

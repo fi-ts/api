@@ -29,6 +29,20 @@ class ProjectRole(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     PROJECT_ROLE_VIEWER: _ClassVar[ProjectRole]
     PROJECT_ROLE_GUEST: _ClassVar[ProjectRole]
 
+class Product(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    PRODUCT_UNSPECIFIED: _ClassVar[Product]
+    PRODUCT_MVM: _ClassVar[Product]
+    PRODUCT_PCVM: _ClassVar[Product]
+    PRODUCT_MVMC: _ClassVar[Product]
+
+class ProductRole(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    PRODUCT_ROLE_UNSPECIFIED: _ClassVar[ProductRole]
+    PRODUCT_ROLE_ADMIN: _ClassVar[ProductRole]
+    PRODUCT_ROLE_EDITOR: _ClassVar[ProductRole]
+    PRODUCT_ROLE_VIEWER: _ClassVar[ProductRole]
+
 class ResourceType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     RESOURCE_TYPE_UNSPECIFIED: _ClassVar[ResourceType]
@@ -76,6 +90,14 @@ PROJECT_ROLE_ADMIN: ProjectRole
 PROJECT_ROLE_EDITOR: ProjectRole
 PROJECT_ROLE_VIEWER: ProjectRole
 PROJECT_ROLE_GUEST: ProjectRole
+PRODUCT_UNSPECIFIED: Product
+PRODUCT_MVM: Product
+PRODUCT_PCVM: Product
+PRODUCT_MVMC: Product
+PRODUCT_ROLE_UNSPECIFIED: ProductRole
+PRODUCT_ROLE_ADMIN: ProductRole
+PRODUCT_ROLE_EDITOR: ProductRole
+PRODUCT_ROLE_VIEWER: ProductRole
 RESOURCE_TYPE_UNSPECIFIED: ResourceType
 RESOURCE_TYPE_MANAGED_VM: ResourceType
 RESOURCE_TYPE_PUBLIC_CLOUD_VM: ResourceType
@@ -110,8 +132,24 @@ RESOURCE_ROLES_FIELD_NUMBER: _ClassVar[int]
 resource_roles: _descriptor.FieldDescriptor
 RESOURCE_TYPE_FIELD_NUMBER: _ClassVar[int]
 resource_type: _descriptor.FieldDescriptor
+PRODUCT_FIELD_NUMBER: _ClassVar[int]
+product: _descriptor.FieldDescriptor
 ENUM_STRING_VALUE_FIELD_NUMBER: _ClassVar[int]
 enum_string_value: _descriptor.FieldDescriptor
+
+class ProductRoleAssignment(_message.Message):
+    __slots__ = ("product", "role", "tenant", "project_uuid", "context")
+    PRODUCT_FIELD_NUMBER: _ClassVar[int]
+    ROLE_FIELD_NUMBER: _ClassVar[int]
+    TENANT_FIELD_NUMBER: _ClassVar[int]
+    PROJECT_UUID_FIELD_NUMBER: _ClassVar[int]
+    CONTEXT_FIELD_NUMBER: _ClassVar[int]
+    product: Product
+    role: ProductRole
+    tenant: str
+    project_uuid: str
+    context: RoleContext
+    def __init__(self, product: _Optional[_Union[Product, str]] = ..., role: _Optional[_Union[ProductRole, str]] = ..., tenant: _Optional[str] = ..., project_uuid: _Optional[str] = ..., context: _Optional[_Union[RoleContext, str]] = ...) -> None: ...
 
 class ResourceRoleAssignment(_message.Message):
     __slots__ = ("resource_type", "resource_id", "role", "project_uuid", "namespace", "tenant", "context")

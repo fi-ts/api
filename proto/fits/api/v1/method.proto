@@ -36,10 +36,12 @@ message MethodServiceTokenScopedListRequest {}
 message MethodServiceTokenScopedListResponse {
   // Permissions contains a list of methods which can be called
   repeated MethodPermission permissions = 1;
-  // ProjectRoles associates a project ID with the corresponding role of the token owner
+  // ProjectRoles associates a project ID with the corresponding core role of the token owner, it implies all products
   map<string, ProjectRole> project_roles = 2;
-  // TenantRoles associates a tenant ID with the corresponding role of the token owner
+  // TenantRoles associates a tenant ID with the corresponding core role of the token owner, it implies all products
   map<string, TenantRole> tenant_roles = 3;
   // ResourceRoles lists the resource roles of the token owner
   repeated ResourceRoleAssignment resource_roles = 4;
+  // ProductRoles lists the product roles of the token owner, each scoped to a tenant or project
+  repeated ProductRoleAssignment product_roles = 5;
 }

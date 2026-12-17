@@ -156,6 +156,58 @@ These options specify the RBAC of the api-endpoint.
 | `RESOURCE_TYPE_PUBLIC_CLOUD_VM` | PublicCloudVM (`fits.api.pcvm.v1.PublicCloudVM`)        |
 | `RESOURCE_TYPE_TENANT_CONFIG`   | custom configs of a tenant (`fits.api.v1.TenantConfig`) |
 
+### Products
+
+`Product` identifies the product a service belongs to. It is declared once per service with `option (fits.api.v1.product) = ...;`.
+Every service of a product package must declare its product, services in `fits.api.v1` are core services and declare none.
+The generated `permissions.ServicePermissions` exposes the product per method (`Products`) and per resource type (`ResourceProducts`).
+
+| Value                 | Group prefix | Services                                     |
+| --------------------- | ------------ | -------------------------------------------- |
+| `PRODUCT_UNSPECIFIED` | `fco`        | core platform, all services of `fits.api.v1` |
+| `PRODUCT_MVM`         | `mvm`        | `fits.api.mvm.v1`                            |
+| `PRODUCT_PCVM`        | `pcvm`       | `fits.api.pcvm.v1`                           |
+| `PRODUCT_MVMC`        | `mvmc`       | `fits.api.mvmc.v1`                           |
+
+The group prefix is the `enum_string_value` of the product, `enum.ProductFromString` parses it.
+A resource type belongs to exactly one product, the generator fails otherwise.
+
+The generated [permission matrix](doc/permissions.md) lists every method per product with the roles that may call it.
+
+### Roles of a token
+
+A token carries four kinds of roles:
+
+| Role                                     | Scope                                 | Grants                                                                                                   |
+| ---------------------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `tenant_roles` (`TenantAssignment`)      | tenant                                | core role, the tenant role on the methods of **all** products in the tenant                              |
+| `project_roles` (`ProjectAssignment`)    | project                               | core role, the project role on the methods and resources of **all** products in the project              |
+| `product_roles` (`ProductRoleAssignment`) | tenant or project of one product     | the role on the methods and resources of **one** product, a tenant scope covers all projects of the tenant |
+| `resource_roles` (`ResourceRoleAssignment`) | a single resource                  | the resource role on that resource                                                                       |
+
+Product roles map to the role a method requires: admin to admin, editor to editor, viewer to viewer.
+
+Users holding only product or resource roles get core guest roles on their tenant and projects to navigate them.
+For methods of a product, a guest role only counts where the user holds a product role or a resource role of that product:
+
+- `PROJECT_ROLE_GUEST` methods of a product: a product role of the product on the project, or a resource role on a resource of the product in the project
+- `TENANT_ROLE_GUEST` methods of a product: the same on the tenant or any of its projects
+
+So a managed VM only user cannot call `fits.api.pcvm.v1.PublicCloudVMService/List`, while users with a managed VM role
+in any project of a tenant can call the read-only lookups of the tenant (e.g. `fits.api.mvm.v1.ContactService/List`),
+which allow `TENANT_ROLE_GUEST`. Guest roles on core methods are not restricted.
+
+Realm role groups (`<tenant>_<app>-<first scope>-<second scope>-<role>`) map to these roles:
+
+| Group                                    | Role                                                            |
+| ---------------------------------------- | --------------------------------------------------------------- |
+| `abc_fco-all-all-admin`                  | core tenant role                                                |
+| `abc_fco-abc$staging-all-edit`           | core project role                                               |
+| `abc_mvm-all-all-view`                   | tenant scoped product role (+ core tenant guest)                |
+| `abc_mvm-abc$staging-all-admin`          | project scoped product role (+ core project and tenant guest)   |
+| `abc_mvm-abc$staging-<uuid>-admin`       | resource role (+ core project and tenant guest)                 |
+| `abc_foo-…` (unknown prefix)             | nothing                                                         |
+
 ### Auditing
 
 For traceability we require to store audit-logs.

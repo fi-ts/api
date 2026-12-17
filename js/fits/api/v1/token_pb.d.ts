@@ -1,5 +1,5 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { Meta, ProjectRole, ResourceRoleAssignment, ResourceType, RoleContext, TenantRole } from "./common_pb.js";
+import type { Meta, ProductRoleAssignment, ProjectRole, ResourceRoleAssignment, ResourceType, RoleContext, TenantRole } from "./common_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 /**
@@ -123,6 +123,13 @@ export type Token = Message<"fits.api.v1.Token"> & {
      * @generated from field: repeated fits.api.v1.ResourceRoleAssignment resource_roles = 16;
      */
     resourceRoles: ResourceRoleAssignment[];
+    /**
+     * ProductRoles lists the product roles of the token owner, each scoped to a tenant or project.
+     * In contrast to project_roles and tenant_roles they only apply to the methods and resources of their product.
+     *
+     * @generated from field: repeated fits.api.v1.ProductRoleAssignment product_roles = 17;
+     */
+    productRoles: ProductRoleAssignment[];
 };
 /**
  * Describes the message fits.api.v1.Token.
@@ -130,7 +137,8 @@ export type Token = Message<"fits.api.v1.Token"> & {
  */
 export declare const TokenSchema: GenMessage<Token>;
 /**
- * ProjectAssignment is the role a token owner has in a project and the context it was granted in.
+ * ProjectAssignment is the core role a token owner has in a project and the context it was granted in.
+ * Core roles are not bound to a product, they imply the role on all products in the project.
  *
  * @generated from message fits.api.v1.ProjectAssignment
  */
@@ -157,7 +165,8 @@ export type ProjectAssignment = Message<"fits.api.v1.ProjectAssignment"> & {
  */
 export declare const ProjectAssignmentSchema: GenMessage<ProjectAssignment>;
 /**
- * TenantAssignment is the role a token owner has in a tenant and the context it was granted in.
+ * TenantAssignment is the core role a token owner has in a tenant and the context it was granted in.
+ * Core roles are not bound to a product, they imply the role on all products in the tenant.
  *
  * @generated from message fits.api.v1.TenantAssignment
  */
