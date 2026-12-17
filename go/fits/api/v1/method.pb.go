@@ -235,8 +235,8 @@ const file_fits_api_v1_method_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
 	"\x05value\x18\x02 \x01(\x0e2\x17.fits.api.v1.TenantRoleR\x05value:\x028\x012\xf3\x01\n" +
 	"\rMethodService\x12_\n" +
-	"\x04List\x12%.fits.api.v1.MethodServiceListRequest\x1a&.fits.api.v1.MethodServiceListResponse\"\b\xd8\xf3\x18\x01\xe0\xf3\x18\x02\x12\x80\x01\n" +
-	"\x0fTokenScopedList\x120.fits.api.v1.MethodServiceTokenScopedListRequest\x1a1.fits.api.v1.MethodServiceTokenScopedListResponse\"\b\xd8\xf3\x18\x02\xe0\xf3\x18\x02B\x97\x01\n" +
+	"\x04List\x12%.fits.api.v1.MethodServiceListRequest\x1a&.fits.api.v1.MethodServiceListResponse\"\b\xd8\xe4\x1d\x01\xe0\xe4\x1d\x02\x12\x80\x01\n" +
+	"\x0fTokenScopedList\x120.fits.api.v1.MethodServiceTokenScopedListRequest\x1a1.fits.api.v1.MethodServiceTokenScopedListResponse\"\b\xd8\xe4\x1d\x02\xe0\xe4\x1d\x02B\x97\x01\n" +
 	"\x0fcom.fits.api.v1B\vMethodProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
 var (

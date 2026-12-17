@@ -6,11 +6,11 @@ import { file_buf_validate_validate } from "../../../../buf/validate/validate_pb
 /**
  * Describes the file fits/api/mvm/v1/predefined_rules.proto.
  */
-export const file_fits_api_mvm_v1_predefined_rules = /*@__PURE__*/ fileDesc("CiZmaXRzL2FwaS9tdm0vdjEvcHJlZGVmaW5lZF9ydWxlcy5wcm90bxIPZml0cy5hcGkubXZtLnYxOrkBCgxpc19uYW1lX2NvZGUSGS5idWYudmFsaWRhdGUuU3RyaW5nUnVsZXMYl7uZJiABKAhCecJIdgp0ChNzdHJpbmcuaXNfbmFtZV9jb2RlEjttdXN0IGJlIGEgNC1jaGFyYWN0ZXIgY29kZSBjb25zaXN0aW5nIG9mIGRpZ2l0cyBhbmQgbGV0dGVycxogdGhpcy5tYXRjaGVzKCdeWzAtOUEtWmEtel17NH0kJylSCmlzTmFtZUNvZGU65QEKB2lzX2ZxZG4SGS5idWYudmFsaWRhdGUuU3RyaW5nUnVsZXMYmLuZJiABKAhCrQHCSKkBCqYBCg5zdHJpbmcuaXNfZnFkbhIrbXVzdCBiZSBhIHZhbGlkIEZRRE4sIGUuZy4gaG9zdC5leGFtcGxlLmNvbRpndGhpcy5zaXplKCkgPD0gMjUzICYmIHRoaXMubWF0Y2hlcygnXihbYS16QS1aMC05XShbYS16QS1aMC05LV17MCw2MX1bYS16QS1aMC05XSk/Wy5dKStbYS16QS1aXXsyLDYzfSQnKVIGaXNGcWRuOoYCChJpc19vcmRlcl9yZWZlcmVuY2USGS5idWYudmFsaWRhdGUuU3RyaW5nUnVsZXMYmbuZJiABKAhCuQHCSLUBCrIBChlzdHJpbmcuaXNfb3JkZXJfcmVmZXJlbmNlEkhtdXN0IGJlIHdpdGhpbiAyIGFuZCAxMjggY2hhcmFjdGVycyBhbmQgbm90IHN0YXJ0IG9yIGVuZCB3aXRoIHdoaXRlc3BhY2UaS3RoaXMuc2l6ZSgpID49IDIgJiYgdGhpcy5zaXplKCkgPD0gMTI4ICYmIHRoaXMudHJpbSgpLnNpemUoKSA9PSB0aGlzLnNpemUoKVIQaXNPcmRlclJlZmVyZW5jZTq9AQoOaXNfbW91bnRfcG9pbnQSGS5idWYudmFsaWRhdGUuU3RyaW5nUnVsZXMYmruZJiABKAhCecJIdgp0ChVzdHJpbmcuaXNfbW91bnRfcG9pbnQSO211c3QgYmUgYW4gYWJzb2x1dGUgcGF0aCB3aXRob3V0IHdoaXRlc3BhY2UsIGUuZy4gL2RhdGEvYXBwGh50aGlzLm1hdGNoZXMoJ14vW14gXHRcclxuXSokJylSDGlzTW91bnRQb2ludDqtAQoPaXNfZHJpdmVfbGV0dGVyEhkuYnVmLnZhbGlkYXRlLlN0cmluZ1J1bGVzGJu7mSYgASgIQmfCSGQKYgoWc3RyaW5nLmlzX2RyaXZlX2xldHRlchIvbXVzdCBiZSBhIHNpbmdsZSB1cHBlcmNhc2UgZHJpdmUgbGV0dGVyLCBlLmcuIEcaF3RoaXMubWF0Y2hlcygnXltBLVpdJCcpUg1pc0RyaXZlTGV0dGVyOr4BChBpc19zbmFwc2hvdF9uYW1lEhkuYnVmLnZhbGlkYXRlLlN0cmluZ1J1bGVzGJy7mSYgASgIQnbCSHMKcQoXc3RyaW5nLmlzX3NuYXBzaG90X25hbWUSMG11c3QgYmUgd2l0aGluIDEgYW5kIDEyOCBhbHBoYW51bWVyaWMgY2hhcmFjdGVycxokdGhpcy5tYXRjaGVzKCdeW2EtekEtWjAtOV17MSwxMjh9JCcpUg5pc1NuYXBzaG90TmFtZTqYAQoMaXNfY3B1X2NvdW50EhkuYnVmLnZhbGlkYXRlLlVJbnQzMlJ1bGVzGOfQlyYgASgIQljCSFUKUwoTdWludDMyLmlzX2NwdV9jb3VudBIhbXVzdCBiZSB3aXRoaW4gMSBhbmQgNjQgQ1BVIGNvcmVzGhl0aGlzID49IDF1ICYmIHRoaXMgPD0gNjR1Ugppc0NwdUNvdW50OpEBCgtpc19yYW1fc2l6ZRIZLmJ1Zi52YWxpZGF0ZS5VSW50MzJSdWxlcxjo0JcmIAEoCEJTwkhQCk4KEnVpbnQzMi5pc19yYW1fc2l6ZRIcbXVzdCBiZSB3aXRoaW4gNCBhbmQgNTEyIEdpQhoadGhpcyA+PSA0dSAmJiB0aGlzIDw9IDUxMnVSCWlzUmFtU2l6ZTqWAQoMaXNfZGlza19zaXplEhkuYnVmLnZhbGlkYXRlLlVJbnQ2NFJ1bGVzGPeemCYgASgIQlbCSFMKUQoTdWludDY0LmlzX2Rpc2tfc2l6ZRIdbXVzdCBiZSB3aXRoaW4gMSBhbmQgODE5MiBHaUIaG3RoaXMgPj0gMXUgJiYgdGhpcyA8PSA4MTkydVIKaXNEaXNrU2l6ZTqRAQoNaXNfZGlza19jb3VudBIbLmJ1Zi52YWxpZGF0ZS5SZXBlYXRlZFJ1bGVzGIftmCYgASgIQk3CSEoKSAoWcmVwZWF0ZWQuaXNfZGlza19jb3VudBIcbXVzdCBjb250YWluIGF0IG1vc3QgOCBkaXNrcxoQdGhpcy5zaXplKCkgPD0gOFILaXNEaXNrQ291bnQ6rwIKFWlzX2RhdGFfZHJpdmVfbGV0dGVycxIbLmJ1Zi52YWxpZGF0ZS5SZXBlYXRlZFJ1bGVzGIjtmCYgASgIQtsBwkjXAQrUAQoecmVwZWF0ZWQuaXNfZGF0YV9kcml2ZV9sZXR0ZXJzEkRkcml2ZSBsZXR0ZXIgb2YgYSBXaW5kb3dzIGRhdGEgZGlzayBtdXN0IGJlIHdpdGhpbiBGIGFuZCBaLCBleGNlcHQgUhpsdGhpcy5hbGwoZCwgIWhhcyhkLndpbmRvd3MpIHx8ICFoYXMoZC53aW5kb3dzLmRyaXZlX2xldHRlcikgfHwgZC53aW5kb3dzLmRyaXZlX2xldHRlci5tYXRjaGVzKCdeW0YtUVMtWl0kJykpUhJpc0RhdGFEcml2ZUxldHRlcnNCuQEKE2NvbS5maXRzLmFwaS5tdm0udjFCFFByZWRlZmluZWRSdWxlc1Byb3RvUAFaLWdpdGh1Yi5jb20vZmktdHMvYXBpL2dvL2ZpdHMvYXBpL212bS92MTttdm12MaICA0ZBTaoCD0ZpdHMuQXBpLk12bS5WMcoCD0ZpdHNcQXBpXE12bVxWMeICG0ZpdHNcQXBpXE12bVxWMVxHUEJNZXRhZGF0YeoCEkZpdHM6OkFwaTo6TXZtOjpWMQ", [file_buf_validate_validate]);
+export const file_fits_api_mvm_v1_predefined_rules = /*@__PURE__*/ fileDesc("CiZmaXRzL2FwaS9tdm0vdjEvcHJlZGVmaW5lZF9ydWxlcy5wcm90bxIPZml0cy5hcGkubXZtLnYxOrkBCgxpc19uYW1lX2NvZGUSGS5idWYudmFsaWRhdGUuU3RyaW5nUnVsZXMYl+j7KiABKAhCecJIdgp0ChNzdHJpbmcuaXNfbmFtZV9jb2RlEjttdXN0IGJlIGEgNC1jaGFyYWN0ZXIgY29kZSBjb25zaXN0aW5nIG9mIGRpZ2l0cyBhbmQgbGV0dGVycxogdGhpcy5tYXRjaGVzKCdeWzAtOUEtWmEtel17NH0kJylSCmlzTmFtZUNvZGU65QEKB2lzX2ZxZG4SGS5idWYudmFsaWRhdGUuU3RyaW5nUnVsZXMYmOj7KiABKAhCrQHCSKkBCqYBCg5zdHJpbmcuaXNfZnFkbhIrbXVzdCBiZSBhIHZhbGlkIEZRRE4sIGUuZy4gaG9zdC5leGFtcGxlLmNvbRpndGhpcy5zaXplKCkgPD0gMjUzICYmIHRoaXMubWF0Y2hlcygnXihbYS16QS1aMC05XShbYS16QS1aMC05LV17MCw2MX1bYS16QS1aMC05XSk/Wy5dKStbYS16QS1aXXsyLDYzfSQnKVIGaXNGcWRuOoYCChJpc19vcmRlcl9yZWZlcmVuY2USGS5idWYudmFsaWRhdGUuU3RyaW5nUnVsZXMYmej7KiABKAhCuQHCSLUBCrIBChlzdHJpbmcuaXNfb3JkZXJfcmVmZXJlbmNlEkhtdXN0IGJlIHdpdGhpbiAyIGFuZCAxMjggY2hhcmFjdGVycyBhbmQgbm90IHN0YXJ0IG9yIGVuZCB3aXRoIHdoaXRlc3BhY2UaS3RoaXMuc2l6ZSgpID49IDIgJiYgdGhpcy5zaXplKCkgPD0gMTI4ICYmIHRoaXMudHJpbSgpLnNpemUoKSA9PSB0aGlzLnNpemUoKVIQaXNPcmRlclJlZmVyZW5jZTq9AQoOaXNfbW91bnRfcG9pbnQSGS5idWYudmFsaWRhdGUuU3RyaW5nUnVsZXMYmuj7KiABKAhCecJIdgp0ChVzdHJpbmcuaXNfbW91bnRfcG9pbnQSO211c3QgYmUgYW4gYWJzb2x1dGUgcGF0aCB3aXRob3V0IHdoaXRlc3BhY2UsIGUuZy4gL2RhdGEvYXBwGh50aGlzLm1hdGNoZXMoJ14vW14gXHRcclxuXSokJylSDGlzTW91bnRQb2ludDqtAQoPaXNfZHJpdmVfbGV0dGVyEhkuYnVmLnZhbGlkYXRlLlN0cmluZ1J1bGVzGJvo+yogASgIQmfCSGQKYgoWc3RyaW5nLmlzX2RyaXZlX2xldHRlchIvbXVzdCBiZSBhIHNpbmdsZSB1cHBlcmNhc2UgZHJpdmUgbGV0dGVyLCBlLmcuIEcaF3RoaXMubWF0Y2hlcygnXltBLVpdJCcpUg1pc0RyaXZlTGV0dGVyOr4BChBpc19zbmFwc2hvdF9uYW1lEhkuYnVmLnZhbGlkYXRlLlN0cmluZ1J1bGVzGJzo+yogASgIQnbCSHMKcQoXc3RyaW5nLmlzX3NuYXBzaG90X25hbWUSMG11c3QgYmUgd2l0aGluIDEgYW5kIDEyOCBhbHBoYW51bWVyaWMgY2hhcmFjdGVycxokdGhpcy5tYXRjaGVzKCdeW2EtekEtWjAtOV17MSwxMjh9JCcpUg5pc1NuYXBzaG90TmFtZTqYAQoMaXNfY3B1X2NvdW50EhkuYnVmLnZhbGlkYXRlLlVJbnQzMlJ1bGVzGOf9+SogASgIQljCSFUKUwoTdWludDMyLmlzX2NwdV9jb3VudBIhbXVzdCBiZSB3aXRoaW4gMSBhbmQgNjQgQ1BVIGNvcmVzGhl0aGlzID49IDF1ICYmIHRoaXMgPD0gNjR1Ugppc0NwdUNvdW50OpEBCgtpc19yYW1fc2l6ZRIZLmJ1Zi52YWxpZGF0ZS5VSW50MzJSdWxlcxjo/fkqIAEoCEJTwkhQCk4KEnVpbnQzMi5pc19yYW1fc2l6ZRIcbXVzdCBiZSB3aXRoaW4gNCBhbmQgNTEyIEdpQhoadGhpcyA+PSA0dSAmJiB0aGlzIDw9IDUxMnVSCWlzUmFtU2l6ZTqWAQoMaXNfZGlza19zaXplEhkuYnVmLnZhbGlkYXRlLlVJbnQ2NFJ1bGVzGPfL+iogASgIQlbCSFMKUQoTdWludDY0LmlzX2Rpc2tfc2l6ZRIdbXVzdCBiZSB3aXRoaW4gMSBhbmQgODE5MiBHaUIaG3RoaXMgPj0gMXUgJiYgdGhpcyA8PSA4MTkydVIKaXNEaXNrU2l6ZTqRAQoNaXNfZGlza19jb3VudBIbLmJ1Zi52YWxpZGF0ZS5SZXBlYXRlZFJ1bGVzGIea+yogASgIQk3CSEoKSAoWcmVwZWF0ZWQuaXNfZGlza19jb3VudBIcbXVzdCBjb250YWluIGF0IG1vc3QgOCBkaXNrcxoQdGhpcy5zaXplKCkgPD0gOFILaXNEaXNrQ291bnQ6rwIKFWlzX2RhdGFfZHJpdmVfbGV0dGVycxIbLmJ1Zi52YWxpZGF0ZS5SZXBlYXRlZFJ1bGVzGIia+yogASgIQtsBwkjXAQrUAQoecmVwZWF0ZWQuaXNfZGF0YV9kcml2ZV9sZXR0ZXJzEkRkcml2ZSBsZXR0ZXIgb2YgYSBXaW5kb3dzIGRhdGEgZGlzayBtdXN0IGJlIHdpdGhpbiBGIGFuZCBaLCBleGNlcHQgUhpsdGhpcy5hbGwoZCwgIWhhcyhkLndpbmRvd3MpIHx8ICFoYXMoZC53aW5kb3dzLmRyaXZlX2xldHRlcikgfHwgZC53aW5kb3dzLmRyaXZlX2xldHRlci5tYXRjaGVzKCdeW0YtUVMtWl0kJykpUhJpc0RhdGFEcml2ZUxldHRlcnNCuQEKE2NvbS5maXRzLmFwaS5tdm0udjFCFFByZWRlZmluZWRSdWxlc1Byb3RvUAFaLWdpdGh1Yi5jb20vZmktdHMvYXBpL2dvL2ZpdHMvYXBpL212bS92MTttdm12MaICA0ZBTaoCD0ZpdHMuQXBpLk12bS5WMcoCD0ZpdHNcQXBpXE12bVxWMeICG0ZpdHNcQXBpXE12bVxWMVxHUEJNZXRhZGF0YeoCEkZpdHM6OkFwaTo6TXZtOjpWMQ", [file_buf_validate_validate]);
 /**
  * IsNameCode validates if the given string is a 4-character code consisting of digits and letters.
  *
- * @generated from extension: optional bool is_name_code = 80108951;
+ * @generated from extension: optional bool is_name_code = 90108951;
  */
 export const is_name_code = /*@__PURE__*/ extDesc(file_fits_api_mvm_v1_predefined_rules, 0);
 /**
@@ -19,21 +19,21 @@ export const is_name_code = /*@__PURE__*/ extDesc(file_fits_api_mvm_v1_predefine
  * alphanumeric character and is at most 63 characters long. The TLD is alphabetic
  * (2-63 chars), and the total length is at most 253 characters.
  *
- * @generated from extension: optional bool is_fqdn = 80108952;
+ * @generated from extension: optional bool is_fqdn = 90108952;
  */
 export const is_fqdn = /*@__PURE__*/ extDesc(file_fits_api_mvm_v1_predefined_rules, 1);
 /**
  * IsOrderReference validates a user-supplied order reference, e.g. a ticket ID:
  * 2-128 characters, no leading/trailing whitespace.
  *
- * @generated from extension: optional bool is_order_reference = 80108953;
+ * @generated from extension: optional bool is_order_reference = 90108953;
  */
 export const is_order_reference = /*@__PURE__*/ extDesc(file_fits_api_mvm_v1_predefined_rules, 2);
 /**
  * IsMountPoint validates a Linux mount point: an absolute path without
  * whitespace, e.g. /data/app. Allowed paths are enforced upstream.
  *
- * @generated from extension: optional bool is_mount_point = 80108954;
+ * @generated from extension: optional bool is_mount_point = 90108954;
  */
 export const is_mount_point = /*@__PURE__*/ extDesc(file_fits_api_mvm_v1_predefined_rules, 3);
 /**
@@ -42,37 +42,37 @@ export const is_mount_point = /*@__PURE__*/ extDesc(file_fits_api_mvm_v1_predefi
  * OS disks). The stricter rule for data disks (F-Z except R) is enforced on requests
  * only, see MVMServiceAddDisksRequest.
  *
- * @generated from extension: optional bool is_drive_letter = 80108955;
+ * @generated from extension: optional bool is_drive_letter = 90108955;
  */
 export const is_drive_letter = /*@__PURE__*/ extDesc(file_fits_api_mvm_v1_predefined_rules, 4);
 /**
  * IsSnapshotName validates a snapshot name: 1-128 alphanumeric characters.
  *
- * @generated from extension: optional bool is_snapshot_name = 80108956;
+ * @generated from extension: optional bool is_snapshot_name = 90108956;
  */
 export const is_snapshot_name = /*@__PURE__*/ extDesc(file_fits_api_mvm_v1_predefined_rules, 5);
 /**
  * IsCpuCount validates the number of CPU cores of a MVM.
  *
- * @generated from extension: optional bool is_cpu_count = 80078951;
+ * @generated from extension: optional bool is_cpu_count = 90078951;
  */
 export const is_cpu_count = /*@__PURE__*/ extDesc(file_fits_api_mvm_v1_predefined_rules, 6);
 /**
  * IsRamSize validates the RAM size of a MVM in GiB.
  *
- * @generated from extension: optional bool is_ram_size = 80078952;
+ * @generated from extension: optional bool is_ram_size = 90078952;
  */
 export const is_ram_size = /*@__PURE__*/ extDesc(file_fits_api_mvm_v1_predefined_rules, 7);
 /**
  * IsDiskSize validates the size of a single MVM disk in GiB.
  *
- * @generated from extension: optional bool is_disk_size = 80088951;
+ * @generated from extension: optional bool is_disk_size = 90088951;
  */
 export const is_disk_size = /*@__PURE__*/ extDesc(file_fits_api_mvm_v1_predefined_rules, 8);
 /**
  * IsDiskCount validates the number of disks in a MVM request (at most 8).
  *
- * @generated from extension: optional bool is_disk_count = 80098951;
+ * @generated from extension: optional bool is_disk_count = 90098951;
  */
 export const is_disk_count = /*@__PURE__*/ extDesc(file_fits_api_mvm_v1_predefined_rules, 9);
 /**
@@ -81,6 +81,6 @@ export const is_disk_count = /*@__PURE__*/ extDesc(file_fits_api_mvm_v1_predefin
  * disks without a drive letter are ignored. This is stricter than is_drive_letter,
  * which also validates responses.
  *
- * @generated from extension: optional bool is_data_drive_letters = 80098952;
+ * @generated from extension: optional bool is_data_drive_letters = 90098952;
  */
 export const is_data_drive_letters = /*@__PURE__*/ extDesc(file_fits_api_mvm_v1_predefined_rules, 10);
