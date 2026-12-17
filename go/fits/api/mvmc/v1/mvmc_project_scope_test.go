@@ -62,3 +62,45 @@ func TestNilValidateRequestsAreSafe(t *testing.T) {
 		t.Errorf("nil validate delete: GetProjectUuid() = %q, want empty", got)
 	}
 }
+
+// uuidGetter mirrors the interface the authorization layer type-asserts
+// against in permissions.GetResourceFromRequest. The resource scoped
+// Validate* request wraps the real request, so it has to forward the uuid.
+type uuidGetter interface {
+	GetUuid() string
+}
+
+func TestValidateRequestsExposeUuid(t *testing.T) {
+	const instance = "22222222-2222-2222-2222-222222222222"
+
+	tests := []struct {
+		name string
+		req  uuidGetter
+		want string
+	}{
+		{
+			name: "validate delete forwards the nested uuid",
+			req: &MVMCServiceValidateDeleteRequest{
+				Delete: &MVMCServiceDeleteRequest{Uuid: instance},
+			},
+			want: instance,
+		},
+		{
+			name: "validate delete without nested request",
+			req:  &MVMCServiceValidateDeleteRequest{},
+			want: "",
+		},
+		{
+			name: "nil validate delete",
+			req:  (*MVMCServiceValidateDeleteRequest)(nil),
+			want: "",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := tt.req.GetUuid(); got != tt.want {
+				t.Errorf("GetUuid() = %q, want %q", got, tt.want)
+			}
+		})
+	}
+}

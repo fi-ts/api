@@ -163,6 +163,8 @@ const (
 	ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM ResourceType = 2
 	// RESOURCE_TYPE_TENANT_CONFIG contains custom configs for a tenant (fits.api.v1.TenantConfig)
 	ResourceType_RESOURCE_TYPE_TENANT_CONFIG ResourceType = 3
+	// RESOURCE_TYPE_MANAGED_VM_CONTAINER identifies a ManagedVMContainer (fits.api.mvmc.v1.ManagedVMContainer)
+	ResourceType_RESOURCE_TYPE_MANAGED_VM_CONTAINER ResourceType = 4
 )
 
 // Enum value maps for ResourceType.
@@ -172,12 +174,14 @@ var (
 		1: "RESOURCE_TYPE_MANAGED_VM",
 		2: "RESOURCE_TYPE_PUBLIC_CLOUD_VM",
 		3: "RESOURCE_TYPE_TENANT_CONFIG",
+		4: "RESOURCE_TYPE_MANAGED_VM_CONTAINER",
 	}
 	ResourceType_value = map[string]int32{
-		"RESOURCE_TYPE_UNSPECIFIED":     0,
-		"RESOURCE_TYPE_MANAGED_VM":      1,
-		"RESOURCE_TYPE_PUBLIC_CLOUD_VM": 2,
-		"RESOURCE_TYPE_TENANT_CONFIG":   3,
+		"RESOURCE_TYPE_UNSPECIFIED":          0,
+		"RESOURCE_TYPE_MANAGED_VM":           1,
+		"RESOURCE_TYPE_PUBLIC_CLOUD_VM":      2,
+		"RESOURCE_TYPE_TENANT_CONFIG":        3,
+		"RESOURCE_TYPE_MANAGED_VM_CONTAINER": 4,
 	}
 )
 
@@ -1074,12 +1078,13 @@ const file_fits_api_v1_common_proto_rawDesc = "" +
 	"\x12PROJECT_ROLE_ADMIN\x10\x01\x12\x17\n" +
 	"\x13PROJECT_ROLE_EDITOR\x10\x02\x12\x17\n" +
 	"\x13PROJECT_ROLE_VIEWER\x10\x03\x12\x16\n" +
-	"\x12PROJECT_ROLE_GUEST\x10\x04*\x8f\x01\n" +
+	"\x12PROJECT_ROLE_GUEST\x10\x04*\xb7\x01\n" +
 	"\fResourceType\x12\x1d\n" +
 	"\x19RESOURCE_TYPE_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18RESOURCE_TYPE_MANAGED_VM\x10\x01\x12!\n" +
 	"\x1dRESOURCE_TYPE_PUBLIC_CLOUD_VM\x10\x02\x12\x1f\n" +
-	"\x1bRESOURCE_TYPE_TENANT_CONFIG\x10\x03*z\n" +
+	"\x1bRESOURCE_TYPE_TENANT_CONFIG\x10\x03\x12&\n" +
+	"\"RESOURCE_TYPE_MANAGED_VM_CONTAINER\x10\x04*z\n" +
 	"\fResourceRole\x12\x1d\n" +
 	"\x19RESOURCE_ROLE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13RESOURCE_ROLE_ADMIN\x10\x01\x12\x18\n" +
