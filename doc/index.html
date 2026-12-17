@@ -2223,6 +2223,12 @@ methods allowing guests only return the resources the user has a resource role o
                 <td><p>RESOURCE_TYPE_TENANT_CONFIG contains custom configs for a tenant (fits.api.v1.TenantConfig)</p></td>
               </tr>
             
+              <tr>
+                <td>RESOURCE_TYPE_MANAGED_VM_CONTAINER</td>
+                <td>4</td>
+                <td><p>RESOURCE_TYPE_MANAGED_VM_CONTAINER identifies a ManagedVMContainer (fits.api.mvmc.v1.ManagedVMContainer)</p></td>
+              </tr>
+            
           </tbody>
         </table>
       
@@ -7108,7 +7114,8 @@ point is fixed, never deletable.</p></td>
                 <td>List</td>
                 <td><a href="#fits.api.mvmc.v1.MVMCServiceListRequest">MVMCServiceListRequest</a></td>
                 <td><a href="#fits.api.mvmc.v1.MVMCServiceListResponse">MVMCServiceListResponse</a></td>
-                <td><p>Returns the list of all MVMCs of a project.</p></td>
+                <td><p>Returns the list of all MVMCs of a project.
+Guests only get the MVMCs they hold a resource role on.</p></td>
               </tr>
             
               <tr>

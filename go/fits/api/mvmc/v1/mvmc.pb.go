@@ -1666,16 +1666,16 @@ const file_fits_api_mvmc_v1_mvmc_proto_rawDesc = "" +
 	"\fDISK_TYPE_OS\x10\x01\x1a\x06\x82\xa3\x1e\x02os\x12 \n" +
 	"\x10DISK_TYPE_SYSTEM\x10\x02\x1a\n" +
 	"\x82\xa3\x1e\x06system\x12\x1c\n" +
-	"\x0eDISK_TYPE_DATA\x10\x03\x1a\b\x82\xa3\x1e\x04data2\xca\x05\n" +
+	"\x0eDISK_TYPE_DATA\x10\x03\x1a\b\x82\xa3\x1e\x04data2\xd1\x05\n" +
 	"\vMVMCService\x12m\n" +
 	"\x06Create\x12*.fits.api.mvmc.v1.MVMCServiceCreateRequest\x1a+.fits.api.mvmc.v1.MVMCServiceCreateResponse\"\n" +
 	"\xca\xe4\x1d\x02\x01\x02\xe0\xe4\x1d\x01\x12\x85\x01\n" +
 	"\x0eValidateCreate\x122.fits.api.mvmc.v1.MVMCServiceValidateCreateRequest\x1a3.fits.api.mvmc.v1.MVMCServiceValidateCreateResponse\"\n" +
 	"\xca\xe4\x1d\x02\x01\x02\xe0\xe4\x1d\x02\x12e\n" +
-	"\x03Get\x12'.fits.api.mvmc.v1.MVMCServiceGetRequest\x1a(.fits.api.mvmc.v1.MVMCServiceGetResponse\"\v\xca\xe4\x1d\x03\x01\x02\x03\xe0\xe4\x1d\x02\x12h\n" +
-	"\x04List\x12(.fits.api.mvmc.v1.MVMCServiceListRequest\x1a).fits.api.mvmc.v1.MVMCServiceListResponse\"\v\xca\xe4\x1d\x03\x01\x02\x03\xe0\xe4\x1d\x02\x12l\n" +
-	"\x06Delete\x12*.fits.api.mvmc.v1.MVMCServiceDeleteRequest\x1a+.fits.api.mvmc.v1.MVMCServiceDeleteResponse\"\t\xca\xe4\x1d\x01\x01\xe0\xe4\x1d\x01\x12\x84\x01\n" +
-	"\x0eValidateDelete\x122.fits.api.mvmc.v1.MVMCServiceValidateDeleteRequest\x1a3.fits.api.mvmc.v1.MVMCServiceValidateDeleteResponse\"\t\xca\xe4\x1d\x01\x01\xe0\xe4\x1d\x02B\xb5\x01\n" +
+	"\x03Get\x12'.fits.api.mvmc.v1.MVMCServiceGetRequest\x1a(.fits.api.mvmc.v1.MVMCServiceGetResponse\"\v\xe0\xe4\x1d\x02\xea\xe4\x1d\x03\x01\x02\x03\x12i\n" +
+	"\x04List\x12(.fits.api.mvmc.v1.MVMCServiceListRequest\x1a).fits.api.mvmc.v1.MVMCServiceListResponse\"\f\xca\xe4\x1d\x04\x01\x02\x03\x04\xe0\xe4\x1d\x02\x12l\n" +
+	"\x06Delete\x12*.fits.api.mvmc.v1.MVMCServiceDeleteRequest\x1a+.fits.api.mvmc.v1.MVMCServiceDeleteResponse\"\t\xe0\xe4\x1d\x01\xea\xe4\x1d\x01\x01\x12\x84\x01\n" +
+	"\x0eValidateDelete\x122.fits.api.mvmc.v1.MVMCServiceValidateDeleteRequest\x1a3.fits.api.mvmc.v1.MVMCServiceValidateDeleteResponse\"\t\xe0\xe4\x1d\x02\xea\xe4\x1d\x01\x01\x1a\x04\xe0\xea\x1d\x04B\xb5\x01\n" +
 	"\x14com.fits.api.mvmc.v1B\tMvmcProtoP\x01Z/github.com/fi-ts/api/go/fits/api/mvmc/v1;mvmcv1\xa2\x02\x03FAM\xaa\x02\x10Fits.Api.Mvmc.V1\xca\x02\x10Fits\\Api\\Mvmc\\V1\xe2\x02\x1cFits\\Api\\Mvmc\\V1\\GPBMetadata\xea\x02\x13Fits::Api::Mvmc::V1b\x06proto3"
 
 var (

@@ -50,6 +50,8 @@ enum ResourceType {
   RESOURCE_TYPE_PUBLIC_CLOUD_VM = 2;
   // RESOURCE_TYPE_TENANT_CONFIG contains custom configs for a tenant (fits.api.v1.TenantConfig)
   RESOURCE_TYPE_TENANT_CONFIG = 3;
+  // RESOURCE_TYPE_MANAGED_VM_CONTAINER identifies a ManagedVMContainer (fits.api.mvmc.v1.ManagedVMContainer)
+  RESOURCE_TYPE_MANAGED_VM_CONTAINER = 4;
 }
 
 // ResourceRole defines the role required of a logged-in user to invoke this resource-scoped service.
