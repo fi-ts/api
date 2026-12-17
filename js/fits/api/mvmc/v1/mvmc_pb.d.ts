@@ -222,10 +222,11 @@ export type ManagedVMContainer = Message<"fits.api.mvmc.v1.ManagedVMContainer"> 
     osUuid: string;
     /**
      * UUID of the datacenter location.
+     * Unset while the MVMC is in transition (e.g. being provisioned or moved).
      *
-     * @generated from field: string location_uuid = 7;
+     * @generated from field: optional string location_uuid = 7;
      */
-    locationUuid: string;
+    locationUuid?: string | undefined;
     /**
      * UUID of the contact person responsible for this MVMC.
      *
