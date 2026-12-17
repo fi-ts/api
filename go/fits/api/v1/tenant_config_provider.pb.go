@@ -753,7 +753,7 @@ const file_fits_api_v1_tenant_config_provider_proto_rawDesc = "" +
 	"\x04meta\x18\x06 \x01(\v2\x11.fits.api.v1.MetaR\x04meta\x12+\n" +
 	"\x04data\x18\a \x01(\v2\x17.google.protobuf.StructR\x04data\"\x83\x01\n" +
 	"&ProviderTenantConfigServiceListRequest\x12#\n" +
-	"\x06tenant\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x06tenant\x124\n" +
+	"\x06tenant\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\x9b\xc1\xd7\x02\x01R\x06tenant\x124\n" +
 	"\x05query\x18\x02 \x01(\v2\x1e.fits.api.v1.TenantConfigQueryR\x05query\"\xd0\x01\n" +
 	"\x11TenantConfigQuery\x126\n" +
 	"\tnamespace\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e\x10\x01\x18\b2\b^[a-z]+$H\x00R\tnamespace\x88\x01\x01\x120\n" +
@@ -766,19 +766,19 @@ const file_fits_api_v1_tenant_config_provider_proto_rawDesc = "" +
 	"'ProviderTenantConfigServiceListResponse\x123\n" +
 	"\aconfigs\x18\x01 \x03(\v2\x19.fits.api.v1.TenantConfigR\aconfigs\"j\n" +
 	"%ProviderTenantConfigServiceGetRequest\x12#\n" +
-	"\x06tenant\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x06tenant\x12\x1c\n" +
+	"\x06tenant\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\x9b\xc1\xd7\x02\x01R\x06tenant\x12\x1c\n" +
 	"\x04uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"[\n" +
 	"&ProviderTenantConfigServiceGetResponse\x121\n" +
 	"\x06config\x18\x01 \x01(\v2\x19.fits.api.v1.TenantConfigR\x06config\"\xdc\x01\n" +
 	"(ProviderTenantConfigServiceCreateRequest\x12#\n" +
-	"\x06tenant\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x06tenant\x121\n" +
+	"\x06tenant\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\x9b\xc1\xd7\x02\x01R\x06tenant\x121\n" +
 	"\tnamespace\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e\x10\x01\x18\b2\b^[a-z]+$R\tnamespace\x12+\n" +
 	"\x03key\x18\x03 \x01(\tB\x19\xbaH\x16r\x14\x10\x01\x18\x1f2\x0e^[a-zA-Z0-9]+$R\x03key\x12+\n" +
 	"\x04data\x18\x04 \x01(\v2\x17.google.protobuf.StructR\x04data\"^\n" +
 	")ProviderTenantConfigServiceCreateResponse\x121\n" +
 	"\x06config\x18\x01 \x01(\v2\x19.fits.api.v1.TenantConfigR\x06config\"\xdc\x01\n" +
 	"(ProviderTenantConfigServiceUpdateRequest\x12#\n" +
-	"\x06tenant\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x06tenant\x12\x1c\n" +
+	"\x06tenant\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\x9b\xc1\xd7\x02\x01R\x06tenant\x12\x1c\n" +
 	"\x04uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12@\n" +
 	"\vupdate_meta\x18\x03 \x01(\v2\x17.fits.api.v1.UpdateMetaB\x06\xbaH\x03\xc8\x01\x01R\n" +
 	"updateMeta\x12+\n" +
@@ -786,16 +786,16 @@ const file_fits_api_v1_tenant_config_provider_proto_rawDesc = "" +
 	")ProviderTenantConfigServiceUpdateResponse\x121\n" +
 	"\x06config\x18\x01 \x01(\v2\x19.fits.api.v1.TenantConfigR\x06config\"m\n" +
 	"(ProviderTenantConfigServiceDeleteRequest\x12#\n" +
-	"\x06tenant\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x06tenant\x12\x1c\n" +
+	"\x06tenant\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\x9b\xc1\xd7\x02\x01R\x06tenant\x12\x1c\n" +
 	"\x04uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"^\n" +
 	")ProviderTenantConfigServiceDeleteResponse\x121\n" +
 	"\x06config\x18\x01 \x01(\v2\x19.fits.api.v1.TenantConfigR\x06config2\xc7\x05\n" +
 	"\x1bProviderTenantConfigService\x12\x83\x01\n" +
-	"\x04List\x123.fits.api.v1.ProviderTenantConfigServiceListRequest\x1a4.fits.api.v1.ProviderTenantConfigServiceListResponse\"\x10\xc2\xf3\x18\x04\x01\x02\x03\x04\xd0\xf3\x18\x01\xe0\xf3\x18\x02\x12\x7f\n" +
-	"\x03Get\x122.fits.api.v1.ProviderTenantConfigServiceGetRequest\x1a3.fits.api.v1.ProviderTenantConfigServiceGetResponse\"\x0f\xd0\xf3\x18\x01\xe0\xf3\x18\x02\xea\xf3\x18\x03\x01\x02\x03\x12\x87\x01\n" +
-	"\x06Create\x125.fits.api.v1.ProviderTenantConfigServiceCreateRequest\x1a6.fits.api.v1.ProviderTenantConfigServiceCreateResponse\"\x0e\xc2\xf3\x18\x02\x01\x02\xd0\xf3\x18\x01\xe0\xf3\x18\x01\x12\x87\x01\n" +
-	"\x06Update\x125.fits.api.v1.ProviderTenantConfigServiceUpdateRequest\x1a6.fits.api.v1.ProviderTenantConfigServiceUpdateResponse\"\x0e\xd0\xf3\x18\x01\xe0\xf3\x18\x01\xea\xf3\x18\x02\x01\x02\x12\x86\x01\n" +
-	"\x06Delete\x125.fits.api.v1.ProviderTenantConfigServiceDeleteRequest\x1a6.fits.api.v1.ProviderTenantConfigServiceDeleteResponse\"\r\xd0\xf3\x18\x01\xe0\xf3\x18\x01\xea\xf3\x18\x01\x01\x1a\x04\xe0\xf9\x18\x03B\xa5\x01\n" +
+	"\x04List\x123.fits.api.v1.ProviderTenantConfigServiceListRequest\x1a4.fits.api.v1.ProviderTenantConfigServiceListResponse\"\x10\xc2\xe4\x1d\x04\x01\x02\x03\x04\xd0\xe4\x1d\x01\xe0\xe4\x1d\x02\x12\x7f\n" +
+	"\x03Get\x122.fits.api.v1.ProviderTenantConfigServiceGetRequest\x1a3.fits.api.v1.ProviderTenantConfigServiceGetResponse\"\x0f\xd0\xe4\x1d\x01\xe0\xe4\x1d\x02\xea\xe4\x1d\x03\x01\x02\x03\x12\x87\x01\n" +
+	"\x06Create\x125.fits.api.v1.ProviderTenantConfigServiceCreateRequest\x1a6.fits.api.v1.ProviderTenantConfigServiceCreateResponse\"\x0e\xc2\xe4\x1d\x02\x01\x02\xd0\xe4\x1d\x01\xe0\xe4\x1d\x01\x12\x87\x01\n" +
+	"\x06Update\x125.fits.api.v1.ProviderTenantConfigServiceUpdateRequest\x1a6.fits.api.v1.ProviderTenantConfigServiceUpdateResponse\"\x0e\xd0\xe4\x1d\x01\xe0\xe4\x1d\x01\xea\xe4\x1d\x02\x01\x02\x12\x86\x01\n" +
+	"\x06Delete\x125.fits.api.v1.ProviderTenantConfigServiceDeleteRequest\x1a6.fits.api.v1.ProviderTenantConfigServiceDeleteResponse\"\r\xd0\xe4\x1d\x01\xe0\xe4\x1d\x01\xea\xe4\x1d\x01\x01\x1a\x04\xe0\xea\x1d\x03B\xa5\x01\n" +
 	"\x0fcom.fits.api.v1B\x19TenantConfigProviderProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
 var (

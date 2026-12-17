@@ -487,49 +487,49 @@ export declare const OptimisticLockingStrategySchema: GenEnum<OptimisticLockingS
 /**
  * TenantRoles are used to define which tenant role a logged in user must provide to call this method
  *
- * @generated from extension: repeated fits.api.v1.TenantRole tenant_roles = 51000;
+ * @generated from extension: repeated fits.api.v1.TenantRole tenant_roles = 61000;
  */
 export declare const tenant_roles: GenExtension<MethodOptions, TenantRole[]>;
 /**
  * ProjectRoles are used to define which project role a logged in user must provide to call this method
  *
- * @generated from extension: repeated fits.api.v1.ProjectRole project_roles = 51001;
+ * @generated from extension: repeated fits.api.v1.ProjectRole project_roles = 61001;
  */
 export declare const project_roles: GenExtension<MethodOptions, ProjectRole[]>;
 /**
  * RoleContext sets the context the roles above apply in; only for provider or on-behalf services.
  *
- * @generated from extension: fits.api.v1.RoleContext role_context = 51002;
+ * @generated from extension: fits.api.v1.RoleContext role_context = 61002;
  */
 export declare const role_context: GenExtension<MethodOptions, RoleContext>;
 /**
  * Visibility defines the visibility of this method, this is used to have public or self visible methods
  *
- * @generated from extension: fits.api.v1.Visibility visibility = 51003;
+ * @generated from extension: fits.api.v1.Visibility visibility = 61003;
  */
 export declare const visibility: GenExtension<MethodOptions, Visibility>;
 /**
  * Auditing defines if calls to this method should be audited or not
  *
- * @generated from extension: fits.api.v1.Auditing auditing = 51004;
+ * @generated from extension: fits.api.v1.Auditing auditing = 61004;
  */
 export declare const auditing: GenExtension<MethodOptions, Auditing>;
 /**
  * ResourceRoles are used to define which resource role a logged in user must provide to call this method
  *
- * @generated from extension: repeated fits.api.v1.ResourceRole resource_roles = 51005;
+ * @generated from extension: repeated fits.api.v1.ResourceRole resource_roles = 61005;
  */
 export declare const resource_roles: GenExtension<MethodOptions, ResourceRole[]>;
 /**
  * ResourceType defines the resource all resource scoped methods of this service act on.
  * Required whenever a method of this service sets resource_roles.
  *
- * @generated from extension: fits.api.v1.ResourceType resource_type = 51100;
+ * @generated from extension: fits.api.v1.ResourceType resource_type = 61100;
  */
 export declare const resource_type: GenExtension<ServiceOptions, ResourceType>;
 /**
  * StringValue which can be set to a enum
  *
- * @generated from extension: string enum_string_value = 52000;
+ * @generated from extension: string enum_string_value = 62000;
  */
 export declare const enum_string_value: GenExtension<EnumValueOptions, string>;

@@ -908,65 +908,65 @@ var file_fits_api_v1_common_proto_extTypes = []protoimpl.ExtensionInfo{
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: ([]TenantRole)(nil),
-		Field:         51000,
+		Field:         61000,
 		Name:          "fits.api.v1.tenant_roles",
-		Tag:           "varint,51000,rep,packed,name=tenant_roles,enum=fits.api.v1.TenantRole",
+		Tag:           "varint,61000,rep,packed,name=tenant_roles,enum=fits.api.v1.TenantRole",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: ([]ProjectRole)(nil),
-		Field:         51001,
+		Field:         61001,
 		Name:          "fits.api.v1.project_roles",
-		Tag:           "varint,51001,rep,packed,name=project_roles,enum=fits.api.v1.ProjectRole",
+		Tag:           "varint,61001,rep,packed,name=project_roles,enum=fits.api.v1.ProjectRole",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: (*RoleContext)(nil),
-		Field:         51002,
+		Field:         61002,
 		Name:          "fits.api.v1.role_context",
-		Tag:           "varint,51002,opt,name=role_context,enum=fits.api.v1.RoleContext",
+		Tag:           "varint,61002,opt,name=role_context,enum=fits.api.v1.RoleContext",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: (*Visibility)(nil),
-		Field:         51003,
+		Field:         61003,
 		Name:          "fits.api.v1.visibility",
-		Tag:           "varint,51003,opt,name=visibility,enum=fits.api.v1.Visibility",
+		Tag:           "varint,61003,opt,name=visibility,enum=fits.api.v1.Visibility",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: (*Auditing)(nil),
-		Field:         51004,
+		Field:         61004,
 		Name:          "fits.api.v1.auditing",
-		Tag:           "varint,51004,opt,name=auditing,enum=fits.api.v1.Auditing",
+		Tag:           "varint,61004,opt,name=auditing,enum=fits.api.v1.Auditing",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: ([]ResourceRole)(nil),
-		Field:         51005,
+		Field:         61005,
 		Name:          "fits.api.v1.resource_roles",
-		Tag:           "varint,51005,rep,packed,name=resource_roles,enum=fits.api.v1.ResourceRole",
+		Tag:           "varint,61005,rep,packed,name=resource_roles,enum=fits.api.v1.ResourceRole",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.ServiceOptions)(nil),
 		ExtensionType: (*ResourceType)(nil),
-		Field:         51100,
+		Field:         61100,
 		Name:          "fits.api.v1.resource_type",
-		Tag:           "varint,51100,opt,name=resource_type,enum=fits.api.v1.ResourceType",
+		Tag:           "varint,61100,opt,name=resource_type,enum=fits.api.v1.ResourceType",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.EnumValueOptions)(nil),
 		ExtensionType: (*string)(nil),
-		Field:         52000,
+		Field:         62000,
 		Name:          "fits.api.v1.enum_string_value",
-		Tag:           "bytes,52000,opt,name=enum_string_value",
+		Tag:           "bytes,62000,opt,name=enum_string_value",
 		Filename:      "fits/api/v1/common.proto",
 	},
 }
@@ -975,27 +975,27 @@ var file_fits_api_v1_common_proto_extTypes = []protoimpl.ExtensionInfo{
 var (
 	// TenantRoles are used to define which tenant role a logged in user must provide to call this method
 	//
-	// repeated fits.api.v1.TenantRole tenant_roles = 51000;
+	// repeated fits.api.v1.TenantRole tenant_roles = 61000;
 	E_TenantRoles = &file_fits_api_v1_common_proto_extTypes[0]
 	// ProjectRoles are used to define which project role a logged in user must provide to call this method
 	//
-	// repeated fits.api.v1.ProjectRole project_roles = 51001;
+	// repeated fits.api.v1.ProjectRole project_roles = 61001;
 	E_ProjectRoles = &file_fits_api_v1_common_proto_extTypes[1]
 	// RoleContext sets the context the roles above apply in; only for provider or on-behalf services.
 	//
-	// optional fits.api.v1.RoleContext role_context = 51002;
+	// optional fits.api.v1.RoleContext role_context = 61002;
 	E_RoleContext = &file_fits_api_v1_common_proto_extTypes[2]
 	// Visibility defines the visibility of this method, this is used to have public or self visible methods
 	//
-	// optional fits.api.v1.Visibility visibility = 51003;
+	// optional fits.api.v1.Visibility visibility = 61003;
 	E_Visibility = &file_fits_api_v1_common_proto_extTypes[3]
 	// Auditing defines if calls to this method should be audited or not
 	//
-	// optional fits.api.v1.Auditing auditing = 51004;
+	// optional fits.api.v1.Auditing auditing = 61004;
 	E_Auditing = &file_fits_api_v1_common_proto_extTypes[4]
 	// ResourceRoles are used to define which resource role a logged in user must provide to call this method
 	//
-	// repeated fits.api.v1.ResourceRole resource_roles = 51005;
+	// repeated fits.api.v1.ResourceRole resource_roles = 61005;
 	E_ResourceRoles = &file_fits_api_v1_common_proto_extTypes[5]
 )
 
@@ -1004,7 +1004,7 @@ var (
 	// ResourceType defines the resource all resource scoped methods of this service act on.
 	// Required whenever a method of this service sets resource_roles.
 	//
-	// optional fits.api.v1.ResourceType resource_type = 51100;
+	// optional fits.api.v1.ResourceType resource_type = 61100;
 	E_ResourceType = &file_fits_api_v1_common_proto_extTypes[6]
 )
 
@@ -1012,7 +1012,7 @@ var (
 var (
 	// StringValue which can be set to a enum
 	//
-	// optional string enum_string_value = 52000;
+	// optional string enum_string_value = 62000;
 	E_EnumStringValue = &file_fits_api_v1_common_proto_extTypes[7]
 )
 
@@ -1029,9 +1029,9 @@ const file_fits_api_v1_common_proto_rawDesc = "" +
 	"resourceId\x129\n" +
 	"\x04role\x18\x03 \x01(\x0e2\x19.fits.api.v1.ResourceRoleB\n" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\x04role\x120\n" +
-	"\fproject_uuid\x18\x04 \x01(\tB\v\xbaH\br\x06\x98\xb4\xae\xb1\x02\x01H\x00R\vprojectUuid\x12)\n" +
+	"\fproject_uuid\x18\x04 \x01(\tB\v\xbaH\br\x06\x98\x9c\xc1\xd7\x02\x01H\x00R\vprojectUuid\x12)\n" +
 	"\tnamespace\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18-H\x00R\tnamespace\x12#\n" +
-	"\x06tenant\x18\x06 \x01(\tB\v\xbaH\br\x06\x90\xb4\xae\xb1\x02\x01R\x06tenant\x12<\n" +
+	"\x06tenant\x18\x06 \x01(\tB\v\xbaH\br\x06\x90\x9c\xc1\xd7\x02\x01R\x06tenant\x12<\n" +
 	"\acontext\x18\a \x01(\x0e2\x18.fits.api.v1.RoleContextB\b\xbaH\x05\x82\x01\x02\x10\x01R\acontextB\x0e\n" +
 	"\x05scope\x12\x05\xbaH\x02\b\x01\"O\n" +
 	"\x06Paging\x12\x17\n" +
@@ -1040,7 +1040,7 @@ const file_fits_api_v1_common_proto_rawDesc = "" +
 	"\x05_pageB\b\n" +
 	"\x06_count\"\x9c\x01\n" +
 	"\x06Labels\x12W\n" +
-	"\x06labels\x18\x01 \x03(\v2\x1f.fits.api.v1.Labels.LabelsEntryB\x1e\xbaH\x1b\x9a\x01\x18\xb8\x95\xb8\xb1\x02\x01\"\ar\x05\x10\x01\x18\x80\x02*\ar\x05\x10\x00\x18\x80\x02R\x06labels\x1a9\n" +
+	"\x06labels\x18\x01 \x03(\v2\x1f.fits.api.v1.Labels.LabelsEntryB\x1e\xbaH\x1b\x9a\x01\x18\xb8\xfd\xca\xd7\x02\x01\"\ar\x05\x10\x01\x18\x80\x02*\ar\x05\x10\x00\x18\x80\x02R\x06labels\x1a9\n" +
 	"\vLabelsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xd9\x01\n" +
@@ -1102,16 +1102,16 @@ const file_fits_api_v1_common_proto_rawDesc = "" +
 	"'OPTIMISTIC_LOCKING_STRATEGY_UNSPECIFIED\x10\x00\x12&\n" +
 	"\"OPTIMISTIC_LOCKING_STRATEGY_CLIENT\x10\x01\x12&\n" +
 	"\"OPTIMISTIC_LOCKING_STRATEGY_SERVER\x10\x02:\\\n" +
-	"\ftenant_roles\x12\x1e.google.protobuf.MethodOptions\x18\xb8\x8e\x03 \x03(\x0e2\x17.fits.api.v1.TenantRoleR\vtenantRoles:_\n" +
-	"\rproject_roles\x12\x1e.google.protobuf.MethodOptions\x18\xb9\x8e\x03 \x03(\x0e2\x18.fits.api.v1.ProjectRoleR\fprojectRoles:]\n" +
-	"\frole_context\x12\x1e.google.protobuf.MethodOptions\x18\xba\x8e\x03 \x01(\x0e2\x18.fits.api.v1.RoleContextR\vroleContext:Y\n" +
+	"\ftenant_roles\x12\x1e.google.protobuf.MethodOptions\x18\xc8\xdc\x03 \x03(\x0e2\x17.fits.api.v1.TenantRoleR\vtenantRoles:_\n" +
+	"\rproject_roles\x12\x1e.google.protobuf.MethodOptions\x18\xc9\xdc\x03 \x03(\x0e2\x18.fits.api.v1.ProjectRoleR\fprojectRoles:]\n" +
+	"\frole_context\x12\x1e.google.protobuf.MethodOptions\x18\xca\xdc\x03 \x01(\x0e2\x18.fits.api.v1.RoleContextR\vroleContext:Y\n" +
 	"\n" +
-	"visibility\x12\x1e.google.protobuf.MethodOptions\x18\xbb\x8e\x03 \x01(\x0e2\x17.fits.api.v1.VisibilityR\n" +
+	"visibility\x12\x1e.google.protobuf.MethodOptions\x18\xcb\xdc\x03 \x01(\x0e2\x17.fits.api.v1.VisibilityR\n" +
 	"visibility:S\n" +
-	"\bauditing\x12\x1e.google.protobuf.MethodOptions\x18\xbc\x8e\x03 \x01(\x0e2\x15.fits.api.v1.AuditingR\bauditing:b\n" +
-	"\x0eresource_roles\x12\x1e.google.protobuf.MethodOptions\x18\xbd\x8e\x03 \x03(\x0e2\x19.fits.api.v1.ResourceRoleR\rresourceRoles:a\n" +
-	"\rresource_type\x12\x1f.google.protobuf.ServiceOptions\x18\x9c\x8f\x03 \x01(\x0e2\x19.fits.api.v1.ResourceTypeR\fresourceType:O\n" +
-	"\x11enum_string_value\x12!.google.protobuf.EnumValueOptions\x18\xa0\x96\x03 \x01(\tR\x0fenumStringValueB\x97\x01\n" +
+	"\bauditing\x12\x1e.google.protobuf.MethodOptions\x18\xcc\xdc\x03 \x01(\x0e2\x15.fits.api.v1.AuditingR\bauditing:b\n" +
+	"\x0eresource_roles\x12\x1e.google.protobuf.MethodOptions\x18\xcd\xdc\x03 \x03(\x0e2\x19.fits.api.v1.ResourceRoleR\rresourceRoles:a\n" +
+	"\rresource_type\x12\x1f.google.protobuf.ServiceOptions\x18\xac\xdd\x03 \x01(\x0e2\x19.fits.api.v1.ResourceTypeR\fresourceType:O\n" +
+	"\x11enum_string_value\x12!.google.protobuf.EnumValueOptions\x18\xb0\xe4\x03 \x01(\tR\x0fenumStringValueB\x97\x01\n" +
 	"\x0fcom.fits.api.v1B\vCommonProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
 var (

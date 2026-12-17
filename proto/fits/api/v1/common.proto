@@ -100,24 +100,24 @@ enum RoleContext {
 // MethodOptions to specify specific annotations to methods
 extend google.protobuf.MethodOptions {
   // TenantRoles are used to define which tenant role a logged in user must provide to call this method
-  repeated TenantRole tenant_roles = 51000;
+  repeated TenantRole tenant_roles = 61000;
   // ProjectRoles are used to define which project role a logged in user must provide to call this method
-  repeated ProjectRole project_roles = 51001;
+  repeated ProjectRole project_roles = 61001;
   // RoleContext sets the context the roles above apply in; only for provider or on-behalf services.
-  RoleContext role_context = 51002;
+  RoleContext role_context = 61002;
   // Visibility defines the visibility of this method, this is used to have public or self visible methods
-  Visibility visibility = 51003;
+  Visibility visibility = 61003;
   // Auditing defines if calls to this method should be audited or not
-  Auditing auditing = 51004;
+  Auditing auditing = 61004;
   // ResourceRoles are used to define which resource role a logged in user must provide to call this method
-  repeated ResourceRole resource_roles = 51005;
+  repeated ResourceRole resource_roles = 61005;
 }
 
 // ServiceOptions to specify specific annotations to services
 extend google.protobuf.ServiceOptions {
   // ResourceType defines the resource all resource scoped methods of this service act on.
   // Required whenever a method of this service sets resource_roles.
-  ResourceType resource_type = 51100;
+  ResourceType resource_type = 61100;
 }
 
 // ResourceRoleAssignment grants a resource role on a single resource instance.
@@ -160,7 +160,7 @@ message ResourceRoleAssignment {
 // EnumValueOptions, can be accessed with go/enum/GetFormatStringValue
 extend google.protobuf.EnumValueOptions {
   // StringValue which can be set to a enum
-  string enum_string_value = 52000;
+  string enum_string_value = 62000;
 }
 
 // Paging defines paging for methods with a lot of results
