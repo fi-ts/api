@@ -25,7 +25,7 @@ _sym_db = _symbol_database.Default()
 from fits.api.v1 import common_pb2 as fits_dot_api_dot_v1_dot_common__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x18\x66its/api/v1/health.proto\x12\x0b\x66its.api.v1\x1a\x18\x66its/api/v1/common.proto\"?\n\x06Health\x12\x35\n\x08services\x18\x01 \x03(\x0b\x32\x19.fits.api.v1.HealthStatusR\x08services\"\x8c\x01\n\x0cHealthStatus\x12.\n\x07service\x18\x01 \x01(\x0e\x32\x14.fits.api.v1.ServiceR\x07service\x12\x32\n\x06status\x18\x02 \x01(\x0e\x32\x1a.fits.api.v1.ServiceStatusR\x06status\x12\x18\n\x07message\x18\x03 \x01(\tR\x07message\"\x19\n\x17HealthServiceGetRequest\"G\n\x18HealthServiceGetResponse\x12+\n\x06health\x18\x01 \x01(\x0b\x32\x13.fits.api.v1.HealthR\x06health*\x86\x01\n\rServiceStatus\x12\x1e\n\x1aSERVICE_STATUS_UNSPECIFIED\x10\x00\x12\x1b\n\x17SERVICE_STATUS_DEGRADED\x10\x01\x12\x1c\n\x18SERVICE_STATUS_UNHEALTHY\x10\x02\x12\x1a\n\x16SERVICE_STATUS_HEALTHY\x10\x03*X\n\x07Service\x12\x17\n\x13SERVICE_UNSPECIFIED\x10\x00\x12\x18\n\x0bSERVICE_MVM\x10\x01\x1a\x07\x82\xb2\x19\x03mvm\x12\x1a\n\x0cSERVICE_PCVM\x10\x02\x1a\x08\x82\xb2\x19\x04pcvm2m\n\rHealthService\x12\\\n\x03Get\x12$.fits.api.v1.HealthServiceGetRequest\x1a%.fits.api.v1.HealthServiceGetResponse\"\x08\xd8\xf3\x18\x01\xe0\xf3\x18\x02\x42\x97\x01\n\x0f\x63om.fits.api.v1B\x0bHealthProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03\x46\x41X\xaa\x02\x0b\x46its.Api.V1\xca\x02\x0b\x46its\\Api\\V1\xe2\x02\x17\x46its\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x18\x66its/api/v1/health.proto\x12\x0b\x66its.api.v1\x1a\x18\x66its/api/v1/common.proto\"?\n\x06Health\x12\x35\n\x08services\x18\x01 \x03(\x0b\x32\x19.fits.api.v1.HealthStatusR\x08services\"\x8c\x01\n\x0cHealthStatus\x12.\n\x07service\x18\x01 \x01(\x0e\x32\x14.fits.api.v1.ServiceR\x07service\x12\x32\n\x06status\x18\x02 \x01(\x0e\x32\x1a.fits.api.v1.ServiceStatusR\x06status\x12\x18\n\x07message\x18\x03 \x01(\tR\x07message\"\x19\n\x17HealthServiceGetRequest\"G\n\x18HealthServiceGetResponse\x12+\n\x06health\x18\x01 \x01(\x0b\x32\x13.fits.api.v1.HealthR\x06health*\x86\x01\n\rServiceStatus\x12\x1e\n\x1aSERVICE_STATUS_UNSPECIFIED\x10\x00\x12\x1b\n\x17SERVICE_STATUS_DEGRADED\x10\x01\x12\x1c\n\x18SERVICE_STATUS_UNHEALTHY\x10\x02\x12\x1a\n\x16SERVICE_STATUS_HEALTHY\x10\x03*t\n\x07Service\x12\x17\n\x13SERVICE_UNSPECIFIED\x10\x00\x12\x18\n\x0bSERVICE_MVM\x10\x01\x1a\x07\x82\xb2\x19\x03mvm\x12\x1a\n\x0cSERVICE_PCVM\x10\x02\x1a\x08\x82\xb2\x19\x04pcvm\x12\x1a\n\x0cSERVICE_MVMC\x10\x03\x1a\x08\x82\xb2\x19\x04mvmc2m\n\rHealthService\x12\\\n\x03Get\x12$.fits.api.v1.HealthServiceGetRequest\x1a%.fits.api.v1.HealthServiceGetResponse\"\x08\xd8\xf3\x18\x01\xe0\xf3\x18\x02\x42\x97\x01\n\x0f\x63om.fits.api.v1B\x0bHealthProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03\x46\x41X\xaa\x02\x0b\x46its.Api.V1\xca\x02\x0b\x46its\\Api\\V1\xe2\x02\x17\x46its\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -37,12 +37,14 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_SERVICE'].values_by_name["SERVICE_MVM"]._serialized_options = b'\202\262\031\003mvm'
   _globals['_SERVICE'].values_by_name["SERVICE_PCVM"]._loaded_options = None
   _globals['_SERVICE'].values_by_name["SERVICE_PCVM"]._serialized_options = b'\202\262\031\004pcvm'
+  _globals['_SERVICE'].values_by_name["SERVICE_MVMC"]._loaded_options = None
+  _globals['_SERVICE'].values_by_name["SERVICE_MVMC"]._serialized_options = b'\202\262\031\004mvmc'
   _globals['_HEALTHSERVICE'].methods_by_name['Get']._loaded_options = None
   _globals['_HEALTHSERVICE'].methods_by_name['Get']._serialized_options = b'\330\363\030\001\340\363\030\002'
   _globals['_SERVICESTATUS']._serialized_start=376
   _globals['_SERVICESTATUS']._serialized_end=510
   _globals['_SERVICE']._serialized_start=512
-  _globals['_SERVICE']._serialized_end=600
+  _globals['_SERVICE']._serialized_end=628
   _globals['_HEALTH']._serialized_start=67
   _globals['_HEALTH']._serialized_end=130
   _globals['_HEALTHSTATUS']._serialized_start=133
@@ -51,6 +53,6 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_HEALTHSERVICEGETREQUEST']._serialized_end=300
   _globals['_HEALTHSERVICEGETRESPONSE']._serialized_start=302
   _globals['_HEALTHSERVICEGETRESPONSE']._serialized_end=373
-  _globals['_HEALTHSERVICE']._serialized_start=602
-  _globals['_HEALTHSERVICE']._serialized_end=711
+  _globals['_HEALTHSERVICE']._serialized_start=630
+  _globals['_HEALTHSERVICE']._serialized_end=739
 # @@protoc_insertion_point(module_scope)

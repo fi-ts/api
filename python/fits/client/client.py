@@ -2,6 +2,8 @@
 
 import pyqwest
 
+import fits.api.mvmc.v1.mvmc_connect as fits_api_mvmc_v1_mvmc_connect
+
 import fits.api.mvm.v1.contact_connect as fits_api_mvm_v1_contact_connect
 import fits.api.mvm.v1.domain_connect as fits_api_mvm_v1_domain_connect
 import fits.api.mvm.v1.ldap_connect as fits_api_mvm_v1_ldap_connect
@@ -39,6 +41,9 @@ class Client:
         self._client = pyqwest.SyncClient(transport=transport)
 
 
+    def apimvmcv1(self):
+        return self._Apimvmcv1(baseurl=self._baseurl, client=self._client, interceptors=self._interceptors)
+
     def apimvmv1(self):
         return self._Apimvmv1(baseurl=self._baseurl, client=self._client, interceptors=self._interceptors)
 
@@ -48,6 +53,17 @@ class Client:
     def apiv1(self):
         return self._Apiv1(baseurl=self._baseurl, client=self._client, interceptors=self._interceptors)
 
+
+
+    class _Apimvmcv1:
+        def __init__(self, baseurl: str, client: pyqwest.SyncClient = None, interceptors: list = []):
+            self._baseurl = baseurl
+            self._client = client
+            self._interceptors = list(interceptors)
+
+
+        def mvmc(self):
+            return fits_api_mvmc_v1_mvmc_connect.MVMCServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
 
 
     class _Apimvmv1:

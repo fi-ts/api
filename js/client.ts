@@ -5,6 +5,10 @@ import type { Client as ConnectClient } from "@connectrpc/connect";
 import { createConnectTransport } from "@connectrpc/connect-web";
 
 
+import { MVMCService as Apimvmcv1MVMCService } from "./fits/api/mvmc/v1/mvmc_pb";
+
+
+
 import { ContactService as Apimvmv1ContactService } from "./fits/api/mvm/v1/contact_pb";
 
 import { DomainService as Apimvmv1DomainService } from "./fits/api/mvm/v1/domain_pb";
@@ -55,11 +59,20 @@ export interface ClientConfig {
 
 export interface Client {
 
+  apimvmcv1(): Apimvmcv1;
+
   apimvmv1(): Apimvmv1;
 
   apipcvmv1(): Apipcvmv1;
 
   apiv1(): Apiv1;
+
+}
+
+
+export interface Apimvmcv1 {
+
+  mvmc(): ConnectClient<typeof Apimvmcv1MVMCService>;
 
 }
 
@@ -150,6 +163,8 @@ class ClientImpl implements Client {
   private transport: Transport;
 
 
+  private _apimvmcv1?: Apimvmcv1Impl;
+
   private _apimvmv1?: Apimvmv1Impl;
 
   private _apipcvmv1?: Apipcvmv1Impl;
@@ -161,6 +176,13 @@ class ClientImpl implements Client {
     this.transport = transport;
   }
 
+
+  apimvmcv1(): Apimvmcv1 {
+    if (!this._apimvmcv1) {
+      this._apimvmcv1 = new Apimvmcv1Impl(this.transport);
+    }
+    return this._apimvmcv1;
+  }
 
   apimvmv1(): Apimvmv1 {
     if (!this._apimvmv1) {
@@ -181,6 +203,28 @@ class ClientImpl implements Client {
       this._apiv1 = new Apiv1Impl(this.transport);
     }
     return this._apiv1;
+  }
+
+}
+
+
+class Apimvmcv1Impl implements Apimvmcv1 {
+  private transport: Transport;
+
+
+  private _mvmc?: ConnectClient<typeof Apimvmcv1MVMCService>;
+
+
+  constructor(transport: Transport) {
+    this.transport = transport;
+  }
+
+
+  mvmc(): ConnectClient<typeof Apimvmcv1MVMCService> {
+    if (!this._mvmc) {
+      this._mvmc = createClient(Apimvmcv1MVMCService, this.transport);
+    }
+    return this._mvmc;
   }
 
 }

@@ -1,0 +1,351 @@
+syntax = "proto3";
+
+package fits.api.mvmc.v1;
+
+import "buf/validate/validate.proto";
+import "fits/api/mvm/v1/predefined_rules.proto";
+import "fits/api/v1/common.proto";
+import "fits/api/v1/predefined_rules.proto";
+
+// MVMCService provides managed VM container (MVMC) operations.
+//
+// A MVMC is a managed Linux host that runs containers. It is its own product
+// with its own types. The lookup services for OS images, locations, VLANs,
+// LDAP directories and contacts are shared with the managed VM (MVM) API in
+// fits.api.mvm.v1, and so are its predefined validation rules.
+service MVMCService {
+  // Creates a new MVMC.
+  rpc Create(MVMCServiceCreateRequest) returns (MVMCServiceCreateResponse) {
+    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.auditing) = AUDITING_INCLUDED;
+  }
+  // Validates a MVMC create request without creating anything (dry-run).
+  rpc ValidateCreate(MVMCServiceValidateCreateRequest) returns (MVMCServiceValidateCreateResponse) {
+    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
+  }
+  // Returns the MVMC with the specified UUID.
+  rpc Get(MVMCServiceGetRequest) returns (MVMCServiceGetResponse) {
+    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.project_roles) = PROJECT_ROLE_VIEWER;
+    option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
+  }
+  // Returns the list of all MVMCs of a project.
+  rpc List(MVMCServiceListRequest) returns (MVMCServiceListResponse) {
+    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.project_roles) = PROJECT_ROLE_VIEWER;
+    option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
+  }
+  // Deletes a MVMC.
+  rpc Delete(MVMCServiceDeleteRequest) returns (MVMCServiceDeleteResponse) {
+    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.auditing) = AUDITING_INCLUDED;
+  }
+  // Validates a MVMC delete request without deleting anything (dry-run).
+  rpc ValidateDelete(MVMCServiceValidateDeleteRequest) returns (MVMCServiceValidateDeleteResponse) {
+    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
+  }
+}
+
+// Availability specifies the availability level of a MVMC; higher value = higher availability.
+enum Availability {
+  // AVAILABILITY_UNSPECIFIED is not specified.
+  AVAILABILITY_UNSPECIFIED = 0 [(fits.api.v1.enum_string_value) = ""];
+  // AVAILABILITY_V0 is availability level V0.
+  AVAILABILITY_V0 = 1 [(fits.api.v1.enum_string_value) = "v0"];
+  // AVAILABILITY_V1 is availability level V1.
+  AVAILABILITY_V1 = 2 [(fits.api.v1.enum_string_value) = "v1"];
+  // AVAILABILITY_V2 is availability level V2.
+  AVAILABILITY_V2 = 3 [(fits.api.v1.enum_string_value) = "v2"];
+  // AVAILABILITY_V3 is availability level V3.
+  AVAILABILITY_V3 = 4 [(fits.api.v1.enum_string_value) = "v3"];
+}
+
+// ServiceClass specifies the service tier of a MVMC; higher value = higher tier.
+// Only certain combinations with Availability are valid.
+enum ServiceClass {
+  // SERVICE_CLASS_UNSPECIFIED is not specified.
+  SERVICE_CLASS_UNSPECIFIED = 0 [(fits.api.v1.enum_string_value) = ""];
+  // SERVICE_CLASS_SZ1 is service class SZ1.
+  SERVICE_CLASS_SZ1 = 1 [(fits.api.v1.enum_string_value) = "sz1"];
+  // SERVICE_CLASS_SZ2 is service class SZ2.
+  SERVICE_CLASS_SZ2 = 2 [(fits.api.v1.enum_string_value) = "sz2"];
+  // SERVICE_CLASS_SZ3 is service class SZ3.
+  SERVICE_CLASS_SZ3 = 3 [(fits.api.v1.enum_string_value) = "sz3"];
+}
+
+// State specifies the current state of a MVMC.
+enum State {
+  // STATE_UNSPECIFIED is not specified.
+  STATE_UNSPECIFIED = 0 [(fits.api.v1.enum_string_value) = ""];
+  // STATE_CREATING: the MVMC hostname is reserved and provisioning has started.
+  STATE_CREATING = 1 [(fits.api.v1.enum_string_value) = "creating"];
+  // STATE_ACTIVE: the MVMC is active.
+  STATE_ACTIVE = 2 [(fits.api.v1.enum_string_value) = "active"];
+  // STATE_UPDATING: there is an ongoing operation for the MVMC.
+  STATE_UPDATING = 3 [(fits.api.v1.enum_string_value) = "updating"];
+  // STATE_DELETED: the MVMC is deleted.
+  STATE_DELETED = 4 [(fits.api.v1.enum_string_value) = "deleted"];
+  // STATE_ERROR: the exact error status is derived from the request type.
+  STATE_ERROR = 5 [(fits.api.v1.enum_string_value) = "error"];
+}
+
+// DiskType classifies a MVMC disk by its lifecycle rules.
+// The upstream API returns every disk of a MVMC, including the
+// backend-provisioned OS disk, so that oversized OS disks stay billable.
+//
+// Lifecycle per kind:
+//   - OS: provisioned by the backend and never part of a create request;
+//     never deletable.
+//   - SYSTEM: exactly one per MVMC, with the fixed mount point /appdata; must
+//     be included in the create request; never deletable.
+//   - DATA: fully controllable (mount point, size, auto-extend); may be
+//     included in the create request.
+//
+// These rules are enforced by the upstream API (e.g. duplicate mount points,
+// deleting a system disk); fco-api does not re-validate them locally and
+// surfaces upstream violations as InvalidArgument errors. Use the Validate*
+// RPCs to pre-check a request against the upstream rules.
+enum DiskType {
+  // DISK_TYPE_UNSPECIFIED is not specified.
+  DISK_TYPE_UNSPECIFIED = 0 [(fits.api.v1.enum_string_value) = ""];
+  // DISK_TYPE_OS is the operating system disk; provisioned by the backend,
+  // never deletable.
+  DISK_TYPE_OS = 1 [(fits.api.v1.enum_string_value) = "os"];
+  // DISK_TYPE_SYSTEM is the additional system disk (/appdata); the mount
+  // point is fixed, never deletable.
+  DISK_TYPE_SYSTEM = 2 [(fits.api.v1.enum_string_value) = "system"];
+  // DISK_TYPE_DATA is a user-managed data disk; fully controllable.
+  DISK_TYPE_DATA = 3 [(fits.api.v1.enum_string_value) = "data"];
+}
+
+// Disk configuration of a MVMC. MVMCs run on Linux, so a disk has a mount
+// point. See DiskType for the kinds of disks (os, system, data) and their
+// lifecycle rules.
+message Disk {
+  // UUID of the disk; set for existing disks, unset for new ones.
+  optional string uuid = 1 [(buf.validate.field).string.uuid = true];
+  // Name of the disk.
+  string name = 2 [(buf.validate.field).string.(fits.api.v1.is_name) = true];
+  // Size of the disk in GiB.
+  uint64 size_gb = 3 [(buf.validate.field).uint64.(fits.api.mvm.v1.is_disk_size) = true];
+  // Whether the disk grows automatically when space runs low.
+  optional bool auto_extend = 4;
+  // Mount point (e.g. "/data/app"). Fixed to "/appdata" for the system disk;
+  // any absolute path allowed by the upstream for data disks.
+  optional string mount_point = 5 [(buf.validate.field).string.(fits.api.mvm.v1.is_mount_point) = true];
+  // Kind of the disk; determines which operations are allowed on it.
+  // Provided by the client in create requests and populated by the API in
+  // responses.
+  optional DiskType disk_type = 6 [(buf.validate.field).enum.defined_only = true];
+}
+
+// An IPv4 address of a MVMC. IPv4 only; IPv6 is not yet supported.
+message IPAddress {
+  // UUID of this IP address.
+  string uuid = 1 [(buf.validate.field).string.uuid = true];
+  // The IPv4 address.
+  string ip_address = 2 [(buf.validate.field).string.ipv4 = true];
+  // The network interface this IP address is bound to.
+  NetworkInterface network_interface = 3 [(buf.validate.field).required = true];
+}
+
+// A network interface of a MVMC.
+message NetworkInterface {
+  // UUID of the VLAN.
+  string vlan_uuid = 1 [(buf.validate.field).string.uuid = true];
+  // MAC address of this interface.
+  // Unset for additional IP addresses that share an existing interface.
+  optional string mac_address = 2 [(buf.validate.field).string.(fits.api.v1.mac_address) = true];
+}
+
+// The InitialIPAddress needs to be provided at creation of a MVMC.
+// It provides the UUID of the target VLAN for the MVMC's first IP address.
+// The created MVMC comes with an IPAddress on a network interface connected
+// to this VLAN.
+message InitialIPAddress {
+  // UUID of the VLAN.
+  string vlan_uuid = 1 [(buf.validate.field).string.uuid = true];
+}
+
+// The status of the MVMC.
+message Status {
+  // State of the MVMC.
+  State state = 1 [(buf.validate.field).enum.defined_only = true];
+  // Additional information about the current status.
+  string info = 2 [(buf.validate.field).string.(fits.api.v1.is_description) = true];
+}
+
+// Backup configuration of a MVMC.
+// Modeled as a message so that backup options (e.g. retention or schedule)
+// can be added later without breaking the API.
+message Backup {
+  // Whether backup is enabled.
+  bool enabled = 1;
+}
+
+// ManagedVMContainer is a managed VM container as returned by the API.
+message ManagedVMContainer {
+  // UUID of this MVMC.
+  string uuid = 1 [(buf.validate.field).string.uuid = true];
+  // Metadata for this MVMC.
+  fits.api.v1.Meta meta = 2;
+  // FQDN of the MVMC, derived from the name at creation or generated by the backend.
+  string fqdn = 3 [(buf.validate.field).string.(fits.api.mvm.v1.is_fqdn) = true];
+  // Tenant this MVMC belongs to.
+  string tenant = 4 [(buf.validate.field).string.(fits.api.v1.is_name) = true];
+  // UUID of the project this MVMC belongs to.
+  string project_uuid = 5 [(buf.validate.field).string.uuid = true];
+  // UUID of the OS image installed on the MVMC; resolve the title via the OS endpoint.
+  string os_uuid = 6 [(buf.validate.field).string.uuid = true];
+  // UUID of the datacenter location.
+  string location_uuid = 7 [(buf.validate.field).string.uuid = true];
+  // UUID of the contact person responsible for this MVMC.
+  string contact_uuid = 8 [(buf.validate.field).string.uuid = true];
+  // Number of CPU cores.
+  uint32 cpu = 9 [(buf.validate.field).uint32.(fits.api.mvm.v1.is_cpu_count) = true];
+  // RAM in GiB.
+  uint32 ram_gb = 10 [(buf.validate.field).uint32.(fits.api.mvm.v1.is_ram_size) = true];
+  // Backup configuration of the MVMC.
+  Backup backup = 11;
+  // Status of the MVMC.
+  Status status = 12;
+  // Availability level.
+  Availability availability = 13 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+  // Service class.
+  ServiceClass service_class = 14 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+  // UUID of the LDAP directory the MVMC is integrated with.
+  string ldap_uuid = 15 [(buf.validate.field).string.uuid = true];
+  // FQDN of the LDAP directory the MVMC is integrated with.
+  string ldap_fqdn = 16 [(buf.validate.field).string.(fits.api.mvm.v1.is_fqdn) = true];
+  // Disks configured on the MVMC. See DiskType for the kinds of disks.
+  repeated Disk disks = 17;
+  // IP addresses attached to the MVMC (IPv4 only).
+  // At least one of them is bound to a network interface with its own MAC
+  // address; additional IP addresses share an existing interface.
+  repeated IPAddress ip_addresses = 18 [(buf.validate.field).cel = {
+    id: "ip_addresses.network_interface"
+    message: "must contain at least one IP address with a MAC address"
+    expression: "this.exists(ip, has(ip.network_interface.mac_address))"
+  }];
+  // Customer reference provided by the user, e.g. a ticket ID.
+  string order_reference = 19 [(buf.validate.field).string.(fits.api.mvm.v1.is_order_reference) = true];
+}
+
+// Request to get a MVMC by UUID.
+message MVMCServiceGetRequest {
+  // UUID of the MVMC.
+  string uuid = 1 [(buf.validate.field).string.uuid = true];
+  // UUID of the project this MVMC belongs to.
+  string project_uuid = 2 [(buf.validate.field).string.uuid = true];
+}
+
+// Response containing the requested MVMC.
+message MVMCServiceGetResponse {
+  // The MVMC.
+  ManagedVMContainer mvmc = 1;
+}
+
+// Request to list MVMCs.
+message MVMCServiceListRequest {
+  // UUID of the project to list MVMCs for.
+  string project_uuid = 1 [(buf.validate.field).string.uuid = true];
+}
+
+// Response containing the list of MVMCs.
+message MVMCServiceListResponse {
+  // The MVMC instances.
+  repeated ManagedVMContainer mvmcs = 1;
+}
+
+// Request to create a new MVMC.
+message MVMCServiceCreateRequest {
+  // UUID of the project this MVMC belongs to.
+  string project_uuid = 1 [(buf.validate.field).string.uuid = true];
+  // Required 4-character code (digits and letters); the FQDN is derived from it.
+  string name_code = 2 [(buf.validate.field).string.(fits.api.mvm.v1.is_name_code) = true];
+  // UUID of the operating system image to install.
+  string os_uuid = 3 [(buf.validate.field).string.uuid = true];
+  // UUID of the datacenter location; the MVMC is scheduled into one data center within it.
+  string location_uuid = 4 [(buf.validate.field).string.uuid = true];
+  // UUID of the contact person responsible for this MVMC.
+  string contact_uuid = 5 [(buf.validate.field).string.uuid = true];
+  // Number of CPU cores.
+  uint32 cpu = 6 [(buf.validate.field).uint32.(fits.api.mvm.v1.is_cpu_count) = true];
+  // RAM in GiB.
+  uint32 ram_gb = 7 [(buf.validate.field).uint32.(fits.api.mvm.v1.is_ram_size) = true];
+  // Customer reference for this operation, e.g. a ticket ID.
+  string order_reference = 8 [(buf.validate.field).string.(fits.api.mvm.v1.is_order_reference) = true];
+  // Optional key-value labels for this MVMC.
+  fits.api.v1.Labels labels = 9;
+  // Backup configuration of the MVMC.
+  Backup backup = 10 [(buf.validate.field).required = true];
+  // Availability level.
+  Availability availability = 11 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+  // Service class; only certain combinations with availability are valid.
+  ServiceClass service_class = 12 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+  // UUID of the LDAP directory the MVMC should integrate with.
+  string ldap_uuid = 13 [(buf.validate.field).string.uuid = true];
+  // Disks for the MVMC, excluding the OS disk; must contain exactly one
+  // system disk plus any number of data disks (see DiskType).
+  repeated Disk disks = 14 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.(fits.api.mvm.v1.is_disk_count) = true
+  ];
+  // Provides the target VLAN for the initial IP address.
+  InitialIPAddress initial_ip_address = 15 [(buf.validate.field).required = true];
+}
+
+// Response for MVMC create requests.
+message MVMCServiceCreateResponse {
+  // UUID of the created MVMC.
+  string uuid = 1 [(buf.validate.field).string.uuid = true];
+}
+
+// Request to validate a MVMC create without creating anything.
+message MVMCServiceValidateCreateRequest {
+  // The create request to validate.
+  MVMCServiceCreateRequest create = 1 [(buf.validate.field).required = true];
+}
+
+// Response for ValidateCreate; violations are returned as an InvalidArgument error.
+message MVMCServiceValidateCreateResponse {}
+
+// Request to delete a MVMC instance.
+message MVMCServiceDeleteRequest {
+  // UUID of the MVMC to delete.
+  string uuid = 1 [(buf.validate.field).string.uuid = true];
+  // UUID of the project the MVMC belongs to.
+  string project_uuid = 2 [(buf.validate.field).string.uuid = true];
+  // Customer reference for this operation, e.g. a ticket ID.
+  string order_reference = 3 [(buf.validate.field).string.(fits.api.mvm.v1.is_order_reference) = true];
+}
+
+// Response for Delete; an empty response means the deletion was accepted.
+message MVMCServiceDeleteResponse {}
+
+// Request to validate a MVMC delete without deleting anything.
+message MVMCServiceValidateDeleteRequest {
+  // The delete request to validate.
+  MVMCServiceDeleteRequest delete = 1 [(buf.validate.field).required = true];
+}
+
+// Response for ValidateDelete; violations are returned as an InvalidArgument error.
+message MVMCServiceValidateDeleteResponse {}

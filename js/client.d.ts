@@ -1,5 +1,6 @@
 import { Interceptor } from "@connectrpc/connect";
 import type { Client as ConnectClient } from "@connectrpc/connect";
+import { MVMCService as Apimvmcv1MVMCService } from "./fits/api/mvmc/v1/mvmc_pb";
 import { ContactService as Apimvmv1ContactService } from "./fits/api/mvm/v1/contact_pb";
 import { DomainService as Apimvmv1DomainService } from "./fits/api/mvm/v1/domain_pb";
 import { LDAPService as Apimvmv1LDAPService } from "./fits/api/mvm/v1/ldap_pb";
@@ -24,9 +25,13 @@ export interface ClientConfig {
     interceptors?: Interceptor[];
 }
 export interface Client {
+    apimvmcv1(): Apimvmcv1;
     apimvmv1(): Apimvmv1;
     apipcvmv1(): Apipcvmv1;
     apiv1(): Apiv1;
+}
+export interface Apimvmcv1 {
+    mvmc(): ConnectClient<typeof Apimvmcv1MVMCService>;
 }
 export interface Apimvmv1 {
     contact(): ConnectClient<typeof Apimvmv1ContactService>;
