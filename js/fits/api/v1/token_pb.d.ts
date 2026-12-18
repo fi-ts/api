@@ -1,5 +1,6 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { Meta, ProductRoleAssignment, ProjectRole, ResourceRoleAssignment, ResourceType, RoleContext, TenantRole } from "./common_pb.js";
+import type { Meta } from "./common_pb.js";
+import type { Grant, RoleBinding } from "./role_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 /**
@@ -11,14 +12,15 @@ export declare const file_fits_api_v1_token: GenFile;
  *
  * There are two different types of tokens, api- and user- tokens
  *
+ * The permissions of a token are given by its role bindings. A binding grants a role of the role catalog
+ * on a scope path, a request is allowed if a binding on the scope path of the request or on one of its
+ * ancestors contains the permission of the method. The bindings are computed from the groups of the identity provider.
+ *
  * A user token is used to authenticate end user requests for example from a cli.
- * The configured roles in a user token are expanded in the api server
- * based on the memberships in other projects and tenants based on the role granted there.
- * User tokens will never contain permissions.
- * Permissions are always derived from the tenant and project roles and memberships.
+ * User tokens never contain restrictions, the permissions are always derived from the bindings.
  *
  * The api token should be used to authenticate services.
- * In contrast to a user token, the api token permissions and roles apply as configured during the token create process.
+ * An api token may carry restrictions, it can then only use what both the restrictions and the bindings allow.
  *
  * @generated from message fits.api.v1.Token
  */
@@ -48,12 +50,6 @@ export type Token = Message<"fits.api.v1.Token"> & {
      */
     description: string;
     /**
-     * Permissions is a list of service methods this token can be used for
-     *
-     * @generated from field: repeated fits.api.v1.PermissionsByVisibility permissions = 5;
-     */
-    permissions: PermissionsByVisibility[];
-    /**
      * Expires gives the date in the future after which this token can not be used anymore
      *
      * @generated from field: google.protobuf.Timestamp expires = 6;
@@ -71,22 +67,6 @@ export type Token = Message<"fits.api.v1.Token"> & {
      * @generated from field: fits.api.v1.TokenType token_type = 8;
      */
     tokenType: TokenType;
-    /**
-     * ProjectRoles associates a project id with the corresponding role of the token owner
-     *
-     * @generated from field: map<string, fits.api.v1.ProjectAssignment> project_roles = 9;
-     */
-    projectRoles: {
-        [key: string]: ProjectAssignment;
-    };
-    /**
-     * TenantRoles associates a tenant id with the corresponding role of the token owner.
-     *
-     * @generated from field: map<string, fits.api.v1.TenantAssignment> tenant_roles = 10;
-     */
-    tenantRoles: {
-        [key: string]: TenantAssignment;
-    };
     /**
      * RawRoles are the normalized roles transmitted by the OIDC provider.
      *
@@ -118,322 +98,24 @@ export type Token = Message<"fits.api.v1.Token"> & {
      */
     lastName: string;
     /**
-     * ResourceRoles lists each resource instance together with its assigned roles.
+     * Bindings are the role bindings computed from the groups at login.
      *
-     * @generated from field: repeated fits.api.v1.ResourceRoleAssignment resource_roles = 16;
+     * @generated from field: repeated fits.api.v1.RoleBinding bindings = 18;
      */
-    resourceRoles: ResourceRoleAssignment[];
+    bindings: RoleBinding[];
     /**
-     * ProductRoles lists the product roles of the token owner, each scoped to a tenant or project.
-     * In contrast to project_roles and tenant_roles they only apply to the methods and resources of their product.
+     * Restrictions limit an api token, it may only use these grants intersected with the bindings.
+     * An empty list does not restrict the token.
      *
-     * @generated from field: repeated fits.api.v1.ProductRoleAssignment product_roles = 17;
+     * @generated from field: repeated fits.api.v1.Grant restrictions = 19;
      */
-    productRoles: ProductRoleAssignment[];
+    restrictions: Grant[];
 };
 /**
  * Describes the message fits.api.v1.Token.
  * Use `create(TokenSchema)` to create a new message.
  */
 export declare const TokenSchema: GenMessage<Token>;
-/**
- * ProjectAssignment is the core role a token owner has in a project and the context it was granted in.
- * Core roles are not bound to a product, they imply the role on all products in the project.
- *
- * @generated from message fits.api.v1.ProjectAssignment
- */
-export type ProjectAssignment = Message<"fits.api.v1.ProjectAssignment"> & {
-    /**
-     * Role that the user has in this project.
-     *
-     * @generated from field: fits.api.v1.ProjectRole role = 1;
-     */
-    role: ProjectRole;
-    /**
-     * Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
-     * tenant role without provider or on-behalf context and is the least
-     * privileged value: it never satisfies a method that requires
-     * ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
-     *
-     * @generated from field: fits.api.v1.RoleContext context = 2;
-     */
-    context: RoleContext;
-};
-/**
- * Describes the message fits.api.v1.ProjectAssignment.
- * Use `create(ProjectAssignmentSchema)` to create a new message.
- */
-export declare const ProjectAssignmentSchema: GenMessage<ProjectAssignment>;
-/**
- * TenantAssignment is the core role a token owner has in a tenant and the context it was granted in.
- * Core roles are not bound to a product, they imply the role on all products in the tenant.
- *
- * @generated from message fits.api.v1.TenantAssignment
- */
-export type TenantAssignment = Message<"fits.api.v1.TenantAssignment"> & {
-    /**
-     * Role that the user has in this tenant.
-     *
-     * @generated from field: fits.api.v1.TenantRole role = 1;
-     */
-    role: TenantRole;
-    /**
-     * Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
-     * tenant role without provider or on-behalf context and is the least
-     * privileged value: it never satisfies a method that requires
-     * ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
-     *
-     * @generated from field: fits.api.v1.RoleContext context = 2;
-     */
-    context: RoleContext;
-};
-/**
- * Describes the message fits.api.v1.TenantAssignment.
- * Use `create(TenantAssignmentSchema)` to create a new message.
- */
-export declare const TenantAssignmentSchema: GenMessage<TenantAssignment>;
-/**
- * MethodPermission is a mapping from a subject/project to a service method
- *
- * @generated from message fits.api.v1.MethodPermission
- */
-export type MethodPermission = Message<"fits.api.v1.MethodPermission"> & {
-    /**
-     * Subject maybe either the project or the tenant
-     * for which the methods should be allowed
-     *
-     * asterisk (*) can be specified to match any subject
-     * empty string ("") can be specified for requests that do not require a subject, e.g. partition list
-     * otherwise either a projectid or a tenant login should be specified
-     *
-     * @generated from field: string subject = 1;
-     */
-    subject: string;
-    /**
-     * Methods which should be accessible
-     *
-     * @generated from field: repeated string methods = 2;
-     */
-    methods: string[];
-};
-/**
- * Describes the message fits.api.v1.MethodPermission.
- * Use `create(MethodPermissionSchema)` to create a new message.
- */
-export declare const MethodPermissionSchema: GenMessage<MethodPermission>;
-/**
- * PermissionsByVisibility contains method permissions by visibility.
- *
- * @generated from message fits.api.v1.PermissionsByVisibility
- */
-export type PermissionsByVisibility = Message<"fits.api.v1.PermissionsByVisibility"> & {
-    /**
-     * Visibility defines the visibility of the requested method permissions.
-     *
-     * @generated from oneof fits.api.v1.PermissionsByVisibility.visibility
-     */
-    visibility: {
-        /**
-         * PublicPermissions carries public method permissions.
-         *
-         * @generated from field: fits.api.v1.PublicPermissions public = 1;
-         */
-        value: PublicPermissions;
-        case: "public";
-    } | {
-        /**
-         * SelfPermissions carries self method permissions.
-         *
-         * @generated from field: fits.api.v1.SelfPermissions self = 2;
-         */
-        value: SelfPermissions;
-        case: "self";
-    } | {
-        /**
-         * ProjectPermissions carries project method permissions.
-         *
-         * @generated from field: fits.api.v1.ProjectPermissions project = 3;
-         */
-        value: ProjectPermissions;
-        case: "project";
-    } | {
-        /**
-         * TenantPermissions carries tenant method permissions.
-         *
-         * @generated from field: fits.api.v1.TenantPermissions tenant = 4;
-         */
-        value: TenantPermissions;
-        case: "tenant";
-    } | {
-        /**
-         * ResourcePermissions carries resource method permissions.
-         *
-         * @generated from field: fits.api.v1.ResourcePermissions resource = 5;
-         */
-        value: ResourcePermissions;
-        case: "resource";
-    } | {
-        case: undefined;
-        value?: undefined;
-    };
-};
-/**
- * Describes the message fits.api.v1.PermissionsByVisibility.
- * Use `create(PermissionsByVisibilitySchema)` to create a new message.
- */
-export declare const PermissionsByVisibilitySchema: GenMessage<PermissionsByVisibility>;
-/**
- * PublicPermissions carries public method permissions.
- *
- * @generated from message fits.api.v1.PublicPermissions
- */
-export type PublicPermissions = Message<"fits.api.v1.PublicPermissions"> & {
-    /**
-     * Methods which should be accessible.
-     *
-     * @generated from field: repeated string methods = 1;
-     */
-    methods: string[];
-};
-/**
- * Describes the message fits.api.v1.PublicPermissions.
- * Use `create(PublicPermissionsSchema)` to create a new message.
- */
-export declare const PublicPermissionsSchema: GenMessage<PublicPermissions>;
-/**
- * SelfPermissions carries self method permissions.
- *
- * @generated from message fits.api.v1.SelfPermissions
- */
-export type SelfPermissions = Message<"fits.api.v1.SelfPermissions"> & {
-    /**
-     * Methods which should be accessible.
-     *
-     * @generated from field: repeated string methods = 1;
-     */
-    methods: string[];
-};
-/**
- * Describes the message fits.api.v1.SelfPermissions.
- * Use `create(SelfPermissionsSchema)` to create a new message.
- */
-export declare const SelfPermissionsSchema: GenMessage<SelfPermissions>;
-/**
- * ProjectPermissions carries project method permissions.
- *
- * @generated from message fits.api.v1.ProjectPermissions
- */
-export type ProjectPermissions = Message<"fits.api.v1.ProjectPermissions"> & {
-    /**
-     * Project scope for the permissions.
-     * Asterisk (*) can be specified to match any subject.
-     *
-     * @generated from field: string project = 1;
-     */
-    project: string;
-    /**
-     * Methods which should be accessible.
-     *
-     * @generated from field: repeated string methods = 2;
-     */
-    methods: string[];
-};
-/**
- * Describes the message fits.api.v1.ProjectPermissions.
- * Use `create(ProjectPermissionsSchema)` to create a new message.
- */
-export declare const ProjectPermissionsSchema: GenMessage<ProjectPermissions>;
-/**
- * TenantPermissions carries tenant method permissions.
- *
- * @generated from message fits.api.v1.TenantPermissions
- */
-export type TenantPermissions = Message<"fits.api.v1.TenantPermissions"> & {
-    /**
-     * Login of the tenant.
-     * Asterisk (*) can be specified to match any subject.
-     *
-     * @generated from field: string login = 1;
-     */
-    login: string;
-    /**
-     * Methods which should be accessible.
-     *
-     * @generated from field: repeated string methods = 2;
-     */
-    methods: string[];
-};
-/**
- * Describes the message fits.api.v1.TenantPermissions.
- * Use `create(TenantPermissionsSchema)` to create a new message.
- */
-export declare const TenantPermissionsSchema: GenMessage<TenantPermissions>;
-/**
- * ResourcePermissions carries resource method permissions.
- * The caller still needs a resource role on the resource, which project and tenant roles grant on all resources underneath.
- *
- * @generated from message fits.api.v1.ResourcePermissions
- */
-export type ResourcePermissions = Message<"fits.api.v1.ResourcePermissions"> & {
-    /**
-     * ResourceType of the resources the methods act on, must match the resource_type of the methods' service.
-     *
-     * @generated from field: fits.api.v1.ResourceType resource_type = 1;
-     */
-    resourceType: ResourceType;
-    /**
-     * ResourceId of the resource.
-     * Asterisk (*) can be specified to match any resource within the scope.
-     *
-     * @generated from field: string resource_id = 2;
-     */
-    resourceId: string;
-    /**
-     * Scope of the resources.
-     *
-     * @generated from oneof fits.api.v1.ResourcePermissions.scope
-     */
-    scope: {
-        /**
-         * ProjectUuid of the project the resources belong to.
-         * Asterisk (*) can be specified to match any project.
-         *
-         * @generated from field: string project_uuid = 3;
-         */
-        value: string;
-        case: "projectUuid";
-    } | {
-        /**
-         * Namespace the resources belong to, for resources not scoped to a project.
-         * Asterisk (*) can be specified to match any namespace.
-         *
-         * @generated from field: string namespace = 4;
-         */
-        value: string;
-        case: "namespace";
-    } | {
-        case: undefined;
-        value?: undefined;
-    };
-    /**
-     * Methods which should be accessible.
-     *
-     * @generated from field: repeated string methods = 5;
-     */
-    methods: string[];
-    /**
-     * Tenant the resources belong to.
-     * Asterisk (*) can be specified to match any tenant.
-     *
-     * @generated from field: string tenant = 6;
-     */
-    tenant: string;
-};
-/**
- * Describes the message fits.api.v1.ResourcePermissions.
- * Use `create(ResourcePermissionsSchema)` to create a new message.
- */
-export declare const ResourcePermissionsSchema: GenMessage<ResourcePermissions>;
 /**
  * TokenServiceListRequest is the request payload to list tokens
  *

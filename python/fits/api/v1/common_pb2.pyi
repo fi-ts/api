@@ -13,50 +13,6 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
-class TenantRole(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
-    __slots__ = ()
-    TENANT_ROLE_UNSPECIFIED: _ClassVar[TenantRole]
-    TENANT_ROLE_ADMIN: _ClassVar[TenantRole]
-    TENANT_ROLE_EDITOR: _ClassVar[TenantRole]
-    TENANT_ROLE_VIEWER: _ClassVar[TenantRole]
-    TENANT_ROLE_GUEST: _ClassVar[TenantRole]
-
-class ProjectRole(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
-    __slots__ = ()
-    PROJECT_ROLE_UNSPECIFIED: _ClassVar[ProjectRole]
-    PROJECT_ROLE_ADMIN: _ClassVar[ProjectRole]
-    PROJECT_ROLE_EDITOR: _ClassVar[ProjectRole]
-    PROJECT_ROLE_VIEWER: _ClassVar[ProjectRole]
-    PROJECT_ROLE_GUEST: _ClassVar[ProjectRole]
-
-class Product(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
-    __slots__ = ()
-    PRODUCT_UNSPECIFIED: _ClassVar[Product]
-    PRODUCT_MVM: _ClassVar[Product]
-    PRODUCT_PCVM: _ClassVar[Product]
-    PRODUCT_MVMC: _ClassVar[Product]
-
-class ProductRole(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
-    __slots__ = ()
-    PRODUCT_ROLE_UNSPECIFIED: _ClassVar[ProductRole]
-    PRODUCT_ROLE_ADMIN: _ClassVar[ProductRole]
-    PRODUCT_ROLE_EDITOR: _ClassVar[ProductRole]
-    PRODUCT_ROLE_VIEWER: _ClassVar[ProductRole]
-
-class ResourceType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
-    __slots__ = ()
-    RESOURCE_TYPE_UNSPECIFIED: _ClassVar[ResourceType]
-    RESOURCE_TYPE_MANAGED_VM: _ClassVar[ResourceType]
-    RESOURCE_TYPE_PUBLIC_CLOUD_VM: _ClassVar[ResourceType]
-    RESOURCE_TYPE_TENANT_CONFIG: _ClassVar[ResourceType]
-
-class ResourceRole(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
-    __slots__ = ()
-    RESOURCE_ROLE_UNSPECIFIED: _ClassVar[ResourceRole]
-    RESOURCE_ROLE_ADMIN: _ClassVar[ResourceRole]
-    RESOURCE_ROLE_EDITOR: _ClassVar[ResourceRole]
-    RESOURCE_ROLE_VIEWER: _ClassVar[ResourceRole]
-
 class Visibility(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     VISIBILITY_UNSPECIFIED: _ClassVar[Visibility]
@@ -75,37 +31,19 @@ class RoleContext(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     ROLE_CONTEXT_PROVIDER: _ClassVar[RoleContext]
     ROLE_CONTEXT_ON_BEHALF: _ClassVar[RoleContext]
 
+class Scope(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    SCOPE_UNSPECIFIED: _ClassVar[Scope]
+    SCOPE_TENANT: _ClassVar[Scope]
+    SCOPE_PROJECT: _ClassVar[Scope]
+    SCOPE_RESOURCE: _ClassVar[Scope]
+    SCOPE_NAMESPACE: _ClassVar[Scope]
+
 class OptimisticLockingStrategy(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     OPTIMISTIC_LOCKING_STRATEGY_UNSPECIFIED: _ClassVar[OptimisticLockingStrategy]
     OPTIMISTIC_LOCKING_STRATEGY_CLIENT: _ClassVar[OptimisticLockingStrategy]
     OPTIMISTIC_LOCKING_STRATEGY_SERVER: _ClassVar[OptimisticLockingStrategy]
-TENANT_ROLE_UNSPECIFIED: TenantRole
-TENANT_ROLE_ADMIN: TenantRole
-TENANT_ROLE_EDITOR: TenantRole
-TENANT_ROLE_VIEWER: TenantRole
-TENANT_ROLE_GUEST: TenantRole
-PROJECT_ROLE_UNSPECIFIED: ProjectRole
-PROJECT_ROLE_ADMIN: ProjectRole
-PROJECT_ROLE_EDITOR: ProjectRole
-PROJECT_ROLE_VIEWER: ProjectRole
-PROJECT_ROLE_GUEST: ProjectRole
-PRODUCT_UNSPECIFIED: Product
-PRODUCT_MVM: Product
-PRODUCT_PCVM: Product
-PRODUCT_MVMC: Product
-PRODUCT_ROLE_UNSPECIFIED: ProductRole
-PRODUCT_ROLE_ADMIN: ProductRole
-PRODUCT_ROLE_EDITOR: ProductRole
-PRODUCT_ROLE_VIEWER: ProductRole
-RESOURCE_TYPE_UNSPECIFIED: ResourceType
-RESOURCE_TYPE_MANAGED_VM: ResourceType
-RESOURCE_TYPE_PUBLIC_CLOUD_VM: ResourceType
-RESOURCE_TYPE_TENANT_CONFIG: ResourceType
-RESOURCE_ROLE_UNSPECIFIED: ResourceRole
-RESOURCE_ROLE_ADMIN: ResourceRole
-RESOURCE_ROLE_EDITOR: ResourceRole
-RESOURCE_ROLE_VIEWER: ResourceRole
 VISIBILITY_UNSPECIFIED: Visibility
 VISIBILITY_PUBLIC: Visibility
 VISIBILITY_SELF: Visibility
@@ -115,59 +53,30 @@ AUDITING_EXCLUDED: Auditing
 ROLE_CONTEXT_UNSPECIFIED: RoleContext
 ROLE_CONTEXT_PROVIDER: RoleContext
 ROLE_CONTEXT_ON_BEHALF: RoleContext
+SCOPE_UNSPECIFIED: Scope
+SCOPE_TENANT: Scope
+SCOPE_PROJECT: Scope
+SCOPE_RESOURCE: Scope
+SCOPE_NAMESPACE: Scope
 OPTIMISTIC_LOCKING_STRATEGY_UNSPECIFIED: OptimisticLockingStrategy
 OPTIMISTIC_LOCKING_STRATEGY_CLIENT: OptimisticLockingStrategy
 OPTIMISTIC_LOCKING_STRATEGY_SERVER: OptimisticLockingStrategy
-TENANT_ROLES_FIELD_NUMBER: _ClassVar[int]
-tenant_roles: _descriptor.FieldDescriptor
-PROJECT_ROLES_FIELD_NUMBER: _ClassVar[int]
-project_roles: _descriptor.FieldDescriptor
 ROLE_CONTEXT_FIELD_NUMBER: _ClassVar[int]
 role_context: _descriptor.FieldDescriptor
 VISIBILITY_FIELD_NUMBER: _ClassVar[int]
 visibility: _descriptor.FieldDescriptor
 AUDITING_FIELD_NUMBER: _ClassVar[int]
 auditing: _descriptor.FieldDescriptor
-RESOURCE_ROLES_FIELD_NUMBER: _ClassVar[int]
-resource_roles: _descriptor.FieldDescriptor
-RESOURCE_TYPE_FIELD_NUMBER: _ClassVar[int]
-resource_type: _descriptor.FieldDescriptor
-PRODUCT_FIELD_NUMBER: _ClassVar[int]
-product: _descriptor.FieldDescriptor
+PERMISSION_FIELD_NUMBER: _ClassVar[int]
+permission: _descriptor.FieldDescriptor
+VISIBLE_FROM_BELOW_FIELD_NUMBER: _ClassVar[int]
+visible_from_below: _descriptor.FieldDescriptor
+SCOPE_FIELD_NUMBER: _ClassVar[int]
+scope: _descriptor.FieldDescriptor
+DEFERRED_CHECK_FIELD_NUMBER: _ClassVar[int]
+deferred_check: _descriptor.FieldDescriptor
 ENUM_STRING_VALUE_FIELD_NUMBER: _ClassVar[int]
 enum_string_value: _descriptor.FieldDescriptor
-
-class ProductRoleAssignment(_message.Message):
-    __slots__ = ("product", "role", "tenant", "project_uuid", "context")
-    PRODUCT_FIELD_NUMBER: _ClassVar[int]
-    ROLE_FIELD_NUMBER: _ClassVar[int]
-    TENANT_FIELD_NUMBER: _ClassVar[int]
-    PROJECT_UUID_FIELD_NUMBER: _ClassVar[int]
-    CONTEXT_FIELD_NUMBER: _ClassVar[int]
-    product: Product
-    role: ProductRole
-    tenant: str
-    project_uuid: str
-    context: RoleContext
-    def __init__(self, product: _Optional[_Union[Product, str]] = ..., role: _Optional[_Union[ProductRole, str]] = ..., tenant: _Optional[str] = ..., project_uuid: _Optional[str] = ..., context: _Optional[_Union[RoleContext, str]] = ...) -> None: ...
-
-class ResourceRoleAssignment(_message.Message):
-    __slots__ = ("resource_type", "resource_id", "role", "project_uuid", "namespace", "tenant", "context")
-    RESOURCE_TYPE_FIELD_NUMBER: _ClassVar[int]
-    RESOURCE_ID_FIELD_NUMBER: _ClassVar[int]
-    ROLE_FIELD_NUMBER: _ClassVar[int]
-    PROJECT_UUID_FIELD_NUMBER: _ClassVar[int]
-    NAMESPACE_FIELD_NUMBER: _ClassVar[int]
-    TENANT_FIELD_NUMBER: _ClassVar[int]
-    CONTEXT_FIELD_NUMBER: _ClassVar[int]
-    resource_type: ResourceType
-    resource_id: str
-    role: ResourceRole
-    project_uuid: str
-    namespace: str
-    tenant: str
-    context: RoleContext
-    def __init__(self, resource_type: _Optional[_Union[ResourceType, str]] = ..., resource_id: _Optional[str] = ..., role: _Optional[_Union[ResourceRole, str]] = ..., project_uuid: _Optional[str] = ..., namespace: _Optional[str] = ..., tenant: _Optional[str] = ..., context: _Optional[_Union[RoleContext, str]] = ...) -> None: ...
 
 class Paging(_message.Message):
     __slots__ = ("page", "count")

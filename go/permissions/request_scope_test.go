@@ -17,7 +17,7 @@ import (
 	_ "github.com/fi-ts/api/go/fits/api/mvm/v1"
 	_ "github.com/fi-ts/api/go/fits/api/mvmc/v1"
 	_ "github.com/fi-ts/api/go/fits/api/pcvm/v1"
-	_ "github.com/fi-ts/api/go/fits/api/v1"
+	v1 "github.com/fi-ts/api/go/fits/api/v1"
 )
 
 var (
@@ -38,13 +38,15 @@ var (
 // The test also checks that the getter returns the project field of the
 // request, so the project that is authorized is the one the handler reads.
 func TestProjectScopedRequestsExposeProject(t *testing.T) {
-	checkScopedRequests(t, GetServicePermissions().Visibility.Project, projectFields, getProjectFromMessage)
+	perms := GetServicePermissions()
+	checkScopedRequests(t, methodsWithScope(perms, v1.Scope_SCOPE_PROJECT, v1.Scope_SCOPE_RESOURCE), projectFields, getProjectFromMessage)
 }
 
 // TestTenantScopedRequestsExposeTenant is the tenant counterpart of
 // TestProjectScopedRequestsExposeProject.
 func TestTenantScopedRequestsExposeTenant(t *testing.T) {
-	checkScopedRequests(t, GetServicePermissions().Visibility.Tenant, tenantFields, getTenantFromMessage)
+	perms := GetServicePermissions()
+	checkScopedRequests(t, methodsWithScope(perms, v1.Scope_SCOPE_TENANT, v1.Scope_SCOPE_NAMESPACE), tenantFields, getTenantFromMessage)
 }
 
 // TestProjectAndResourceScopedRequestsExposeTenant checks that project and
@@ -53,21 +55,30 @@ func TestTenantScopedRequestsExposeTenant(t *testing.T) {
 func TestProjectAndResourceScopedRequestsExposeTenant(t *testing.T) {
 	perms := GetServicePermissions()
 	withTenant := map[string]bool{}
-	for _, methods := range []map[string]bool{perms.Visibility.Project, perms.Visibility.Resource} {
-		for method := range methods {
-			msg, err := requestMessage(method)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if len(scopeFieldPaths(msg.Descriptor(), tenantFields)) > 0 {
-				withTenant[method] = true
-			}
+	for method := range methodsWithScope(perms, v1.Scope_SCOPE_PROJECT, v1.Scope_SCOPE_RESOURCE) {
+		msg, err := requestMessage(method)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(scopeFieldPaths(msg.Descriptor(), tenantFields)) > 0 {
+			withTenant[method] = true
 		}
 	}
 	if len(withTenant) == 0 {
 		t.Skip("no project or resource scoped request carries a tenant")
 	}
 	checkScopedRequests(t, withTenant, tenantFields, getTenantFromMessage)
+}
+
+// methodsWithScope returns the methods acting on one of the scopes.
+func methodsWithScope(perms *ServicePermissions, scopes ...v1.Scope) map[string]bool {
+	methods := map[string]bool{}
+	for method, scope := range perms.Scope {
+		if slices.Contains(scopes, scope) {
+			methods[method] = true
+		}
+	}
+	return methods
 }
 
 // TestScopeLookupWithoutGetter makes sure the lookups report a message

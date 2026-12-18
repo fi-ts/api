@@ -327,9 +327,9 @@ const file_fits_api_mvm_v1_vlan_proto_rawDesc = "" +
 	"\rlocation_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\flocationUuid\x120\n" +
 	"\x05query\x18\x03 \x01(\v2\x1a.fits.api.mvm.v1.VLANQueryR\x05query\"F\n" +
 	"\x17VLANServiceListResponse\x12+\n" +
-	"\x05vlans\x18\x01 \x03(\v2\x15.fits.api.mvm.v1.VLANR\x05vlans2|\n" +
-	"\vVLANService\x12g\n" +
-	"\x04List\x12'.fits.api.mvm.v1.VLANServiceListRequest\x1a(.fits.api.mvm.v1.VLANServiceListResponse\"\f\xc2\xf3\x18\x04\x01\x02\x03\x04\xe0\xf3\x18\x02\x1a\x04\xe8\xf9\x18\x01B\xae\x01\n" +
+	"\x05vlans\x18\x01 \x03(\v2\x15.fits.api.mvm.v1.VLANR\x05vlans2\x84\x01\n" +
+	"\vVLANService\x12u\n" +
+	"\x04List\x12'.fits.api.mvm.v1.VLANServiceListRequest\x1a(.fits.api.mvm.v1.VLANServiceListResponse\"\x1a\xe0\xf3\x18\x02\x92\xf4\x18\x0emvm.vlans.list\x98\xf4\x18\x01B\xae\x01\n" +
 	"\x13com.fits.api.mvm.v1B\tVlanProtoP\x01Z-github.com/fi-ts/api/go/fits/api/mvm/v1;mvmv1\xa2\x02\x03FAM\xaa\x02\x0fFits.Api.Mvm.V1\xca\x02\x0fFits\\Api\\Mvm\\V1\xe2\x02\x1bFits\\Api\\Mvm\\V1\\GPBMetadata\xea\x02\x12Fits::Api::Mvm::V1b\x06proto3"
 
 var (

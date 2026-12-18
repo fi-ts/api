@@ -55,7 +55,7 @@ const (
 // service.
 type ProviderTenantConfigServiceClient interface {
 	// List returns the configs belonging to a tenant.
-	// Guests only get the configs they hold a resource role on.
+	// Callers whose bindings only cover single configs get these configs only.
 	List(context.Context, *v1.ProviderTenantConfigServiceListRequest) (*v1.ProviderTenantConfigServiceListResponse, error)
 	// Get returns a single tenant config by uuid.
 	Get(context.Context, *v1.ProviderTenantConfigServiceGetRequest) (*v1.ProviderTenantConfigServiceGetResponse, error)
@@ -170,7 +170,7 @@ func (c *providerTenantConfigServiceClient) Delete(ctx context.Context, req *v1.
 // fits.api.v1.ProviderTenantConfigService service.
 type ProviderTenantConfigServiceHandler interface {
 	// List returns the configs belonging to a tenant.
-	// Guests only get the configs they hold a resource role on.
+	// Callers whose bindings only cover single configs get these configs only.
 	List(context.Context, *v1.ProviderTenantConfigServiceListRequest) (*v1.ProviderTenantConfigServiceListResponse, error)
 	// Get returns a single tenant config by uuid.
 	Get(context.Context, *v1.ProviderTenantConfigServiceGetRequest) (*v1.ProviderTenantConfigServiceGetResponse, error)

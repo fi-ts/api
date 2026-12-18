@@ -77,6 +77,13 @@ export declare const is_tenant_subject_permission: GenExtension<StringRules, boo
  */
 export declare const is_project_subject_permission: GenExtension<StringRules, boolean>;
 /**
+ * IsScopePath returns true if the string is a valid scope path, checked per form of path.
+ * The asterisk (*) is only allowed as the whole tenant segment, whether it is granted is up to the message rules.
+ *
+ * @generated from extension: optional bool is_scope_path = 80048964;
+ */
+export declare const is_scope_path: GenExtension<StringRules, boolean>;
+/**
  * Prefixes validates if a slice of prefixes in string form are valid
  *
  * @generated from extension: optional bool prefixes = 80058951;
@@ -118,15 +125,3 @@ export declare const keys_and_values_trimmed: GenExtension<MapRules, boolean>;
  * @generated from extension: optional bool keys_trimmed = 80068952;
  */
 export declare const keys_trimmed: GenExtension<MapRules, boolean>;
-/**
- * ProjectRolesKeysValid ensures that project roles keys met our requirements.
- *
- * @generated from extension: optional bool project_roles_keys_valid = 80068953;
- */
-export declare const project_roles_keys_valid: GenExtension<MapRules, boolean>;
-/**
- * TenantRolesKeysValid ensures that tenant roles keys met our requirements.
- *
- * @generated from extension: optional bool tenant_roles_keys_valid = 80068954;
- */
-export declare const tenant_roles_keys_valid: GenExtension<MapRules, boolean>;

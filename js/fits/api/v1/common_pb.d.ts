@@ -1,147 +1,10 @@
 import type { GenEnum, GenExtension, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import type { EnumValueOptions, MethodOptions, ServiceOptions, Timestamp } from "@bufbuild/protobuf/wkt";
+import type { EnumValueOptions, MethodOptions, Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file fits/api/v1/common.proto.
  */
 export declare const file_fits_api_v1_common: GenFile;
-/**
- * ProductRoleAssignment grants a product role on all methods and resources of a product within a tenant or project.
- *
- * A tenant scoped assignment grants the product's tenant scoped methods of the tenant and the product's
- * project and resource scoped methods in all projects of the tenant, including projects created later.
- * A project scoped assignment grants the product's project and resource scoped methods in the project.
- * It also makes the user a guest of the project's tenant, which grants the product's tenant scoped methods
- * allowing TENANT_ROLE_GUEST (e.g. the lookup fits.api.mvm.v1.ContactService/List), see TENANT_ROLE_GUEST.
- *
- * @generated from message fits.api.v1.ProductRoleAssignment
- */
-export type ProductRoleAssignment = Message<"fits.api.v1.ProductRoleAssignment"> & {
-    /**
-     * Product the role applies to.
-     *
-     * @generated from field: fits.api.v1.Product product = 1;
-     */
-    product: Product;
-    /**
-     * Role granted on the product.
-     *
-     * @generated from field: fits.api.v1.ProductRole role = 2;
-     */
-    role: ProductRole;
-    /**
-     * Scope of the product role.
-     *
-     * @generated from oneof fits.api.v1.ProductRoleAssignment.scope
-     */
-    scope: {
-        /**
-         * Tenant the product role applies to, it also covers all projects of the tenant.
-         * Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant.
-         *
-         * @generated from field: string tenant = 3;
-         */
-        value: string;
-        case: "tenant";
-    } | {
-        /**
-         * UUID of the project the product role applies to.
-         * The project uuid is unique across tenants, so it also pins the tenant. Unlike permissions it must not be
-         * an asterisk (*): all projects of a tenant are granted with a tenant scope instead.
-         *
-         * @generated from field: string project_uuid = 4;
-         */
-        value: string;
-        case: "projectUuid";
-    } | {
-        case: undefined;
-        value?: undefined;
-    };
-    /**
-     * Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
-     * role without provider or on-behalf context and is the least privileged value:
-     * it never satisfies a method that requires ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
-     * ROLE_CONTEXT_ON_BEHALF grants the role for acting on behalf of the tenant.
-     *
-     * @generated from field: fits.api.v1.RoleContext context = 5;
-     */
-    context: RoleContext;
-};
-/**
- * Describes the message fits.api.v1.ProductRoleAssignment.
- * Use `create(ProductRoleAssignmentSchema)` to create a new message.
- */
-export declare const ProductRoleAssignmentSchema: GenMessage<ProductRoleAssignment>;
-/**
- * ResourceRoleAssignment grants a resource role on a single resource instance.
- *
- * @generated from message fits.api.v1.ResourceRoleAssignment
- */
-export type ResourceRoleAssignment = Message<"fits.api.v1.ResourceRoleAssignment"> & {
-    /**
-     * ResourceType the role applies to.
-     *
-     * @generated from field: fits.api.v1.ResourceType resource_type = 1;
-     */
-    resourceType: ResourceType;
-    /**
-     * ID of the resource instance. Actual format differs by resource type.
-     *
-     * @generated from field: string resource_id = 2;
-     */
-    resourceId: string;
-    /**
-     * Role granted on the resource.
-     *
-     * @generated from field: fits.api.v1.ResourceRole role = 3;
-     */
-    role: ResourceRole;
-    /**
-     * Scope of the resource role.
-     *
-     * @generated from oneof fits.api.v1.ResourceRoleAssignment.scope
-     */
-    scope: {
-        /**
-         * UUID of the project this resource belongs to. May be empty for resource types that are not scoped to a project.
-         *
-         * @generated from field: string project_uuid = 4;
-         */
-        value: string;
-        case: "projectUuid";
-    } | {
-        /**
-         * Namespace is used when the resource has a different scope than a project.
-         *
-         * @generated from field: string namespace = 5;
-         */
-        value: string;
-        case: "namespace";
-    } | {
-        case: undefined;
-        value?: undefined;
-    };
-    /**
-     * Tenant the resource belongs to.
-     * Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant.
-     *
-     * @generated from field: string tenant = 6;
-     */
-    tenant: string;
-    /**
-     * Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
-     * role without provider or on-behalf context and is the least privileged value:
-     * it never satisfies a method that requires ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
-     *
-     * @generated from field: fits.api.v1.RoleContext context = 7;
-     */
-    context: RoleContext;
-};
-/**
- * Describes the message fits.api.v1.ResourceRoleAssignment.
- * Use `create(ResourceRoleAssignmentSchema)` to create a new message.
- */
-export declare const ResourceRoleAssignmentSchema: GenMessage<ResourceRoleAssignment>;
 /**
  * Paging defines paging for methods with a lot of results
  *
@@ -274,247 +137,6 @@ export type UpdateMeta = Message<"fits.api.v1.UpdateMeta"> & {
  */
 export declare const UpdateMetaSchema: GenMessage<UpdateMeta>;
 /**
- * TenantRole specifies what role a logged in user needs to call this tenant scoped service
- *
- * @generated from enum fits.api.v1.TenantRole
- */
-export declare enum TenantRole {
-    /**
-     * TENANT_ROLE_UNSPECIFIED is not specified
-     *
-     * @generated from enum value: TENANT_ROLE_UNSPECIFIED = 0;
-     */
-    UNSPECIFIED = 0,
-    /**
-     * TENANT_ROLE_ADMIN the logged in user needs at least admin role to call this method
-     *
-     * @generated from enum value: TENANT_ROLE_ADMIN = 1;
-     */
-    ADMIN = 1,
-    /**
-     * TENANT_ROLE_EDITOR the logged in user needs at least editor role to call this method
-     *
-     * @generated from enum value: TENANT_ROLE_EDITOR = 2;
-     */
-    EDITOR = 2,
-    /**
-     * TENANT_ROLE_VIEWER the logged in user needs at least viewer role to call this method
-     *
-     * @generated from enum value: TENANT_ROLE_VIEWER = 3;
-     */
-    VIEWER = 3,
-    /**
-     * TENANT_ROLE_GUEST the logged in user needs at least guest role to call this method
-     * The guest role is assumed by users who are invited to a tenant's project without them
-     * having a direct membership within the tenant, or who only hold product or resource roles within the tenant.
-     *
-     * For methods of a product the guest role only counts if the user holds a product role of that product in the tenant
-     * or one of its projects, or a resource role on a resource of that product in the tenant.
-     *
-     * @generated from enum value: TENANT_ROLE_GUEST = 4;
-     */
-    GUEST = 4
-}
-/**
- * Describes the enum fits.api.v1.TenantRole.
- */
-export declare const TenantRoleSchema: GenEnum<TenantRole>;
-/**
- * ProjectRole specifies what role a logged in user needs to call this project scoped service
- *
- * @generated from enum fits.api.v1.ProjectRole
- */
-export declare enum ProjectRole {
-    /**
-     * PROJECT_ROLE_UNSPECIFIED is not specified
-     *
-     * @generated from enum value: PROJECT_ROLE_UNSPECIFIED = 0;
-     */
-    UNSPECIFIED = 0,
-    /**
-     * PROJECT_ROLE_ADMIN the logged in user needs at least admin role to call this method
-     *
-     * @generated from enum value: PROJECT_ROLE_ADMIN = 1;
-     */
-    ADMIN = 1,
-    /**
-     * PROJECT_ROLE_EDITOR the logged in user needs at least editor role to call this method
-     *
-     * @generated from enum value: PROJECT_ROLE_EDITOR = 2;
-     */
-    EDITOR = 2,
-    /**
-     * PROJECT_ROLE_VIEWER the logged in user needs at least viewer role to call this method
-     *
-     * @generated from enum value: PROJECT_ROLE_VIEWER = 3;
-     */
-    VIEWER = 3,
-    /**
-     * PROJECT_ROLE_GUEST the logged in user needs at least guest role to call this method
-     * The guest role is assumed by users who only hold product or resource roles within the project,
-     * methods allowing guests only return the resources the user has a resource role on.
-     *
-     * For methods of a product the guest role only counts if the user holds a product role of that product in the project,
-     * or a resource role on a resource of that product in the project. E.g. a managed VM only user may not call
-     * fits.api.pcvm.v1.PublicCloudVMService/List.
-     *
-     * @generated from enum value: PROJECT_ROLE_GUEST = 4;
-     */
-    GUEST = 4
-}
-/**
- * Describes the enum fits.api.v1.ProjectRole.
- */
-export declare const ProjectRoleSchema: GenEnum<ProjectRole>;
-/**
- * Product identifies the product a service belongs to, declared with the product service option.
- * The enum_string_value is the application prefix of the product in realm role groups, e.g. "abc_mvm-all-all-view".
- *
- * PRODUCT_UNSPECIFIED is the core platform, group prefix "fco". Services without a product option are core services.
- * Core tenant and project roles (TenantRole, ProjectRole) imply all products.
- *
- * @generated from enum fits.api.v1.Product
- */
-export declare enum Product {
-    /**
-     * PRODUCT_UNSPECIFIED is the core platform.
-     *
-     * @generated from enum value: PRODUCT_UNSPECIFIED = 0;
-     */
-    UNSPECIFIED = 0,
-    /**
-     * PRODUCT_MVM is the managed VM product (fits.api.mvm.v1).
-     *
-     * @generated from enum value: PRODUCT_MVM = 1;
-     */
-    MVM = 1,
-    /**
-     * PRODUCT_PCVM is the public cloud VM product (fits.api.pcvm.v1).
-     *
-     * @generated from enum value: PRODUCT_PCVM = 2;
-     */
-    PCVM = 2,
-    /**
-     * PRODUCT_MVMC is the managed VM container product (fits.api.mvmc.v1).
-     *
-     * @generated from enum value: PRODUCT_MVMC = 3;
-     */
-    MVMC = 3
-}
-/**
- * Describes the enum fits.api.v1.Product.
- */
-export declare const ProductSchema: GenEnum<Product>;
-/**
- * ProductRole is the role granted on all methods and resources of a product within a tenant or project.
- * Product roles are granted with ProductRoleAssignment and map to the tenant, project and resource roles
- * a method requires: admin to admin, editor to editor and viewer to viewer.
- *
- * @generated from enum fits.api.v1.ProductRole
- */
-export declare enum ProductRole {
-    /**
-     * PRODUCT_ROLE_UNSPECIFIED is not specified
-     *
-     * @generated from enum value: PRODUCT_ROLE_UNSPECIFIED = 0;
-     */
-    UNSPECIFIED = 0,
-    /**
-     * PRODUCT_ROLE_ADMIN grants the admin role on the product
-     *
-     * @generated from enum value: PRODUCT_ROLE_ADMIN = 1;
-     */
-    ADMIN = 1,
-    /**
-     * PRODUCT_ROLE_EDITOR grants the editor role on the product
-     *
-     * @generated from enum value: PRODUCT_ROLE_EDITOR = 2;
-     */
-    EDITOR = 2,
-    /**
-     * PRODUCT_ROLE_VIEWER grants the viewer role on the product
-     *
-     * @generated from enum value: PRODUCT_ROLE_VIEWER = 3;
-     */
-    VIEWER = 3
-}
-/**
- * Describes the enum fits.api.v1.ProductRole.
- */
-export declare const ProductRoleSchema: GenEnum<ProductRole>;
-/**
- * ResourceType identifies the resource type a resource scoped service acts on.
- * The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.
- *
- * @generated from enum fits.api.v1.ResourceType
- */
-export declare enum ResourceType {
-    /**
-     * RESOURCE_TYPE_UNSPECIFIED is not specified
-     *
-     * @generated from enum value: RESOURCE_TYPE_UNSPECIFIED = 0;
-     */
-    UNSPECIFIED = 0,
-    /**
-     * RESOURCE_TYPE_MANAGED_VM identifies a ManagedVM (fits.api.mvm.v1.ManagedVM)
-     *
-     * @generated from enum value: RESOURCE_TYPE_MANAGED_VM = 1;
-     */
-    MANAGED_VM = 1,
-    /**
-     * RESOURCE_TYPE_PUBLIC_CLOUD_VM identifies a VM (fits.api.pcvm.v1.PublicCloudVM)
-     *
-     * @generated from enum value: RESOURCE_TYPE_PUBLIC_CLOUD_VM = 2;
-     */
-    PUBLIC_CLOUD_VM = 2,
-    /**
-     * RESOURCE_TYPE_TENANT_CONFIG contains custom configs for a tenant (fits.api.v1.TenantConfig)
-     *
-     * @generated from enum value: RESOURCE_TYPE_TENANT_CONFIG = 3;
-     */
-    TENANT_CONFIG = 3
-}
-/**
- * Describes the enum fits.api.v1.ResourceType.
- */
-export declare const ResourceTypeSchema: GenEnum<ResourceType>;
-/**
- * ResourceRole defines the role required of a logged-in user to invoke this resource-scoped service.
- * Resource roles are independent of project roles.
- *
- * @generated from enum fits.api.v1.ResourceRole
- */
-export declare enum ResourceRole {
-    /**
-     * RESOURCE_ROLE_UNSPECIFIED is not specified
-     *
-     * @generated from enum value: RESOURCE_ROLE_UNSPECIFIED = 0;
-     */
-    UNSPECIFIED = 0,
-    /**
-     * RESOURCE_ROLE_ADMIN the logged in user needs at least admin role to call this method
-     *
-     * @generated from enum value: RESOURCE_ROLE_ADMIN = 1;
-     */
-    ADMIN = 1,
-    /**
-     * RESOURCE_ROLE_EDITOR the logged in user needs at least editor role to call this method
-     *
-     * @generated from enum value: RESOURCE_ROLE_EDITOR = 2;
-     */
-    EDITOR = 2,
-    /**
-     * RESOURCE_ROLE_VIEWER the logged in user needs at least viewer role to call this method
-     *
-     * @generated from enum value: RESOURCE_ROLE_VIEWER = 3;
-     */
-    VIEWER = 3
-}
-/**
- * Describes the enum fits.api.v1.ResourceRole.
- */
-export declare const ResourceRoleSchema: GenEnum<ResourceRole>;
-/**
  * Visibility of a method
  *
  * @generated from enum fits.api.v1.Visibility
@@ -575,7 +197,8 @@ export declare enum Auditing {
  */
 export declare const AuditingSchema: GenEnum<Auditing>;
 /**
- * RoleContext declares in which context a method's roles apply; only for provider or on-behalf services.
+ * RoleContext declares in which context a method's permission applies and in which context a role binding was granted;
+ * only for provider or on-behalf services.
  *
  * @generated from enum fits.api.v1.RoleContext
  */
@@ -603,6 +226,50 @@ export declare enum RoleContext {
  * Describes the enum fits.api.v1.RoleContext.
  */
 export declare const RoleContextSchema: GenEnum<RoleContext>;
+/**
+ * Scope is the kind of scope path a method acts on, see Grant and RoleBinding for the paths.
+ * It is derived from the fields of the request message by the generator:
+ * namespace (namespace), uuid or id together with project_uuid (resource), project_uuid or project (project), tenant (tenant).
+ * The scope method option overrides the derived scope for requests the generator cannot derive it from.
+ *
+ * @generated from enum fits.api.v1.Scope
+ */
+export declare enum Scope {
+    /**
+     * SCOPE_UNSPECIFIED is not specified, the scope is derived from the request.
+     *
+     * @generated from enum value: SCOPE_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * SCOPE_TENANT is a tenant, path "tenants/<tenant>".
+     *
+     * @generated from enum value: SCOPE_TENANT = 1;
+     */
+    TENANT = 1,
+    /**
+     * SCOPE_PROJECT is a project, path "tenants/<tenant>/projects/<project uuid>".
+     *
+     * @generated from enum value: SCOPE_PROJECT = 2;
+     */
+    PROJECT = 2,
+    /**
+     * SCOPE_RESOURCE is a single resource in a project, path "tenants/<tenant>/projects/<project uuid>/<app>/<uuid>".
+     *
+     * @generated from enum value: SCOPE_RESOURCE = 3;
+     */
+    RESOURCE = 3,
+    /**
+     * SCOPE_NAMESPACE is a config of a namespace, path "tenants/<tenant>/namespaces/<namespace>/configs/<key>".
+     *
+     * @generated from enum value: SCOPE_NAMESPACE = 4;
+     */
+    NAMESPACE = 4
+}
+/**
+ * Describes the enum fits.api.v1.Scope.
+ */
+export declare const ScopeSchema: GenEnum<Scope>;
 /**
  * OptimisticLockingStrategy defines how optimistic locking should be handled.
  * It defaults to client side, which requires the UpdatedAt timestamp to be provided
@@ -635,19 +302,7 @@ export declare enum OptimisticLockingStrategy {
  */
 export declare const OptimisticLockingStrategySchema: GenEnum<OptimisticLockingStrategy>;
 /**
- * TenantRoles are used to define which tenant role a logged in user must provide to call this method
- *
- * @generated from extension: repeated fits.api.v1.TenantRole tenant_roles = 51000;
- */
-export declare const tenant_roles: GenExtension<MethodOptions, TenantRole[]>;
-/**
- * ProjectRoles are used to define which project role a logged in user must provide to call this method
- *
- * @generated from extension: repeated fits.api.v1.ProjectRole project_roles = 51001;
- */
-export declare const project_roles: GenExtension<MethodOptions, ProjectRole[]>;
-/**
- * RoleContext sets the context the roles above apply in; only for provider or on-behalf services.
+ * RoleContext sets the context the permission applies in; only for provider or on-behalf services.
  *
  * @generated from extension: fits.api.v1.RoleContext role_context = 51002;
  */
@@ -665,25 +320,36 @@ export declare const visibility: GenExtension<MethodOptions, Visibility>;
  */
 export declare const auditing: GenExtension<MethodOptions, Auditing>;
 /**
- * ResourceRoles are used to define which resource role a logged in user must provide to call this method
+ * Permission is the permission a caller needs to call this method, in the form "<app>.<resource>.<verb>", e.g. "mvm.vms.get".
+ * Every method which is neither public nor self visible declares exactly one permission.
+ * The permissions are granted by the roles of the role catalog (roles.yaml).
  *
- * @generated from extension: repeated fits.api.v1.ResourceRole resource_roles = 51005;
+ * @generated from extension: string permission = 51010;
  */
-export declare const resource_roles: GenExtension<MethodOptions, ResourceRole[]>;
+export declare const permission: GenExtension<MethodOptions, string>;
 /**
- * ResourceType defines the resource all resource scoped methods of this service act on.
- * Required whenever a method of this service sets resource_roles.
+ * VisibleFromBelow marks a read method (verb get or list) which is also granted if the caller has a binding
+ * anywhere below the scope of the request, e.g. a binding on a project grants the lookups of its tenant.
  *
- * @generated from extension: fits.api.v1.ResourceType resource_type = 51100;
+ * @generated from extension: bool visible_from_below = 51011;
  */
-export declare const resource_type: GenExtension<ServiceOptions, ResourceType>;
+export declare const visible_from_below: GenExtension<MethodOptions, boolean>;
 /**
- * Product defines the product all methods of this service belong to.
- * Services without a product are core services.
+ * Scope overrides the scope derived from the request message.
+ * It is needed where the scope can not be derived, e.g. for requests which only wrap another request (Validate*).
  *
- * @generated from extension: fits.api.v1.Product product = 51101;
+ * @generated from extension: fits.api.v1.Scope scope = 51012;
  */
-export declare const product: GenExtension<ServiceOptions, Product>;
+export declare const scope: GenExtension<MethodOptions, Scope>;
+/**
+ * DeferredCheck marks a method whose scope path can not be built from the request, because the service
+ * only knows it after loading the resource, e.g. tenant configs which are addressed by uuid but authorized by namespace and key.
+ * The interceptor can only require the permission on or below the tenant of the request (as for visible_from_below),
+ * the service must check the permission again against the scope path of the loaded resource.
+ *
+ * @generated from extension: bool deferred_check = 51013;
+ */
+export declare const deferred_check: GenExtension<MethodOptions, boolean>;
 /**
  * StringValue which can be set to a enum
  *

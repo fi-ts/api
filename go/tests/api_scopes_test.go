@@ -15,48 +15,6 @@ import (
 	"google.golang.org/protobuf/types/descriptorpb"
 )
 
-type (
-	tenant     struct{}
-	project    struct{}
-	visibility struct{}
-	resource   struct{}
-)
-
-func (tenant) Get(methodOpts []*descriptorpb.UninterpretedOption) (scopes []string) {
-	scopes = getScopes(methodOpts, []string{
-		v1.TenantRole_TENANT_ROLE_ADMIN.String(),
-		v1.TenantRole_TENANT_ROLE_EDITOR.String(),
-		v1.TenantRole_TENANT_ROLE_VIEWER.String(),
-	})
-	return
-}
-
-func (project) Get(methodOpts []*descriptorpb.UninterpretedOption) (scopes []string) {
-	scopes = getScopes(methodOpts, []string{
-		v1.ProjectRole_PROJECT_ROLE_ADMIN.String(),
-		v1.ProjectRole_PROJECT_ROLE_EDITOR.String(),
-		v1.ProjectRole_PROJECT_ROLE_VIEWER.String(),
-	})
-	return
-}
-
-func (resource) Get(methodOpts []*descriptorpb.UninterpretedOption) (scopes []string) {
-	scopes = getScopes(methodOpts, []string{
-		v1.ResourceRole_RESOURCE_ROLE_ADMIN.String(),
-		v1.ResourceRole_RESOURCE_ROLE_EDITOR.String(),
-		v1.ResourceRole_RESOURCE_ROLE_VIEWER.String(),
-	})
-	return
-}
-
-func (visibility) Get(methodOpts []*descriptorpb.UninterpretedOption) (scopes []string) {
-	scopes = getScopes(methodOpts, []string{
-		v1.Visibility_VISIBILITY_PUBLIC.String(),
-		v1.Visibility_VISIBILITY_SELF.String(),
-	})
-	return
-}
-
 func getScopes(methodOpts []*descriptorpb.UninterpretedOption, identifiers []string) (scopes []string) {
 	for _, methodOpt := range methodOpts {
 		for _, namePart := range methodOpt.GetName() {
@@ -95,23 +53,12 @@ func getProtos(root string) ([]string, error) {
 	return files, nil
 }
 
+// Test_APIScopes checks the method options of all protos: every method is either public, self or has exactly one
+// permission, auditing is always specified and the options of the typed role model are gone.
+// The generator additionally derives the scope of every method and checks the permissions against the role catalog.
 func Test_APIScopes(t *testing.T) {
 	err := validateProto("../../proto")
 	require.NoError(t, err)
-	// err = validateProto("./testproto")
-
-	// errs := errors.Join(
-	// 	errors.New("api service method: \"/fits.api.v1.WrongProjectService/Add\" has apiv1.TenantRole but request payload \"WrongProjectServiceAddRequest\" does not have a tenant field"),
-	// 	errors.New("api service method: \"/fits.api.v1.WrongProjectService/Get\" has apiv1.ProjectRole but request payload \"WrongProjectServiceGetRequest\" does not have a project field"),
-	// 	errors.New("api service method: \"/fits.api.v1.WrongProjectService/List\" has no scope defined. one scope needs to be defined though. use one of the following scopes: [apiv1.ProjectRole apiv1.TenantRole apiv1.Visibility]"),
-	// 	errors.New("api service method: \"/fits.api.v1.WrongProjectService/Update\" does not have a update_meta field in WrongProjectServiceUpdateRequest"),
-	// 	errors.New("api service method: \"/fits.api.v1.WrongProjectService/Update\" can not have apiv1.ProjectRole ([PROJECT_ROLE_ADMIN]) and apiv1.Visibility ([VISIBILITY_PUBLIC]) at the same time. only one scope is allowed."),
-	// 	errors.New("api service method: \"/fits.api.v1.WrongProjectService/Delete\" has apiv1.ProjectRole but request payload \"WrongProjectServiceDeleteRequest\" does not have a project field"),
-	// 	errors.New("api service method: \"/fits.api.v1.WrongProjectService/Delete\" can not have apiv1.ProjectRole ([PROJECT_ROLE_ADMIN]) and apiv1.Visibility ([VISIBILITY_PUBLIC]) at the same time. only one scope is allowed."),
-	// 	errors.New("api service method: \"/fits.api.v1.WrongProjectService/Charge\" has no scope defined. one scope needs to be defined though. use one of the following scopes: [apiv1.ProjectRole apiv1.TenantRole apiv1.Visibility]"),
-	// )
-
-	// require.Equal(t, err, errs)
 }
 
 func Test_FieldNumbering(t *testing.T) {
@@ -187,185 +134,114 @@ func Test_FieldNumbering(t *testing.T) {
 	require.NoError(t, errors.Join(errs...))
 }
 
-func validateProto(root string) error {
-	var (
-		tr v1.TenantRole
-		pr v1.ProjectRole
-		vr v1.Visibility
-		rr v1.ResourceRole
+// retiredOptions are the options of the typed role model, their numbers must never be reused.
+var retiredOptions = []string{"tenant_roles", "project_roles", "resource_roles", "resource_type", "product"}
 
-		trs = fmt.Sprintf("%T", tr)
-		prs = fmt.Sprintf("%T", pr)
-		vrs = fmt.Sprintf("%T", vr)
-		rrs = fmt.Sprintf("%T", rr)
+// optionName returns the name of an option without its package, e.g. "permission" for (fits.api.v1.permission).
+func optionName(opt *descriptorpb.UninterpretedOption) string {
+	if len(opt.GetName()) == 0 {
+		return ""
+	}
+	name := opt.GetName()[0].GetNamePart()
+	return name[strings.LastIndex(name, ".")+1:]
+}
 
-		// add all *rs from above here
-		scopeKeys = []string{
-			trs, prs, vrs, rrs,
+// hasNestedField reports whether the message, or a message it embeds, has a field of the given name.
+// messages is keyed by the fully qualified name with a leading dot.
+func hasNestedField(messages map[string][]*descriptorpb.FieldDescriptorProto, pkg, name, field string) bool {
+	visited := map[string]bool{}
+	var walk func(name string) bool
+	walk = func(name string) bool {
+		key := name
+		if !strings.HasPrefix(key, ".") {
+			key = "." + pkg + "." + name
 		}
-	)
-	slices.Sort(scopeKeys)
+		if visited[key] {
+			return false
+		}
+		visited[key] = true
+		for _, f := range messages[key] {
+			if f.GetName() == field {
+				return true
+			}
+			if tn := f.GetTypeName(); tn != "" && walk(tn) {
+				return true
+			}
+		}
+		return false
+	}
+	return walk(name)
+}
+
+func validateProto(root string) error {
 	files, err := getProtos(root)
 	if err != nil {
 		return err
 	}
 
 	// Parse every proto up front so cross-file type references resolve.
-	// messagesByFQN is keyed by fully qualified name with a leading dot, matching the TypeName format.
 	var fds []*descriptorpb.FileDescriptorProto
-	messagesByFQN := map[string][]*descriptorpb.FieldDescriptorProto{}
+	messages := map[string][]*descriptorpb.FieldDescriptorProto{}
 	for _, filename := range files {
 		fd, err := protoparser.Parse(filename)
 		if err != nil {
 			return err
 		}
 		fds = append(fds, fd)
-		pkg := fd.GetPackage()
 		for _, mt := range fd.GetMessageType() {
-			messagesByFQN["."+pkg+"."+mt.GetName()] = mt.GetField()
+			messages["."+fd.GetPackage()+"."+mt.GetName()] = mt.GetField()
 		}
 	}
 
 	var errs []error
 	for _, fd := range fds {
-		pkg := fd.GetPackage()
 		for _, serviceDesc := range fd.GetService() {
+			for _, opt := range serviceDesc.GetOptions().GetUninterpretedOption() {
+				if slices.Contains(retiredOptions, optionName(opt)) {
+					errs = append(errs, fmt.Errorf("service %s.%s uses the retired option %s", fd.GetPackage(), serviceDesc.GetName(), optionName(opt)))
+				}
+			}
+
 			for _, method := range serviceDesc.GetMethod() {
 				var (
 					methodName  = fmt.Sprintf("/%s.%s/%s", fd.GetPackage(), serviceDesc.GetName(), method.GetName())
 					methodOpts  = method.GetOptions().GetUninterpretedOption()
-					methodScope = ""
-					scopes      = map[string][]string{
-						trs: tenant{}.Get(methodOpts),
-						prs: project{}.Get(methodOpts),
-						vrs: visibility{}.Get(methodOpts),
-						rrs: resource{}.Get(methodOpts),
-					}
-					allScopeNames = func() (names []string) {
-						for name := range scopes {
-							names = append(names, name)
-						}
-						return
-					}()
+					permissions int
+					visibility  = getScopes(methodOpts, []string{
+						v1.Visibility_VISIBILITY_PUBLIC.String(),
+						v1.Visibility_VISIBILITY_SELF.String(),
+					})
+					auditing = getScopes(methodOpts, []string{
+						v1.Auditing_AUDITING_INCLUDED.String(),
+						v1.Auditing_AUDITING_EXCLUDED.String(),
+					})
 				)
 
-				var auditingSpecified bool
-				for _, methodOpt := range methodOpts {
-					if *methodOpt.IdentifierValue == v1.Auditing_AUDITING_EXCLUDED.String() || *methodOpt.IdentifierValue == v1.Auditing_AUDITING_INCLUDED.String() {
-						auditingSpecified = true
-					}
-				}
-				if !auditingSpecified {
-					errs = append(errs, fmt.Errorf("api service method: %q does not have auditing specified", methodName))
-				}
-
-				// Sort all to have stable results
-				slices.Sort(allScopeNames)
-
-				// inputFields collects request payload fields including nested messages across files, so wrapped requests are checked too.
-				inputFields := func() (fields []*descriptorpb.FieldDescriptorProto) {
-					// fqn normalizes a type reference to a fully qualified name with a leading dot.
-					fqn := func(name string) string {
-						if strings.HasPrefix(name, ".") {
-							return name
-						}
-						return "." + pkg + "." + name
-					}
-					visited := map[string]bool{}
-					var walk func(name string)
-					walk = func(name string) {
-						key := fqn(name)
-						if visited[key] {
-							return
-						}
-						visited[key] = true
-						for _, f := range messagesByFQN[key] {
-							fields = append(fields, f)
-							if tn := f.GetTypeName(); tn != "" {
-								walk(tn)
-							}
-						}
-					}
-					walk(method.GetInputType())
-					return fields
-				}()
-
-				for _, mt := range fd.GetMessageType() {
-					if mt.GetName() != method.GetInputType() {
-						continue
-					}
-					var (
-						updateRequest string
-					)
-					if strings.Contains(mt.GetName(), "UpdateRequest") {
-						var (
-							hasUpdatedAtField bool
-						)
-						// Use inputFields (which walks nested messages) so that
-						// Validate*UpdateRequest wrappers that embed the real
-						// UpdateRequest are accepted as long as the nested message
-						// carries the update_meta field.
-						for _, field := range inputFields {
-							if field.GetName() == "update_meta" {
-								hasUpdatedAtField = true
-							}
-						}
-						updateRequest = mt.GetName()
-						if !hasUpdatedAtField {
-							errs = append(errs, fmt.Errorf("api service method: %q does not have a update_meta field in %s", methodName, updateRequest))
-						}
+				for _, opt := range methodOpts {
+					switch name := optionName(opt); {
+					case name == "permission":
+						permissions++
+					case slices.Contains(retiredOptions, name):
+						errs = append(errs, fmt.Errorf("api service method: %q uses the retired option %s", methodName, name))
 					}
 				}
 
-				for _, name := range scopeKeys {
-					s := scopes[name]
-					if len(s) == 0 {
-						continue
-					}
-					if methodScope != "" {
-						errs = append(errs, fmt.Errorf("api service method: %q can not have %s and %s (%s) at the same time. only one scope is allowed.", methodName, methodScope, name, s))
-					}
-					methodScope = fmt.Sprintf("%s (%s)", name, s)
-
-					if name == prs {
-						projectFound := false
-						// TODO: all services should use project_uuid; drop the
-						// "project" fallback once every request is streamlined.
-						for _, field := range inputFields {
-							if field.GetName() == "project" || field.GetName() == "project_uuid" {
-								projectFound = true
-							}
-						}
-						if !projectFound {
-							errs = append(errs, fmt.Errorf("api service method: %q has %s but request payload %q does not have a project field", methodName, prs, method.GetInputType()))
-						}
-					}
-					if name == rrs {
-						resourceFound := false
-						for _, field := range inputFields {
-							if field.GetName() == "uuid" || field.GetName() == "id" {
-								resourceFound = true
-							}
-						}
-						if !resourceFound {
-							errs = append(errs, fmt.Errorf("api service method: %q has %s but request payload %q does not have a uuid or id field", methodName, rrs, method.GetInputType()))
-						}
-					}
-					if name == trs {
-						tenantFound := false
-						for _, field := range inputFields {
-							if field.GetName() == "tenant" {
-								tenantFound = true
-							}
-						}
-						if !tenantFound {
-							errs = append(errs, fmt.Errorf("api service method: %q has %s but request payload %q does not have a tenant field", methodName, trs, method.GetInputType()))
-						}
-					}
+				if len(auditing) != 1 {
+					errs = append(errs, fmt.Errorf("api service method: %q must have exactly one auditing option", methodName))
 				}
 
-				if methodScope == "" {
-					errs = append(errs, fmt.Errorf("api service method: %q has no scope defined. one scope needs to be defined though. use one of the following scopes: %s", methodName, allScopeNames))
+				switch {
+				case len(visibility) > 1:
+					errs = append(errs, fmt.Errorf("api service method: %q can not be public and self at the same time", methodName))
+				case len(visibility) == 1 && permissions > 0:
+					errs = append(errs, fmt.Errorf("api service method: %q is %s and must not have a permission", methodName, visibility[0]))
+				case len(visibility) == 0 && permissions != 1:
+					errs = append(errs, fmt.Errorf("api service method: %q is neither public nor self and must have exactly one permission, has %d", methodName, permissions))
+				}
+
+				// Validate*UpdateRequest wrappers embed the real UpdateRequest, so the update_meta field may be nested.
+				if strings.Contains(method.GetInputType(), "UpdateRequest") && !hasNestedField(messages, fd.GetPackage(), method.GetInputType(), "update_meta") {
+					errs = append(errs, fmt.Errorf("api service method: %q does not have a update_meta field in %s", methodName, method.GetInputType()))
 				}
 			}
 		}

@@ -6,7 +6,7 @@ import type { GenEnum, GenExtension, GenFile, GenMessage } from "@bufbuild/proto
 import { enumDesc, extDesc, fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../../buf/validate/validate_pb.js";
 import { file_fits_api_v1_predefined_rules } from "./predefined_rules_pb.js";
-import type { EnumValueOptions, MethodOptions, ServiceOptions, Timestamp } from "@bufbuild/protobuf/wkt";
+import type { EnumValueOptions, MethodOptions, Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_descriptor, file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -14,152 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file fits/api/v1/common.proto.
  */
 export const file_fits_api_v1_common: GenFile = /*@__PURE__*/
-  fileDesc("ChhmaXRzL2FwaS92MS9jb21tb24ucHJvdG8SC2ZpdHMuYXBpLnYxIoQCChVQcm9kdWN0Um9sZUFzc2lnbm1lbnQSMQoHcHJvZHVjdBgBIAEoDjIULmZpdHMuYXBpLnYxLlByb2R1Y3RCCrpIB4IBBBABIAASMgoEcm9sZRgCIAEoDjIYLmZpdHMuYXBpLnYxLlByb2R1Y3RSb2xlQgq6SAeCAQQQASAAEh0KBnRlbmFudBgDIAEoCUILukgIcgaQtK6xAgFIABIgCgxwcm9qZWN0X3V1aWQYBCABKAlCCLpIBXIDsAEBSAASMwoHY29udGV4dBgFIAEoDjIYLmZpdHMuYXBpLnYxLlJvbGVDb250ZXh0Qgi6SAWCAQIQAUIOCgVzY29wZRIFukgCCAEi0wIKFlJlc291cmNlUm9sZUFzc2lnbm1lbnQSPAoNcmVzb3VyY2VfdHlwZRgBIAEoDjIZLmZpdHMuYXBpLnYxLlJlc291cmNlVHlwZUIKukgHggEEEAEgABIfCgtyZXNvdXJjZV9pZBgCIAEoCUIKukgHcgUQARiAAhIzCgRyb2xlGAMgASgOMhkuZml0cy5hcGkudjEuUmVzb3VyY2VSb2xlQgq6SAeCAQQQASAAEiMKDHByb2plY3RfdXVpZBgEIAEoCUILukgIcgaYtK6xAgFIABIeCgluYW1lc3BhY2UYBSABKAlCCbpIBnIEEAEYLUgAEhsKBnRlbmFudBgGIAEoCUILukgIcgaQtK6xAgESMwoHY29udGV4dBgHIAEoDjIYLmZpdHMuYXBpLnYxLlJvbGVDb250ZXh0Qgi6SAWCAQIQAUIOCgVzY29wZRIFukgCCAEiQgoGUGFnaW5nEhEKBHBhZ2UYASABKARIAIgBARISCgVjb3VudBgCIAEoBEgBiAEBQgcKBV9wYWdlQggKBl9jb3VudCKIAQoGTGFiZWxzEk8KBmxhYmVscxgBIAMoCzIfLmZpdHMuYXBpLnYxLkxhYmVscy5MYWJlbHNFbnRyeUIeukgbmgEYuJW4sQIBIgdyBRABGIACKgdyBRAAGIACGi0KC0xhYmVsc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEirwEKBE1ldGESKAoGbGFiZWxzGAEgASgLMhMuZml0cy5hcGkudjEuTGFiZWxzSACIAQESLgoKY3JlYXRlZF9hdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASEgoKZ2VuZXJhdGlvbhgEIAEoBEIJCgdfbGFiZWxzIkMKDFVwZGF0ZUxhYmVscxIjCgZ1cGRhdGUYASABKAsyEy5maXRzLmFwaS52MS5MYWJlbHMSDgoGcmVtb3ZlGAIgAygJIogBCgpVcGRhdGVNZXRhEi4KCnVwZGF0ZWRfYXQYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEkoKEGxvY2tpbmdfc3RyYXRlZ3kYAiABKA4yJi5maXRzLmFwaS52MS5PcHRpbWlzdGljTG9ja2luZ1N0cmF0ZWd5Qgi6SAWCAQIQASqHAQoKVGVuYW50Um9sZRIbChdURU5BTlRfUk9MRV9VTlNQRUNJRklFRBAAEhUKEVRFTkFOVF9ST0xFX0FETUlOEAESFgoSVEVOQU5UX1JPTEVfRURJVE9SEAISFgoSVEVOQU5UX1JPTEVfVklFV0VSEAMSFQoRVEVOQU5UX1JPTEVfR1VFU1QQBCqNAQoLUHJvamVjdFJvbGUSHAoYUFJPSkVDVF9ST0xFX1VOU1BFQ0lGSUVEEAASFgoSUFJPSkVDVF9ST0xFX0FETUlOEAESFwoTUFJPSkVDVF9ST0xFX0VESVRPUhACEhcKE1BST0pFQ1RfUk9MRV9WSUVXRVIQAxIWChJQUk9KRUNUX1JPTEVfR1VFU1QQBCp0CgdQcm9kdWN0EhcKE1BST0RVQ1RfVU5TUEVDSUZJRUQQABIYCgtQUk9EVUNUX01WTRABGgeCshkDbXZtEhoKDFBST0RVQ1RfUENWTRACGgiCshkEcGN2bRIaCgxQUk9EVUNUX01WTUMQAxoIgrIZBG12bWMqdQoLUHJvZHVjdFJvbGUSHAoYUFJPRFVDVF9ST0xFX1VOU1BFQ0lGSUVEEAASFgoSUFJPRFVDVF9ST0xFX0FETUlOEAESFwoTUFJPRFVDVF9ST0xFX0VESVRPUhACEhcKE1BST0RVQ1RfUk9MRV9WSUVXRVIQAyqPAQoMUmVzb3VyY2VUeXBlEh0KGVJFU09VUkNFX1RZUEVfVU5TUEVDSUZJRUQQABIcChhSRVNPVVJDRV9UWVBFX01BTkFHRURfVk0QARIhCh1SRVNPVVJDRV9UWVBFX1BVQkxJQ19DTE9VRF9WTRACEh8KG1JFU09VUkNFX1RZUEVfVEVOQU5UX0NPTkZJRxADKnoKDFJlc291cmNlUm9sZRIdChlSRVNPVVJDRV9ST0xFX1VOU1BFQ0lGSUVEEAASFwoTUkVTT1VSQ0VfUk9MRV9BRE1JThABEhgKFFJFU09VUkNFX1JPTEVfRURJVE9SEAISGAoUUkVTT1VSQ0VfUk9MRV9WSUVXRVIQAypUCgpWaXNpYmlsaXR5EhoKFlZJU0lCSUxJVFlfVU5TUEVDSUZJRUQQABIVChFWSVNJQklMSVRZX1BVQkxJQxABEhMKD1ZJU0lCSUxJVFlfU0VMRhACKlIKCEF1ZGl0aW5nEhgKFEFVRElUSU5HX1VOU1BFQ0lGSUVEEAASFQoRQVVESVRJTkdfSU5DTFVERUQQARIVChFBVURJVElOR19FWENMVURFRBACKmIKC1JvbGVDb250ZXh0EhwKGFJPTEVfQ09OVEVYVF9VTlNQRUNJRklFRBAAEhkKFVJPTEVfQ09OVEVYVF9QUk9WSURFUhABEhoKFlJPTEVfQ09OVEVYVF9PTl9CRUhBTEYQAiqYAQoZT3B0aW1pc3RpY0xvY2tpbmdTdHJhdGVneRIrCidPUFRJTUlTVElDX0xPQ0tJTkdfU1RSQVRFR1lfVU5TUEVDSUZJRUQQABImCiJPUFRJTUlTVElDX0xPQ0tJTkdfU1RSQVRFR1lfQ0xJRU5UEAESJgoiT1BUSU1JU1RJQ19MT0NLSU5HX1NUUkFURUdZX1NFUlZFUhACOlwKDHRlbmFudF9yb2xlcxIeLmdvb2dsZS5wcm90b2J1Zi5NZXRob2RPcHRpb25zGLiOAyADKA4yFy5maXRzLmFwaS52MS5UZW5hbnRSb2xlUgt0ZW5hbnRSb2xlczpfCg1wcm9qZWN0X3JvbGVzEh4uZ29vZ2xlLnByb3RvYnVmLk1ldGhvZE9wdGlvbnMYuY4DIAMoDjIYLmZpdHMuYXBpLnYxLlByb2plY3RSb2xlUgxwcm9qZWN0Um9sZXM6XQoMcm9sZV9jb250ZXh0Eh4uZ29vZ2xlLnByb3RvYnVmLk1ldGhvZE9wdGlvbnMYuo4DIAEoDjIYLmZpdHMuYXBpLnYxLlJvbGVDb250ZXh0Ugtyb2xlQ29udGV4dDpZCgp2aXNpYmlsaXR5Eh4uZ29vZ2xlLnByb3RvYnVmLk1ldGhvZE9wdGlvbnMYu44DIAEoDjIXLmZpdHMuYXBpLnYxLlZpc2liaWxpdHlSCnZpc2liaWxpdHk6UwoIYXVkaXRpbmcSHi5nb29nbGUucHJvdG9idWYuTWV0aG9kT3B0aW9ucxi8jgMgASgOMhUuZml0cy5hcGkudjEuQXVkaXRpbmdSCGF1ZGl0aW5nOmIKDnJlc291cmNlX3JvbGVzEh4uZ29vZ2xlLnByb3RvYnVmLk1ldGhvZE9wdGlvbnMYvY4DIAMoDjIZLmZpdHMuYXBpLnYxLlJlc291cmNlUm9sZVINcmVzb3VyY2VSb2xlczphCg1yZXNvdXJjZV90eXBlEh8uZ29vZ2xlLnByb3RvYnVmLlNlcnZpY2VPcHRpb25zGJyPAyABKA4yGS5maXRzLmFwaS52MS5SZXNvdXJjZVR5cGVSDHJlc291cmNlVHlwZTpRCgdwcm9kdWN0Eh8uZ29vZ2xlLnByb3RvYnVmLlNlcnZpY2VPcHRpb25zGJ2PAyABKA4yFC5maXRzLmFwaS52MS5Qcm9kdWN0Ugdwcm9kdWN0Ok8KEWVudW1fc3RyaW5nX3ZhbHVlEiEuZ29vZ2xlLnByb3RvYnVmLkVudW1WYWx1ZU9wdGlvbnMYoJYDIAEoCVIPZW51bVN0cmluZ1ZhbHVlQpcBCg9jb20uZml0cy5hcGkudjFCC0NvbW1vblByb3RvUAFaKWdpdGh1Yi5jb20vZmktdHMvYXBpL2dvL2ZpdHMvYXBpL3YxO2FwaXYxogIDRkFYqgILRml0cy5BcGkuVjHKAgtGaXRzXEFwaVxWMeICF0ZpdHNcQXBpXFYxXEdQQk1ldGFkYXRh6gINRml0czo6QXBpOjpWMWIGcHJvdG8z", [file_buf_validate_validate, file_fits_api_v1_predefined_rules, file_google_protobuf_descriptor, file_google_protobuf_timestamp]);
-
-/**
- * ProductRoleAssignment grants a product role on all methods and resources of a product within a tenant or project.
- *
- * A tenant scoped assignment grants the product's tenant scoped methods of the tenant and the product's
- * project and resource scoped methods in all projects of the tenant, including projects created later.
- * A project scoped assignment grants the product's project and resource scoped methods in the project.
- * It also makes the user a guest of the project's tenant, which grants the product's tenant scoped methods
- * allowing TENANT_ROLE_GUEST (e.g. the lookup fits.api.mvm.v1.ContactService/List), see TENANT_ROLE_GUEST.
- *
- * @generated from message fits.api.v1.ProductRoleAssignment
- */
-export type ProductRoleAssignment = Message<"fits.api.v1.ProductRoleAssignment"> & {
-  /**
-   * Product the role applies to.
-   *
-   * @generated from field: fits.api.v1.Product product = 1;
-   */
-  product: Product;
-
-  /**
-   * Role granted on the product.
-   *
-   * @generated from field: fits.api.v1.ProductRole role = 2;
-   */
-  role: ProductRole;
-
-  /**
-   * Scope of the product role.
-   *
-   * @generated from oneof fits.api.v1.ProductRoleAssignment.scope
-   */
-  scope: {
-    /**
-     * Tenant the product role applies to, it also covers all projects of the tenant.
-     * Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant.
-     *
-     * @generated from field: string tenant = 3;
-     */
-    value: string;
-    case: "tenant";
-  } | {
-    /**
-     * UUID of the project the product role applies to.
-     * The project uuid is unique across tenants, so it also pins the tenant. Unlike permissions it must not be
-     * an asterisk (*): all projects of a tenant are granted with a tenant scope instead.
-     *
-     * @generated from field: string project_uuid = 4;
-     */
-    value: string;
-    case: "projectUuid";
-  } | { case: undefined; value?: undefined };
-
-  /**
-   * Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
-   * role without provider or on-behalf context and is the least privileged value:
-   * it never satisfies a method that requires ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
-   * ROLE_CONTEXT_ON_BEHALF grants the role for acting on behalf of the tenant.
-   *
-   * @generated from field: fits.api.v1.RoleContext context = 5;
-   */
-  context: RoleContext;
-};
-
-/**
- * Describes the message fits.api.v1.ProductRoleAssignment.
- * Use `create(ProductRoleAssignmentSchema)` to create a new message.
- */
-export const ProductRoleAssignmentSchema: GenMessage<ProductRoleAssignment> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_common, 0);
-
-/**
- * ResourceRoleAssignment grants a resource role on a single resource instance.
- *
- * @generated from message fits.api.v1.ResourceRoleAssignment
- */
-export type ResourceRoleAssignment = Message<"fits.api.v1.ResourceRoleAssignment"> & {
-  /**
-   * ResourceType the role applies to.
-   *
-   * @generated from field: fits.api.v1.ResourceType resource_type = 1;
-   */
-  resourceType: ResourceType;
-
-  /**
-   * ID of the resource instance. Actual format differs by resource type.
-   *
-   * @generated from field: string resource_id = 2;
-   */
-  resourceId: string;
-
-  /**
-   * Role granted on the resource.
-   *
-   * @generated from field: fits.api.v1.ResourceRole role = 3;
-   */
-  role: ResourceRole;
-
-  /**
-   * Scope of the resource role.
-   *
-   * @generated from oneof fits.api.v1.ResourceRoleAssignment.scope
-   */
-  scope: {
-    /**
-     * UUID of the project this resource belongs to. May be empty for resource types that are not scoped to a project.
-     *
-     * @generated from field: string project_uuid = 4;
-     */
-    value: string;
-    case: "projectUuid";
-  } | {
-    /**
-     * Namespace is used when the resource has a different scope than a project.
-     *
-     * @generated from field: string namespace = 5;
-     */
-    value: string;
-    case: "namespace";
-  } | { case: undefined; value?: undefined };
-
-  /**
-   * Tenant the resource belongs to.
-   * Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant.
-   *
-   * @generated from field: string tenant = 6;
-   */
-  tenant: string;
-
-  /**
-   * Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
-   * role without provider or on-behalf context and is the least privileged value:
-   * it never satisfies a method that requires ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
-   *
-   * @generated from field: fits.api.v1.RoleContext context = 7;
-   */
-  context: RoleContext;
-};
-
-/**
- * Describes the message fits.api.v1.ResourceRoleAssignment.
- * Use `create(ResourceRoleAssignmentSchema)` to create a new message.
- */
-export const ResourceRoleAssignmentSchema: GenMessage<ResourceRoleAssignment> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_common, 1);
+  fileDesc("ChhmaXRzL2FwaS92MS9jb21tb24ucHJvdG8SC2ZpdHMuYXBpLnYxIkIKBlBhZ2luZxIRCgRwYWdlGAEgASgESACIAQESEgoFY291bnQYAiABKARIAYgBAUIHCgVfcGFnZUIICgZfY291bnQiiAEKBkxhYmVscxJPCgZsYWJlbHMYASADKAsyHy5maXRzLmFwaS52MS5MYWJlbHMuTGFiZWxzRW50cnlCHrpIG5oBGLiVuLECASIHcgUQARiAAioHcgUQABiAAhotCgtMYWJlbHNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIq8BCgRNZXRhEigKBmxhYmVscxgBIAEoCzITLmZpdHMuYXBpLnYxLkxhYmVsc0gAiAEBEi4KCmNyZWF0ZWRfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi4KCnVwZGF0ZWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmdlbmVyYXRpb24YBCABKARCCQoHX2xhYmVscyJDCgxVcGRhdGVMYWJlbHMSIwoGdXBkYXRlGAEgASgLMhMuZml0cy5hcGkudjEuTGFiZWxzEg4KBnJlbW92ZRgCIAMoCSKIAQoKVXBkYXRlTWV0YRIuCgp1cGRhdGVkX2F0GAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBJKChBsb2NraW5nX3N0cmF0ZWd5GAIgASgOMiYuZml0cy5hcGkudjEuT3B0aW1pc3RpY0xvY2tpbmdTdHJhdGVneUIIukgFggECEAEqVAoKVmlzaWJpbGl0eRIaChZWSVNJQklMSVRZX1VOU1BFQ0lGSUVEEAASFQoRVklTSUJJTElUWV9QVUJMSUMQARITCg9WSVNJQklMSVRZX1NFTEYQAipSCghBdWRpdGluZxIYChRBVURJVElOR19VTlNQRUNJRklFRBAAEhUKEUFVRElUSU5HX0lOQ0xVREVEEAESFQoRQVVESVRJTkdfRVhDTFVERUQQAipiCgtSb2xlQ29udGV4dBIcChhST0xFX0NPTlRFWFRfVU5TUEVDSUZJRUQQABIZChVST0xFX0NPTlRFWFRfUFJPVklERVIQARIaChZST0xFX0NPTlRFWFRfT05fQkVIQUxGEAIqbAoFU2NvcGUSFQoRU0NPUEVfVU5TUEVDSUZJRUQQABIQCgxTQ09QRV9URU5BTlQQARIRCg1TQ09QRV9QUk9KRUNUEAISEgoOU0NPUEVfUkVTT1VSQ0UQAxITCg9TQ09QRV9OQU1FU1BBQ0UQBCqYAQoZT3B0aW1pc3RpY0xvY2tpbmdTdHJhdGVneRIrCidPUFRJTUlTVElDX0xPQ0tJTkdfU1RSQVRFR1lfVU5TUEVDSUZJRUQQABImCiJPUFRJTUlTVElDX0xPQ0tJTkdfU1RSQVRFR1lfQ0xJRU5UEAESJgoiT1BUSU1JU1RJQ19MT0NLSU5HX1NUUkFURUdZX1NFUlZFUhACOl0KDHJvbGVfY29udGV4dBIeLmdvb2dsZS5wcm90b2J1Zi5NZXRob2RPcHRpb25zGLqOAyABKA4yGC5maXRzLmFwaS52MS5Sb2xlQ29udGV4dFILcm9sZUNvbnRleHQ6WQoKdmlzaWJpbGl0eRIeLmdvb2dsZS5wcm90b2J1Zi5NZXRob2RPcHRpb25zGLuOAyABKA4yFy5maXRzLmFwaS52MS5WaXNpYmlsaXR5Ugp2aXNpYmlsaXR5OlMKCGF1ZGl0aW5nEh4uZ29vZ2xlLnByb3RvYnVmLk1ldGhvZE9wdGlvbnMYvI4DIAEoDjIVLmZpdHMuYXBpLnYxLkF1ZGl0aW5nUghhdWRpdGluZzpACgpwZXJtaXNzaW9uEh4uZ29vZ2xlLnByb3RvYnVmLk1ldGhvZE9wdGlvbnMYwo4DIAEoCVIKcGVybWlzc2lvbjpOChJ2aXNpYmxlX2Zyb21fYmVsb3cSHi5nb29nbGUucHJvdG9idWYuTWV0aG9kT3B0aW9ucxjDjgMgASgIUhB2aXNpYmxlRnJvbUJlbG93OkoKBXNjb3BlEh4uZ29vZ2xlLnByb3RvYnVmLk1ldGhvZE9wdGlvbnMYxI4DIAEoDjISLmZpdHMuYXBpLnYxLlNjb3BlUgVzY29wZTpHCg5kZWZlcnJlZF9jaGVjaxIeLmdvb2dsZS5wcm90b2J1Zi5NZXRob2RPcHRpb25zGMWOAyABKAhSDWRlZmVycmVkQ2hlY2s6TwoRZW51bV9zdHJpbmdfdmFsdWUSIS5nb29nbGUucHJvdG9idWYuRW51bVZhbHVlT3B0aW9ucxiglgMgASgJUg9lbnVtU3RyaW5nVmFsdWVClwEKD2NvbS5maXRzLmFwaS52MUILQ29tbW9uUHJvdG9QAVopZ2l0aHViLmNvbS9maS10cy9hcGkvZ28vZml0cy9hcGkvdjE7YXBpdjGiAgNGQViqAgtGaXRzLkFwaS5WMcoCC0ZpdHNcQXBpXFYx4gIXRml0c1xBcGlcVjFcR1BCTWV0YWRhdGHqAg1GaXRzOjpBcGk6OlYxYgZwcm90bzM", [file_buf_validate_validate, file_fits_api_v1_predefined_rules, file_google_protobuf_descriptor, file_google_protobuf_timestamp]);
 
 /**
  * Paging defines paging for methods with a lot of results
@@ -188,7 +43,7 @@ export type Paging = Message<"fits.api.v1.Paging"> & {
  * Use `create(PagingSchema)` to create a new message.
  */
 export const PagingSchema: GenMessage<Paging> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_common, 2);
+  messageDesc(file_fits_api_v1_common, 0);
 
 /**
  * Labels define additional information to a entity
@@ -209,7 +64,7 @@ export type Labels = Message<"fits.api.v1.Labels"> & {
  * Use `create(LabelsSchema)` to create a new message.
  */
 export const LabelsSchema: GenMessage<Labels> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_common, 3);
+  messageDesc(file_fits_api_v1_common, 1);
 
 /**
  * Meta of a message
@@ -252,7 +107,7 @@ export type Meta = Message<"fits.api.v1.Meta"> & {
  * Use `create(MetaSchema)` to create a new message.
  */
 export const MetaSchema: GenMessage<Meta> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_common, 4);
+  messageDesc(file_fits_api_v1_common, 2);
 
 /**
  * UpdateLabels is a message to update labels
@@ -280,7 +135,7 @@ export type UpdateLabels = Message<"fits.api.v1.UpdateLabels"> & {
  * Use `create(UpdateLabelsSchema)` to create a new message.
  */
 export const UpdateLabelsSchema: GenMessage<UpdateLabels> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_common, 5);
+  messageDesc(file_fits_api_v1_common, 3);
 
 /**
  * UpdateMeta must be provided with every UpdateRequest to define how optimistic locking should be handled
@@ -309,286 +164,7 @@ export type UpdateMeta = Message<"fits.api.v1.UpdateMeta"> & {
  * Use `create(UpdateMetaSchema)` to create a new message.
  */
 export const UpdateMetaSchema: GenMessage<UpdateMeta> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_common, 6);
-
-/**
- * TenantRole specifies what role a logged in user needs to call this tenant scoped service
- *
- * @generated from enum fits.api.v1.TenantRole
- */
-export enum TenantRole {
-  /**
-   * TENANT_ROLE_UNSPECIFIED is not specified
-   *
-   * @generated from enum value: TENANT_ROLE_UNSPECIFIED = 0;
-   */
-  UNSPECIFIED = 0,
-
-  /**
-   * TENANT_ROLE_ADMIN the logged in user needs at least admin role to call this method
-   *
-   * @generated from enum value: TENANT_ROLE_ADMIN = 1;
-   */
-  ADMIN = 1,
-
-  /**
-   * TENANT_ROLE_EDITOR the logged in user needs at least editor role to call this method
-   *
-   * @generated from enum value: TENANT_ROLE_EDITOR = 2;
-   */
-  EDITOR = 2,
-
-  /**
-   * TENANT_ROLE_VIEWER the logged in user needs at least viewer role to call this method
-   *
-   * @generated from enum value: TENANT_ROLE_VIEWER = 3;
-   */
-  VIEWER = 3,
-
-  /**
-   * TENANT_ROLE_GUEST the logged in user needs at least guest role to call this method
-   * The guest role is assumed by users who are invited to a tenant's project without them
-   * having a direct membership within the tenant, or who only hold product or resource roles within the tenant.
-   *
-   * For methods of a product the guest role only counts if the user holds a product role of that product in the tenant
-   * or one of its projects, or a resource role on a resource of that product in the tenant.
-   *
-   * @generated from enum value: TENANT_ROLE_GUEST = 4;
-   */
-  GUEST = 4,
-}
-
-/**
- * Describes the enum fits.api.v1.TenantRole.
- */
-export const TenantRoleSchema: GenEnum<TenantRole> = /*@__PURE__*/
-  enumDesc(file_fits_api_v1_common, 0);
-
-/**
- * ProjectRole specifies what role a logged in user needs to call this project scoped service
- *
- * @generated from enum fits.api.v1.ProjectRole
- */
-export enum ProjectRole {
-  /**
-   * PROJECT_ROLE_UNSPECIFIED is not specified
-   *
-   * @generated from enum value: PROJECT_ROLE_UNSPECIFIED = 0;
-   */
-  UNSPECIFIED = 0,
-
-  /**
-   * PROJECT_ROLE_ADMIN the logged in user needs at least admin role to call this method
-   *
-   * @generated from enum value: PROJECT_ROLE_ADMIN = 1;
-   */
-  ADMIN = 1,
-
-  /**
-   * PROJECT_ROLE_EDITOR the logged in user needs at least editor role to call this method
-   *
-   * @generated from enum value: PROJECT_ROLE_EDITOR = 2;
-   */
-  EDITOR = 2,
-
-  /**
-   * PROJECT_ROLE_VIEWER the logged in user needs at least viewer role to call this method
-   *
-   * @generated from enum value: PROJECT_ROLE_VIEWER = 3;
-   */
-  VIEWER = 3,
-
-  /**
-   * PROJECT_ROLE_GUEST the logged in user needs at least guest role to call this method
-   * The guest role is assumed by users who only hold product or resource roles within the project,
-   * methods allowing guests only return the resources the user has a resource role on.
-   *
-   * For methods of a product the guest role only counts if the user holds a product role of that product in the project,
-   * or a resource role on a resource of that product in the project. E.g. a managed VM only user may not call
-   * fits.api.pcvm.v1.PublicCloudVMService/List.
-   *
-   * @generated from enum value: PROJECT_ROLE_GUEST = 4;
-   */
-  GUEST = 4,
-}
-
-/**
- * Describes the enum fits.api.v1.ProjectRole.
- */
-export const ProjectRoleSchema: GenEnum<ProjectRole> = /*@__PURE__*/
-  enumDesc(file_fits_api_v1_common, 1);
-
-/**
- * Product identifies the product a service belongs to, declared with the product service option.
- * The enum_string_value is the application prefix of the product in realm role groups, e.g. "abc_mvm-all-all-view".
- *
- * PRODUCT_UNSPECIFIED is the core platform, group prefix "fco". Services without a product option are core services.
- * Core tenant and project roles (TenantRole, ProjectRole) imply all products.
- *
- * @generated from enum fits.api.v1.Product
- */
-export enum Product {
-  /**
-   * PRODUCT_UNSPECIFIED is the core platform.
-   *
-   * @generated from enum value: PRODUCT_UNSPECIFIED = 0;
-   */
-  UNSPECIFIED = 0,
-
-  /**
-   * PRODUCT_MVM is the managed VM product (fits.api.mvm.v1).
-   *
-   * @generated from enum value: PRODUCT_MVM = 1;
-   */
-  MVM = 1,
-
-  /**
-   * PRODUCT_PCVM is the public cloud VM product (fits.api.pcvm.v1).
-   *
-   * @generated from enum value: PRODUCT_PCVM = 2;
-   */
-  PCVM = 2,
-
-  /**
-   * PRODUCT_MVMC is the managed VM container product (fits.api.mvmc.v1).
-   *
-   * @generated from enum value: PRODUCT_MVMC = 3;
-   */
-  MVMC = 3,
-}
-
-/**
- * Describes the enum fits.api.v1.Product.
- */
-export const ProductSchema: GenEnum<Product> = /*@__PURE__*/
-  enumDesc(file_fits_api_v1_common, 2);
-
-/**
- * ProductRole is the role granted on all methods and resources of a product within a tenant or project.
- * Product roles are granted with ProductRoleAssignment and map to the tenant, project and resource roles
- * a method requires: admin to admin, editor to editor and viewer to viewer.
- *
- * @generated from enum fits.api.v1.ProductRole
- */
-export enum ProductRole {
-  /**
-   * PRODUCT_ROLE_UNSPECIFIED is not specified
-   *
-   * @generated from enum value: PRODUCT_ROLE_UNSPECIFIED = 0;
-   */
-  UNSPECIFIED = 0,
-
-  /**
-   * PRODUCT_ROLE_ADMIN grants the admin role on the product
-   *
-   * @generated from enum value: PRODUCT_ROLE_ADMIN = 1;
-   */
-  ADMIN = 1,
-
-  /**
-   * PRODUCT_ROLE_EDITOR grants the editor role on the product
-   *
-   * @generated from enum value: PRODUCT_ROLE_EDITOR = 2;
-   */
-  EDITOR = 2,
-
-  /**
-   * PRODUCT_ROLE_VIEWER grants the viewer role on the product
-   *
-   * @generated from enum value: PRODUCT_ROLE_VIEWER = 3;
-   */
-  VIEWER = 3,
-}
-
-/**
- * Describes the enum fits.api.v1.ProductRole.
- */
-export const ProductRoleSchema: GenEnum<ProductRole> = /*@__PURE__*/
-  enumDesc(file_fits_api_v1_common, 3);
-
-/**
- * ResourceType identifies the resource type a resource scoped service acts on.
- * The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.
- *
- * @generated from enum fits.api.v1.ResourceType
- */
-export enum ResourceType {
-  /**
-   * RESOURCE_TYPE_UNSPECIFIED is not specified
-   *
-   * @generated from enum value: RESOURCE_TYPE_UNSPECIFIED = 0;
-   */
-  UNSPECIFIED = 0,
-
-  /**
-   * RESOURCE_TYPE_MANAGED_VM identifies a ManagedVM (fits.api.mvm.v1.ManagedVM)
-   *
-   * @generated from enum value: RESOURCE_TYPE_MANAGED_VM = 1;
-   */
-  MANAGED_VM = 1,
-
-  /**
-   * RESOURCE_TYPE_PUBLIC_CLOUD_VM identifies a VM (fits.api.pcvm.v1.PublicCloudVM)
-   *
-   * @generated from enum value: RESOURCE_TYPE_PUBLIC_CLOUD_VM = 2;
-   */
-  PUBLIC_CLOUD_VM = 2,
-
-  /**
-   * RESOURCE_TYPE_TENANT_CONFIG contains custom configs for a tenant (fits.api.v1.TenantConfig)
-   *
-   * @generated from enum value: RESOURCE_TYPE_TENANT_CONFIG = 3;
-   */
-  TENANT_CONFIG = 3,
-}
-
-/**
- * Describes the enum fits.api.v1.ResourceType.
- */
-export const ResourceTypeSchema: GenEnum<ResourceType> = /*@__PURE__*/
-  enumDesc(file_fits_api_v1_common, 4);
-
-/**
- * ResourceRole defines the role required of a logged-in user to invoke this resource-scoped service.
- * Resource roles are independent of project roles.
- *
- * @generated from enum fits.api.v1.ResourceRole
- */
-export enum ResourceRole {
-  /**
-   * RESOURCE_ROLE_UNSPECIFIED is not specified
-   *
-   * @generated from enum value: RESOURCE_ROLE_UNSPECIFIED = 0;
-   */
-  UNSPECIFIED = 0,
-
-  /**
-   * RESOURCE_ROLE_ADMIN the logged in user needs at least admin role to call this method
-   *
-   * @generated from enum value: RESOURCE_ROLE_ADMIN = 1;
-   */
-  ADMIN = 1,
-
-  /**
-   * RESOURCE_ROLE_EDITOR the logged in user needs at least editor role to call this method
-   *
-   * @generated from enum value: RESOURCE_ROLE_EDITOR = 2;
-   */
-  EDITOR = 2,
-
-  /**
-   * RESOURCE_ROLE_VIEWER the logged in user needs at least viewer role to call this method
-   *
-   * @generated from enum value: RESOURCE_ROLE_VIEWER = 3;
-   */
-  VIEWER = 3,
-}
-
-/**
- * Describes the enum fits.api.v1.ResourceRole.
- */
-export const ResourceRoleSchema: GenEnum<ResourceRole> = /*@__PURE__*/
-  enumDesc(file_fits_api_v1_common, 5);
+  messageDesc(file_fits_api_v1_common, 4);
 
 /**
  * Visibility of a method
@@ -622,7 +198,7 @@ export enum Visibility {
  * Describes the enum fits.api.v1.Visibility.
  */
 export const VisibilitySchema: GenEnum<Visibility> = /*@__PURE__*/
-  enumDesc(file_fits_api_v1_common, 6);
+  enumDesc(file_fits_api_v1_common, 0);
 
 /**
  * Auditing option specified per service method
@@ -658,10 +234,11 @@ export enum Auditing {
  * Describes the enum fits.api.v1.Auditing.
  */
 export const AuditingSchema: GenEnum<Auditing> = /*@__PURE__*/
-  enumDesc(file_fits_api_v1_common, 7);
+  enumDesc(file_fits_api_v1_common, 1);
 
 /**
- * RoleContext declares in which context a method's roles apply; only for provider or on-behalf services.
+ * RoleContext declares in which context a method's permission applies and in which context a role binding was granted;
+ * only for provider or on-behalf services.
  *
  * @generated from enum fits.api.v1.RoleContext
  */
@@ -692,7 +269,58 @@ export enum RoleContext {
  * Describes the enum fits.api.v1.RoleContext.
  */
 export const RoleContextSchema: GenEnum<RoleContext> = /*@__PURE__*/
-  enumDesc(file_fits_api_v1_common, 8);
+  enumDesc(file_fits_api_v1_common, 2);
+
+/**
+ * Scope is the kind of scope path a method acts on, see Grant and RoleBinding for the paths.
+ * It is derived from the fields of the request message by the generator:
+ * namespace (namespace), uuid or id together with project_uuid (resource), project_uuid or project (project), tenant (tenant).
+ * The scope method option overrides the derived scope for requests the generator cannot derive it from.
+ *
+ * @generated from enum fits.api.v1.Scope
+ */
+export enum Scope {
+  /**
+   * SCOPE_UNSPECIFIED is not specified, the scope is derived from the request.
+   *
+   * @generated from enum value: SCOPE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * SCOPE_TENANT is a tenant, path "tenants/<tenant>".
+   *
+   * @generated from enum value: SCOPE_TENANT = 1;
+   */
+  TENANT = 1,
+
+  /**
+   * SCOPE_PROJECT is a project, path "tenants/<tenant>/projects/<project uuid>".
+   *
+   * @generated from enum value: SCOPE_PROJECT = 2;
+   */
+  PROJECT = 2,
+
+  /**
+   * SCOPE_RESOURCE is a single resource in a project, path "tenants/<tenant>/projects/<project uuid>/<app>/<uuid>".
+   *
+   * @generated from enum value: SCOPE_RESOURCE = 3;
+   */
+  RESOURCE = 3,
+
+  /**
+   * SCOPE_NAMESPACE is a config of a namespace, path "tenants/<tenant>/namespaces/<namespace>/configs/<key>".
+   *
+   * @generated from enum value: SCOPE_NAMESPACE = 4;
+   */
+  NAMESPACE = 4,
+}
+
+/**
+ * Describes the enum fits.api.v1.Scope.
+ */
+export const ScopeSchema: GenEnum<Scope> = /*@__PURE__*/
+  enumDesc(file_fits_api_v1_common, 3);
 
 /**
  * OptimisticLockingStrategy defines how optimistic locking should be handled.
@@ -728,31 +356,15 @@ export enum OptimisticLockingStrategy {
  * Describes the enum fits.api.v1.OptimisticLockingStrategy.
  */
 export const OptimisticLockingStrategySchema: GenEnum<OptimisticLockingStrategy> = /*@__PURE__*/
-  enumDesc(file_fits_api_v1_common, 9);
+  enumDesc(file_fits_api_v1_common, 4);
 
 /**
- * TenantRoles are used to define which tenant role a logged in user must provide to call this method
- *
- * @generated from extension: repeated fits.api.v1.TenantRole tenant_roles = 51000;
- */
-export const tenant_roles: GenExtension<MethodOptions, TenantRole[]> = /*@__PURE__*/
-  extDesc(file_fits_api_v1_common, 0);
-
-/**
- * ProjectRoles are used to define which project role a logged in user must provide to call this method
- *
- * @generated from extension: repeated fits.api.v1.ProjectRole project_roles = 51001;
- */
-export const project_roles: GenExtension<MethodOptions, ProjectRole[]> = /*@__PURE__*/
-  extDesc(file_fits_api_v1_common, 1);
-
-/**
- * RoleContext sets the context the roles above apply in; only for provider or on-behalf services.
+ * RoleContext sets the context the permission applies in; only for provider or on-behalf services.
  *
  * @generated from extension: fits.api.v1.RoleContext role_context = 51002;
  */
 export const role_context: GenExtension<MethodOptions, RoleContext> = /*@__PURE__*/
-  extDesc(file_fits_api_v1_common, 2);
+  extDesc(file_fits_api_v1_common, 0);
 
 /**
  * Visibility defines the visibility of this method, this is used to have public or self visible methods
@@ -760,7 +372,7 @@ export const role_context: GenExtension<MethodOptions, RoleContext> = /*@__PURE_
  * @generated from extension: fits.api.v1.Visibility visibility = 51003;
  */
 export const visibility: GenExtension<MethodOptions, Visibility> = /*@__PURE__*/
-  extDesc(file_fits_api_v1_common, 3);
+  extDesc(file_fits_api_v1_common, 1);
 
 /**
  * Auditing defines if calls to this method should be audited or not
@@ -768,33 +380,46 @@ export const visibility: GenExtension<MethodOptions, Visibility> = /*@__PURE__*/
  * @generated from extension: fits.api.v1.Auditing auditing = 51004;
  */
 export const auditing: GenExtension<MethodOptions, Auditing> = /*@__PURE__*/
+  extDesc(file_fits_api_v1_common, 2);
+
+/**
+ * Permission is the permission a caller needs to call this method, in the form "<app>.<resource>.<verb>", e.g. "mvm.vms.get".
+ * Every method which is neither public nor self visible declares exactly one permission.
+ * The permissions are granted by the roles of the role catalog (roles.yaml).
+ *
+ * @generated from extension: string permission = 51010;
+ */
+export const permission: GenExtension<MethodOptions, string> = /*@__PURE__*/
+  extDesc(file_fits_api_v1_common, 3);
+
+/**
+ * VisibleFromBelow marks a read method (verb get or list) which is also granted if the caller has a binding
+ * anywhere below the scope of the request, e.g. a binding on a project grants the lookups of its tenant.
+ *
+ * @generated from extension: bool visible_from_below = 51011;
+ */
+export const visible_from_below: GenExtension<MethodOptions, boolean> = /*@__PURE__*/
   extDesc(file_fits_api_v1_common, 4);
 
 /**
- * ResourceRoles are used to define which resource role a logged in user must provide to call this method
+ * Scope overrides the scope derived from the request message.
+ * It is needed where the scope can not be derived, e.g. for requests which only wrap another request (Validate*).
  *
- * @generated from extension: repeated fits.api.v1.ResourceRole resource_roles = 51005;
+ * @generated from extension: fits.api.v1.Scope scope = 51012;
  */
-export const resource_roles: GenExtension<MethodOptions, ResourceRole[]> = /*@__PURE__*/
+export const scope: GenExtension<MethodOptions, Scope> = /*@__PURE__*/
   extDesc(file_fits_api_v1_common, 5);
 
 /**
- * ResourceType defines the resource all resource scoped methods of this service act on.
- * Required whenever a method of this service sets resource_roles.
+ * DeferredCheck marks a method whose scope path can not be built from the request, because the service
+ * only knows it after loading the resource, e.g. tenant configs which are addressed by uuid but authorized by namespace and key.
+ * The interceptor can only require the permission on or below the tenant of the request (as for visible_from_below),
+ * the service must check the permission again against the scope path of the loaded resource.
  *
- * @generated from extension: fits.api.v1.ResourceType resource_type = 51100;
+ * @generated from extension: bool deferred_check = 51013;
  */
-export const resource_type: GenExtension<ServiceOptions, ResourceType> = /*@__PURE__*/
+export const deferred_check: GenExtension<MethodOptions, boolean> = /*@__PURE__*/
   extDesc(file_fits_api_v1_common, 6);
-
-/**
- * Product defines the product all methods of this service belong to.
- * Services without a product are core services.
- *
- * @generated from extension: fits.api.v1.Product product = 51101;
- */
-export const product: GenExtension<ServiceOptions, Product> = /*@__PURE__*/
-  extDesc(file_fits_api_v1_common, 7);
 
 /**
  * StringValue which can be set to a enum
@@ -802,5 +427,5 @@ export const product: GenExtension<ServiceOptions, Product> = /*@__PURE__*/
  * @generated from extension: string enum_string_value = 52000;
  */
 export const enum_string_value: GenExtension<EnumValueOptions, string> = /*@__PURE__*/
-  extDesc(file_fits_api_v1_common, 8);
+  extDesc(file_fits_api_v1_common, 7);
 

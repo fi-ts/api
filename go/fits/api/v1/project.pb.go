@@ -703,15 +703,13 @@ const file_fits_api_v1_project_proto_rawDesc = "" +
 	"\f_descriptionB\t\n" +
 	"\a_labels\"N\n" +
 	"\x1cProjectServiceUpdateResponse\x12.\n" +
-	"\aproject\x18\x01 \x01(\v2\x14.fits.api.v1.ProjectR\aproject2\x96\x04\n" +
+	"\aproject\x18\x01 \x01(\v2\x14.fits.api.v1.ProjectR\aproject2\xd7\x04\n" +
 	"\x0eProjectService\x12a\n" +
-	"\x04List\x12&.fits.api.v1.ProjectServiceListRequest\x1a'.fits.api.v1.ProjectServiceListResponse\"\b\xd8\xf3\x18\x02\xe0\xf3\x18\x02\x12a\n" +
-	"\x03Get\x12%.fits.api.v1.ProjectServiceGetRequest\x1a&.fits.api.v1.ProjectServiceGetResponse\"\v\xca\xf3\x18\x03\x01\x02\x03\xe0\xf3\x18\x02\x12i\n" +
-	"\x06Create\x12(.fits.api.v1.ProjectServiceCreateRequest\x1a).fits.api.v1.ProjectServiceCreateResponse\"\n" +
-	"\xc2\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01\x12h\n" +
-	"\x06Delete\x12(.fits.api.v1.ProjectServiceDeleteRequest\x1a).fits.api.v1.ProjectServiceDeleteResponse\"\t\xca\xf3\x18\x01\x01\xe0\xf3\x18\x01\x12i\n" +
-	"\x06Update\x12(.fits.api.v1.ProjectServiceUpdateRequest\x1a).fits.api.v1.ProjectServiceUpdateResponse\"\n" +
-	"\xca\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01B\x98\x01\n" +
+	"\x04List\x12&.fits.api.v1.ProjectServiceListRequest\x1a'.fits.api.v1.ProjectServiceListResponse\"\b\xd8\xf3\x18\x02\xe0\xf3\x18\x02\x12n\n" +
+	"\x03Get\x12%.fits.api.v1.ProjectServiceGetRequest\x1a&.fits.api.v1.ProjectServiceGetResponse\"\x18\xe0\xf3\x18\x02\x92\xf4\x18\x10fco.projects.get\x12z\n" +
+	"\x06Create\x12(.fits.api.v1.ProjectServiceCreateRequest\x1a).fits.api.v1.ProjectServiceCreateResponse\"\x1b\xe0\xf3\x18\x01\x92\xf4\x18\x13fco.projects.create\x12z\n" +
+	"\x06Delete\x12(.fits.api.v1.ProjectServiceDeleteRequest\x1a).fits.api.v1.ProjectServiceDeleteResponse\"\x1b\xe0\xf3\x18\x01\x92\xf4\x18\x13fco.projects.delete\x12z\n" +
+	"\x06Update\x12(.fits.api.v1.ProjectServiceUpdateRequest\x1a).fits.api.v1.ProjectServiceUpdateResponse\"\x1b\xe0\xf3\x18\x01\x92\xf4\x18\x13fco.projects.updateB\x98\x01\n" +
 	"\x0fcom.fits.api.v1B\fProjectProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
 var (

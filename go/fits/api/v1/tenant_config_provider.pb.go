@@ -789,13 +789,13 @@ const file_fits_api_v1_tenant_config_provider_proto_rawDesc = "" +
 	"\x06tenant\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x06tenant\x12\x1c\n" +
 	"\x04uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"^\n" +
 	")ProviderTenantConfigServiceDeleteResponse\x121\n" +
-	"\x06config\x18\x01 \x01(\v2\x19.fits.api.v1.TenantConfigR\x06config2\xc7\x05\n" +
-	"\x1bProviderTenantConfigService\x12\x83\x01\n" +
-	"\x04List\x123.fits.api.v1.ProviderTenantConfigServiceListRequest\x1a4.fits.api.v1.ProviderTenantConfigServiceListResponse\"\x10\xc2\xf3\x18\x04\x01\x02\x03\x04\xd0\xf3\x18\x01\xe0\xf3\x18\x02\x12\x7f\n" +
-	"\x03Get\x122.fits.api.v1.ProviderTenantConfigServiceGetRequest\x1a3.fits.api.v1.ProviderTenantConfigServiceGetResponse\"\x0f\xd0\xf3\x18\x01\xe0\xf3\x18\x02\xea\xf3\x18\x03\x01\x02\x03\x12\x87\x01\n" +
-	"\x06Create\x125.fits.api.v1.ProviderTenantConfigServiceCreateRequest\x1a6.fits.api.v1.ProviderTenantConfigServiceCreateResponse\"\x0e\xc2\xf3\x18\x02\x01\x02\xd0\xf3\x18\x01\xe0\xf3\x18\x01\x12\x87\x01\n" +
-	"\x06Update\x125.fits.api.v1.ProviderTenantConfigServiceUpdateRequest\x1a6.fits.api.v1.ProviderTenantConfigServiceUpdateResponse\"\x0e\xd0\xf3\x18\x01\xe0\xf3\x18\x01\xea\xf3\x18\x02\x01\x02\x12\x86\x01\n" +
-	"\x06Delete\x125.fits.api.v1.ProviderTenantConfigServiceDeleteRequest\x1a6.fits.api.v1.ProviderTenantConfigServiceDeleteResponse\"\r\xd0\xf3\x18\x01\xe0\xf3\x18\x01\xea\xf3\x18\x01\x01\x1a\x04\xe0\xf9\x18\x03B\xa5\x01\n" +
+	"\x06config\x18\x01 \x01(\v2\x19.fits.api.v1.TenantConfigR\x06config2\xac\x06\n" +
+	"\x1bProviderTenantConfigService\x12\x94\x01\n" +
+	"\x04List\x123.fits.api.v1.ProviderTenantConfigServiceListRequest\x1a4.fits.api.v1.ProviderTenantConfigServiceListResponse\"!\xd0\xf3\x18\x01\xe0\xf3\x18\x02\x92\xf4\x18\x11tcnf.configs.list\x98\xf4\x18\x01\x12\x94\x01\n" +
+	"\x03Get\x122.fits.api.v1.ProviderTenantConfigServiceGetRequest\x1a3.fits.api.v1.ProviderTenantConfigServiceGetResponse\"$\xd0\xf3\x18\x01\xe0\xf3\x18\x02\x92\xf4\x18\x10tcnf.configs.get\xa0\xf4\x18\x04\xa8\xf4\x18\x01\x12\x98\x01\n" +
+	"\x06Create\x125.fits.api.v1.ProviderTenantConfigServiceCreateRequest\x1a6.fits.api.v1.ProviderTenantConfigServiceCreateResponse\"\x1f\xd0\xf3\x18\x01\xe0\xf3\x18\x01\x92\xf4\x18\x13tcnf.configs.create\x12\xa0\x01\n" +
+	"\x06Update\x125.fits.api.v1.ProviderTenantConfigServiceUpdateRequest\x1a6.fits.api.v1.ProviderTenantConfigServiceUpdateResponse\"'\xd0\xf3\x18\x01\xe0\xf3\x18\x01\x92\xf4\x18\x13tcnf.configs.update\xa0\xf4\x18\x04\xa8\xf4\x18\x01\x12\xa0\x01\n" +
+	"\x06Delete\x125.fits.api.v1.ProviderTenantConfigServiceDeleteRequest\x1a6.fits.api.v1.ProviderTenantConfigServiceDeleteResponse\"'\xd0\xf3\x18\x01\xe0\xf3\x18\x01\x92\xf4\x18\x13tcnf.configs.delete\xa0\xf4\x18\x04\xa8\xf4\x18\x01B\xa5\x01\n" +
 	"\x0fcom.fits.api.v1B\x19TenantConfigProviderProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
 var (

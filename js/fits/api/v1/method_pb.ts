@@ -4,17 +4,16 @@
 
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { ProductRoleAssignment, ProjectRole, ResourceRoleAssignment, TenantRole } from "./common_pb.js";
 import { file_fits_api_v1_common } from "./common_pb.js";
-import type { MethodPermission } from "./token_pb.js";
-import { file_fits_api_v1_token } from "./token_pb.js";
+import type { Grant } from "./role_pb.js";
+import { file_fits_api_v1_role } from "./role_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file fits/api/v1/method.proto.
  */
 export const file_fits_api_v1_method: GenFile = /*@__PURE__*/
-  fileDesc("ChhmaXRzL2FwaS92MS9tZXRob2QucHJvdG8SC2ZpdHMuYXBpLnYxIhoKGE1ldGhvZFNlcnZpY2VMaXN0UmVxdWVzdCIsChlNZXRob2RTZXJ2aWNlTGlzdFJlc3BvbnNlEg8KB21ldGhvZHMYASADKAkiJQojTWV0aG9kU2VydmljZVRva2VuU2NvcGVkTGlzdFJlcXVlc3QipAQKJE1ldGhvZFNlcnZpY2VUb2tlblNjb3BlZExpc3RSZXNwb25zZRIyCgtwZXJtaXNzaW9ucxgBIAMoCzIdLmZpdHMuYXBpLnYxLk1ldGhvZFBlcm1pc3Npb24SWgoNcHJvamVjdF9yb2xlcxgCIAMoCzJDLmZpdHMuYXBpLnYxLk1ldGhvZFNlcnZpY2VUb2tlblNjb3BlZExpc3RSZXNwb25zZS5Qcm9qZWN0Um9sZXNFbnRyeRJYCgx0ZW5hbnRfcm9sZXMYAyADKAsyQi5maXRzLmFwaS52MS5NZXRob2RTZXJ2aWNlVG9rZW5TY29wZWRMaXN0UmVzcG9uc2UuVGVuYW50Um9sZXNFbnRyeRI7Cg5yZXNvdXJjZV9yb2xlcxgEIAMoCzIjLmZpdHMuYXBpLnYxLlJlc291cmNlUm9sZUFzc2lnbm1lbnQSOQoNcHJvZHVjdF9yb2xlcxgFIAMoCzIiLmZpdHMuYXBpLnYxLlByb2R1Y3RSb2xlQXNzaWdubWVudBpNChFQcm9qZWN0Um9sZXNFbnRyeRILCgNrZXkYASABKAkSJwoFdmFsdWUYAiABKA4yGC5maXRzLmFwaS52MS5Qcm9qZWN0Um9sZToCOAEaSwoQVGVuYW50Um9sZXNFbnRyeRILCgNrZXkYASABKAkSJgoFdmFsdWUYAiABKA4yFy5maXRzLmFwaS52MS5UZW5hbnRSb2xlOgI4ATLzAQoNTWV0aG9kU2VydmljZRJfCgRMaXN0EiUuZml0cy5hcGkudjEuTWV0aG9kU2VydmljZUxpc3RSZXF1ZXN0GiYuZml0cy5hcGkudjEuTWV0aG9kU2VydmljZUxpc3RSZXNwb25zZSII2PMYAeDzGAISgAEKD1Rva2VuU2NvcGVkTGlzdBIwLmZpdHMuYXBpLnYxLk1ldGhvZFNlcnZpY2VUb2tlblNjb3BlZExpc3RSZXF1ZXN0GjEuZml0cy5hcGkudjEuTWV0aG9kU2VydmljZVRva2VuU2NvcGVkTGlzdFJlc3BvbnNlIgjY8xgC4PMYAkKXAQoPY29tLmZpdHMuYXBpLnYxQgtNZXRob2RQcm90b1ABWilnaXRodWIuY29tL2ZpLXRzL2FwaS9nby9maXRzL2FwaS92MTthcGl2MaICA0ZBWKoCC0ZpdHMuQXBpLlYxygILRml0c1xBcGlcVjHiAhdGaXRzXEFwaVxWMVxHUEJNZXRhZGF0YeoCDUZpdHM6OkFwaTo6VjFiBnByb3RvMw", [file_fits_api_v1_common, file_fits_api_v1_token]);
+  fileDesc("ChhmaXRzL2FwaS92MS9tZXRob2QucHJvdG8SC2ZpdHMuYXBpLnYxIhoKGE1ldGhvZFNlcnZpY2VMaXN0UmVxdWVzdCIsChlNZXRob2RTZXJ2aWNlTGlzdFJlc3BvbnNlEg8KB21ldGhvZHMYASADKAkiJQojTWV0aG9kU2VydmljZVRva2VuU2NvcGVkTGlzdFJlcXVlc3QiwgEKJE1ldGhvZFNlcnZpY2VUb2tlblNjb3BlZExpc3RSZXNwb25zZRIiCgZncmFudHMYBiADKAsyEi5maXRzLmFwaS52MS5HcmFudBIPCgdtZXRob2RzGAcgAygJSgQIARACSgQIAhADSgQIAxAESgQIBBAFSgQIBRAGUgtwZXJtaXNzaW9uc1INcHJvamVjdF9yb2xlc1IMdGVuYW50X3JvbGVzUg5yZXNvdXJjZV9yb2xlc1INcHJvZHVjdF9yb2xlczLzAQoNTWV0aG9kU2VydmljZRJfCgRMaXN0EiUuZml0cy5hcGkudjEuTWV0aG9kU2VydmljZUxpc3RSZXF1ZXN0GiYuZml0cy5hcGkudjEuTWV0aG9kU2VydmljZUxpc3RSZXNwb25zZSII2PMYAeDzGAISgAEKD1Rva2VuU2NvcGVkTGlzdBIwLmZpdHMuYXBpLnYxLk1ldGhvZFNlcnZpY2VUb2tlblNjb3BlZExpc3RSZXF1ZXN0GjEuZml0cy5hcGkudjEuTWV0aG9kU2VydmljZVRva2VuU2NvcGVkTGlzdFJlc3BvbnNlIgjY8xgC4PMYAkKXAQoPY29tLmZpdHMuYXBpLnYxQgtNZXRob2RQcm90b1ABWilnaXRodWIuY29tL2ZpLXRzL2FwaS9nby9maXRzL2FwaS92MTthcGl2MaICA0ZBWKoCC0ZpdHMuQXBpLlYxygILRml0c1xBcGlcVjHiAhdGaXRzXEFwaVxWMVxHUEJNZXRhZGF0YeoCDUZpdHM6OkFwaTo6VjFiBnByb3RvMw", [file_fits_api_v1_common, file_fits_api_v1_role]);
 
 /**
  * MethodServiceListRequest is the request payload for listing all public methods.
@@ -68,45 +67,26 @@ export const MethodServiceTokenScopedListRequestSchema: GenMessage<MethodService
   messageDesc(file_fits_api_v1_method, 2);
 
 /**
- * MethodServiceTokenScopedListResponse is the response payload which contains all methods which are callable with the given token.
+ * MethodServiceTokenScopedListResponse is the response payload which contains the permissions of the given token.
+ * The caller evaluates a method on a scope path with the shared permission check of the api, see the permissions package.
  *
  * @generated from message fits.api.v1.MethodServiceTokenScopedListResponse
  */
 export type MethodServiceTokenScopedListResponse = Message<"fits.api.v1.MethodServiceTokenScopedListResponse"> & {
   /**
-   * Permissions contains a list of methods which can be called
+   * Grants are the permissions of the token owner per scope path, each binding resolved from the role catalog
+   * and intersected with the restrictions of a scoped api key.
    *
-   * @generated from field: repeated fits.api.v1.MethodPermission permissions = 1;
+   * @generated from field: repeated fits.api.v1.Grant grants = 6;
    */
-  permissions: MethodPermission[];
+  grants: Grant[];
 
   /**
-   * ProjectRoles associates a project ID with the corresponding core role of the token owner, it implies all products
+   * Methods are the public and self visible methods, callable without a scope.
    *
-   * @generated from field: map<string, fits.api.v1.ProjectRole> project_roles = 2;
+   * @generated from field: repeated string methods = 7;
    */
-  projectRoles: { [key: string]: ProjectRole };
-
-  /**
-   * TenantRoles associates a tenant ID with the corresponding core role of the token owner, it implies all products
-   *
-   * @generated from field: map<string, fits.api.v1.TenantRole> tenant_roles = 3;
-   */
-  tenantRoles: { [key: string]: TenantRole };
-
-  /**
-   * ResourceRoles lists the resource roles of the token owner
-   *
-   * @generated from field: repeated fits.api.v1.ResourceRoleAssignment resource_roles = 4;
-   */
-  resourceRoles: ResourceRoleAssignment[];
-
-  /**
-   * ProductRoles lists the product roles of the token owner, each scoped to a tenant or project
-   *
-   * @generated from field: repeated fits.api.v1.ProductRoleAssignment product_roles = 5;
-   */
-  productRoles: ProductRoleAssignment[];
+  methods: string[];
 };
 
 /**

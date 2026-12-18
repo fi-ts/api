@@ -81,6 +81,18 @@ extend buf.validate.StringRules {
     message: "must be '*' or a uuid"
     expression: "this == '*' || this.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')"
   }];
+
+  // IsScopePath returns true if the string is a valid scope path, checked per form of path.
+  // The asterisk (*) is only allowed as the whole tenant segment, whether it is granted is up to the message rules.
+  optional bool is_scope_path = 80048964 [(buf.validate.predefined).cel = {
+    id: "string.is_scope_path"
+    message: "must be a scope path: tenants/<tenant>, tenants/<tenant>/projects/<uuid>, tenants/<tenant>/projects/<uuid>/<app>/<uuid> or tenants/<tenant>/namespaces/<namespace>/configs/<key>"
+    expression:
+      "this.matches('^tenants/([a-z0-9][a-z0-9.@-]{0,126}[a-z0-9]|[*])$') || "
+      "this.matches('^tenants/([a-z0-9][a-z0-9.@-]{0,126}[a-z0-9]|[*])/projects/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') || "
+      "this.matches('^tenants/([a-z0-9][a-z0-9.@-]{0,126}[a-z0-9]|[*])/projects/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[a-z]+/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') || "
+      "this.matches('^tenants/([a-z0-9][a-z0-9.@-]{0,126}[a-z0-9]|[*])/namespaces/[a-z]{1,8}/configs/[a-zA-Z0-9]{1,31}$')"
+  }];
 }
 
 extend buf.validate.RepeatedRules {
@@ -128,17 +140,5 @@ extend buf.validate.MapRules {
     id: "map.keys_trimmed"
     message: "keys must not start or end with whitespace"
     expression: "this.all(k, k.trim().size() == k.size())"
-  }];
-  // ProjectRolesKeysValid ensures that project roles keys met our requirements.
-  optional bool project_roles_keys_valid = 80068953 [(buf.validate.predefined).cel = {
-    id: "project_roles.key.valid"
-    message: "subject must be a '*', or a valid UUID"
-    expression: "this.all(k, k == '*' || k.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'))"
-  }];
-  // TenantRolesKeysValid ensures that tenant roles keys met our requirements.
-  optional bool tenant_roles_keys_valid = 80068954 [(buf.validate.predefined).cel = {
-    id: "tenant_roles.key.valid"
-    message: "subject must be '*' or between 2 and 128 characters"
-    expression: "this.all(k, k == '*' || k.size() >= 2 && k.size() <=128 )"
   }];
 }

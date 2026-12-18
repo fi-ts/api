@@ -119,6 +119,14 @@ var file_fits_api_v1_predefined_rules_proto_extTypes = []protoimpl.ExtensionInfo
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
+		ExtendedType:  (*validate.StringRules)(nil),
+		ExtensionType: (*bool)(nil),
+		Field:         80048964,
+		Name:          "fits.api.v1.is_scope_path",
+		Tag:           "varint,80048964,opt,name=is_scope_path",
+		Filename:      "fits/api/v1/predefined_rules.proto",
+	},
+	{
 		ExtendedType:  (*validate.RepeatedRules)(nil),
 		ExtensionType: (*bool)(nil),
 		Field:         80058951,
@@ -174,22 +182,6 @@ var file_fits_api_v1_predefined_rules_proto_extTypes = []protoimpl.ExtensionInfo
 		Tag:           "varint,80068952,opt,name=keys_trimmed",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
-	{
-		ExtendedType:  (*validate.MapRules)(nil),
-		ExtensionType: (*bool)(nil),
-		Field:         80068953,
-		Name:          "fits.api.v1.project_roles_keys_valid",
-		Tag:           "varint,80068953,opt,name=project_roles_keys_valid",
-		Filename:      "fits/api/v1/predefined_rules.proto",
-	},
-	{
-		ExtendedType:  (*validate.MapRules)(nil),
-		ExtensionType: (*bool)(nil),
-		Field:         80068954,
-		Name:          "fits.api.v1.tenant_roles_keys_valid",
-		Tag:           "varint,80068954,opt,name=tenant_roles_keys_valid",
-		Filename:      "fits/api/v1/predefined_rules.proto",
-	},
 }
 
 // Extension fields to validate.StringRules.
@@ -242,6 +234,11 @@ var (
 	//
 	// optional bool is_project_subject_permission = 80048963;
 	E_IsProjectSubjectPermission = &file_fits_api_v1_predefined_rules_proto_extTypes[11]
+	// IsScopePath returns true if the string is a valid scope path, checked per form of path.
+	// The asterisk (*) is only allowed as the whole tenant segment, whether it is granted is up to the message rules.
+	//
+	// optional bool is_scope_path = 80048964;
+	E_IsScopePath = &file_fits_api_v1_predefined_rules_proto_extTypes[12]
 )
 
 // Extension fields to validate.RepeatedRules.
@@ -249,23 +246,23 @@ var (
 	// Prefixes validates if a slice of prefixes in string form are valid
 	//
 	// optional bool prefixes = 80058951;
-	E_Prefixes = &file_fits_api_v1_predefined_rules_proto_extTypes[12]
+	E_Prefixes = &file_fits_api_v1_predefined_rules_proto_extTypes[13]
 	// Ips validates if a slice of ips in string form are valid
 	//
 	// optional bool ips = 80058952;
-	E_Ips = &file_fits_api_v1_predefined_rules_proto_extTypes[13]
+	E_Ips = &file_fits_api_v1_predefined_rules_proto_extTypes[14]
 	// AreHostAndPort validates if a slice of strings are all in the form of <ip | host>:<port>
 	//
 	// optional bool are_host_and_port = 80058953;
-	E_AreHostAndPort = &file_fits_api_v1_predefined_rules_proto_extTypes[14]
+	E_AreHostAndPort = &file_fits_api_v1_predefined_rules_proto_extTypes[15]
 	// All Trimmed enforces all strings to be trimmed, e.g. no whitespaces at the begin and end
 	//
 	// optional bool all_trimmed = 80058954;
-	E_AllTrimmed = &file_fits_api_v1_predefined_rules_proto_extTypes[15]
+	E_AllTrimmed = &file_fits_api_v1_predefined_rules_proto_extTypes[16]
 	// Are Names returns true if all strings given are names
 	//
 	// optional bool are_names = 80058955;
-	E_AreNames = &file_fits_api_v1_predefined_rules_proto_extTypes[16]
+	E_AreNames = &file_fits_api_v1_predefined_rules_proto_extTypes[17]
 )
 
 // Extension fields to validate.MapRules.
@@ -273,19 +270,11 @@ var (
 	// Keys and Values trimmed enforces all map keys and values to be trimmed, e.g. no whitespaces at the begin and end
 	//
 	// optional bool keys_and_values_trimmed = 80068951;
-	E_KeysAndValuesTrimmed = &file_fits_api_v1_predefined_rules_proto_extTypes[17]
+	E_KeysAndValuesTrimmed = &file_fits_api_v1_predefined_rules_proto_extTypes[18]
 	// Keys trimmed enforces all map keys and values to be trimmed, e.g. no whitespaces at the begin and end
 	//
 	// optional bool keys_trimmed = 80068952;
-	E_KeysTrimmed = &file_fits_api_v1_predefined_rules_proto_extTypes[18]
-	// ProjectRolesKeysValid ensures that project roles keys met our requirements.
-	//
-	// optional bool project_roles_keys_valid = 80068953;
-	E_ProjectRolesKeysValid = &file_fits_api_v1_predefined_rules_proto_extTypes[19]
-	// TenantRolesKeysValid ensures that tenant roles keys met our requirements.
-	//
-	// optional bool tenant_roles_keys_valid = 80068954;
-	E_TenantRolesKeysValid = &file_fits_api_v1_predefined_rules_proto_extTypes[20]
+	E_KeysTrimmed = &file_fits_api_v1_predefined_rules_proto_extTypes[19]
 )
 
 var File_fits_api_v1_predefined_rules_proto protoreflect.FileDescriptor
@@ -331,7 +320,10 @@ const file_fits_api_v1_predefined_rules_proto_rawDesc = "" +
 	"#string.is_tenant_subject_permission\x12*must be '*' or within 2 and 128 characters\x1a5this == '*' || this.size() >= 2 && this.size() <= 128R\x19isTenantSubjectPermission:\x94\x02\n" +
 	"\x1dis_project_subject_permission\x12\x19.buf.validate.StringRules\x18\xc3\xe6\x95& \x01(\bB\xb2\x01\xc2H\xae\x01\n" +
 	"\xab\x01\n" +
-	"$string.is_project_subject_permission\x12\x15must be '*' or a uuid\x1althis == '*' || this.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')R\x1aisProjectSubjectPermission:\x8f\x01\n" +
+	"$string.is_project_subject_permission\x12\x15must be '*' or a uuid\x1althis == '*' || this.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')R\x1aisProjectSubjectPermission:\xaa\x06\n" +
+	"\ris_scope_path\x12\x19.buf.validate.StringRules\x18\xc4\xe6\x95& \x01(\bB\xe7\x05\xc2H\xe3\x05\n" +
+	"\xe0\x05\n" +
+	"\x14string.is_scope_path\x12\xb0\x01must be a scope path: tenants/<tenant>, tenants/<tenant>/projects/<uuid>, tenants/<tenant>/projects/<uuid>/<app>/<uuid> or tenants/<tenant>/namespaces/<namespace>/configs/<key>\x1a\x94\x04this.matches('^tenants/([a-z0-9][a-z0-9.@-]{0,126}[a-z0-9]|[*])$') || this.matches('^tenants/([a-z0-9][a-z0-9.@-]{0,126}[a-z0-9]|[*])/projects/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') || this.matches('^tenants/([a-z0-9][a-z0-9.@-]{0,126}[a-z0-9]|[*])/projects/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[a-z]+/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') || this.matches('^tenants/([a-z0-9][a-z0-9.@-]{0,126}[a-z0-9]|[*])/namespaces/[a-z]{1,8}/configs/[a-zA-Z0-9]{1,31}$')R\visScopePath:\x8f\x01\n" +
 	"\bprefixes\x12\x1b.buf.validate.RepeatedRules\x18Ǵ\x96& \x01(\bBS\xc2HP\n" +
 	"N\n" +
 	"\x11repeated.prefixes\x12\x1cgiven prefixes must be valid\x1a\x1bthis.all(m, m.isIpPrefix())R\bprefixes:u\n" +
@@ -353,13 +345,7 @@ const file_fits_api_v1_predefined_rules_proto_rawDesc = "" +
 	"\x1bmap.keys_and_values_trimmed\x125keys and values must not start or end with whitespace\x1aTthis.all(k, k.trim().size() == k.size()) && this.all(v, v.trim().size() == v.size())R\x14keysAndValuesTrimmed:\xab\x01\n" +
 	"\fkeys_trimmed\x12\x16.buf.validate.MapRules\x18\u0602\x97& \x01(\bBm\xc2Hj\n" +
 	"h\n" +
-	"\x10map.keys_trimmed\x12*keys must not start or end with whitespace\x1a(this.all(k, k.trim().size() == k.size())R\vkeysTrimmed:\x92\x02\n" +
-	"\x18project_roles_keys_valid\x12\x16.buf.validate.MapRules\x18ق\x97& \x01(\bB\xbd\x01\xc2H\xb9\x01\n" +
-	"\xb6\x01\n" +
-	"\x17project_roles.key.valid\x12&subject must be a '*', or a valid UUID\x1asthis.all(k, k == '*' || k.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'))R\x15projectRolesKeysValid:\xe2\x01\n" +
-	"\x17tenant_roles_keys_valid\x12\x16.buf.validate.MapRules\x18ڂ\x97& \x01(\bB\x8f\x01\xc2H\x8b\x01\n" +
-	"\x88\x01\n" +
-	"\x16tenant_roles.key.valid\x123subject must be '*' or between 2 and 128 characters\x1a9this.all(k, k == '*' || k.size() >= 2 && k.size() <=128 )R\x14tenantRolesKeysValidB\xa0\x01\n" +
+	"\x10map.keys_trimmed\x12*keys must not start or end with whitespace\x1a(this.all(k, k.trim().size() == k.size())R\vkeysTrimmedB\xa0\x01\n" +
 	"\x0fcom.fits.api.v1B\x14PredefinedRulesProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1"
 
 var file_fits_api_v1_predefined_rules_proto_goTypes = []any{
@@ -380,19 +366,18 @@ var file_fits_api_v1_predefined_rules_proto_depIdxs = []int32{
 	0,  // 9: fits.api.v1.is_phone:extendee -> buf.validate.StringRules
 	0,  // 10: fits.api.v1.is_tenant_subject_permission:extendee -> buf.validate.StringRules
 	0,  // 11: fits.api.v1.is_project_subject_permission:extendee -> buf.validate.StringRules
-	1,  // 12: fits.api.v1.prefixes:extendee -> buf.validate.RepeatedRules
-	1,  // 13: fits.api.v1.ips:extendee -> buf.validate.RepeatedRules
-	1,  // 14: fits.api.v1.are_host_and_port:extendee -> buf.validate.RepeatedRules
-	1,  // 15: fits.api.v1.all_trimmed:extendee -> buf.validate.RepeatedRules
-	1,  // 16: fits.api.v1.are_names:extendee -> buf.validate.RepeatedRules
-	2,  // 17: fits.api.v1.keys_and_values_trimmed:extendee -> buf.validate.MapRules
-	2,  // 18: fits.api.v1.keys_trimmed:extendee -> buf.validate.MapRules
-	2,  // 19: fits.api.v1.project_roles_keys_valid:extendee -> buf.validate.MapRules
-	2,  // 20: fits.api.v1.tenant_roles_keys_valid:extendee -> buf.validate.MapRules
-	21, // [21:21] is the sub-list for method output_type
-	21, // [21:21] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	0,  // [0:21] is the sub-list for extension extendee
+	0,  // 12: fits.api.v1.is_scope_path:extendee -> buf.validate.StringRules
+	1,  // 13: fits.api.v1.prefixes:extendee -> buf.validate.RepeatedRules
+	1,  // 14: fits.api.v1.ips:extendee -> buf.validate.RepeatedRules
+	1,  // 15: fits.api.v1.are_host_and_port:extendee -> buf.validate.RepeatedRules
+	1,  // 16: fits.api.v1.all_trimmed:extendee -> buf.validate.RepeatedRules
+	1,  // 17: fits.api.v1.are_names:extendee -> buf.validate.RepeatedRules
+	2,  // 18: fits.api.v1.keys_and_values_trimmed:extendee -> buf.validate.MapRules
+	2,  // 19: fits.api.v1.keys_trimmed:extendee -> buf.validate.MapRules
+	20, // [20:20] is the sub-list for method output_type
+	20, // [20:20] is the sub-list for method input_type
+	20, // [20:20] is the sub-list for extension type_name
+	0,  // [0:20] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
 }
 
@@ -408,7 +393,7 @@ func file_fits_api_v1_predefined_rules_proto_init() {
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_fits_api_v1_predefined_rules_proto_rawDesc), len(file_fits_api_v1_predefined_rules_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   0,
-			NumExtensions: 21,
+			NumExtensions: 20,
 			NumServices:   0,
 		},
 		GoTypes:           file_fits_api_v1_predefined_rules_proto_goTypes,

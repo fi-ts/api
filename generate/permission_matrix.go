@@ -4,118 +4,149 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/fi-ts/api/go/enum"
 	v1 "github.com/fi-ts/api/go/fits/api/v1"
 	"github.com/fi-ts/api/go/permissions"
 )
 
 type (
-	// permissionMatrixRow is a method together with the roles that may call it.
-	permissionMatrixRow struct {
-		Service string
-		Method  string
-		// Scope is how the subject of a request is determined: public, self, tenant, project or resource.
+	// permissionMatrixMethod is a method with the permission it requires.
+	permissionMatrixMethod struct {
+		Service    string
+		Method     string
+		Permission string
+		// Scope is the kind of scope path of the request.
 		Scope string
-		// Admin, Editor, Viewer and Guest report whether the method allows the role of its scope.
-		Admin, Editor, Viewer, Guest bool
 		// Context is the role context the method requires, empty if any context is accepted.
-		Context string
-		// Resource is the resource type of resource scoped methods.
-		Resource string
+		Context          string
+		VisibleFromBelow bool
+		DeferredCheck    bool
 	}
 
-	// permissionMatrixProduct groups the methods of a product.
-	permissionMatrixProduct struct {
-		// Name is the product, e.g. "mvm", or "core" for the core platform.
+	// permissionMatrixPermission is a permission with the roles that contain it.
+	permissionMatrixPermission struct {
+		Permission string
+		// Roles reports for each role of the section whether it contains the permission.
+		Roles []bool
+	}
+
+	// permissionMatrixApp groups the methods and permissions of an app.
+	permissionMatrixApp struct {
+		// Name is the app, e.g. "mvm", or "fco" for the core platform.
 		Name string
-		// Prefix is the application prefix of the product's realm role groups.
-		Prefix string
-		Enum   string
-		Rows   []permissionMatrixRow
+		// Groups are the group prefixes of the app, e.g. "mvm" for groups like "<tenant>_mvm-all-all-view".
+		Groups      []string
+		Methods     []permissionMatrixMethod
+		Roles       []string
+		Permissions []permissionMatrixPermission
+	}
+
+	// permissionMatrixData is the data of the permission matrix template.
+	permissionMatrixData struct {
+		Apps []permissionMatrixApp
+		// Scopeless are the public and self methods.
+		Scopeless []permissionMatrixMethod
 	}
 )
 
-// permissionMatrix groups all methods by product: the core platform first, then the products in enum order.
-func permissionMatrix(sp *permissions.ServicePermissions) []permissionMatrixProduct {
-	byProduct := map[v1.Product][]permissionMatrixRow{}
+// permissionMatrix groups all methods and permissions by app: the core platform first, then the other apps sorted.
+func permissionMatrix(sp *permissions.ServicePermissions) permissionMatrixData {
+	var (
+		data      permissionMatrixData
+		byApp     = map[string][]permissionMatrixMethod{}
+		scopeless []permissionMatrixMethod
+	)
 
 	for method := range sp.Methods {
 		service, name, _ := strings.Cut(strings.TrimPrefix(method, "/"), "/")
-
-		row := permissionMatrixRow{
-			Service: service,
-			Method:  name,
-			Scope:   methodScope(sp, method),
+		row := permissionMatrixMethod{
+			Service:          service,
+			Method:           name,
+			Permission:       sp.Permission[method],
+			VisibleFromBelow: sp.VisibleFromBelow[method],
+			DeferredCheck:    sp.DeferredCheck[method],
 		}
-
-		has := func(tenant v1.TenantRole, project v1.ProjectRole, resource v1.ResourceRole) bool {
-			_, t := sp.Roles.Tenant[tenant][method]
-			_, p := sp.Roles.Project[project][method]
-			_, r := sp.Roles.Resource[resource][method]
-			return t || p || r
-		}
-		row.Admin = has(v1.TenantRole_TENANT_ROLE_ADMIN, v1.ProjectRole_PROJECT_ROLE_ADMIN, v1.ResourceRole_RESOURCE_ROLE_ADMIN)
-		row.Editor = has(v1.TenantRole_TENANT_ROLE_EDITOR, v1.ProjectRole_PROJECT_ROLE_EDITOR, v1.ResourceRole_RESOURCE_ROLE_EDITOR)
-		row.Viewer = has(v1.TenantRole_TENANT_ROLE_VIEWER, v1.ProjectRole_PROJECT_ROLE_VIEWER, v1.ResourceRole_RESOURCE_ROLE_VIEWER)
-		row.Guest = has(v1.TenantRole_TENANT_ROLE_GUEST, v1.ProjectRole_PROJECT_ROLE_GUEST, v1.ResourceRole_RESOURCE_ROLE_UNSPECIFIED)
-
 		if rc := sp.RoleContext[method]; rc != v1.RoleContext_ROLE_CONTEXT_UNSPECIFIED {
 			row.Context = strings.TrimPrefix(rc.String(), "ROLE_CONTEXT_")
 		}
-		if rt, ok := sp.Resources[method]; ok {
-			row.Resource = strings.TrimPrefix(rt.String(), "RESOURCE_TYPE_")
+
+		switch {
+		case sp.Visibility.Public[method]:
+			row.Scope = "public"
+			scopeless = append(scopeless, row)
+		case sp.Visibility.Self[method]:
+			row.Scope = "self"
+			scopeless = append(scopeless, row)
+		default:
+			row.Scope = strings.ToLower(strings.TrimPrefix(sp.Scope[method].String(), "SCOPE_"))
+			app, _, _ := strings.Cut(row.Permission, ".")
+			byApp[app] = append(byApp[app], row)
 		}
-
-		product := sp.Products[method]
-		byProduct[product] = append(byProduct[product], row)
 	}
 
-	products := make([]v1.Product, 0, len(byProduct))
-	for product := range byProduct {
-		products = append(products, product)
-	}
-	slices.Sort(products)
-
-	result := make([]permissionMatrixProduct, 0, len(products))
-	for _, product := range products {
-		rows := byProduct[product]
-		slices.SortFunc(rows, func(a, b permissionMatrixRow) int {
+	sortMethods := func(rows []permissionMatrixMethod) {
+		slices.SortFunc(rows, func(a, b permissionMatrixMethod) int {
 			if c := strings.Compare(a.Service, b.Service); c != 0 {
 				return c
 			}
 			return strings.Compare(a.Method, b.Method)
 		})
+	}
+	sortMethods(scopeless)
+	data.Scopeless = scopeless
 
-		group := permissionMatrixProduct{Name: "core", Prefix: "fco", Enum: product.String(), Rows: rows}
-		if product != v1.Product_PRODUCT_UNSPECIFIED {
-			if s, err := enum.GetStringValue(product); err == nil {
-				group.Name, group.Prefix = *s, *s
+	apps := make([]string, 0, len(byApp))
+	for app := range byApp {
+		apps = append(apps, app)
+	}
+	slices.SortFunc(apps, func(a, b string) int {
+		// the core platform first
+		if (a == coreApp) != (b == coreApp) {
+			if a == coreApp {
+				return -1
+			}
+			return 1
+		}
+		return strings.Compare(a, b)
+	})
+
+	for _, app := range apps {
+		rows := byApp[app]
+		sortMethods(rows)
+
+		section := permissionMatrixApp{Name: app, Methods: rows}
+		for group, groupApp := range sp.Apps {
+			if groupApp == app {
+				section.Groups = append(section.Groups, group)
 			}
 		}
-		result = append(result, group)
+		slices.Sort(section.Groups)
+
+		// the roles of the app, and the core roles which include them
+		for _, a := range []string{app, coreApp} {
+			for _, level := range roleLevels {
+				role := a + "." + level
+				if !slices.Contains(section.Roles, role) {
+					section.Roles = append(section.Roles, role)
+				}
+			}
+		}
+
+		var appPermissions []string
+		for _, permission := range sp.Permissions {
+			if a, _, _ := strings.Cut(permission, "."); a == app {
+				appPermissions = append(appPermissions, permission)
+			}
+		}
+		for _, permission := range appPermissions {
+			row := permissionMatrixPermission{Permission: permission}
+			for _, role := range section.Roles {
+				row.Roles = append(row.Roles, slices.Contains(sp.Roles[role], permission))
+			}
+			section.Permissions = append(section.Permissions, row)
+		}
+
+		data.Apps = append(data.Apps, section)
 	}
 
-	return result
-}
-
-// methodScope is how the subject of a request to the method is determined.
-func methodScope(sp *permissions.ServicePermissions, method string) string {
-	switch {
-	case sp.Visibility.Public[method]:
-		return "public"
-	case sp.Visibility.Self[method]:
-		return "self"
-	}
-
-	var scopes []string
-	if sp.Visibility.Tenant[method] {
-		scopes = append(scopes, "tenant")
-	}
-	if sp.Visibility.Project[method] {
-		scopes = append(scopes, "project")
-	}
-	if sp.Visibility.Resource[method] {
-		scopes = append(scopes, "resource")
-	}
-	return strings.Join(scopes, ", ")
+	return data
 }

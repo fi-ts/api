@@ -5,91 +5,47 @@ import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf
 import { file_buf_validate_validate } from "../../../buf/validate/validate_pb.js";
 import { file_fits_api_v1_common } from "./common_pb.js";
 import { file_fits_api_v1_predefined_rules } from "./predefined_rules_pb.js";
+import { file_fits_api_v1_role } from "./role_pb.js";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 /**
  * Describes the file fits/api/v1/token.proto.
  */
-export const file_fits_api_v1_token = /*@__PURE__*/ fileDesc("ChdmaXRzL2FwaS92MS90b2tlbi5wcm90bxILZml0cy5hcGkudjEiywgKBVRva2VuEhYKBHV1aWQYASABKAlCCLpIBXIDsAEBEhgKBHVzZXIYAiABKAlCCrpIB3IFEAIYgAQSHwoEbWV0YRgDIAEoCzIRLmZpdHMuYXBpLnYxLk1ldGESIAoLZGVzY3JpcHRpb24YBCABKAlCC7pICHIGyLOusQIBEkQKC3Blcm1pc3Npb25zGAUgAygLMiQuZml0cy5hcGkudjEuUGVybWlzc2lvbnNCeVZpc2liaWxpdHlCCbpIBpIBAxD0AxIrCgdleHBpcmVzGAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBItCglpc3N1ZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjQKCnRva2VuX3R5cGUYCCABKA4yFi5maXRzLmFwaS52MS5Ub2tlblR5cGVCCLpIBYIBAhABEk8KDXByb2plY3Rfcm9sZXMYCSADKAsyJC5maXRzLmFwaS52MS5Ub2tlbi5Qcm9qZWN0Um9sZXNFbnRyeUISukgPmgEMwJW4sQIByJW4sQIBEk0KDHRlbmFudF9yb2xlcxgKIAMoCzIjLmZpdHMuYXBpLnYxLlRva2VuLlRlbmFudFJvbGVzRW50cnlCErpID5oBDMCVuLECAdCVuLECARInCglyYXdfcm9sZXMYCyADKAlCFLpIEZIBDtCks7ECAdiks7ECARgBEhYKBG5hbWUYDCABKAlCCLpIBXIDGIACEhcKBWVtYWlsGA0gASgJQgi6SAVyAxiAAhIcCgpmaXJzdF9uYW1lGA4gASgJQgi6SAVyAxiAAhIbCglsYXN0X25hbWUYDyABKAlCCLpIBXIDGIACEjsKDnJlc291cmNlX3JvbGVzGBAgAygLMiMuZml0cy5hcGkudjEuUmVzb3VyY2VSb2xlQXNzaWdubWVudBI5Cg1wcm9kdWN0X3JvbGVzGBEgAygLMiIuZml0cy5hcGkudjEuUHJvZHVjdFJvbGVBc3NpZ25tZW50GlMKEVByb2plY3RSb2xlc0VudHJ5EgsKA2tleRgBIAEoCRItCgV2YWx1ZRgCIAEoCzIeLmZpdHMuYXBpLnYxLlByb2plY3RBc3NpZ25tZW50OgI4ARpRChBUZW5hbnRSb2xlc0VudHJ5EgsKA2tleRgBIAEoCRIsCgV2YWx1ZRgCIAEoCzIdLmZpdHMuYXBpLnYxLlRlbmFudEFzc2lnbm1lbnQ6AjgBOp8BukibARqYAQobdG9rZW4ucGVybWlzc2lvbnMudXNlcnRva2VuEil0b2tlbiB0eXBlIHVzZXIgbXVzdCBub3QgaGF2ZSBwZXJtaXNzaW9ucxpOKHRoaXMudG9rZW5fdHlwZSA9PSAyICYmIHRoaXMucGVybWlzc2lvbnMuc2l6ZSgpID09IDApIHx8IHRoaXMudG9rZW5fdHlwZSAhPSAyInoKEVByb2plY3RBc3NpZ25tZW50EjAKBHJvbGUYASABKA4yGC5maXRzLmFwaS52MS5Qcm9qZWN0Um9sZUIIukgFggECEAESMwoHY29udGV4dBgCIAEoDjIYLmZpdHMuYXBpLnYxLlJvbGVDb250ZXh0Qgi6SAWCAQIQASJ4ChBUZW5hbnRBc3NpZ25tZW50Ei8KBHJvbGUYASABKA4yFy5maXRzLmFwaS52MS5UZW5hbnRSb2xlQgi6SAWCAQIQARIzCgdjb250ZXh0GAIgASgOMhguZml0cy5hcGkudjEuUm9sZUNvbnRleHRCCLpIBYIBAhABIkkKEE1ldGhvZFBlcm1pc3Npb24SGQoHc3ViamVjdBgBIAEoCUIIukgFcgMYgAISGgoHbWV0aG9kcxgCIAMoCUIJukgGkgEDEPQDIqMCChdQZXJtaXNzaW9uc0J5VmlzaWJpbGl0eRIwCgZwdWJsaWMYASABKAsyHi5maXRzLmFwaS52MS5QdWJsaWNQZXJtaXNzaW9uc0gAEiwKBHNlbGYYAiABKAsyHC5maXRzLmFwaS52MS5TZWxmUGVybWlzc2lvbnNIABIyCgdwcm9qZWN0GAMgASgLMh8uZml0cy5hcGkudjEuUHJvamVjdFBlcm1pc3Npb25zSAASMAoGdGVuYW50GAQgASgLMh4uZml0cy5hcGkudjEuVGVuYW50UGVybWlzc2lvbnNIABI0CghyZXNvdXJjZRgFIAEoCzIgLmZpdHMuYXBpLnYxLlJlc291cmNlUGVybWlzc2lvbnNIAEIMCgp2aXNpYmlsaXR5Ii8KEVB1YmxpY1Blcm1pc3Npb25zEhoKB21ldGhvZHMYASADKAlCCbpIBpIBAxD0AyItCg9TZWxmUGVybWlzc2lvbnMSGgoHbWV0aG9kcxgBIAMoCUIJukgGkgEDEPQDIk4KElByb2plY3RQZXJtaXNzaW9ucxIcCgdwcm9qZWN0GAEgASgJQgu6SAhyBpi0rrECARIaCgdtZXRob2RzGAIgAygJQgm6SAaSAQMQ9AMiSwoRVGVuYW50UGVybWlzc2lvbnMSGgoFbG9naW4YASABKAlCC7pICHIGkLSusQIBEhoKB21ldGhvZHMYAiADKAlCCbpIBpIBAxD0AyKCAgoTUmVzb3VyY2VQZXJtaXNzaW9ucxI8Cg1yZXNvdXJjZV90eXBlGAEgASgOMhkuZml0cy5hcGkudjEuUmVzb3VyY2VUeXBlQgq6SAeCAQQQASAAEh8KC3Jlc291cmNlX2lkGAIgASgJQgq6SAdyBRABGIACEiMKDHByb2plY3RfdXVpZBgDIAEoCUILukgIcgaYtK6xAgFIABIeCgluYW1lc3BhY2UYBCABKAlCCbpIBnIEEAEYLUgAEhoKB21ldGhvZHMYBSADKAlCCbpIBpIBAxD0AxIbCgZ0ZW5hbnQYBiABKAlCC7pICHIGkLSusQIBQg4KBXNjb3BlEgW6SAIIASIZChdUb2tlblNlcnZpY2VMaXN0UmVxdWVzdCI+ChhUb2tlblNlcnZpY2VMaXN0UmVzcG9uc2USIgoGdG9rZW5zGAEgAygLMhIuZml0cy5hcGkudjEuVG9rZW4iMwoZVG9rZW5TZXJ2aWNlUmV2b2tlUmVxdWVzdBIWCgR1dWlkGAEgASgJQgi6SAVyA7ABASIcChpUb2tlblNlcnZpY2VSZXZva2VSZXNwb25zZSIwChZUb2tlblNlcnZpY2VHZXRSZXF1ZXN0EhYKBHV1aWQYASABKAlCCLpIBXIDsAEBIjwKF1Rva2VuU2VydmljZUdldFJlc3BvbnNlEiEKBXRva2VuGAEgASgLMhIuZml0cy5hcGkudjEuVG9rZW4qUAoJVG9rZW5UeXBlEhoKFlRPS0VOX1RZUEVfVU5TUEVDSUZJRUQQABISCg5UT0tFTl9UWVBFX0FQSRABEhMKD1RPS0VOX1RZUEVfVVNFUhACMq4CCgxUb2tlblNlcnZpY2USWgoDR2V0EiMuZml0cy5hcGkudjEuVG9rZW5TZXJ2aWNlR2V0UmVxdWVzdBokLmZpdHMuYXBpLnYxLlRva2VuU2VydmljZUdldFJlc3BvbnNlIgjY8xgC4PMYARJdCgRMaXN0EiQuZml0cy5hcGkudjEuVG9rZW5TZXJ2aWNlTGlzdFJlcXVlc3QaJS5maXRzLmFwaS52MS5Ub2tlblNlcnZpY2VMaXN0UmVzcG9uc2UiCNjzGALg8xgBEmMKBlJldm9rZRImLmZpdHMuYXBpLnYxLlRva2VuU2VydmljZVJldm9rZVJlcXVlc3QaJy5maXRzLmFwaS52MS5Ub2tlblNlcnZpY2VSZXZva2VSZXNwb25zZSII2PMYAuDzGAFClgEKD2NvbS5maXRzLmFwaS52MUIKVG9rZW5Qcm90b1ABWilnaXRodWIuY29tL2ZpLXRzL2FwaS9nby9maXRzL2FwaS92MTthcGl2MaICA0ZBWKoCC0ZpdHMuQXBpLlYxygILRml0c1xBcGlcVjHiAhdGaXRzXEFwaVxWMVxHUEJNZXRhZGF0YeoCDUZpdHM6OkFwaTo6VjFiBnByb3RvMw", [file_buf_validate_validate, file_fits_api_v1_common, file_fits_api_v1_predefined_rules, file_google_protobuf_timestamp]);
+export const file_fits_api_v1_token = /*@__PURE__*/ fileDesc("ChdmaXRzL2FwaS92MS90b2tlbi5wcm90bxILZml0cy5hcGkudjEikAYKBVRva2VuEhYKBHV1aWQYASABKAlCCLpIBXIDsAEBEhgKBHVzZXIYAiABKAlCCrpIB3IFEAIYgAQSHwoEbWV0YRgDIAEoCzIRLmZpdHMuYXBpLnYxLk1ldGESIAoLZGVzY3JpcHRpb24YBCABKAlCC7pICHIGyLOusQIBEisKB2V4cGlyZXMYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi0KCWlzc3VlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASNAoKdG9rZW5fdHlwZRgIIAEoDjIWLmZpdHMuYXBpLnYxLlRva2VuVHlwZUIIukgFggECEAESJwoJcmF3X3JvbGVzGAsgAygJQhS6SBGSAQ7QpLOxAgHYpLOxAgEYARIWCgRuYW1lGAwgASgJQgi6SAVyAxiAAhIXCgVlbWFpbBgNIAEoCUIIukgFcgMYgAISHAoKZmlyc3RfbmFtZRgOIAEoCUIIukgFcgMYgAISGwoJbGFzdF9uYW1lGA8gASgJQgi6SAVyAxiAAhIqCghiaW5kaW5ncxgSIAMoCzIYLmZpdHMuYXBpLnYxLlJvbGVCaW5kaW5nEjMKDHJlc3RyaWN0aW9ucxgTIAMoCzISLmZpdHMuYXBpLnYxLkdyYW50Qgm6SAaSAQMQ9AM6ogG6SJ4BGpsBChx0b2tlbi5yZXN0cmljdGlvbnMudXNlcnRva2VuEip0b2tlbiB0eXBlIHVzZXIgbXVzdCBub3QgaGF2ZSByZXN0cmljdGlvbnMaTyh0aGlzLnRva2VuX3R5cGUgPT0gMiAmJiB0aGlzLnJlc3RyaWN0aW9ucy5zaXplKCkgPT0gMCkgfHwgdGhpcy50b2tlbl90eXBlICE9IDJKBAgFEAZKBAgJEApKBAgKEAtKBAgQEBFKBAgREBJSC3Blcm1pc3Npb25zUg1wcm9qZWN0X3JvbGVzUgx0ZW5hbnRfcm9sZXNSDnJlc291cmNlX3JvbGVzUg1wcm9kdWN0X3JvbGVzIhkKF1Rva2VuU2VydmljZUxpc3RSZXF1ZXN0Ij4KGFRva2VuU2VydmljZUxpc3RSZXNwb25zZRIiCgZ0b2tlbnMYASADKAsyEi5maXRzLmFwaS52MS5Ub2tlbiIzChlUb2tlblNlcnZpY2VSZXZva2VSZXF1ZXN0EhYKBHV1aWQYASABKAlCCLpIBXIDsAEBIhwKGlRva2VuU2VydmljZVJldm9rZVJlc3BvbnNlIjAKFlRva2VuU2VydmljZUdldFJlcXVlc3QSFgoEdXVpZBgBIAEoCUIIukgFcgOwAQEiPAoXVG9rZW5TZXJ2aWNlR2V0UmVzcG9uc2USIQoFdG9rZW4YASABKAsyEi5maXRzLmFwaS52MS5Ub2tlbipQCglUb2tlblR5cGUSGgoWVE9LRU5fVFlQRV9VTlNQRUNJRklFRBAAEhIKDlRPS0VOX1RZUEVfQVBJEAESEwoPVE9LRU5fVFlQRV9VU0VSEAIyrgIKDFRva2VuU2VydmljZRJaCgNHZXQSIy5maXRzLmFwaS52MS5Ub2tlblNlcnZpY2VHZXRSZXF1ZXN0GiQuZml0cy5hcGkudjEuVG9rZW5TZXJ2aWNlR2V0UmVzcG9uc2UiCNjzGALg8xgBEl0KBExpc3QSJC5maXRzLmFwaS52MS5Ub2tlblNlcnZpY2VMaXN0UmVxdWVzdBolLmZpdHMuYXBpLnYxLlRva2VuU2VydmljZUxpc3RSZXNwb25zZSII2PMYAuDzGAESYwoGUmV2b2tlEiYuZml0cy5hcGkudjEuVG9rZW5TZXJ2aWNlUmV2b2tlUmVxdWVzdBonLmZpdHMuYXBpLnYxLlRva2VuU2VydmljZVJldm9rZVJlc3BvbnNlIgjY8xgC4PMYAUKWAQoPY29tLmZpdHMuYXBpLnYxQgpUb2tlblByb3RvUAFaKWdpdGh1Yi5jb20vZmktdHMvYXBpL2dvL2ZpdHMvYXBpL3YxO2FwaXYxogIDRkFYqgILRml0cy5BcGkuVjHKAgtGaXRzXEFwaVxWMeICF0ZpdHNcQXBpXFYxXEdQQk1ldGFkYXRh6gINRml0czo6QXBpOjpWMWIGcHJvdG8z", [file_buf_validate_validate, file_fits_api_v1_common, file_fits_api_v1_predefined_rules, file_fits_api_v1_role, file_google_protobuf_timestamp]);
 /**
  * Describes the message fits.api.v1.Token.
  * Use `create(TokenSchema)` to create a new message.
  */
 export const TokenSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 0);
 /**
- * Describes the message fits.api.v1.ProjectAssignment.
- * Use `create(ProjectAssignmentSchema)` to create a new message.
- */
-export const ProjectAssignmentSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 1);
-/**
- * Describes the message fits.api.v1.TenantAssignment.
- * Use `create(TenantAssignmentSchema)` to create a new message.
- */
-export const TenantAssignmentSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 2);
-/**
- * Describes the message fits.api.v1.MethodPermission.
- * Use `create(MethodPermissionSchema)` to create a new message.
- */
-export const MethodPermissionSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 3);
-/**
- * Describes the message fits.api.v1.PermissionsByVisibility.
- * Use `create(PermissionsByVisibilitySchema)` to create a new message.
- */
-export const PermissionsByVisibilitySchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 4);
-/**
- * Describes the message fits.api.v1.PublicPermissions.
- * Use `create(PublicPermissionsSchema)` to create a new message.
- */
-export const PublicPermissionsSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 5);
-/**
- * Describes the message fits.api.v1.SelfPermissions.
- * Use `create(SelfPermissionsSchema)` to create a new message.
- */
-export const SelfPermissionsSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 6);
-/**
- * Describes the message fits.api.v1.ProjectPermissions.
- * Use `create(ProjectPermissionsSchema)` to create a new message.
- */
-export const ProjectPermissionsSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 7);
-/**
- * Describes the message fits.api.v1.TenantPermissions.
- * Use `create(TenantPermissionsSchema)` to create a new message.
- */
-export const TenantPermissionsSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 8);
-/**
- * Describes the message fits.api.v1.ResourcePermissions.
- * Use `create(ResourcePermissionsSchema)` to create a new message.
- */
-export const ResourcePermissionsSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 9);
-/**
  * Describes the message fits.api.v1.TokenServiceListRequest.
  * Use `create(TokenServiceListRequestSchema)` to create a new message.
  */
-export const TokenServiceListRequestSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 10);
+export const TokenServiceListRequestSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 1);
 /**
  * Describes the message fits.api.v1.TokenServiceListResponse.
  * Use `create(TokenServiceListResponseSchema)` to create a new message.
  */
-export const TokenServiceListResponseSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 11);
+export const TokenServiceListResponseSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 2);
 /**
  * Describes the message fits.api.v1.TokenServiceRevokeRequest.
  * Use `create(TokenServiceRevokeRequestSchema)` to create a new message.
  */
-export const TokenServiceRevokeRequestSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 12);
+export const TokenServiceRevokeRequestSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 3);
 /**
  * Describes the message fits.api.v1.TokenServiceRevokeResponse.
  * Use `create(TokenServiceRevokeResponseSchema)` to create a new message.
  */
-export const TokenServiceRevokeResponseSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 13);
+export const TokenServiceRevokeResponseSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 4);
 /**
  * Describes the message fits.api.v1.TokenServiceGetRequest.
  * Use `create(TokenServiceGetRequestSchema)` to create a new message.
  */
-export const TokenServiceGetRequestSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 14);
+export const TokenServiceGetRequestSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 5);
 /**
  * Describes the message fits.api.v1.TokenServiceGetResponse.
  * Use `create(TokenServiceGetResponseSchema)` to create a new message.
  */
-export const TokenServiceGetResponseSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 15);
+export const TokenServiceGetResponseSchema = /*@__PURE__*/ messageDesc(file_fits_api_v1_token, 6);
 /**
  * TokenType specifies different use cases of tokens
  *

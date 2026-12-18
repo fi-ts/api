@@ -25,11 +25,11 @@ _sym_db = _symbol_database.Default()
 from buf.validate import validate_pb2 as buf_dot_validate_dot_validate__pb2
 from fits.api.v1 import common_pb2 as fits_dot_api_dot_v1_dot_common__pb2
 from fits.api.v1 import predefined_rules_pb2 as fits_dot_api_dot_v1_dot_predefined__rules__pb2
-from fits.api.v1 import token_pb2 as fits_dot_api_dot_v1_dot_token__pb2
+from fits.api.v1 import role_pb2 as fits_dot_api_dot_v1_dot_role__pb2
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x18\x66its/api/v1/apikey.proto\x12\x0b\x66its.api.v1\x1a\x1b\x62uf/validate/validate.proto\x1a\x18\x66its/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x17\x66its/api/v1/token.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf9\x04\n\x06\x41piKey\x12\x18\n\x02id\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x02id\x12!\n\x07user_id\x18\x02 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x06userId\x12!\n\x05realm\x18\x03 \x01(\tB\x0b\xbaH\x08r\x06\xc0\xb3\xae\xb1\x02\x01R\x05realm\x12\x1f\n\x04name\x18\x04 \x01(\tB\x0b\xbaH\x08r\x06\xc0\xb3\xae\xb1\x02\x01R\x04name\x12)\n\x04hash\x18\x05 \x01(\tB\x15\xbaH\x12r\x10\x32\x0e^[0-9a-f]{64}$R\x04hash\x12 \n\x06prefix\x18\x06 \x01(\tB\x08\xbaH\x05r\x03\x98\x01\x0cR\x06prefix\x12\x39\n\ncreated_at\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12>\n\nexpires_at\x18\x08 \x01(\x0b\x32\x1a.google.protobuf.TimestampH\x00R\texpiresAt\x88\x01\x01\x12>\n\nrevoked_at\x18\t \x01(\x0b\x32\x1a.google.protobuf.TimestampH\x01R\trevokedAt\x88\x01\x01\x12\x41\n\x0clast_used_at\x18\n \x01(\x0b\x32\x1a.google.protobuf.TimestampH\x02R\nlastUsedAt\x88\x01\x01\x12\x46\n\x0bpermissions\x18\x0b \x03(\x0b\x32$.fits.api.v1.PermissionsByVisibilityR\x0bpermissions\x12\x14\n\x05login\x18\x0c \x01(\tR\x05login\x12\x16\n\x06scoped\x18\r \x01(\x08R\x06scopedB\r\n\x0b_expires_atB\r\n\x0b_revoked_atB\x0f\n\r_last_used_at\"\xd4\x01\n\x1a\x41piKeyServiceCreateRequest\x12\x1f\n\x04name\x18\x01 \x01(\tB\x0b\xbaH\x08r\x06\xc0\xb3\xae\xb1\x02\x01R\x04name\x12>\n\nexpires_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampH\x00R\texpiresAt\x88\x01\x01\x12\x46\n\x0bpermissions\x18\x03 \x03(\x0b\x32$.fits.api.v1.PermissionsByVisibilityR\x0bpermissionsB\r\n\x0b_expires_at\"c\n\x1b\x41piKeyServiceCreateResponse\x12\x16\n\x06secret\x18\x01 \x01(\tR\x06secret\x12,\n\x07\x61pi_key\x18\x02 \x01(\x0b\x32\x13.fits.api.v1.ApiKeyR\x06\x61piKey\"\x1a\n\x18\x41piKeyServiceListRequest\"K\n\x19\x41piKeyServiceListResponse\x12.\n\x08\x61pi_keys\x18\x01 \x03(\x0b\x32\x13.fits.api.v1.ApiKeyR\x07\x61piKeys\"3\n\x17\x41piKeyServiceGetRequest\x12\x18\n\x02id\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x02id\"H\n\x18\x41piKeyServiceGetResponse\x12,\n\x07\x61pi_key\x18\x01 \x01(\x0b\x32\x13.fits.api.v1.ApiKeyR\x06\x61piKey\"6\n\x1a\x41piKeyServiceRevokeRequest\x12\x18\n\x02id\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x02id\"\x1d\n\x1b\x41piKeyServiceRevokeResponse\"6\n\x1a\x41piKeyServiceDeleteRequest\x12\x18\n\x02id\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x02id\"\x1d\n\x1b\x41piKeyServiceDeleteResponse2\x83\x04\n\rApiKeyService\x12\x65\n\x06\x43reate\x12\'.fits.api.v1.ApiKeyServiceCreateRequest\x1a(.fits.api.v1.ApiKeyServiceCreateResponse\"\x08\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x12_\n\x04List\x12%.fits.api.v1.ApiKeyServiceListRequest\x1a&.fits.api.v1.ApiKeyServiceListResponse\"\x08\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x12\\\n\x03Get\x12$.fits.api.v1.ApiKeyServiceGetRequest\x1a%.fits.api.v1.ApiKeyServiceGetResponse\"\x08\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x12\x65\n\x06Revoke\x12\'.fits.api.v1.ApiKeyServiceRevokeRequest\x1a(.fits.api.v1.ApiKeyServiceRevokeResponse\"\x08\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x12\x65\n\x06\x44\x65lete\x12\'.fits.api.v1.ApiKeyServiceDeleteRequest\x1a(.fits.api.v1.ApiKeyServiceDeleteResponse\"\x08\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x42\x97\x01\n\x0f\x63om.fits.api.v1B\x0b\x41pikeyProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03\x46\x41X\xaa\x02\x0b\x46its.Api.V1\xca\x02\x0b\x46its\\Api\\V1\xe2\x02\x17\x46its\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x18\x66its/api/v1/apikey.proto\x12\x0b\x66its.api.v1\x1a\x1b\x62uf/validate/validate.proto\x1a\x18\x66its/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x16\x66its/api/v1/role.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x87\x05\n\x06\x41piKey\x12\x18\n\x02id\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x02id\x12!\n\x07user_id\x18\x02 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x06userId\x12!\n\x05realm\x18\x03 \x01(\tB\x0b\xbaH\x08r\x06\xc0\xb3\xae\xb1\x02\x01R\x05realm\x12\x1f\n\x04name\x18\x04 \x01(\tB\x0b\xbaH\x08r\x06\xc0\xb3\xae\xb1\x02\x01R\x04name\x12)\n\x04hash\x18\x05 \x01(\tB\x15\xbaH\x12r\x10\x32\x0e^[0-9a-f]{64}$R\x04hash\x12 \n\x06prefix\x18\x06 \x01(\tB\x08\xbaH\x05r\x03\x98\x01\x0cR\x06prefix\x12\x39\n\ncreated_at\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12>\n\nexpires_at\x18\x08 \x01(\x0b\x32\x1a.google.protobuf.TimestampH\x00R\texpiresAt\x88\x01\x01\x12>\n\nrevoked_at\x18\t \x01(\x0b\x32\x1a.google.protobuf.TimestampH\x01R\trevokedAt\x88\x01\x01\x12\x41\n\x0clast_used_at\x18\n \x01(\x0b\x32\x1a.google.protobuf.TimestampH\x02R\nlastUsedAt\x88\x01\x01\x12\x14\n\x05login\x18\x0c \x01(\tR\x05login\x12\x16\n\x06scoped\x18\r \x01(\x08R\x06scoped\x12\x41\n\x0crestrictions\x18\x0e \x03(\x0b\x32\x12.fits.api.v1.GrantB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\x0crestrictionsB\r\n\x0b_expires_atB\r\n\x0b_revoked_atB\x0f\n\r_last_used_atJ\x04\x08\x0b\x10\x0cR\x0bpermissions\"\xe2\x01\n\x1a\x41piKeyServiceCreateRequest\x12\x1f\n\x04name\x18\x01 \x01(\tB\x0b\xbaH\x08r\x06\xc0\xb3\xae\xb1\x02\x01R\x04name\x12>\n\nexpires_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampH\x00R\texpiresAt\x88\x01\x01\x12\x41\n\x0crestrictions\x18\x04 \x03(\x0b\x32\x12.fits.api.v1.GrantB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\x0crestrictionsB\r\n\x0b_expires_atJ\x04\x08\x03\x10\x04R\x0bpermissions\"c\n\x1b\x41piKeyServiceCreateResponse\x12\x16\n\x06secret\x18\x01 \x01(\tR\x06secret\x12,\n\x07\x61pi_key\x18\x02 \x01(\x0b\x32\x13.fits.api.v1.ApiKeyR\x06\x61piKey\"\x1a\n\x18\x41piKeyServiceListRequest\"K\n\x19\x41piKeyServiceListResponse\x12.\n\x08\x61pi_keys\x18\x01 \x03(\x0b\x32\x13.fits.api.v1.ApiKeyR\x07\x61piKeys\"3\n\x17\x41piKeyServiceGetRequest\x12\x18\n\x02id\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x02id\"H\n\x18\x41piKeyServiceGetResponse\x12,\n\x07\x61pi_key\x18\x01 \x01(\x0b\x32\x13.fits.api.v1.ApiKeyR\x06\x61piKey\"6\n\x1a\x41piKeyServiceRevokeRequest\x12\x18\n\x02id\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x02id\"\x1d\n\x1b\x41piKeyServiceRevokeResponse\"6\n\x1a\x41piKeyServiceDeleteRequest\x12\x18\n\x02id\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x02id\"\x1d\n\x1b\x41piKeyServiceDeleteResponse2\x83\x04\n\rApiKeyService\x12\x65\n\x06\x43reate\x12\'.fits.api.v1.ApiKeyServiceCreateRequest\x1a(.fits.api.v1.ApiKeyServiceCreateResponse\"\x08\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x12_\n\x04List\x12%.fits.api.v1.ApiKeyServiceListRequest\x1a&.fits.api.v1.ApiKeyServiceListResponse\"\x08\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x12\\\n\x03Get\x12$.fits.api.v1.ApiKeyServiceGetRequest\x1a%.fits.api.v1.ApiKeyServiceGetResponse\"\x08\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x12\x65\n\x06Revoke\x12\'.fits.api.v1.ApiKeyServiceRevokeRequest\x1a(.fits.api.v1.ApiKeyServiceRevokeResponse\"\x08\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x12\x65\n\x06\x44\x65lete\x12\'.fits.api.v1.ApiKeyServiceDeleteRequest\x1a(.fits.api.v1.ApiKeyServiceDeleteResponse\"\x08\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x42\x97\x01\n\x0f\x63om.fits.api.v1B\x0b\x41pikeyProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03\x46\x41X\xaa\x02\x0b\x46its.Api.V1\xca\x02\x0b\x46its\\Api\\V1\xe2\x02\x17\x46its\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -49,8 +49,12 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_APIKEY'].fields_by_name['hash']._serialized_options = b'\272H\022r\0202\016^[0-9a-f]{64}$'
   _globals['_APIKEY'].fields_by_name['prefix']._loaded_options = None
   _globals['_APIKEY'].fields_by_name['prefix']._serialized_options = b'\272H\005r\003\230\001\014'
+  _globals['_APIKEY'].fields_by_name['restrictions']._loaded_options = None
+  _globals['_APIKEY'].fields_by_name['restrictions']._serialized_options = b'\272H\006\222\001\003\020\364\003'
   _globals['_APIKEYSERVICECREATEREQUEST'].fields_by_name['name']._loaded_options = None
   _globals['_APIKEYSERVICECREATEREQUEST'].fields_by_name['name']._serialized_options = b'\272H\010r\006\300\263\256\261\002\001'
+  _globals['_APIKEYSERVICECREATEREQUEST'].fields_by_name['restrictions']._loaded_options = None
+  _globals['_APIKEYSERVICECREATEREQUEST'].fields_by_name['restrictions']._serialized_options = b'\272H\006\222\001\003\020\364\003'
   _globals['_APIKEYSERVICEGETREQUEST'].fields_by_name['id']._loaded_options = None
   _globals['_APIKEYSERVICEGETREQUEST'].fields_by_name['id']._serialized_options = b'\272H\005r\003\260\001\001'
   _globals['_APIKEYSERVICEREVOKEREQUEST'].fields_by_name['id']._loaded_options = None
@@ -67,28 +71,28 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_APIKEYSERVICE'].methods_by_name['Revoke']._serialized_options = b'\330\363\030\002\340\363\030\001'
   _globals['_APIKEYSERVICE'].methods_by_name['Delete']._loaded_options = None
   _globals['_APIKEYSERVICE'].methods_by_name['Delete']._serialized_options = b'\330\363\030\002\340\363\030\001'
-  _globals['_APIKEY']._serialized_start=191
-  _globals['_APIKEY']._serialized_end=824
-  _globals['_APIKEYSERVICECREATEREQUEST']._serialized_start=827
-  _globals['_APIKEYSERVICECREATEREQUEST']._serialized_end=1039
-  _globals['_APIKEYSERVICECREATERESPONSE']._serialized_start=1041
-  _globals['_APIKEYSERVICECREATERESPONSE']._serialized_end=1140
-  _globals['_APIKEYSERVICELISTREQUEST']._serialized_start=1142
-  _globals['_APIKEYSERVICELISTREQUEST']._serialized_end=1168
-  _globals['_APIKEYSERVICELISTRESPONSE']._serialized_start=1170
-  _globals['_APIKEYSERVICELISTRESPONSE']._serialized_end=1245
-  _globals['_APIKEYSERVICEGETREQUEST']._serialized_start=1247
-  _globals['_APIKEYSERVICEGETREQUEST']._serialized_end=1298
-  _globals['_APIKEYSERVICEGETRESPONSE']._serialized_start=1300
-  _globals['_APIKEYSERVICEGETRESPONSE']._serialized_end=1372
-  _globals['_APIKEYSERVICEREVOKEREQUEST']._serialized_start=1374
-  _globals['_APIKEYSERVICEREVOKEREQUEST']._serialized_end=1428
-  _globals['_APIKEYSERVICEREVOKERESPONSE']._serialized_start=1430
-  _globals['_APIKEYSERVICEREVOKERESPONSE']._serialized_end=1459
-  _globals['_APIKEYSERVICEDELETEREQUEST']._serialized_start=1461
-  _globals['_APIKEYSERVICEDELETEREQUEST']._serialized_end=1515
-  _globals['_APIKEYSERVICEDELETERESPONSE']._serialized_start=1517
-  _globals['_APIKEYSERVICEDELETERESPONSE']._serialized_end=1546
-  _globals['_APIKEYSERVICE']._serialized_start=1549
-  _globals['_APIKEYSERVICE']._serialized_end=2064
+  _globals['_APIKEY']._serialized_start=190
+  _globals['_APIKEY']._serialized_end=837
+  _globals['_APIKEYSERVICECREATEREQUEST']._serialized_start=840
+  _globals['_APIKEYSERVICECREATEREQUEST']._serialized_end=1066
+  _globals['_APIKEYSERVICECREATERESPONSE']._serialized_start=1068
+  _globals['_APIKEYSERVICECREATERESPONSE']._serialized_end=1167
+  _globals['_APIKEYSERVICELISTREQUEST']._serialized_start=1169
+  _globals['_APIKEYSERVICELISTREQUEST']._serialized_end=1195
+  _globals['_APIKEYSERVICELISTRESPONSE']._serialized_start=1197
+  _globals['_APIKEYSERVICELISTRESPONSE']._serialized_end=1272
+  _globals['_APIKEYSERVICEGETREQUEST']._serialized_start=1274
+  _globals['_APIKEYSERVICEGETREQUEST']._serialized_end=1325
+  _globals['_APIKEYSERVICEGETRESPONSE']._serialized_start=1327
+  _globals['_APIKEYSERVICEGETRESPONSE']._serialized_end=1399
+  _globals['_APIKEYSERVICEREVOKEREQUEST']._serialized_start=1401
+  _globals['_APIKEYSERVICEREVOKEREQUEST']._serialized_end=1455
+  _globals['_APIKEYSERVICEREVOKERESPONSE']._serialized_start=1457
+  _globals['_APIKEYSERVICEREVOKERESPONSE']._serialized_end=1486
+  _globals['_APIKEYSERVICEDELETEREQUEST']._serialized_start=1488
+  _globals['_APIKEYSERVICEDELETEREQUEST']._serialized_end=1542
+  _globals['_APIKEYSERVICEDELETERESPONSE']._serialized_start=1544
+  _globals['_APIKEYSERVICEDELETERESPONSE']._serialized_end=1573
+  _globals['_APIKEYSERVICE']._serialized_start=1576
+  _globals['_APIKEYSERVICE']._serialized_end=2091
 # @@protoc_insertion_point(module_scope)

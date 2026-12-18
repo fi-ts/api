@@ -4235,49 +4235,34 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\fDISK_TYPE_OS\x10\x01\x1a\x06\x82\xb2\x19\x02os\x12 \n" +
 	"\x10DISK_TYPE_SYSTEM\x10\x02\x1a\n" +
 	"\x82\xb2\x19\x06system\x12\x1c\n" +
-	"\x0eDISK_TYPE_DATA\x10\x03\x1a\b\x82\xb2\x19\x04data2\xaa\x16\n" +
+	"\x0eDISK_TYPE_DATA\x10\x03\x1a\b\x82\xb2\x19\x04data2\xe1\x18\n" +
 	"\n" +
-	"MVMService\x12i\n" +
-	"\x06Create\x12(.fits.api.mvm.v1.MVMServiceCreateRequest\x1a).fits.api.mvm.v1.MVMServiceCreateResponse\"\n" +
-	"\xca\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01\x12\x81\x01\n" +
-	"\x0eValidateCreate\x120.fits.api.mvm.v1.MVMServiceValidateCreateRequest\x1a1.fits.api.mvm.v1.MVMServiceValidateCreateResponse\"\n" +
-	"\xca\xf3\x18\x02\x01\x02\xe0\xf3\x18\x02\x12a\n" +
-	"\x03Get\x12%.fits.api.mvm.v1.MVMServiceGetRequest\x1a&.fits.api.mvm.v1.MVMServiceGetResponse\"\v\xe0\xf3\x18\x02\xea\xf3\x18\x03\x01\x02\x03\x12e\n" +
-	"\x04List\x12&.fits.api.mvm.v1.MVMServiceListRequest\x1a'.fits.api.mvm.v1.MVMServiceListResponse\"\f\xca\xf3\x18\x04\x01\x02\x03\x04\xe0\xf3\x18\x02\x12i\n" +
-	"\x06Update\x12(.fits.api.mvm.v1.MVMServiceUpdateRequest\x1a).fits.api.mvm.v1.MVMServiceUpdateResponse\"\n" +
-	"\xe0\xf3\x18\x01\xea\xf3\x18\x02\x01\x02\x12\x81\x01\n" +
-	"\x0eValidateUpdate\x120.fits.api.mvm.v1.MVMServiceValidateUpdateRequest\x1a1.fits.api.mvm.v1.MVMServiceValidateUpdateResponse\"\n" +
-	"\xe0\xf3\x18\x02\xea\xf3\x18\x02\x01\x02\x12\x8d\x01\n" +
-	"\x12UpdateServiceClass\x124.fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest\x1a5.fits.api.mvm.v1.MVMServiceUpdateServiceClassResponse\"\n" +
-	"\xe0\xf3\x18\x01\xea\xf3\x18\x02\x01\x02\x12\xa5\x01\n" +
-	"\x1aValidateUpdateServiceClass\x12<.fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest\x1a=.fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassResponse\"\n" +
-	"\xe0\xf3\x18\x02\xea\xf3\x18\x02\x01\x02\x12h\n" +
-	"\x06Delete\x12(.fits.api.mvm.v1.MVMServiceDeleteRequest\x1a).fits.api.mvm.v1.MVMServiceDeleteResponse\"\t\xe0\xf3\x18\x01\xea\xf3\x18\x01\x01\x12o\n" +
-	"\bAddDisks\x12*.fits.api.mvm.v1.MVMServiceAddDisksRequest\x1a+.fits.api.mvm.v1.MVMServiceAddDisksResponse\"\n" +
-	"\xe0\xf3\x18\x01\xea\xf3\x18\x02\x01\x02\x12\x87\x01\n" +
-	"\x10ValidateAddDisks\x122.fits.api.mvm.v1.MVMServiceValidateAddDisksRequest\x1a3.fits.api.mvm.v1.MVMServiceValidateAddDisksResponse\"\n" +
-	"\xe0\xf3\x18\x02\xea\xf3\x18\x02\x01\x02\x12u\n" +
+	"MVMService\x12u\n" +
+	"\x06Create\x12(.fits.api.mvm.v1.MVMServiceCreateRequest\x1a).fits.api.mvm.v1.MVMServiceCreateResponse\"\x16\xe0\xf3\x18\x01\x92\xf4\x18\x0emvm.vms.create\x12\x91\x01\n" +
+	"\x0eValidateCreate\x120.fits.api.mvm.v1.MVMServiceValidateCreateRequest\x1a1.fits.api.mvm.v1.MVMServiceValidateCreateResponse\"\x1a\xe0\xf3\x18\x02\x92\xf4\x18\x0emvm.vms.create\xa0\xf4\x18\x02\x12i\n" +
+	"\x03Get\x12%.fits.api.mvm.v1.MVMServiceGetRequest\x1a&.fits.api.mvm.v1.MVMServiceGetResponse\"\x13\xe0\xf3\x18\x02\x92\xf4\x18\vmvm.vms.get\x12q\n" +
+	"\x04List\x12&.fits.api.mvm.v1.MVMServiceListRequest\x1a'.fits.api.mvm.v1.MVMServiceListResponse\"\x18\xe0\xf3\x18\x02\x92\xf4\x18\fmvm.vms.list\x98\xf4\x18\x01\x12u\n" +
+	"\x06Update\x12(.fits.api.mvm.v1.MVMServiceUpdateRequest\x1a).fits.api.mvm.v1.MVMServiceUpdateResponse\"\x16\xe0\xf3\x18\x01\x92\xf4\x18\x0emvm.vms.update\x12\x91\x01\n" +
+	"\x0eValidateUpdate\x120.fits.api.mvm.v1.MVMServiceValidateUpdateRequest\x1a1.fits.api.mvm.v1.MVMServiceValidateUpdateResponse\"\x1a\xe0\xf3\x18\x02\x92\xf4\x18\x0emvm.vms.update\xa0\xf4\x18\x03\x12\x99\x01\n" +
+	"\x12UpdateServiceClass\x124.fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest\x1a5.fits.api.mvm.v1.MVMServiceUpdateServiceClassResponse\"\x16\xe0\xf3\x18\x01\x92\xf4\x18\x0emvm.vms.update\x12\xb5\x01\n" +
+	"\x1aValidateUpdateServiceClass\x12<.fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest\x1a=.fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassResponse\"\x1a\xe0\xf3\x18\x02\x92\xf4\x18\x0emvm.vms.update\xa0\xf4\x18\x03\x12u\n" +
+	"\x06Delete\x12(.fits.api.mvm.v1.MVMServiceDeleteRequest\x1a).fits.api.mvm.v1.MVMServiceDeleteResponse\"\x16\xe0\xf3\x18\x01\x92\xf4\x18\x0emvm.vms.delete\x12z\n" +
+	"\bAddDisks\x12*.fits.api.mvm.v1.MVMServiceAddDisksRequest\x1a+.fits.api.mvm.v1.MVMServiceAddDisksResponse\"\x15\xe0\xf3\x18\x01\x92\xf4\x18\rmvm.disks.add\x12\x96\x01\n" +
+	"\x10ValidateAddDisks\x122.fits.api.mvm.v1.MVMServiceValidateAddDisksRequest\x1a3.fits.api.mvm.v1.MVMServiceValidateAddDisksResponse\"\x19\xe0\xf3\x18\x02\x92\xf4\x18\rmvm.disks.add\xa0\xf4\x18\x03\x12\x83\x01\n" +
 	"\n" +
-	"UpdateDisk\x12,.fits.api.mvm.v1.MVMServiceUpdateDiskRequest\x1a-.fits.api.mvm.v1.MVMServiceUpdateDiskResponse\"\n" +
-	"\xe0\xf3\x18\x01\xea\xf3\x18\x02\x01\x02\x12\x8d\x01\n" +
-	"\x12ValidateUpdateDisk\x124.fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest\x1a5.fits.api.mvm.v1.MVMServiceValidateUpdateDiskResponse\"\n" +
-	"\xe0\xf3\x18\x02\xea\xf3\x18\x02\x01\x02\x12t\n" +
+	"UpdateDisk\x12,.fits.api.mvm.v1.MVMServiceUpdateDiskRequest\x1a-.fits.api.mvm.v1.MVMServiceUpdateDiskResponse\"\x18\xe0\xf3\x18\x01\x92\xf4\x18\x10mvm.disks.update\x12\x9f\x01\n" +
+	"\x12ValidateUpdateDisk\x124.fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest\x1a5.fits.api.mvm.v1.MVMServiceValidateUpdateDiskResponse\"\x1c\xe0\xf3\x18\x02\x92\xf4\x18\x10mvm.disks.update\xa0\xf4\x18\x03\x12\x83\x01\n" +
 	"\n" +
-	"DeleteDisk\x12,.fits.api.mvm.v1.MVMServiceDeleteDiskRequest\x1a-.fits.api.mvm.v1.MVMServiceDeleteDiskResponse\"\t\xe0\xf3\x18\x01\xea\xf3\x18\x01\x01\x12{\n" +
-	"\fAddIPAddress\x12..fits.api.mvm.v1.MVMServiceAddIPAddressRequest\x1a/.fits.api.mvm.v1.MVMServiceAddIPAddressResponse\"\n" +
-	"\xe0\xf3\x18\x01\xea\xf3\x18\x02\x01\x02\x12~\n" +
-	"\rMoveIPAddress\x12/.fits.api.mvm.v1.MVMServiceMoveIPAddressRequest\x1a0.fits.api.mvm.v1.MVMServiceMoveIPAddressResponse\"\n" +
-	"\xe0\xf3\x18\x01\xea\xf3\x18\x02\x01\x02\x12\x83\x01\n" +
-	"\x0fDeleteIPAddress\x121.fits.api.mvm.v1.MVMServiceDeleteIPAddressRequest\x1a2.fits.api.mvm.v1.MVMServiceDeleteIPAddressResponse\"\t\xe0\xf3\x18\x01\xea\xf3\x18\x01\x01\x12l\n" +
-	"\aRestart\x12).fits.api.mvm.v1.MVMServiceRestartRequest\x1a*.fits.api.mvm.v1.MVMServiceRestartResponse\"\n" +
-	"\xe0\xf3\x18\x01\xea\xf3\x18\x02\x01\x02\x12q\n" +
-	"\tReinstall\x12+.fits.api.mvm.v1.MVMServiceReinstallRequest\x1a,.fits.api.mvm.v1.MVMServiceReinstallResponse\"\t\xe0\xf3\x18\x01\xea\xf3\x18\x01\x01\x12\x89\x01\n" +
-	"\x11ValidateReinstall\x123.fits.api.mvm.v1.MVMServiceValidateReinstallRequest\x1a4.fits.api.mvm.v1.MVMServiceValidateReinstallResponse\"\t\xe0\xf3\x18\x02\xea\xf3\x18\x01\x01\x12x\n" +
-	"\vAddSnapshot\x12-.fits.api.mvm.v1.MVMServiceAddSnapshotRequest\x1a..fits.api.mvm.v1.MVMServiceAddSnapshotResponse\"\n" +
-	"\xe0\xf3\x18\x01\xea\xf3\x18\x02\x01\x02\x12\x80\x01\n" +
-	"\x0eDeleteSnapshot\x120.fits.api.mvm.v1.MVMServiceDeleteSnapshotRequest\x1a1.fits.api.mvm.v1.MVMServiceDeleteSnapshotResponse\"\t\xe0\xf3\x18\x01\xea\xf3\x18\x01\x01\x12c\n" +
-	"\x04Move\x12&.fits.api.mvm.v1.MVMServiceMoveRequest\x1a'.fits.api.mvm.v1.MVMServiceMoveResponse\"\n" +
-	"\xe0\xf3\x18\x01\xea\xf3\x18\x02\x01\x02\x1a\b\xe0\xf9\x18\x01\xe8\xf9\x18\x01B\xad\x01\n" +
+	"DeleteDisk\x12,.fits.api.mvm.v1.MVMServiceDeleteDiskRequest\x1a-.fits.api.mvm.v1.MVMServiceDeleteDiskResponse\"\x18\xe0\xf3\x18\x01\x92\xf4\x18\x10mvm.disks.delete\x12\x84\x01\n" +
+	"\fAddIPAddress\x12..fits.api.mvm.v1.MVMServiceAddIPAddressRequest\x1a/.fits.api.mvm.v1.MVMServiceAddIPAddressResponse\"\x13\xe0\xf3\x18\x01\x92\xf4\x18\vmvm.ips.add\x12\x88\x01\n" +
+	"\rMoveIPAddress\x12/.fits.api.mvm.v1.MVMServiceMoveIPAddressRequest\x1a0.fits.api.mvm.v1.MVMServiceMoveIPAddressResponse\"\x14\xe0\xf3\x18\x01\x92\xf4\x18\fmvm.ips.move\x12\x90\x01\n" +
+	"\x0fDeleteIPAddress\x121.fits.api.mvm.v1.MVMServiceDeleteIPAddressRequest\x1a2.fits.api.mvm.v1.MVMServiceDeleteIPAddressResponse\"\x16\xe0\xf3\x18\x01\x92\xf4\x18\x0emvm.ips.delete\x12y\n" +
+	"\aRestart\x12).fits.api.mvm.v1.MVMServiceRestartRequest\x1a*.fits.api.mvm.v1.MVMServiceRestartResponse\"\x17\xe0\xf3\x18\x01\x92\xf4\x18\x0fmvm.vms.restart\x12\x81\x01\n" +
+	"\tReinstall\x12+.fits.api.mvm.v1.MVMServiceReinstallRequest\x1a,.fits.api.mvm.v1.MVMServiceReinstallResponse\"\x19\xe0\xf3\x18\x01\x92\xf4\x18\x11mvm.vms.reinstall\x12\x9d\x01\n" +
+	"\x11ValidateReinstall\x123.fits.api.mvm.v1.MVMServiceValidateReinstallRequest\x1a4.fits.api.mvm.v1.MVMServiceValidateReinstallResponse\"\x1d\xe0\xf3\x18\x02\x92\xf4\x18\x11mvm.vms.reinstall\xa0\xf4\x18\x03\x12\x87\x01\n" +
+	"\vAddSnapshot\x12-.fits.api.mvm.v1.MVMServiceAddSnapshotRequest\x1a..fits.api.mvm.v1.MVMServiceAddSnapshotResponse\"\x19\xe0\xf3\x18\x01\x92\xf4\x18\x11mvm.snapshots.add\x12\x93\x01\n" +
+	"\x0eDeleteSnapshot\x120.fits.api.mvm.v1.MVMServiceDeleteSnapshotRequest\x1a1.fits.api.mvm.v1.MVMServiceDeleteSnapshotResponse\"\x1c\xe0\xf3\x18\x01\x92\xf4\x18\x14mvm.snapshots.delete\x12m\n" +
+	"\x04Move\x12&.fits.api.mvm.v1.MVMServiceMoveRequest\x1a'.fits.api.mvm.v1.MVMServiceMoveResponse\"\x14\xe0\xf3\x18\x01\x92\xf4\x18\fmvm.vms.moveB\xad\x01\n" +
 	"\x13com.fits.api.mvm.v1B\bMvmProtoP\x01Z-github.com/fi-ts/api/go/fits/api/mvm/v1;mvmv1\xa2\x02\x03FAM\xaa\x02\x0fFits.Api.Mvm.V1\xca\x02\x0fFits\\Api\\Mvm\\V1\xe2\x02\x1bFits\\Api\\Mvm\\V1\\GPBMetadata\xea\x02\x12Fits::Api::Mvm::V1b\x06proto3"
 
 var (

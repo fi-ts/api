@@ -1,37 +1,59 @@
-<!-- Code generated generate.go from the method options of the protos. DO NOT EDIT. -->
+<!-- Code generated generate.go from the method options of the protos and roles.yaml. DO NOT EDIT. -->
 
 # Permission matrix
 
-Which role may call which method, generated from the method options (`tenant_roles`, `project_roles`, `resource_roles`, `visibility`, `role_context`) and the service options (`product`, `resource_type`).
+Which permission a method needs and which role contains it, generated from the method options (`permission`, `visible_from_below`, `scope`, `deferred_check`, `role_context`, `visibility`) and the role catalog [roles.yaml](../roles.yaml). See ADR-0004 (permission model).
 
 ## How to read the matrix
 
-The **scope** of a method decides on which subject a role is needed:
+Every method which is neither `public` nor `self` declares exactly one **permission** in the form `<app>.<resource>.<verb>`.
+A **role** of the catalog is a set of permissions. A **role binding** grants a role on a **scope path** and everything below it.
+A request is allowed if a binding on the scope path of the request, or on one of its ancestors, contains the permission of the method
+and the context of the binding matches the context of the method.
 
-| Scope      | Subject of the request                           | Roles that count                                                                                   |
-| ---------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| `public`   | none, no token needed                            | -                                                                                                  |
-| `self`     | the token owner, the service checks the subjects | any authenticated user                                                                             |
-| `tenant`   | the `tenant` of the request                      | core tenant role, tenant scoped product role of the method's product                               |
-| `project`  | the `project_uuid` of the request                | core project role, core tenant role (on all projects of the tenant), product role of the method's product (project scoped, or tenant scoped on all projects of the tenant) |
-| `resource` | the resource (`uuid` or `id`) of the request     | resource role on the resource, and the roles of the project (or tenant) the resource belongs to as for `project` |
+| Scope | Scope path of the request | Built from |
+| ----- | ------------------------- | ---------- |
+| `public` | none, no token needed | - |
+| `self` | none, the service checks the subjects | - |
+| `tenant` | `tenants/<tenant>` | `tenant` |
+| `project` | `tenants/<tenant>/projects/<project>` | `project_uuid` (the tenant of the project) |
+| `resource` | `tenants/<tenant>/projects/<project>/<app>/<uuid>` | `uuid` or `id` (the project of the loaded resource) |
+| `namespace` | `tenants/<tenant>/namespaces/<namespace>/configs/<key>` | `namespace` and `key` of the config |
 
-A ✓ in the role columns means the method allows that role of its scope:
+- **visible from below**: a read method (`get`, `list`) which a binding anywhere below the scope path of the request also grants, e.g. a binding on a project grants the lookups of its tenant.
+- **deferred check**: the scope path is only known after the service loaded the resource, the service checks the permission again against the path of the loaded resource.
+- **Context**: `PROVIDER` methods are accepted for provider bindings and on-behalf bindings granted by the provider tenant, `ON_BEHALF` methods only for on-behalf bindings, all other methods for every binding except on-behalf bindings. On-behalf bindings are also accepted for methods which are visible from below, so operators can load the lookups of the target tenant.
+- **Roles**: every app has the roles `viewer`, `editor` and `admin`, the roles of `fco` contain the roles of the products on the same level (`fco.admin` contains everything). The group `<tenant>_<app>-<scope 1>-<scope 2>-<view|edit|admin>` is mapped to the binding `<app>.<viewer|editor|admin>` on the scope path of the group.
 
-- **Admin / Editor / Viewer**: the role of the scope, e.g. a project admin for a project scoped method. Product roles map 1:1 (product admin to admin, ...), but only for methods of their own product. Core roles imply all products.
-- **Guest**: core guest roles are given to users who only hold product or resource roles, to navigate their tenant and projects.
-  For methods of a product a guest role only counts where the user holds a role of that product (a product role, or a resource role on a resource of the product, in the project respectively in the tenant or any of its projects). List results of guests are filtered to the resources they hold a role on.
-- **Context**: `PROVIDER` methods are meant for the provider tenant, `ON_BEHALF` methods are only granted by roles of exactly this context.
+{{- range $app := .Apps }}
 
-{{- range $p := . }}
+## {{ $app.Name }}
 
-## {{ $p.Name }}{{ if ne $p.Name "core" }} (`{{ $p.Enum }}`){{ end }}
+{{ if $app.Groups }}Group prefix {{ range $i, $g := $app.Groups }}{{ if $i }}, {{ end }}`{{ $g }}`{{ end }}, e.g. `<tenant>_{{ index $app.Groups 0 }}-all-all-view`.{{ end }}
 
-Group prefix `{{ $p.Prefix }}`, e.g. `<tenant>_{{ $p.Prefix }}-all-all-view`.
+### Methods
 
-| Service | Method | Scope | Admin | Editor | Viewer | Guest | Context | Resource |
-| ------- | ------ | ----- | :---: | :----: | :----: | :---: | ------- | -------- |
-{{- range $r := $p.Rows }}
-| `{{ $r.Service }}` | `{{ $r.Method }}` | {{ $r.Scope }} | {{ if $r.Admin }}✓{{ end }} | {{ if $r.Editor }}✓{{ end }} | {{ if $r.Viewer }}✓{{ end }} | {{ if $r.Guest }}✓{{ end }} | {{ $r.Context }} | {{ $r.Resource }} |
+| Service | Method | Permission | Scope | Context | Visible from below | Deferred check |
+| ------- | ------ | ---------- | ----- | ------- | :----------------: | :------------: |
+{{- range $m := $app.Methods }}
+| `{{ $m.Service }}` | `{{ $m.Method }}` | `{{ $m.Permission }}` | {{ $m.Scope }} | {{ $m.Context }} | {{ if $m.VisibleFromBelow }}✓{{ end }} | {{ if $m.DeferredCheck }}✓{{ end }} |
 {{- end }}
+
+### Roles
+
+| Permission |{{ range $r := $app.Roles }} `{{ $r }}` |{{ end }}
+| ---------- |{{ range $r := $app.Roles }} :---: |{{ end }}
+{{- range $p := $app.Permissions }}
+| `{{ $p.Permission }}` |{{ range $has := $p.Roles }} {{ if $has }}✓{{ end }} |{{ end }}
+{{- end }}
+{{- end }}
+
+## Public and self methods
+
+Public methods need no authentication, self methods are callable by every authenticated user, the service only returns or changes the subjects of the caller.
+
+| Service | Method | Scope |
+| ------- | ------ | ----- |
+{{- range $m := .Scopeless }}
+| `{{ $m.Service }}` | `{{ $m.Method }}` | {{ $m.Scope }} |
 {{- end }}

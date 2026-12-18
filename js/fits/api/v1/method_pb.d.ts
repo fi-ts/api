@@ -1,6 +1,5 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { ProductRoleAssignment, ProjectRole, ResourceRoleAssignment, TenantRole } from "./common_pb.js";
-import type { MethodPermission } from "./token_pb.js";
+import type { Grant } from "./role_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file fits/api/v1/method.proto.
@@ -47,45 +46,25 @@ export type MethodServiceTokenScopedListRequest = Message<"fits.api.v1.MethodSer
  */
 export declare const MethodServiceTokenScopedListRequestSchema: GenMessage<MethodServiceTokenScopedListRequest>;
 /**
- * MethodServiceTokenScopedListResponse is the response payload which contains all methods which are callable with the given token.
+ * MethodServiceTokenScopedListResponse is the response payload which contains the permissions of the given token.
+ * The caller evaluates a method on a scope path with the shared permission check of the api, see the permissions package.
  *
  * @generated from message fits.api.v1.MethodServiceTokenScopedListResponse
  */
 export type MethodServiceTokenScopedListResponse = Message<"fits.api.v1.MethodServiceTokenScopedListResponse"> & {
     /**
-     * Permissions contains a list of methods which can be called
+     * Grants are the permissions of the token owner per scope path, each binding resolved from the role catalog
+     * and intersected with the restrictions of a scoped api key.
      *
-     * @generated from field: repeated fits.api.v1.MethodPermission permissions = 1;
+     * @generated from field: repeated fits.api.v1.Grant grants = 6;
      */
-    permissions: MethodPermission[];
+    grants: Grant[];
     /**
-     * ProjectRoles associates a project ID with the corresponding core role of the token owner, it implies all products
+     * Methods are the public and self visible methods, callable without a scope.
      *
-     * @generated from field: map<string, fits.api.v1.ProjectRole> project_roles = 2;
+     * @generated from field: repeated string methods = 7;
      */
-    projectRoles: {
-        [key: string]: ProjectRole;
-    };
-    /**
-     * TenantRoles associates a tenant ID with the corresponding core role of the token owner, it implies all products
-     *
-     * @generated from field: map<string, fits.api.v1.TenantRole> tenant_roles = 3;
-     */
-    tenantRoles: {
-        [key: string]: TenantRole;
-    };
-    /**
-     * ResourceRoles lists the resource roles of the token owner
-     *
-     * @generated from field: repeated fits.api.v1.ResourceRoleAssignment resource_roles = 4;
-     */
-    resourceRoles: ResourceRoleAssignment[];
-    /**
-     * ProductRoles lists the product roles of the token owner, each scoped to a tenant or project
-     *
-     * @generated from field: repeated fits.api.v1.ProductRoleAssignment product_roles = 5;
-     */
-    productRoles: ProductRoleAssignment[];
+    methods: string[];
 };
 /**
  * Describes the message fits.api.v1.MethodServiceTokenScopedListResponse.

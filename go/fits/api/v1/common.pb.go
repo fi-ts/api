@@ -24,375 +24,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// TenantRole specifies what role a logged in user needs to call this tenant scoped service
-type TenantRole int32
-
-const (
-	// TENANT_ROLE_UNSPECIFIED is not specified
-	TenantRole_TENANT_ROLE_UNSPECIFIED TenantRole = 0
-	// TENANT_ROLE_ADMIN the logged in user needs at least admin role to call this method
-	TenantRole_TENANT_ROLE_ADMIN TenantRole = 1
-	// TENANT_ROLE_EDITOR the logged in user needs at least editor role to call this method
-	TenantRole_TENANT_ROLE_EDITOR TenantRole = 2
-	// TENANT_ROLE_VIEWER the logged in user needs at least viewer role to call this method
-	TenantRole_TENANT_ROLE_VIEWER TenantRole = 3
-	// TENANT_ROLE_GUEST the logged in user needs at least guest role to call this method
-	// The guest role is assumed by users who are invited to a tenant's project without them
-	// having a direct membership within the tenant, or who only hold product or resource roles within the tenant.
-	//
-	// For methods of a product the guest role only counts if the user holds a product role of that product in the tenant
-	// or one of its projects, or a resource role on a resource of that product in the tenant.
-	TenantRole_TENANT_ROLE_GUEST TenantRole = 4
-)
-
-// Enum value maps for TenantRole.
-var (
-	TenantRole_name = map[int32]string{
-		0: "TENANT_ROLE_UNSPECIFIED",
-		1: "TENANT_ROLE_ADMIN",
-		2: "TENANT_ROLE_EDITOR",
-		3: "TENANT_ROLE_VIEWER",
-		4: "TENANT_ROLE_GUEST",
-	}
-	TenantRole_value = map[string]int32{
-		"TENANT_ROLE_UNSPECIFIED": 0,
-		"TENANT_ROLE_ADMIN":       1,
-		"TENANT_ROLE_EDITOR":      2,
-		"TENANT_ROLE_VIEWER":      3,
-		"TENANT_ROLE_GUEST":       4,
-	}
-)
-
-func (x TenantRole) Enum() *TenantRole {
-	p := new(TenantRole)
-	*p = x
-	return p
-}
-
-func (x TenantRole) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (TenantRole) Descriptor() protoreflect.EnumDescriptor {
-	return file_fits_api_v1_common_proto_enumTypes[0].Descriptor()
-}
-
-func (TenantRole) Type() protoreflect.EnumType {
-	return &file_fits_api_v1_common_proto_enumTypes[0]
-}
-
-func (x TenantRole) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use TenantRole.Descriptor instead.
-func (TenantRole) EnumDescriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{0}
-}
-
-// ProjectRole specifies what role a logged in user needs to call this project scoped service
-type ProjectRole int32
-
-const (
-	// PROJECT_ROLE_UNSPECIFIED is not specified
-	ProjectRole_PROJECT_ROLE_UNSPECIFIED ProjectRole = 0
-	// PROJECT_ROLE_ADMIN the logged in user needs at least admin role to call this method
-	ProjectRole_PROJECT_ROLE_ADMIN ProjectRole = 1
-	// PROJECT_ROLE_EDITOR the logged in user needs at least editor role to call this method
-	ProjectRole_PROJECT_ROLE_EDITOR ProjectRole = 2
-	// PROJECT_ROLE_VIEWER the logged in user needs at least viewer role to call this method
-	ProjectRole_PROJECT_ROLE_VIEWER ProjectRole = 3
-	// PROJECT_ROLE_GUEST the logged in user needs at least guest role to call this method
-	// The guest role is assumed by users who only hold product or resource roles within the project,
-	// methods allowing guests only return the resources the user has a resource role on.
-	//
-	// For methods of a product the guest role only counts if the user holds a product role of that product in the project,
-	// or a resource role on a resource of that product in the project. E.g. a managed VM only user may not call
-	// fits.api.pcvm.v1.PublicCloudVMService/List.
-	ProjectRole_PROJECT_ROLE_GUEST ProjectRole = 4
-)
-
-// Enum value maps for ProjectRole.
-var (
-	ProjectRole_name = map[int32]string{
-		0: "PROJECT_ROLE_UNSPECIFIED",
-		1: "PROJECT_ROLE_ADMIN",
-		2: "PROJECT_ROLE_EDITOR",
-		3: "PROJECT_ROLE_VIEWER",
-		4: "PROJECT_ROLE_GUEST",
-	}
-	ProjectRole_value = map[string]int32{
-		"PROJECT_ROLE_UNSPECIFIED": 0,
-		"PROJECT_ROLE_ADMIN":       1,
-		"PROJECT_ROLE_EDITOR":      2,
-		"PROJECT_ROLE_VIEWER":      3,
-		"PROJECT_ROLE_GUEST":       4,
-	}
-)
-
-func (x ProjectRole) Enum() *ProjectRole {
-	p := new(ProjectRole)
-	*p = x
-	return p
-}
-
-func (x ProjectRole) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (ProjectRole) Descriptor() protoreflect.EnumDescriptor {
-	return file_fits_api_v1_common_proto_enumTypes[1].Descriptor()
-}
-
-func (ProjectRole) Type() protoreflect.EnumType {
-	return &file_fits_api_v1_common_proto_enumTypes[1]
-}
-
-func (x ProjectRole) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use ProjectRole.Descriptor instead.
-func (ProjectRole) EnumDescriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{1}
-}
-
-// Product identifies the product a service belongs to, declared with the product service option.
-// The enum_string_value is the application prefix of the product in realm role groups, e.g. "abc_mvm-all-all-view".
-//
-// PRODUCT_UNSPECIFIED is the core platform, group prefix "fco". Services without a product option are core services.
-// Core tenant and project roles (TenantRole, ProjectRole) imply all products.
-type Product int32
-
-const (
-	// PRODUCT_UNSPECIFIED is the core platform.
-	Product_PRODUCT_UNSPECIFIED Product = 0
-	// PRODUCT_MVM is the managed VM product (fits.api.mvm.v1).
-	Product_PRODUCT_MVM Product = 1
-	// PRODUCT_PCVM is the public cloud VM product (fits.api.pcvm.v1).
-	Product_PRODUCT_PCVM Product = 2
-	// PRODUCT_MVMC is the managed VM container product (fits.api.mvmc.v1).
-	Product_PRODUCT_MVMC Product = 3
-)
-
-// Enum value maps for Product.
-var (
-	Product_name = map[int32]string{
-		0: "PRODUCT_UNSPECIFIED",
-		1: "PRODUCT_MVM",
-		2: "PRODUCT_PCVM",
-		3: "PRODUCT_MVMC",
-	}
-	Product_value = map[string]int32{
-		"PRODUCT_UNSPECIFIED": 0,
-		"PRODUCT_MVM":         1,
-		"PRODUCT_PCVM":        2,
-		"PRODUCT_MVMC":        3,
-	}
-)
-
-func (x Product) Enum() *Product {
-	p := new(Product)
-	*p = x
-	return p
-}
-
-func (x Product) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (Product) Descriptor() protoreflect.EnumDescriptor {
-	return file_fits_api_v1_common_proto_enumTypes[2].Descriptor()
-}
-
-func (Product) Type() protoreflect.EnumType {
-	return &file_fits_api_v1_common_proto_enumTypes[2]
-}
-
-func (x Product) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use Product.Descriptor instead.
-func (Product) EnumDescriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{2}
-}
-
-// ProductRole is the role granted on all methods and resources of a product within a tenant or project.
-// Product roles are granted with ProductRoleAssignment and map to the tenant, project and resource roles
-// a method requires: admin to admin, editor to editor and viewer to viewer.
-type ProductRole int32
-
-const (
-	// PRODUCT_ROLE_UNSPECIFIED is not specified
-	ProductRole_PRODUCT_ROLE_UNSPECIFIED ProductRole = 0
-	// PRODUCT_ROLE_ADMIN grants the admin role on the product
-	ProductRole_PRODUCT_ROLE_ADMIN ProductRole = 1
-	// PRODUCT_ROLE_EDITOR grants the editor role on the product
-	ProductRole_PRODUCT_ROLE_EDITOR ProductRole = 2
-	// PRODUCT_ROLE_VIEWER grants the viewer role on the product
-	ProductRole_PRODUCT_ROLE_VIEWER ProductRole = 3
-)
-
-// Enum value maps for ProductRole.
-var (
-	ProductRole_name = map[int32]string{
-		0: "PRODUCT_ROLE_UNSPECIFIED",
-		1: "PRODUCT_ROLE_ADMIN",
-		2: "PRODUCT_ROLE_EDITOR",
-		3: "PRODUCT_ROLE_VIEWER",
-	}
-	ProductRole_value = map[string]int32{
-		"PRODUCT_ROLE_UNSPECIFIED": 0,
-		"PRODUCT_ROLE_ADMIN":       1,
-		"PRODUCT_ROLE_EDITOR":      2,
-		"PRODUCT_ROLE_VIEWER":      3,
-	}
-)
-
-func (x ProductRole) Enum() *ProductRole {
-	p := new(ProductRole)
-	*p = x
-	return p
-}
-
-func (x ProductRole) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (ProductRole) Descriptor() protoreflect.EnumDescriptor {
-	return file_fits_api_v1_common_proto_enumTypes[3].Descriptor()
-}
-
-func (ProductRole) Type() protoreflect.EnumType {
-	return &file_fits_api_v1_common_proto_enumTypes[3]
-}
-
-func (x ProductRole) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use ProductRole.Descriptor instead.
-func (ProductRole) EnumDescriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{3}
-}
-
-// ResourceType identifies the resource type a resource scoped service acts on.
-// The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.
-type ResourceType int32
-
-const (
-	// RESOURCE_TYPE_UNSPECIFIED is not specified
-	ResourceType_RESOURCE_TYPE_UNSPECIFIED ResourceType = 0
-	// RESOURCE_TYPE_MANAGED_VM identifies a ManagedVM (fits.api.mvm.v1.ManagedVM)
-	ResourceType_RESOURCE_TYPE_MANAGED_VM ResourceType = 1
-	// RESOURCE_TYPE_PUBLIC_CLOUD_VM identifies a VM (fits.api.pcvm.v1.PublicCloudVM)
-	ResourceType_RESOURCE_TYPE_PUBLIC_CLOUD_VM ResourceType = 2
-	// RESOURCE_TYPE_TENANT_CONFIG contains custom configs for a tenant (fits.api.v1.TenantConfig)
-	ResourceType_RESOURCE_TYPE_TENANT_CONFIG ResourceType = 3
-)
-
-// Enum value maps for ResourceType.
-var (
-	ResourceType_name = map[int32]string{
-		0: "RESOURCE_TYPE_UNSPECIFIED",
-		1: "RESOURCE_TYPE_MANAGED_VM",
-		2: "RESOURCE_TYPE_PUBLIC_CLOUD_VM",
-		3: "RESOURCE_TYPE_TENANT_CONFIG",
-	}
-	ResourceType_value = map[string]int32{
-		"RESOURCE_TYPE_UNSPECIFIED":     0,
-		"RESOURCE_TYPE_MANAGED_VM":      1,
-		"RESOURCE_TYPE_PUBLIC_CLOUD_VM": 2,
-		"RESOURCE_TYPE_TENANT_CONFIG":   3,
-	}
-)
-
-func (x ResourceType) Enum() *ResourceType {
-	p := new(ResourceType)
-	*p = x
-	return p
-}
-
-func (x ResourceType) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (ResourceType) Descriptor() protoreflect.EnumDescriptor {
-	return file_fits_api_v1_common_proto_enumTypes[4].Descriptor()
-}
-
-func (ResourceType) Type() protoreflect.EnumType {
-	return &file_fits_api_v1_common_proto_enumTypes[4]
-}
-
-func (x ResourceType) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use ResourceType.Descriptor instead.
-func (ResourceType) EnumDescriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{4}
-}
-
-// ResourceRole defines the role required of a logged-in user to invoke this resource-scoped service.
-// Resource roles are independent of project roles.
-type ResourceRole int32
-
-const (
-	// RESOURCE_ROLE_UNSPECIFIED is not specified
-	ResourceRole_RESOURCE_ROLE_UNSPECIFIED ResourceRole = 0
-	// RESOURCE_ROLE_ADMIN the logged in user needs at least admin role to call this method
-	ResourceRole_RESOURCE_ROLE_ADMIN ResourceRole = 1
-	// RESOURCE_ROLE_EDITOR the logged in user needs at least editor role to call this method
-	ResourceRole_RESOURCE_ROLE_EDITOR ResourceRole = 2
-	// RESOURCE_ROLE_VIEWER the logged in user needs at least viewer role to call this method
-	ResourceRole_RESOURCE_ROLE_VIEWER ResourceRole = 3
-)
-
-// Enum value maps for ResourceRole.
-var (
-	ResourceRole_name = map[int32]string{
-		0: "RESOURCE_ROLE_UNSPECIFIED",
-		1: "RESOURCE_ROLE_ADMIN",
-		2: "RESOURCE_ROLE_EDITOR",
-		3: "RESOURCE_ROLE_VIEWER",
-	}
-	ResourceRole_value = map[string]int32{
-		"RESOURCE_ROLE_UNSPECIFIED": 0,
-		"RESOURCE_ROLE_ADMIN":       1,
-		"RESOURCE_ROLE_EDITOR":      2,
-		"RESOURCE_ROLE_VIEWER":      3,
-	}
-)
-
-func (x ResourceRole) Enum() *ResourceRole {
-	p := new(ResourceRole)
-	*p = x
-	return p
-}
-
-func (x ResourceRole) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (ResourceRole) Descriptor() protoreflect.EnumDescriptor {
-	return file_fits_api_v1_common_proto_enumTypes[5].Descriptor()
-}
-
-func (ResourceRole) Type() protoreflect.EnumType {
-	return &file_fits_api_v1_common_proto_enumTypes[5]
-}
-
-func (x ResourceRole) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use ResourceRole.Descriptor instead.
-func (ResourceRole) EnumDescriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{5}
-}
-
 // Visibility of a method
 type Visibility int32
 
@@ -430,11 +61,11 @@ func (x Visibility) String() string {
 }
 
 func (Visibility) Descriptor() protoreflect.EnumDescriptor {
-	return file_fits_api_v1_common_proto_enumTypes[6].Descriptor()
+	return file_fits_api_v1_common_proto_enumTypes[0].Descriptor()
 }
 
 func (Visibility) Type() protoreflect.EnumType {
-	return &file_fits_api_v1_common_proto_enumTypes[6]
+	return &file_fits_api_v1_common_proto_enumTypes[0]
 }
 
 func (x Visibility) Number() protoreflect.EnumNumber {
@@ -443,7 +74,7 @@ func (x Visibility) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Visibility.Descriptor instead.
 func (Visibility) EnumDescriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{6}
+	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{0}
 }
 
 // Auditing option specified per service method
@@ -485,11 +116,11 @@ func (x Auditing) String() string {
 }
 
 func (Auditing) Descriptor() protoreflect.EnumDescriptor {
-	return file_fits_api_v1_common_proto_enumTypes[7].Descriptor()
+	return file_fits_api_v1_common_proto_enumTypes[1].Descriptor()
 }
 
 func (Auditing) Type() protoreflect.EnumType {
-	return &file_fits_api_v1_common_proto_enumTypes[7]
+	return &file_fits_api_v1_common_proto_enumTypes[1]
 }
 
 func (x Auditing) Number() protoreflect.EnumNumber {
@@ -498,10 +129,11 @@ func (x Auditing) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Auditing.Descriptor instead.
 func (Auditing) EnumDescriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{7}
+	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{1}
 }
 
-// RoleContext declares in which context a method's roles apply; only for provider or on-behalf services.
+// RoleContext declares in which context a method's permission applies and in which context a role binding was granted;
+// only for provider or on-behalf services.
 type RoleContext int32
 
 const (
@@ -538,11 +170,11 @@ func (x RoleContext) String() string {
 }
 
 func (RoleContext) Descriptor() protoreflect.EnumDescriptor {
-	return file_fits_api_v1_common_proto_enumTypes[8].Descriptor()
+	return file_fits_api_v1_common_proto_enumTypes[2].Descriptor()
 }
 
 func (RoleContext) Type() protoreflect.EnumType {
-	return &file_fits_api_v1_common_proto_enumTypes[8]
+	return &file_fits_api_v1_common_proto_enumTypes[2]
 }
 
 func (x RoleContext) Number() protoreflect.EnumNumber {
@@ -551,7 +183,71 @@ func (x RoleContext) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RoleContext.Descriptor instead.
 func (RoleContext) EnumDescriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{8}
+	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{2}
+}
+
+// Scope is the kind of scope path a method acts on, see Grant and RoleBinding for the paths.
+// It is derived from the fields of the request message by the generator:
+// namespace (namespace), uuid or id together with project_uuid (resource), project_uuid or project (project), tenant (tenant).
+// The scope method option overrides the derived scope for requests the generator cannot derive it from.
+type Scope int32
+
+const (
+	// SCOPE_UNSPECIFIED is not specified, the scope is derived from the request.
+	Scope_SCOPE_UNSPECIFIED Scope = 0
+	// SCOPE_TENANT is a tenant, path "tenants/<tenant>".
+	Scope_SCOPE_TENANT Scope = 1
+	// SCOPE_PROJECT is a project, path "tenants/<tenant>/projects/<project uuid>".
+	Scope_SCOPE_PROJECT Scope = 2
+	// SCOPE_RESOURCE is a single resource in a project, path "tenants/<tenant>/projects/<project uuid>/<app>/<uuid>".
+	Scope_SCOPE_RESOURCE Scope = 3
+	// SCOPE_NAMESPACE is a config of a namespace, path "tenants/<tenant>/namespaces/<namespace>/configs/<key>".
+	Scope_SCOPE_NAMESPACE Scope = 4
+)
+
+// Enum value maps for Scope.
+var (
+	Scope_name = map[int32]string{
+		0: "SCOPE_UNSPECIFIED",
+		1: "SCOPE_TENANT",
+		2: "SCOPE_PROJECT",
+		3: "SCOPE_RESOURCE",
+		4: "SCOPE_NAMESPACE",
+	}
+	Scope_value = map[string]int32{
+		"SCOPE_UNSPECIFIED": 0,
+		"SCOPE_TENANT":      1,
+		"SCOPE_PROJECT":     2,
+		"SCOPE_RESOURCE":    3,
+		"SCOPE_NAMESPACE":   4,
+	}
+)
+
+func (x Scope) Enum() *Scope {
+	p := new(Scope)
+	*p = x
+	return p
+}
+
+func (x Scope) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Scope) Descriptor() protoreflect.EnumDescriptor {
+	return file_fits_api_v1_common_proto_enumTypes[3].Descriptor()
+}
+
+func (Scope) Type() protoreflect.EnumType {
+	return &file_fits_api_v1_common_proto_enumTypes[3]
+}
+
+func (x Scope) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Scope.Descriptor instead.
+func (Scope) EnumDescriptor() ([]byte, []int) {
+	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{3}
 }
 
 // OptimisticLockingStrategy defines how optimistic locking should be handled.
@@ -593,11 +289,11 @@ func (x OptimisticLockingStrategy) String() string {
 }
 
 func (OptimisticLockingStrategy) Descriptor() protoreflect.EnumDescriptor {
-	return file_fits_api_v1_common_proto_enumTypes[9].Descriptor()
+	return file_fits_api_v1_common_proto_enumTypes[4].Descriptor()
 }
 
 func (OptimisticLockingStrategy) Type() protoreflect.EnumType {
-	return &file_fits_api_v1_common_proto_enumTypes[9]
+	return &file_fits_api_v1_common_proto_enumTypes[4]
 }
 
 func (x OptimisticLockingStrategy) Number() protoreflect.EnumNumber {
@@ -606,269 +302,8 @@ func (x OptimisticLockingStrategy) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OptimisticLockingStrategy.Descriptor instead.
 func (OptimisticLockingStrategy) EnumDescriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{9}
+	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{4}
 }
-
-// ProductRoleAssignment grants a product role on all methods and resources of a product within a tenant or project.
-//
-// A tenant scoped assignment grants the product's tenant scoped methods of the tenant and the product's
-// project and resource scoped methods in all projects of the tenant, including projects created later.
-// A project scoped assignment grants the product's project and resource scoped methods in the project.
-// It also makes the user a guest of the project's tenant, which grants the product's tenant scoped methods
-// allowing TENANT_ROLE_GUEST (e.g. the lookup fits.api.mvm.v1.ContactService/List), see TENANT_ROLE_GUEST.
-type ProductRoleAssignment struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Product the role applies to.
-	Product Product `protobuf:"varint,1,opt,name=product,proto3,enum=fits.api.v1.Product" json:"product,omitempty"`
-	// Role granted on the product.
-	Role ProductRole `protobuf:"varint,2,opt,name=role,proto3,enum=fits.api.v1.ProductRole" json:"role,omitempty"`
-	// Scope of the product role.
-	//
-	// Types that are valid to be assigned to Scope:
-	//
-	//	*ProductRoleAssignment_Tenant
-	//	*ProductRoleAssignment_ProjectUuid
-	Scope isProductRoleAssignment_Scope `protobuf_oneof:"scope"`
-	// Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
-	// role without provider or on-behalf context and is the least privileged value:
-	// it never satisfies a method that requires ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
-	// ROLE_CONTEXT_ON_BEHALF grants the role for acting on behalf of the tenant.
-	Context       RoleContext `protobuf:"varint,5,opt,name=context,proto3,enum=fits.api.v1.RoleContext" json:"context,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ProductRoleAssignment) Reset() {
-	*x = ProductRoleAssignment{}
-	mi := &file_fits_api_v1_common_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ProductRoleAssignment) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ProductRoleAssignment) ProtoMessage() {}
-
-func (x *ProductRoleAssignment) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_common_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ProductRoleAssignment.ProtoReflect.Descriptor instead.
-func (*ProductRoleAssignment) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *ProductRoleAssignment) GetProduct() Product {
-	if x != nil {
-		return x.Product
-	}
-	return Product_PRODUCT_UNSPECIFIED
-}
-
-func (x *ProductRoleAssignment) GetRole() ProductRole {
-	if x != nil {
-		return x.Role
-	}
-	return ProductRole_PRODUCT_ROLE_UNSPECIFIED
-}
-
-func (x *ProductRoleAssignment) GetScope() isProductRoleAssignment_Scope {
-	if x != nil {
-		return x.Scope
-	}
-	return nil
-}
-
-func (x *ProductRoleAssignment) GetTenant() string {
-	if x != nil {
-		if x, ok := x.Scope.(*ProductRoleAssignment_Tenant); ok {
-			return x.Tenant
-		}
-	}
-	return ""
-}
-
-func (x *ProductRoleAssignment) GetProjectUuid() string {
-	if x != nil {
-		if x, ok := x.Scope.(*ProductRoleAssignment_ProjectUuid); ok {
-			return x.ProjectUuid
-		}
-	}
-	return ""
-}
-
-func (x *ProductRoleAssignment) GetContext() RoleContext {
-	if x != nil {
-		return x.Context
-	}
-	return RoleContext_ROLE_CONTEXT_UNSPECIFIED
-}
-
-type isProductRoleAssignment_Scope interface {
-	isProductRoleAssignment_Scope()
-}
-
-type ProductRoleAssignment_Tenant struct {
-	// Tenant the product role applies to, it also covers all projects of the tenant.
-	// Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant.
-	Tenant string `protobuf:"bytes,3,opt,name=tenant,proto3,oneof"`
-}
-
-type ProductRoleAssignment_ProjectUuid struct {
-	// UUID of the project the product role applies to.
-	// The project uuid is unique across tenants, so it also pins the tenant. Unlike permissions it must not be
-	// an asterisk (*): all projects of a tenant are granted with a tenant scope instead.
-	ProjectUuid string `protobuf:"bytes,4,opt,name=project_uuid,json=projectUuid,proto3,oneof"`
-}
-
-func (*ProductRoleAssignment_Tenant) isProductRoleAssignment_Scope() {}
-
-func (*ProductRoleAssignment_ProjectUuid) isProductRoleAssignment_Scope() {}
-
-// ResourceRoleAssignment grants a resource role on a single resource instance.
-type ResourceRoleAssignment struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ResourceType the role applies to.
-	ResourceType ResourceType `protobuf:"varint,1,opt,name=resource_type,json=resourceType,proto3,enum=fits.api.v1.ResourceType" json:"resource_type,omitempty"`
-	// ID of the resource instance. Actual format differs by resource type.
-	ResourceId string `protobuf:"bytes,2,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
-	// Role granted on the resource.
-	Role ResourceRole `protobuf:"varint,3,opt,name=role,proto3,enum=fits.api.v1.ResourceRole" json:"role,omitempty"`
-	// Scope of the resource role.
-	//
-	// Types that are valid to be assigned to Scope:
-	//
-	//	*ResourceRoleAssignment_ProjectUuid
-	//	*ResourceRoleAssignment_Namespace
-	Scope isResourceRoleAssignment_Scope `protobuf_oneof:"scope"`
-	// Tenant the resource belongs to.
-	// Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant.
-	Tenant string `protobuf:"bytes,6,opt,name=tenant,proto3" json:"tenant,omitempty"`
-	// Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
-	// role without provider or on-behalf context and is the least privileged value:
-	// it never satisfies a method that requires ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
-	Context       RoleContext `protobuf:"varint,7,opt,name=context,proto3,enum=fits.api.v1.RoleContext" json:"context,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ResourceRoleAssignment) Reset() {
-	*x = ResourceRoleAssignment{}
-	mi := &file_fits_api_v1_common_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ResourceRoleAssignment) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ResourceRoleAssignment) ProtoMessage() {}
-
-func (x *ResourceRoleAssignment) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_common_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ResourceRoleAssignment.ProtoReflect.Descriptor instead.
-func (*ResourceRoleAssignment) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *ResourceRoleAssignment) GetResourceType() ResourceType {
-	if x != nil {
-		return x.ResourceType
-	}
-	return ResourceType_RESOURCE_TYPE_UNSPECIFIED
-}
-
-func (x *ResourceRoleAssignment) GetResourceId() string {
-	if x != nil {
-		return x.ResourceId
-	}
-	return ""
-}
-
-func (x *ResourceRoleAssignment) GetRole() ResourceRole {
-	if x != nil {
-		return x.Role
-	}
-	return ResourceRole_RESOURCE_ROLE_UNSPECIFIED
-}
-
-func (x *ResourceRoleAssignment) GetScope() isResourceRoleAssignment_Scope {
-	if x != nil {
-		return x.Scope
-	}
-	return nil
-}
-
-func (x *ResourceRoleAssignment) GetProjectUuid() string {
-	if x != nil {
-		if x, ok := x.Scope.(*ResourceRoleAssignment_ProjectUuid); ok {
-			return x.ProjectUuid
-		}
-	}
-	return ""
-}
-
-func (x *ResourceRoleAssignment) GetNamespace() string {
-	if x != nil {
-		if x, ok := x.Scope.(*ResourceRoleAssignment_Namespace); ok {
-			return x.Namespace
-		}
-	}
-	return ""
-}
-
-func (x *ResourceRoleAssignment) GetTenant() string {
-	if x != nil {
-		return x.Tenant
-	}
-	return ""
-}
-
-func (x *ResourceRoleAssignment) GetContext() RoleContext {
-	if x != nil {
-		return x.Context
-	}
-	return RoleContext_ROLE_CONTEXT_UNSPECIFIED
-}
-
-type isResourceRoleAssignment_Scope interface {
-	isResourceRoleAssignment_Scope()
-}
-
-type ResourceRoleAssignment_ProjectUuid struct {
-	// UUID of the project this resource belongs to. May be empty for resource types that are not scoped to a project.
-	ProjectUuid string `protobuf:"bytes,4,opt,name=project_uuid,json=projectUuid,proto3,oneof"`
-}
-
-type ResourceRoleAssignment_Namespace struct {
-	// Namespace is used when the resource has a different scope than a project.
-	Namespace string `protobuf:"bytes,5,opt,name=namespace,proto3,oneof"`
-}
-
-func (*ResourceRoleAssignment_ProjectUuid) isResourceRoleAssignment_Scope() {}
-
-func (*ResourceRoleAssignment_Namespace) isResourceRoleAssignment_Scope() {}
 
 // Paging defines paging for methods with a lot of results
 type Paging struct {
@@ -884,7 +319,7 @@ type Paging struct {
 
 func (x *Paging) Reset() {
 	*x = Paging{}
-	mi := &file_fits_api_v1_common_proto_msgTypes[2]
+	mi := &file_fits_api_v1_common_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -896,7 +331,7 @@ func (x *Paging) String() string {
 func (*Paging) ProtoMessage() {}
 
 func (x *Paging) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_common_proto_msgTypes[2]
+	mi := &file_fits_api_v1_common_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -909,7 +344,7 @@ func (x *Paging) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Paging.ProtoReflect.Descriptor instead.
 func (*Paging) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{2}
+	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *Paging) GetPage() uint64 {
@@ -937,7 +372,7 @@ type Labels struct {
 
 func (x *Labels) Reset() {
 	*x = Labels{}
-	mi := &file_fits_api_v1_common_proto_msgTypes[3]
+	mi := &file_fits_api_v1_common_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -949,7 +384,7 @@ func (x *Labels) String() string {
 func (*Labels) ProtoMessage() {}
 
 func (x *Labels) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_common_proto_msgTypes[3]
+	mi := &file_fits_api_v1_common_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -962,7 +397,7 @@ func (x *Labels) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Labels.ProtoReflect.Descriptor instead.
 func (*Labels) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{3}
+	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *Labels) GetLabels() map[string]string {
@@ -990,7 +425,7 @@ type Meta struct {
 
 func (x *Meta) Reset() {
 	*x = Meta{}
-	mi := &file_fits_api_v1_common_proto_msgTypes[4]
+	mi := &file_fits_api_v1_common_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1002,7 +437,7 @@ func (x *Meta) String() string {
 func (*Meta) ProtoMessage() {}
 
 func (x *Meta) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_common_proto_msgTypes[4]
+	mi := &file_fits_api_v1_common_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1015,7 +450,7 @@ func (x *Meta) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Meta.ProtoReflect.Descriptor instead.
 func (*Meta) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{4}
+	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *Meta) GetLabels() *Labels {
@@ -1059,7 +494,7 @@ type UpdateLabels struct {
 
 func (x *UpdateLabels) Reset() {
 	*x = UpdateLabels{}
-	mi := &file_fits_api_v1_common_proto_msgTypes[5]
+	mi := &file_fits_api_v1_common_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1071,7 +506,7 @@ func (x *UpdateLabels) String() string {
 func (*UpdateLabels) ProtoMessage() {}
 
 func (x *UpdateLabels) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_common_proto_msgTypes[5]
+	mi := &file_fits_api_v1_common_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1084,7 +519,7 @@ func (x *UpdateLabels) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateLabels.ProtoReflect.Descriptor instead.
 func (*UpdateLabels) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{5}
+	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *UpdateLabels) GetUpdate() *Labels {
@@ -1115,7 +550,7 @@ type UpdateMeta struct {
 
 func (x *UpdateMeta) Reset() {
 	*x = UpdateMeta{}
-	mi := &file_fits_api_v1_common_proto_msgTypes[6]
+	mi := &file_fits_api_v1_common_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1127,7 +562,7 @@ func (x *UpdateMeta) String() string {
 func (*UpdateMeta) ProtoMessage() {}
 
 func (x *UpdateMeta) ProtoReflect() protoreflect.Message {
-	mi := &file_fits_api_v1_common_proto_msgTypes[6]
+	mi := &file_fits_api_v1_common_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1140,7 +575,7 @@ func (x *UpdateMeta) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMeta.ProtoReflect.Descriptor instead.
 func (*UpdateMeta) Descriptor() ([]byte, []int) {
-	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{6}
+	return file_fits_api_v1_common_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *UpdateMeta) GetUpdatedAt() *timestamppb.Timestamp {
@@ -1158,22 +593,6 @@ func (x *UpdateMeta) GetLockingStrategy() OptimisticLockingStrategy {
 }
 
 var file_fits_api_v1_common_proto_extTypes = []protoimpl.ExtensionInfo{
-	{
-		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
-		ExtensionType: ([]TenantRole)(nil),
-		Field:         51000,
-		Name:          "fits.api.v1.tenant_roles",
-		Tag:           "varint,51000,rep,packed,name=tenant_roles,enum=fits.api.v1.TenantRole",
-		Filename:      "fits/api/v1/common.proto",
-	},
-	{
-		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
-		ExtensionType: ([]ProjectRole)(nil),
-		Field:         51001,
-		Name:          "fits.api.v1.project_roles",
-		Tag:           "varint,51001,rep,packed,name=project_roles,enum=fits.api.v1.ProjectRole",
-		Filename:      "fits/api/v1/common.proto",
-	},
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: (*RoleContext)(nil),
@@ -1200,26 +619,34 @@ var file_fits_api_v1_common_proto_extTypes = []protoimpl.ExtensionInfo{
 	},
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
-		ExtensionType: ([]ResourceRole)(nil),
-		Field:         51005,
-		Name:          "fits.api.v1.resource_roles",
-		Tag:           "varint,51005,rep,packed,name=resource_roles,enum=fits.api.v1.ResourceRole",
+		ExtensionType: (*string)(nil),
+		Field:         51010,
+		Name:          "fits.api.v1.permission",
+		Tag:           "bytes,51010,opt,name=permission",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
-		ExtendedType:  (*descriptorpb.ServiceOptions)(nil),
-		ExtensionType: (*ResourceType)(nil),
-		Field:         51100,
-		Name:          "fits.api.v1.resource_type",
-		Tag:           "varint,51100,opt,name=resource_type,enum=fits.api.v1.ResourceType",
+		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
+		ExtensionType: (*bool)(nil),
+		Field:         51011,
+		Name:          "fits.api.v1.visible_from_below",
+		Tag:           "varint,51011,opt,name=visible_from_below",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
-		ExtendedType:  (*descriptorpb.ServiceOptions)(nil),
-		ExtensionType: (*Product)(nil),
-		Field:         51101,
-		Name:          "fits.api.v1.product",
-		Tag:           "varint,51101,opt,name=product,enum=fits.api.v1.Product",
+		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
+		ExtensionType: (*Scope)(nil),
+		Field:         51012,
+		Name:          "fits.api.v1.scope",
+		Tag:           "varint,51012,opt,name=scope,enum=fits.api.v1.Scope",
+		Filename:      "fits/api/v1/common.proto",
+	},
+	{
+		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
+		ExtensionType: (*bool)(nil),
+		Field:         51013,
+		Name:          "fits.api.v1.deferred_check",
+		Tag:           "varint,51013,opt,name=deferred_check",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
@@ -1234,44 +661,41 @@ var file_fits_api_v1_common_proto_extTypes = []protoimpl.ExtensionInfo{
 
 // Extension fields to descriptorpb.MethodOptions.
 var (
-	// TenantRoles are used to define which tenant role a logged in user must provide to call this method
-	//
-	// repeated fits.api.v1.TenantRole tenant_roles = 51000;
-	E_TenantRoles = &file_fits_api_v1_common_proto_extTypes[0]
-	// ProjectRoles are used to define which project role a logged in user must provide to call this method
-	//
-	// repeated fits.api.v1.ProjectRole project_roles = 51001;
-	E_ProjectRoles = &file_fits_api_v1_common_proto_extTypes[1]
-	// RoleContext sets the context the roles above apply in; only for provider or on-behalf services.
+	// RoleContext sets the context the permission applies in; only for provider or on-behalf services.
 	//
 	// optional fits.api.v1.RoleContext role_context = 51002;
-	E_RoleContext = &file_fits_api_v1_common_proto_extTypes[2]
+	E_RoleContext = &file_fits_api_v1_common_proto_extTypes[0]
 	// Visibility defines the visibility of this method, this is used to have public or self visible methods
 	//
 	// optional fits.api.v1.Visibility visibility = 51003;
-	E_Visibility = &file_fits_api_v1_common_proto_extTypes[3]
+	E_Visibility = &file_fits_api_v1_common_proto_extTypes[1]
 	// Auditing defines if calls to this method should be audited or not
 	//
 	// optional fits.api.v1.Auditing auditing = 51004;
-	E_Auditing = &file_fits_api_v1_common_proto_extTypes[4]
-	// ResourceRoles are used to define which resource role a logged in user must provide to call this method
+	E_Auditing = &file_fits_api_v1_common_proto_extTypes[2]
+	// Permission is the permission a caller needs to call this method, in the form "<app>.<resource>.<verb>", e.g. "mvm.vms.get".
+	// Every method which is neither public nor self visible declares exactly one permission.
+	// The permissions are granted by the roles of the role catalog (roles.yaml).
 	//
-	// repeated fits.api.v1.ResourceRole resource_roles = 51005;
-	E_ResourceRoles = &file_fits_api_v1_common_proto_extTypes[5]
-)
-
-// Extension fields to descriptorpb.ServiceOptions.
-var (
-	// ResourceType defines the resource all resource scoped methods of this service act on.
-	// Required whenever a method of this service sets resource_roles.
+	// optional string permission = 51010;
+	E_Permission = &file_fits_api_v1_common_proto_extTypes[3]
+	// VisibleFromBelow marks a read method (verb get or list) which is also granted if the caller has a binding
+	// anywhere below the scope of the request, e.g. a binding on a project grants the lookups of its tenant.
 	//
-	// optional fits.api.v1.ResourceType resource_type = 51100;
-	E_ResourceType = &file_fits_api_v1_common_proto_extTypes[6]
-	// Product defines the product all methods of this service belong to.
-	// Services without a product are core services.
+	// optional bool visible_from_below = 51011;
+	E_VisibleFromBelow = &file_fits_api_v1_common_proto_extTypes[4]
+	// Scope overrides the scope derived from the request message.
+	// It is needed where the scope can not be derived, e.g. for requests which only wrap another request (Validate*).
 	//
-	// optional fits.api.v1.Product product = 51101;
-	E_Product = &file_fits_api_v1_common_proto_extTypes[7]
+	// optional fits.api.v1.Scope scope = 51012;
+	E_Scope = &file_fits_api_v1_common_proto_extTypes[5]
+	// DeferredCheck marks a method whose scope path can not be built from the request, because the service
+	// only knows it after loading the resource, e.g. tenant configs which are addressed by uuid but authorized by namespace and key.
+	// The interceptor can only require the permission on or below the tenant of the request (as for visible_from_below),
+	// the service must check the permission again against the scope path of the loaded resource.
+	//
+	// optional bool deferred_check = 51013;
+	E_DeferredCheck = &file_fits_api_v1_common_proto_extTypes[6]
 )
 
 // Extension fields to descriptorpb.EnumValueOptions.
@@ -1279,36 +703,14 @@ var (
 	// StringValue which can be set to a enum
 	//
 	// optional string enum_string_value = 52000;
-	E_EnumStringValue = &file_fits_api_v1_common_proto_extTypes[8]
+	E_EnumStringValue = &file_fits_api_v1_common_proto_extTypes[7]
 )
 
 var File_fits_api_v1_common_proto protoreflect.FileDescriptor
 
 const file_fits_api_v1_common_proto_rawDesc = "" +
 	"\n" +
-	"\x18fits/api/v1/common.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a google/protobuf/descriptor.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb1\x02\n" +
-	"\x15ProductRoleAssignment\x12:\n" +
-	"\aproduct\x18\x01 \x01(\x0e2\x14.fits.api.v1.ProductB\n" +
-	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\aproduct\x128\n" +
-	"\x04role\x18\x02 \x01(\x0e2\x18.fits.api.v1.ProductRoleB\n" +
-	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\x04role\x12%\n" +
-	"\x06tenant\x18\x03 \x01(\tB\v\xbaH\br\x06\x90\xb4\xae\xb1\x02\x01H\x00R\x06tenant\x12-\n" +
-	"\fproject_uuid\x18\x04 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\vprojectUuid\x12<\n" +
-	"\acontext\x18\x05 \x01(\x0e2\x18.fits.api.v1.RoleContextB\b\xbaH\x05\x82\x01\x02\x10\x01R\acontextB\x0e\n" +
-	"\x05scope\x12\x05\xbaH\x02\b\x01\"\x9c\x03\n" +
-	"\x16ResourceRoleAssignment\x12J\n" +
-	"\rresource_type\x18\x01 \x01(\x0e2\x19.fits.api.v1.ResourceTypeB\n" +
-	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\fresourceType\x12+\n" +
-	"\vresource_id\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80\x02R\n" +
-	"resourceId\x129\n" +
-	"\x04role\x18\x03 \x01(\x0e2\x19.fits.api.v1.ResourceRoleB\n" +
-	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\x04role\x120\n" +
-	"\fproject_uuid\x18\x04 \x01(\tB\v\xbaH\br\x06\x98\xb4\xae\xb1\x02\x01H\x00R\vprojectUuid\x12)\n" +
-	"\tnamespace\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18-H\x00R\tnamespace\x12#\n" +
-	"\x06tenant\x18\x06 \x01(\tB\v\xbaH\br\x06\x90\xb4\xae\xb1\x02\x01R\x06tenant\x12<\n" +
-	"\acontext\x18\a \x01(\x0e2\x18.fits.api.v1.RoleContextB\b\xbaH\x05\x82\x01\x02\x10\x01R\acontextB\x0e\n" +
-	"\x05scope\x12\x05\xbaH\x02\b\x01\"O\n" +
+	"\x18fits/api/v1/common.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a google/protobuf/descriptor.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"O\n" +
 	"\x06Paging\x12\x17\n" +
 	"\x04page\x18\x01 \x01(\x04H\x00R\x04page\x88\x01\x01\x12\x19\n" +
 	"\x05count\x18\x02 \x01(\x04H\x01R\x05count\x88\x01\x01B\a\n" +
@@ -1336,40 +738,7 @@ const file_fits_api_v1_common_proto_rawDesc = "" +
 	"UpdateMeta\x129\n" +
 	"\n" +
 	"updated_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12[\n" +
-	"\x10locking_strategy\x18\x02 \x01(\x0e2&.fits.api.v1.OptimisticLockingStrategyB\b\xbaH\x05\x82\x01\x02\x10\x01R\x0flockingStrategy*\x87\x01\n" +
-	"\n" +
-	"TenantRole\x12\x1b\n" +
-	"\x17TENANT_ROLE_UNSPECIFIED\x10\x00\x12\x15\n" +
-	"\x11TENANT_ROLE_ADMIN\x10\x01\x12\x16\n" +
-	"\x12TENANT_ROLE_EDITOR\x10\x02\x12\x16\n" +
-	"\x12TENANT_ROLE_VIEWER\x10\x03\x12\x15\n" +
-	"\x11TENANT_ROLE_GUEST\x10\x04*\x8d\x01\n" +
-	"\vProjectRole\x12\x1c\n" +
-	"\x18PROJECT_ROLE_UNSPECIFIED\x10\x00\x12\x16\n" +
-	"\x12PROJECT_ROLE_ADMIN\x10\x01\x12\x17\n" +
-	"\x13PROJECT_ROLE_EDITOR\x10\x02\x12\x17\n" +
-	"\x13PROJECT_ROLE_VIEWER\x10\x03\x12\x16\n" +
-	"\x12PROJECT_ROLE_GUEST\x10\x04*t\n" +
-	"\aProduct\x12\x17\n" +
-	"\x13PRODUCT_UNSPECIFIED\x10\x00\x12\x18\n" +
-	"\vPRODUCT_MVM\x10\x01\x1a\a\x82\xb2\x19\x03mvm\x12\x1a\n" +
-	"\fPRODUCT_PCVM\x10\x02\x1a\b\x82\xb2\x19\x04pcvm\x12\x1a\n" +
-	"\fPRODUCT_MVMC\x10\x03\x1a\b\x82\xb2\x19\x04mvmc*u\n" +
-	"\vProductRole\x12\x1c\n" +
-	"\x18PRODUCT_ROLE_UNSPECIFIED\x10\x00\x12\x16\n" +
-	"\x12PRODUCT_ROLE_ADMIN\x10\x01\x12\x17\n" +
-	"\x13PRODUCT_ROLE_EDITOR\x10\x02\x12\x17\n" +
-	"\x13PRODUCT_ROLE_VIEWER\x10\x03*\x8f\x01\n" +
-	"\fResourceType\x12\x1d\n" +
-	"\x19RESOURCE_TYPE_UNSPECIFIED\x10\x00\x12\x1c\n" +
-	"\x18RESOURCE_TYPE_MANAGED_VM\x10\x01\x12!\n" +
-	"\x1dRESOURCE_TYPE_PUBLIC_CLOUD_VM\x10\x02\x12\x1f\n" +
-	"\x1bRESOURCE_TYPE_TENANT_CONFIG\x10\x03*z\n" +
-	"\fResourceRole\x12\x1d\n" +
-	"\x19RESOURCE_ROLE_UNSPECIFIED\x10\x00\x12\x17\n" +
-	"\x13RESOURCE_ROLE_ADMIN\x10\x01\x12\x18\n" +
-	"\x14RESOURCE_ROLE_EDITOR\x10\x02\x12\x18\n" +
-	"\x14RESOURCE_ROLE_VIEWER\x10\x03*T\n" +
+	"\x10locking_strategy\x18\x02 \x01(\x0e2&.fits.api.v1.OptimisticLockingStrategyB\b\xbaH\x05\x82\x01\x02\x10\x01R\x0flockingStrategy*T\n" +
 	"\n" +
 	"Visibility\x12\x1a\n" +
 	"\x16VISIBILITY_UNSPECIFIED\x10\x00\x12\x15\n" +
@@ -1382,21 +751,28 @@ const file_fits_api_v1_common_proto_rawDesc = "" +
 	"\vRoleContext\x12\x1c\n" +
 	"\x18ROLE_CONTEXT_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15ROLE_CONTEXT_PROVIDER\x10\x01\x12\x1a\n" +
-	"\x16ROLE_CONTEXT_ON_BEHALF\x10\x02*\x98\x01\n" +
+	"\x16ROLE_CONTEXT_ON_BEHALF\x10\x02*l\n" +
+	"\x05Scope\x12\x15\n" +
+	"\x11SCOPE_UNSPECIFIED\x10\x00\x12\x10\n" +
+	"\fSCOPE_TENANT\x10\x01\x12\x11\n" +
+	"\rSCOPE_PROJECT\x10\x02\x12\x12\n" +
+	"\x0eSCOPE_RESOURCE\x10\x03\x12\x13\n" +
+	"\x0fSCOPE_NAMESPACE\x10\x04*\x98\x01\n" +
 	"\x19OptimisticLockingStrategy\x12+\n" +
 	"'OPTIMISTIC_LOCKING_STRATEGY_UNSPECIFIED\x10\x00\x12&\n" +
 	"\"OPTIMISTIC_LOCKING_STRATEGY_CLIENT\x10\x01\x12&\n" +
-	"\"OPTIMISTIC_LOCKING_STRATEGY_SERVER\x10\x02:\\\n" +
-	"\ftenant_roles\x12\x1e.google.protobuf.MethodOptions\x18\xb8\x8e\x03 \x03(\x0e2\x17.fits.api.v1.TenantRoleR\vtenantRoles:_\n" +
-	"\rproject_roles\x12\x1e.google.protobuf.MethodOptions\x18\xb9\x8e\x03 \x03(\x0e2\x18.fits.api.v1.ProjectRoleR\fprojectRoles:]\n" +
+	"\"OPTIMISTIC_LOCKING_STRATEGY_SERVER\x10\x02:]\n" +
 	"\frole_context\x12\x1e.google.protobuf.MethodOptions\x18\xba\x8e\x03 \x01(\x0e2\x18.fits.api.v1.RoleContextR\vroleContext:Y\n" +
 	"\n" +
 	"visibility\x12\x1e.google.protobuf.MethodOptions\x18\xbb\x8e\x03 \x01(\x0e2\x17.fits.api.v1.VisibilityR\n" +
 	"visibility:S\n" +
-	"\bauditing\x12\x1e.google.protobuf.MethodOptions\x18\xbc\x8e\x03 \x01(\x0e2\x15.fits.api.v1.AuditingR\bauditing:b\n" +
-	"\x0eresource_roles\x12\x1e.google.protobuf.MethodOptions\x18\xbd\x8e\x03 \x03(\x0e2\x19.fits.api.v1.ResourceRoleR\rresourceRoles:a\n" +
-	"\rresource_type\x12\x1f.google.protobuf.ServiceOptions\x18\x9c\x8f\x03 \x01(\x0e2\x19.fits.api.v1.ResourceTypeR\fresourceType:Q\n" +
-	"\aproduct\x12\x1f.google.protobuf.ServiceOptions\x18\x9d\x8f\x03 \x01(\x0e2\x14.fits.api.v1.ProductR\aproduct:O\n" +
+	"\bauditing\x12\x1e.google.protobuf.MethodOptions\x18\xbc\x8e\x03 \x01(\x0e2\x15.fits.api.v1.AuditingR\bauditing:@\n" +
+	"\n" +
+	"permission\x12\x1e.google.protobuf.MethodOptions\x18\u008e\x03 \x01(\tR\n" +
+	"permission:N\n" +
+	"\x12visible_from_below\x12\x1e.google.protobuf.MethodOptions\x18Î\x03 \x01(\bR\x10visibleFromBelow:J\n" +
+	"\x05scope\x12\x1e.google.protobuf.MethodOptions\x18Ď\x03 \x01(\x0e2\x12.fits.api.v1.ScopeR\x05scope:G\n" +
+	"\x0edeferred_check\x12\x1e.google.protobuf.MethodOptions\x18Ŏ\x03 \x01(\bR\rdeferredCheck:O\n" +
 	"\x11enum_string_value\x12!.google.protobuf.EnumValueOptions\x18\xa0\x96\x03 \x01(\tR\x0fenumStringValueB\x97\x01\n" +
 	"\x0fcom.fits.api.v1B\vCommonProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
@@ -1412,68 +788,49 @@ func file_fits_api_v1_common_proto_rawDescGZIP() []byte {
 	return file_fits_api_v1_common_proto_rawDescData
 }
 
-var file_fits_api_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 10)
-var file_fits_api_v1_common_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_fits_api_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
+var file_fits_api_v1_common_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_fits_api_v1_common_proto_goTypes = []any{
-	(TenantRole)(0),                       // 0: fits.api.v1.TenantRole
-	(ProjectRole)(0),                      // 1: fits.api.v1.ProjectRole
-	(Product)(0),                          // 2: fits.api.v1.Product
-	(ProductRole)(0),                      // 3: fits.api.v1.ProductRole
-	(ResourceType)(0),                     // 4: fits.api.v1.ResourceType
-	(ResourceRole)(0),                     // 5: fits.api.v1.ResourceRole
-	(Visibility)(0),                       // 6: fits.api.v1.Visibility
-	(Auditing)(0),                         // 7: fits.api.v1.Auditing
-	(RoleContext)(0),                      // 8: fits.api.v1.RoleContext
-	(OptimisticLockingStrategy)(0),        // 9: fits.api.v1.OptimisticLockingStrategy
-	(*ProductRoleAssignment)(nil),         // 10: fits.api.v1.ProductRoleAssignment
-	(*ResourceRoleAssignment)(nil),        // 11: fits.api.v1.ResourceRoleAssignment
-	(*Paging)(nil),                        // 12: fits.api.v1.Paging
-	(*Labels)(nil),                        // 13: fits.api.v1.Labels
-	(*Meta)(nil),                          // 14: fits.api.v1.Meta
-	(*UpdateLabels)(nil),                  // 15: fits.api.v1.UpdateLabels
-	(*UpdateMeta)(nil),                    // 16: fits.api.v1.UpdateMeta
-	nil,                                   // 17: fits.api.v1.Labels.LabelsEntry
-	(*timestamppb.Timestamp)(nil),         // 18: google.protobuf.Timestamp
-	(*descriptorpb.MethodOptions)(nil),    // 19: google.protobuf.MethodOptions
-	(*descriptorpb.ServiceOptions)(nil),   // 20: google.protobuf.ServiceOptions
-	(*descriptorpb.EnumValueOptions)(nil), // 21: google.protobuf.EnumValueOptions
+	(Visibility)(0),                       // 0: fits.api.v1.Visibility
+	(Auditing)(0),                         // 1: fits.api.v1.Auditing
+	(RoleContext)(0),                      // 2: fits.api.v1.RoleContext
+	(Scope)(0),                            // 3: fits.api.v1.Scope
+	(OptimisticLockingStrategy)(0),        // 4: fits.api.v1.OptimisticLockingStrategy
+	(*Paging)(nil),                        // 5: fits.api.v1.Paging
+	(*Labels)(nil),                        // 6: fits.api.v1.Labels
+	(*Meta)(nil),                          // 7: fits.api.v1.Meta
+	(*UpdateLabels)(nil),                  // 8: fits.api.v1.UpdateLabels
+	(*UpdateMeta)(nil),                    // 9: fits.api.v1.UpdateMeta
+	nil,                                   // 10: fits.api.v1.Labels.LabelsEntry
+	(*timestamppb.Timestamp)(nil),         // 11: google.protobuf.Timestamp
+	(*descriptorpb.MethodOptions)(nil),    // 12: google.protobuf.MethodOptions
+	(*descriptorpb.EnumValueOptions)(nil), // 13: google.protobuf.EnumValueOptions
 }
 var file_fits_api_v1_common_proto_depIdxs = []int32{
-	2,  // 0: fits.api.v1.ProductRoleAssignment.product:type_name -> fits.api.v1.Product
-	3,  // 1: fits.api.v1.ProductRoleAssignment.role:type_name -> fits.api.v1.ProductRole
-	8,  // 2: fits.api.v1.ProductRoleAssignment.context:type_name -> fits.api.v1.RoleContext
-	4,  // 3: fits.api.v1.ResourceRoleAssignment.resource_type:type_name -> fits.api.v1.ResourceType
-	5,  // 4: fits.api.v1.ResourceRoleAssignment.role:type_name -> fits.api.v1.ResourceRole
-	8,  // 5: fits.api.v1.ResourceRoleAssignment.context:type_name -> fits.api.v1.RoleContext
-	17, // 6: fits.api.v1.Labels.labels:type_name -> fits.api.v1.Labels.LabelsEntry
-	13, // 7: fits.api.v1.Meta.labels:type_name -> fits.api.v1.Labels
-	18, // 8: fits.api.v1.Meta.created_at:type_name -> google.protobuf.Timestamp
-	18, // 9: fits.api.v1.Meta.updated_at:type_name -> google.protobuf.Timestamp
-	13, // 10: fits.api.v1.UpdateLabels.update:type_name -> fits.api.v1.Labels
-	18, // 11: fits.api.v1.UpdateMeta.updated_at:type_name -> google.protobuf.Timestamp
-	9,  // 12: fits.api.v1.UpdateMeta.locking_strategy:type_name -> fits.api.v1.OptimisticLockingStrategy
-	19, // 13: fits.api.v1.tenant_roles:extendee -> google.protobuf.MethodOptions
-	19, // 14: fits.api.v1.project_roles:extendee -> google.protobuf.MethodOptions
-	19, // 15: fits.api.v1.role_context:extendee -> google.protobuf.MethodOptions
-	19, // 16: fits.api.v1.visibility:extendee -> google.protobuf.MethodOptions
-	19, // 17: fits.api.v1.auditing:extendee -> google.protobuf.MethodOptions
-	19, // 18: fits.api.v1.resource_roles:extendee -> google.protobuf.MethodOptions
-	20, // 19: fits.api.v1.resource_type:extendee -> google.protobuf.ServiceOptions
-	20, // 20: fits.api.v1.product:extendee -> google.protobuf.ServiceOptions
-	21, // 21: fits.api.v1.enum_string_value:extendee -> google.protobuf.EnumValueOptions
-	0,  // 22: fits.api.v1.tenant_roles:type_name -> fits.api.v1.TenantRole
-	1,  // 23: fits.api.v1.project_roles:type_name -> fits.api.v1.ProjectRole
-	8,  // 24: fits.api.v1.role_context:type_name -> fits.api.v1.RoleContext
-	6,  // 25: fits.api.v1.visibility:type_name -> fits.api.v1.Visibility
-	7,  // 26: fits.api.v1.auditing:type_name -> fits.api.v1.Auditing
-	5,  // 27: fits.api.v1.resource_roles:type_name -> fits.api.v1.ResourceRole
-	4,  // 28: fits.api.v1.resource_type:type_name -> fits.api.v1.ResourceType
-	2,  // 29: fits.api.v1.product:type_name -> fits.api.v1.Product
-	30, // [30:30] is the sub-list for method output_type
-	30, // [30:30] is the sub-list for method input_type
-	22, // [22:30] is the sub-list for extension type_name
-	13, // [13:22] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	10, // 0: fits.api.v1.Labels.labels:type_name -> fits.api.v1.Labels.LabelsEntry
+	6,  // 1: fits.api.v1.Meta.labels:type_name -> fits.api.v1.Labels
+	11, // 2: fits.api.v1.Meta.created_at:type_name -> google.protobuf.Timestamp
+	11, // 3: fits.api.v1.Meta.updated_at:type_name -> google.protobuf.Timestamp
+	6,  // 4: fits.api.v1.UpdateLabels.update:type_name -> fits.api.v1.Labels
+	11, // 5: fits.api.v1.UpdateMeta.updated_at:type_name -> google.protobuf.Timestamp
+	4,  // 6: fits.api.v1.UpdateMeta.locking_strategy:type_name -> fits.api.v1.OptimisticLockingStrategy
+	12, // 7: fits.api.v1.role_context:extendee -> google.protobuf.MethodOptions
+	12, // 8: fits.api.v1.visibility:extendee -> google.protobuf.MethodOptions
+	12, // 9: fits.api.v1.auditing:extendee -> google.protobuf.MethodOptions
+	12, // 10: fits.api.v1.permission:extendee -> google.protobuf.MethodOptions
+	12, // 11: fits.api.v1.visible_from_below:extendee -> google.protobuf.MethodOptions
+	12, // 12: fits.api.v1.scope:extendee -> google.protobuf.MethodOptions
+	12, // 13: fits.api.v1.deferred_check:extendee -> google.protobuf.MethodOptions
+	13, // 14: fits.api.v1.enum_string_value:extendee -> google.protobuf.EnumValueOptions
+	2,  // 15: fits.api.v1.role_context:type_name -> fits.api.v1.RoleContext
+	0,  // 16: fits.api.v1.visibility:type_name -> fits.api.v1.Visibility
+	1,  // 17: fits.api.v1.auditing:type_name -> fits.api.v1.Auditing
+	3,  // 18: fits.api.v1.scope:type_name -> fits.api.v1.Scope
+	19, // [19:19] is the sub-list for method output_type
+	19, // [19:19] is the sub-list for method input_type
+	15, // [15:19] is the sub-list for extension type_name
+	7,  // [7:15] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_fits_api_v1_common_proto_init() }
@@ -1482,24 +839,16 @@ func file_fits_api_v1_common_proto_init() {
 		return
 	}
 	file_fits_api_v1_predefined_rules_proto_init()
-	file_fits_api_v1_common_proto_msgTypes[0].OneofWrappers = []any{
-		(*ProductRoleAssignment_Tenant)(nil),
-		(*ProductRoleAssignment_ProjectUuid)(nil),
-	}
-	file_fits_api_v1_common_proto_msgTypes[1].OneofWrappers = []any{
-		(*ResourceRoleAssignment_ProjectUuid)(nil),
-		(*ResourceRoleAssignment_Namespace)(nil),
-	}
+	file_fits_api_v1_common_proto_msgTypes[0].OneofWrappers = []any{}
 	file_fits_api_v1_common_proto_msgTypes[2].OneofWrappers = []any{}
-	file_fits_api_v1_common_proto_msgTypes[4].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_fits_api_v1_common_proto_rawDesc), len(file_fits_api_v1_common_proto_rawDesc)),
-			NumEnums:      10,
-			NumMessages:   8,
-			NumExtensions: 9,
+			NumEnums:      5,
+			NumMessages:   6,
+			NumExtensions: 8,
 			NumServices:   0,
 		},
 		GoTypes:           file_fits_api_v1_common_proto_goTypes,

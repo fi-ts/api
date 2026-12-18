@@ -8,8 +8,6 @@ import "fits/api/v1/predefined_rules.proto";
 
 // StageService lists available stages.
 service StageService {
-  option (fits.api.v1.product) = PRODUCT_MVM;
-
   // Returns a list of all available stages.
   rpc List(StageServiceListRequest) returns (StageServiceListResponse) {
     option (fits.api.v1.visibility) = VISIBILITY_SELF;

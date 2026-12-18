@@ -1,5 +1,5 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { PermissionsByVisibility } from "./token_pb.js";
+import type { Grant } from "./role_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 /**
@@ -83,15 +83,6 @@ export type ApiKey = Message<"fits.api.v1.ApiKey"> & {
      */
     lastUsedAt?: Timestamp | undefined;
     /**
-     * Permissions limit the methods this api key can call.
-     * If unset the api key inherits the full permissions of the user it belongs to.
-     * If set, the api key can only call the intersection of these permissions and
-     * the permissions of the user it belongs to, see ApiKeyServiceCreateRequest.permissions.
-     *
-     * @generated from field: repeated fits.api.v1.PermissionsByVisibility permissions = 11;
-     */
-    permissions: PermissionsByVisibility[];
-    /**
      * Login is the user handle of the user this api key belongs to.
      * It is used to resolve the user's realm through the realm-lookup service,
      * which resolves by the login handle and not by the user id. It is set at
@@ -102,13 +93,23 @@ export type ApiKey = Message<"fits.api.v1.ApiKey"> & {
     login: string;
     /**
      * Scoped marks the api key as restricted to the intersection of its
-     * permissions and the user's permissions. A scoped api key whose
+     * restrictions and the user's current bindings. A scoped api key whose
      * intersection is empty is rejected on use; it never authenticates with
      * full user permissions.
      *
      * @generated from field: bool scoped = 13;
      */
     scoped: boolean;
+    /**
+     * Restrictions limit what this api key can do.
+     * An unscoped api key uses the bindings of the user it belongs to.
+     * A scoped api key may only use what both its restrictions and the current bindings of the user allow,
+     * grants the user lost since the creation are not usable any more.
+     * An empty intersection fails, it never falls back to the full permissions of the user.
+     *
+     * @generated from field: repeated fits.api.v1.Grant restrictions = 14;
+     */
+    restrictions: Grant[];
 };
 /**
  * Describes the message fits.api.v1.ApiKey.
@@ -135,14 +136,13 @@ export type ApiKeyServiceCreateRequest = Message<"fits.api.v1.ApiKeyServiceCreat
      */
     expiresAt?: Timestamp | undefined;
     /**
-     * Permissions limit the methods this api key can call.
-     * If unset the api key inherits the full permissions of the user it belongs to.
-     * If set, the api key can only call the intersection of these permissions and
-     * the permissions of the user it belongs to.
+     * Restrictions limit what the api key can do. If unset the api key uses the bindings of the user it belongs to.
+     * If set, the api key is scoped and can only use the intersection of these grants and
+     * the current bindings of the user it belongs to. The grants contain concrete permissions, no globs.
      *
-     * @generated from field: repeated fits.api.v1.PermissionsByVisibility permissions = 3;
+     * @generated from field: repeated fits.api.v1.Grant restrictions = 4;
      */
-    permissions: PermissionsByVisibility[];
+    restrictions: Grant[];
 };
 /**
  * Describes the message fits.api.v1.ApiKeyServiceCreateRequest.
