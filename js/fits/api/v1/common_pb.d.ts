@@ -46,6 +46,8 @@ export type ProductRoleAssignment = Message<"fits.api.v1.ProductRoleAssignment">
     } | {
         /**
          * UUID of the project the product role applies to.
+         * The project uuid is unique across tenants, so it also pins the tenant. Unlike permissions it must not be
+         * an asterisk (*): all projects of a tenant are granted with a tenant scope instead.
          *
          * @generated from field: string project_uuid = 4;
          */

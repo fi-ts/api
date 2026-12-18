@@ -89,7 +89,15 @@ func TestValidateProductRoleAssignment(t *testing.T) {
 				a.Scope = &v1.ProductRoleAssignment_ProjectUuid{ProjectUuid: "not-uuid"}
 			}),
 			wantErr:          true,
-			wantErrorMessage: `validation error: project_uuid: must be '*' or a uuid`,
+			wantErrorMessage: `validation error: project_uuid: must be a valid UUID`,
+		},
+		{
+			name: "any project",
+			msg: tenantScoped(func(a *v1.ProductRoleAssignment) {
+				a.Scope = &v1.ProductRoleAssignment_ProjectUuid{ProjectUuid: "*"}
+			}),
+			wantErr:          true,
+			wantErrorMessage: `validation error: project_uuid: must be a valid UUID`,
 		},
 	}
 

@@ -1972,7 +1972,9 @@ Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by 
                   <td>project_uuid</td>
                   <td><a href="#string">string</a></td>
                   <td></td>
-                  <td><p>UUID of the project the product role applies to. </p></td>
+                  <td><p>UUID of the project the product role applies to.
+The project uuid is unique across tenants, so it also pins the tenant. Unlike permissions it must not be
+an asterisk (*): all projects of a tenant are granted with a tenant scope instead. </p></td>
                 </tr>
               
                 <tr>

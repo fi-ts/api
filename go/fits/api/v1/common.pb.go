@@ -726,6 +726,8 @@ type ProductRoleAssignment_Tenant struct {
 
 type ProductRoleAssignment_ProjectUuid struct {
 	// UUID of the project the product role applies to.
+	// The project uuid is unique across tenants, so it also pins the tenant. Unlike permissions it must not be
+	// an asterisk (*): all projects of a tenant are granted with a tenant scope instead.
 	ProjectUuid string `protobuf:"bytes,4,opt,name=project_uuid,json=projectUuid,proto3,oneof"`
 }
 
@@ -1284,14 +1286,14 @@ var File_fits_api_v1_common_proto protoreflect.FileDescriptor
 
 const file_fits_api_v1_common_proto_rawDesc = "" +
 	"\n" +
-	"\x18fits/api/v1/common.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a google/protobuf/descriptor.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb4\x02\n" +
+	"\x18fits/api/v1/common.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a google/protobuf/descriptor.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb1\x02\n" +
 	"\x15ProductRoleAssignment\x12:\n" +
 	"\aproduct\x18\x01 \x01(\x0e2\x14.fits.api.v1.ProductB\n" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\aproduct\x128\n" +
 	"\x04role\x18\x02 \x01(\x0e2\x18.fits.api.v1.ProductRoleB\n" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\x04role\x12%\n" +
-	"\x06tenant\x18\x03 \x01(\tB\v\xbaH\br\x06\x90\xb4\xae\xb1\x02\x01H\x00R\x06tenant\x120\n" +
-	"\fproject_uuid\x18\x04 \x01(\tB\v\xbaH\br\x06\x98\xb4\xae\xb1\x02\x01H\x00R\vprojectUuid\x12<\n" +
+	"\x06tenant\x18\x03 \x01(\tB\v\xbaH\br\x06\x90\xb4\xae\xb1\x02\x01H\x00R\x06tenant\x12-\n" +
+	"\fproject_uuid\x18\x04 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\vprojectUuid\x12<\n" +
 	"\acontext\x18\x05 \x01(\x0e2\x18.fits.api.v1.RoleContextB\b\xbaH\x05\x82\x01\x02\x10\x01R\acontextB\x0e\n" +
 	"\x05scope\x12\x05\xbaH\x02\b\x01\"\x9c\x03\n" +
 	"\x16ResourceRoleAssignment\x12J\n" +

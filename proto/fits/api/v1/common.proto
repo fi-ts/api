@@ -185,7 +185,8 @@ message ProductRoleAssignment {
     // Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant.
     string tenant = 3 [(buf.validate.field).string.(fits.api.v1.is_tenant_subject_permission) = true];
     // UUID of the project the product role applies to.
-    string project_uuid = 4 [(buf.validate.field).string.(fits.api.v1.is_project_subject_permission) = true];
+    // The project uuid is unique across tenants, so it also pins the tenant.
+    string project_uuid = 4 [(buf.validate.field).string.uuid = true];
   }
   // Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
   // role without provider or on-behalf context and is the least privileged value:
