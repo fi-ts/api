@@ -126,9 +126,11 @@ func GetResourceType(req connect.AnyRequest) (v1.ResourceType, bool) {
 	return resource, ok
 }
 
+// IsAuditable reports whether calls to the method should be audited.
+// Methods that are not known are audited as well.
 func IsAuditable(req connect.AnyRequest) bool {
-	_, ok := GetServicePermissions().Auditable[req.Spec().Procedure]
-	return ok
+	auditable, ok := GetServicePermissions().Auditable[req.Spec().Procedure]
+	return !ok || auditable
 }
 
 // GetRoleContext returns the role context the method's roles apply in.
