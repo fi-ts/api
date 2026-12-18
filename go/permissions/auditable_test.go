@@ -34,6 +34,16 @@ func TestIsAuditable(t *testing.T) {
 			want:      false,
 		},
 		{
+			name:      "reflection v1 is not audited",
+			procedure: "/grpc.reflection.v1.ServerReflection/ServerReflectionInfo",
+			want:      false,
+		},
+		{
+			name:      "reflection v1alpha is not audited",
+			procedure: "/grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo",
+			want:      false,
+		},
+		{
 			name:      "unknown method is audited",
 			procedure: "/fits.api.v1.UnknownService/Get",
 			want:      true,

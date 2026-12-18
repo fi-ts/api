@@ -132,7 +132,11 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 			Project:  map[string]bool{},
 			Resource: map[string]bool{},
 		}
-		auditable   = permissions.Auditable{}
+		auditable = permissions.Auditable{
+			// Reflection is allowed for tooling but must not be audited.
+			serverReflectionInfov1alpha1: false,
+			serverReflectionInfo:         false,
+		}
 		services    = []string{}
 		resources   = permissions.Resources{}
 		roleContext = permissions.RoleContext{}
