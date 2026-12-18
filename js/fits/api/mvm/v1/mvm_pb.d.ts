@@ -328,26 +328,6 @@ export type Backup = Message<"fits.api.mvm.v1.Backup"> & {
  */
 export declare const BackupSchema: GenMessage<Backup>;
 /**
- * Encryption configuration of a MVM.
- * Modeled as a message so that encryption options (e.g. a key reference)
- * can be added later without breaking the API.
- *
- * @generated from message fits.api.mvm.v1.Encryption
- */
-export type Encryption = Message<"fits.api.mvm.v1.Encryption"> & {
-    /**
-     * Whether the disks of the MVM are encrypted.
-     *
-     * @generated from field: bool enabled = 1;
-     */
-    enabled: boolean;
-};
-/**
- * Describes the message fits.api.mvm.v1.Encryption.
- * Use `create(EncryptionSchema)` to create a new message.
- */
-export declare const EncryptionSchema: GenMessage<Encryption>;
-/**
  * ManagedVM is a managed VM instance as returned by the API.
  *
  * @generated from message fits.api.mvm.v1.ManagedVM
@@ -391,10 +371,11 @@ export type ManagedVM = Message<"fits.api.mvm.v1.ManagedVM"> & {
     osUuid: string;
     /**
      * UUID of the datacenter location.
+     * Unset while the MVM is in transition (e.g. being provisioned or moved).
      *
-     * @generated from field: string location_uuid = 7;
+     * @generated from field: optional string location_uuid = 7;
      */
-    locationUuid: string;
+    locationUuid?: string | undefined;
     /**
      * UUID of the contact person responsible for this MVM.
      *
@@ -420,27 +401,21 @@ export type ManagedVM = Message<"fits.api.mvm.v1.ManagedVM"> & {
      */
     backup?: Backup | undefined;
     /**
-     * Encryption configuration of the MVM.
-     *
-     * @generated from field: fits.api.mvm.v1.Encryption encryption = 12;
-     */
-    encryption?: Encryption | undefined;
-    /**
      * Status of the MVM.
      *
-     * @generated from field: fits.api.mvm.v1.Status status = 13;
+     * @generated from field: fits.api.mvm.v1.Status status = 12;
      */
     status?: Status | undefined;
     /**
      * Availability level.
      *
-     * @generated from field: fits.api.mvm.v1.Availability availability = 14;
+     * @generated from field: fits.api.mvm.v1.Availability availability = 13;
      */
     availability: Availability;
     /**
      * Service class.
      *
-     * @generated from field: fits.api.mvm.v1.ServiceClass service_class = 15;
+     * @generated from field: fits.api.mvm.v1.ServiceClass service_class = 14;
      */
     serviceClass: ServiceClass;
     /**
@@ -452,7 +427,7 @@ export type ManagedVM = Message<"fits.api.mvm.v1.ManagedVM"> & {
         /**
          * Windows-specific settings (domain + disks).
          *
-         * @generated from field: fits.api.mvm.v1.WindowsDetails windows_details = 16;
+         * @generated from field: fits.api.mvm.v1.WindowsDetails windows_details = 15;
          */
         value: WindowsDetails;
         case: "windowsDetails";
@@ -460,7 +435,7 @@ export type ManagedVM = Message<"fits.api.mvm.v1.ManagedVM"> & {
         /**
          * Linux-specific settings (LDAP + disks).
          *
-         * @generated from field: fits.api.mvm.v1.LinuxDetails linux_details = 17;
+         * @generated from field: fits.api.mvm.v1.LinuxDetails linux_details = 16;
          */
         value: LinuxDetails;
         case: "linuxDetails";
@@ -473,19 +448,19 @@ export type ManagedVM = Message<"fits.api.mvm.v1.ManagedVM"> & {
      * At least one of them is bound to a network interface with its own MAC
      * address; additional IP addresses share an existing interface.
      *
-     * @generated from field: repeated fits.api.mvm.v1.IPAddress ip_addresses = 18;
+     * @generated from field: repeated fits.api.mvm.v1.IPAddress ip_addresses = 17;
      */
     ipAddresses: IPAddress[];
     /**
      * Customer reference provided by the user, e.g. a ticket ID.
      *
-     * @generated from field: string order_reference = 19;
+     * @generated from field: string order_reference = 18;
      */
     orderReference: string;
     /**
      * Snapshots of the MVM.
      *
-     * @generated from field: repeated fits.api.mvm.v1.Snapshot snapshots = 20;
+     * @generated from field: repeated fits.api.mvm.v1.Snapshot snapshots = 19;
      */
     snapshots: Snapshot[];
 };
@@ -713,21 +688,15 @@ export type MVMServiceCreateRequest = Message<"fits.api.mvm.v1.MVMServiceCreateR
      */
     backup?: Backup | undefined;
     /**
-     * Encryption configuration of the MVM.
-     *
-     * @generated from field: fits.api.mvm.v1.Encryption encryption = 11;
-     */
-    encryption?: Encryption | undefined;
-    /**
      * Availability level.
      *
-     * @generated from field: fits.api.mvm.v1.Availability availability = 12;
+     * @generated from field: fits.api.mvm.v1.Availability availability = 11;
      */
     availability: Availability;
     /**
      * Service class; only certain combinations with availability are valid.
      *
-     * @generated from field: fits.api.mvm.v1.ServiceClass service_class = 13;
+     * @generated from field: fits.api.mvm.v1.ServiceClass service_class = 12;
      */
     serviceClass: ServiceClass;
     /**
@@ -739,7 +708,7 @@ export type MVMServiceCreateRequest = Message<"fits.api.mvm.v1.MVMServiceCreateR
         /**
          * Windows-specific settings (domain + disks).
          *
-         * @generated from field: fits.api.mvm.v1.MVMServiceCreateWindowsRequest windows = 14;
+         * @generated from field: fits.api.mvm.v1.MVMServiceCreateWindowsRequest windows = 13;
          */
         value: MVMServiceCreateWindowsRequest;
         case: "windows";
@@ -747,7 +716,7 @@ export type MVMServiceCreateRequest = Message<"fits.api.mvm.v1.MVMServiceCreateR
         /**
          * Linux-specific settings (LDAP + disks).
          *
-         * @generated from field: fits.api.mvm.v1.MVMServiceCreateLinuxRequest linux = 15;
+         * @generated from field: fits.api.mvm.v1.MVMServiceCreateLinuxRequest linux = 14;
          */
         value: MVMServiceCreateLinuxRequest;
         case: "linux";
@@ -758,7 +727,7 @@ export type MVMServiceCreateRequest = Message<"fits.api.mvm.v1.MVMServiceCreateR
     /**
      * Provides the target VLAN for the initial IP address.
      *
-     * @generated from field: fits.api.mvm.v1.InitialIPAddress initial_ip_address = 16;
+     * @generated from field: fits.api.mvm.v1.InitialIPAddress initial_ip_address = 15;
      */
     initialIpAddress?: InitialIPAddress | undefined;
 };
@@ -1488,12 +1457,6 @@ export type MVMServiceReinstallRequest = Message<"fits.api.mvm.v1.MVMServiceRein
      * @generated from field: optional fits.api.mvm.v1.Backup backup = 5;
      */
     backup?: Backup | undefined;
-    /**
-     * Encryption configuration after the reinstall; unset keeps the current value.
-     *
-     * @generated from field: optional fits.api.mvm.v1.Encryption encryption = 6;
-     */
-    encryption?: Encryption | undefined;
 };
 /**
  * Describes the message fits.api.mvm.v1.MVMServiceReinstallRequest.
@@ -1913,6 +1876,7 @@ export declare const MVMService: GenService<{
     };
     /**
      * Returns the list of all MVMs.
+     * Guests only get the MVMs they hold a resource role on.
      *
      * @generated from rpc fits.api.mvm.v1.MVMService.List
      */

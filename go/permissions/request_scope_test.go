@@ -15,6 +15,7 @@ import (
 	// A new API package must be added here, otherwise the tests below fail
 	// because its services cannot be found.
 	_ "github.com/fi-ts/api/go/fits/api/mvm/v1"
+	_ "github.com/fi-ts/api/go/fits/api/mvmc/v1"
 	_ "github.com/fi-ts/api/go/fits/api/pcvm/v1"
 	_ "github.com/fi-ts/api/go/fits/api/v1"
 )
@@ -44,6 +45,29 @@ func TestProjectScopedRequestsExposeProject(t *testing.T) {
 // TestProjectScopedRequestsExposeProject.
 func TestTenantScopedRequestsExposeTenant(t *testing.T) {
 	checkScopedRequests(t, GetServicePermissions().Visibility.Tenant, tenantFields, getTenantFromMessage)
+}
+
+// TestProjectAndResourceScopedRequestsExposeTenant checks that project and
+// resource scoped requests carrying a tenant (e.g. TenantConfigService/Get)
+// expose it, so GetTenantFromRequest finds it for them too.
+func TestProjectAndResourceScopedRequestsExposeTenant(t *testing.T) {
+	perms := GetServicePermissions()
+	withTenant := map[string]bool{}
+	for _, methods := range []map[string]bool{perms.Visibility.Project, perms.Visibility.Resource} {
+		for method := range methods {
+			msg, err := requestMessage(method)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(scopeFieldPaths(msg.Descriptor(), tenantFields)) > 0 {
+				withTenant[method] = true
+			}
+		}
+	}
+	if len(withTenant) == 0 {
+		t.Skip("no project or resource scoped request carries a tenant")
+	}
+	checkScopedRequests(t, withTenant, tenantFields, getTenantFromMessage)
 }
 
 // TestScopeLookupWithoutGetter makes sure the lookups report a message

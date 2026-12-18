@@ -7,7 +7,7 @@ export declare const file_fits_api_mvm_v1_predefined_rules: GenFile;
 /**
  * IsNameCode validates if the given string is a 4-character code consisting of digits and letters.
  *
- * @generated from extension: optional bool is_name_code = 80108951;
+ * @generated from extension: optional bool is_name_code = 90108951;
  */
 export declare const is_name_code: GenExtension<StringRules, boolean>;
 /**
@@ -16,21 +16,21 @@ export declare const is_name_code: GenExtension<StringRules, boolean>;
  * alphanumeric character and is at most 63 characters long. The TLD is alphabetic
  * (2-63 chars), and the total length is at most 253 characters.
  *
- * @generated from extension: optional bool is_fqdn = 80108952;
+ * @generated from extension: optional bool is_fqdn = 90108952;
  */
 export declare const is_fqdn: GenExtension<StringRules, boolean>;
 /**
  * IsOrderReference validates a user-supplied order reference, e.g. a ticket ID:
  * 2-128 characters, no leading/trailing whitespace.
  *
- * @generated from extension: optional bool is_order_reference = 80108953;
+ * @generated from extension: optional bool is_order_reference = 90108953;
  */
 export declare const is_order_reference: GenExtension<StringRules, boolean>;
 /**
  * IsMountPoint validates a Linux mount point: an absolute path without
  * whitespace, e.g. /data/app. Allowed paths are enforced upstream.
  *
- * @generated from extension: optional bool is_mount_point = 80108954;
+ * @generated from extension: optional bool is_mount_point = 90108954;
  */
 export declare const is_mount_point: GenExtension<StringRules, boolean>;
 /**
@@ -39,37 +39,37 @@ export declare const is_mount_point: GenExtension<StringRules, boolean>;
  * OS disks). The stricter rule for data disks (F-Z except R) is enforced on requests
  * only, see MVMServiceAddDisksRequest.
  *
- * @generated from extension: optional bool is_drive_letter = 80108955;
+ * @generated from extension: optional bool is_drive_letter = 90108955;
  */
 export declare const is_drive_letter: GenExtension<StringRules, boolean>;
 /**
  * IsSnapshotName validates a snapshot name: 1-128 alphanumeric characters.
  *
- * @generated from extension: optional bool is_snapshot_name = 80108956;
+ * @generated from extension: optional bool is_snapshot_name = 90108956;
  */
 export declare const is_snapshot_name: GenExtension<StringRules, boolean>;
 /**
  * IsCpuCount validates the number of CPU cores of a MVM.
  *
- * @generated from extension: optional bool is_cpu_count = 80078951;
+ * @generated from extension: optional bool is_cpu_count = 90078951;
  */
 export declare const is_cpu_count: GenExtension<UInt32Rules, boolean>;
 /**
  * IsRamSize validates the RAM size of a MVM in GiB.
  *
- * @generated from extension: optional bool is_ram_size = 80078952;
+ * @generated from extension: optional bool is_ram_size = 90078952;
  */
 export declare const is_ram_size: GenExtension<UInt32Rules, boolean>;
 /**
  * IsDiskSize validates the size of a single MVM disk in GiB.
  *
- * @generated from extension: optional bool is_disk_size = 80088951;
+ * @generated from extension: optional bool is_disk_size = 90088951;
  */
 export declare const is_disk_size: GenExtension<UInt64Rules, boolean>;
 /**
  * IsDiskCount validates the number of disks in a MVM request (at most 8).
  *
- * @generated from extension: optional bool is_disk_count = 80098951;
+ * @generated from extension: optional bool is_disk_count = 90098951;
  */
 export declare const is_disk_count: GenExtension<RepeatedRules, boolean>;
 /**
@@ -78,6 +78,6 @@ export declare const is_disk_count: GenExtension<RepeatedRules, boolean>;
  * disks without a drive letter are ignored. This is stricter than is_drive_letter,
  * which also validates responses.
  *
- * @generated from extension: optional bool is_data_drive_letters = 80098952;
+ * @generated from extension: optional bool is_data_drive_letters = 90098952;
  */
 export declare const is_data_drive_letters: GenExtension<RepeatedRules, boolean>;

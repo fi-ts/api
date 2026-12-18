@@ -669,8 +669,8 @@ const file_fits_api_v1_apikey_proto_rawDesc = "" +
 	"\x06ApiKey\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x12!\n" +
 	"\auser_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x06userId\x12!\n" +
-	"\x05realm\x18\x03 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x05realm\x12\x1f\n" +
-	"\x04name\x18\x04 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x04name\x12)\n" +
+	"\x05realm\x18\x03 \x01(\tB\v\xbaH\br\x06\xc0\x9b\xc1\xd7\x02\x01R\x05realm\x12\x1f\n" +
+	"\x04name\x18\x04 \x01(\tB\v\xbaH\br\x06\xc0\x9b\xc1\xd7\x02\x01R\x04name\x12)\n" +
 	"\x04hash\x18\x05 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\x04hash\x12 \n" +
 	"\x06prefix\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x98\x01\fR\x06prefix\x129\n" +
 	"\n" +
@@ -689,7 +689,7 @@ const file_fits_api_v1_apikey_proto_rawDesc = "" +
 	"\v_revoked_atB\x0f\n" +
 	"\r_last_used_at\"\xd4\x01\n" +
 	"\x1aApiKeyServiceCreateRequest\x12\x1f\n" +
-	"\x04name\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x04name\x12>\n" +
+	"\x04name\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\x9b\xc1\xd7\x02\x01R\x04name\x12>\n" +
 	"\n" +
 	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampH\x00R\texpiresAt\x88\x01\x01\x12F\n" +
 	"\vpermissions\x18\x03 \x03(\v2$.fits.api.v1.PermissionsByVisibilityR\vpermissionsB\r\n" +
@@ -711,11 +711,11 @@ const file_fits_api_v1_apikey_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\"\x1d\n" +
 	"\x1bApiKeyServiceDeleteResponse2\x83\x04\n" +
 	"\rApiKeyService\x12e\n" +
-	"\x06Create\x12'.fits.api.v1.ApiKeyServiceCreateRequest\x1a(.fits.api.v1.ApiKeyServiceCreateResponse\"\b\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x12_\n" +
-	"\x04List\x12%.fits.api.v1.ApiKeyServiceListRequest\x1a&.fits.api.v1.ApiKeyServiceListResponse\"\b\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x12\\\n" +
-	"\x03Get\x12$.fits.api.v1.ApiKeyServiceGetRequest\x1a%.fits.api.v1.ApiKeyServiceGetResponse\"\b\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x12e\n" +
-	"\x06Revoke\x12'.fits.api.v1.ApiKeyServiceRevokeRequest\x1a(.fits.api.v1.ApiKeyServiceRevokeResponse\"\b\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x12e\n" +
-	"\x06Delete\x12'.fits.api.v1.ApiKeyServiceDeleteRequest\x1a(.fits.api.v1.ApiKeyServiceDeleteResponse\"\b\xd8\xf3\x18\x02\xe0\xf3\x18\x01B\x97\x01\n" +
+	"\x06Create\x12'.fits.api.v1.ApiKeyServiceCreateRequest\x1a(.fits.api.v1.ApiKeyServiceCreateResponse\"\b\xd8\xe4\x1d\x02\xe0\xe4\x1d\x01\x12_\n" +
+	"\x04List\x12%.fits.api.v1.ApiKeyServiceListRequest\x1a&.fits.api.v1.ApiKeyServiceListResponse\"\b\xd8\xe4\x1d\x02\xe0\xe4\x1d\x01\x12\\\n" +
+	"\x03Get\x12$.fits.api.v1.ApiKeyServiceGetRequest\x1a%.fits.api.v1.ApiKeyServiceGetResponse\"\b\xd8\xe4\x1d\x02\xe0\xe4\x1d\x01\x12e\n" +
+	"\x06Revoke\x12'.fits.api.v1.ApiKeyServiceRevokeRequest\x1a(.fits.api.v1.ApiKeyServiceRevokeResponse\"\b\xd8\xe4\x1d\x02\xe0\xe4\x1d\x01\x12e\n" +
+	"\x06Delete\x12'.fits.api.v1.ApiKeyServiceDeleteRequest\x1a(.fits.api.v1.ApiKeyServiceDeleteResponse\"\b\xd8\xe4\x1d\x02\xe0\xe4\x1d\x01B\x97\x01\n" +
 	"\x0fcom.fits.api.v1B\vApikeyProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
 var (

@@ -19,6 +19,7 @@ type (
 	tenant     struct{}
 	project    struct{}
 	visibility struct{}
+	resource   struct{}
 )
 
 func (tenant) Get(methodOpts []*descriptorpb.UninterpretedOption) (scopes []string) {
@@ -35,6 +36,15 @@ func (project) Get(methodOpts []*descriptorpb.UninterpretedOption) (scopes []str
 		v1.ProjectRole_PROJECT_ROLE_ADMIN.String(),
 		v1.ProjectRole_PROJECT_ROLE_EDITOR.String(),
 		v1.ProjectRole_PROJECT_ROLE_VIEWER.String(),
+	})
+	return
+}
+
+func (resource) Get(methodOpts []*descriptorpb.UninterpretedOption) (scopes []string) {
+	scopes = getScopes(methodOpts, []string{
+		v1.ResourceRole_RESOURCE_ROLE_ADMIN.String(),
+		v1.ResourceRole_RESOURCE_ROLE_EDITOR.String(),
+		v1.ResourceRole_RESOURCE_ROLE_VIEWER.String(),
 	})
 	return
 }
@@ -182,14 +192,16 @@ func validateProto(root string) error {
 		tr v1.TenantRole
 		pr v1.ProjectRole
 		vr v1.Visibility
+		rr v1.ResourceRole
 
 		trs = fmt.Sprintf("%T", tr)
 		prs = fmt.Sprintf("%T", pr)
 		vrs = fmt.Sprintf("%T", vr)
+		rrs = fmt.Sprintf("%T", rr)
 
 		// add all *rs from above here
 		scopeKeys = []string{
-			trs, prs, vrs,
+			trs, prs, vrs, rrs,
 		}
 	)
 	slices.Sort(scopeKeys)
@@ -227,6 +239,7 @@ func validateProto(root string) error {
 						trs: tenant{}.Get(methodOpts),
 						prs: project{}.Get(methodOpts),
 						vrs: visibility{}.Get(methodOpts),
+						rrs: resource{}.Get(methodOpts),
 					}
 					allScopeNames = func() (names []string) {
 						for name := range scopes {
@@ -325,6 +338,17 @@ func validateProto(root string) error {
 						}
 						if !projectFound {
 							errs = append(errs, fmt.Errorf("api service method: %q has %s but request payload %q does not have a project field", methodName, prs, method.GetInputType()))
+						}
+					}
+					if name == rrs {
+						resourceFound := false
+						for _, field := range inputFields {
+							if field.GetName() == "uuid" || field.GetName() == "id" {
+								resourceFound = true
+							}
+						}
+						if !resourceFound {
+							errs = append(errs, fmt.Errorf("api service method: %q has %s but request payload %q does not have a uuid or id field", methodName, rrs, method.GetInputType()))
 						}
 					}
 					if name == trs {
