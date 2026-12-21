@@ -431,7 +431,6 @@ func GetServicePermissions() *ServicePermissions {
 				"mvmc.hosts.get",
 				"mvmc.hosts.list",
 				"pcvm.vms.create",
-				"pcvm.vms.delete",
 				"pcvm.vms.get",
 				"pcvm.vms.list",
 				"pcvm.vms.update",
@@ -543,7 +542,6 @@ func GetServicePermissions() *ServicePermissions {
 			"pcvm.editor": {
 				"fco.tenants.get",
 				"pcvm.vms.create",
-				"pcvm.vms.delete",
 				"pcvm.vms.get",
 				"pcvm.vms.list",
 				"pcvm.vms.update",

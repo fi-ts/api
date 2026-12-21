@@ -182,7 +182,8 @@ func TestRolesMatchTodaysLevels(t *testing.T) {
 	viewerOnly("mvm.admin", "mvm.vms.delete", "mvm.vms.reinstall", "mvm.disks.delete", "mvm.ips.delete", "mvm.snapshots.delete")
 	notIn("mvm.viewer", "mvm.vms.create", "mvm.contacts.create")
 	// PCVM editors may delete
-	viewerOnly("pcvm.editor", "pcvm.vms.delete")
+	viewerOnly("pcvm.admin", "pcvm.vms.delete")
+	notIn("pcvm.editor", "pcvm.vms.delete")
 	notIn("pcvm.viewer", "pcvm.vms.create")
 	// core
 	viewerOnly("fco.editor", "fco.projects.create", "fco.projects.update", "fco.tenants.update")

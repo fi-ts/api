@@ -167,7 +167,7 @@ Group prefix `pcvm`, e.g. `<tenant>_pcvm-all-all-view`.
 | Permission | `pcvm.viewer` | `pcvm.editor` | `pcvm.admin` | `fco.viewer` | `fco.editor` | `fco.admin` |
 | ---------- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `pcvm.vms.create` |  | ✓ | ✓ |  | ✓ | ✓ |
-| `pcvm.vms.delete` |  | ✓ | ✓ |  | ✓ | ✓ |
+| `pcvm.vms.delete` |  |  | ✓ |  |  | ✓ |
 | `pcvm.vms.get` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `pcvm.vms.list` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `pcvm.vms.update` |  | ✓ | ✓ |  | ✓ | ✓ |

@@ -482,7 +482,6 @@ export const roles: Record<string, string[]> = {
     "mvmc.hosts.get",
     "mvmc.hosts.list",
     "pcvm.vms.create",
-    "pcvm.vms.delete",
     "pcvm.vms.get",
     "pcvm.vms.list",
     "pcvm.vms.update",
@@ -594,7 +593,6 @@ export const roles: Record<string, string[]> = {
   "pcvm.editor": [
     "fco.tenants.get",
     "pcvm.vms.create",
-    "pcvm.vms.delete",
     "pcvm.vms.get",
     "pcvm.vms.list",
     "pcvm.vms.update",
