@@ -87,8 +87,8 @@ message ContactServiceUpdateRequest {
   string tenant = 1 [(buf.validate.field).string.(fits.api.v1.is_name) = true];
   // UUID of the contact to update.
   string uuid = 2 [(buf.validate.field).string.uuid = true];
-  // UpdateMeta contains the timestamp and strategy to be used in this update request.
-  fits.api.v1.UpdateMeta update_meta = 3 [(buf.validate.field).required = true];
+  reserved 3;
+  reserved "update_meta";
   // First name of the contact.
   string first_name = 4 [(buf.validate.field).string.(fits.api.v1.is_name) = true];
   // Last name of the contact.
