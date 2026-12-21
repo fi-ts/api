@@ -2,7 +2,6 @@ VERSION_STRIPPED := $(patsubst v%,%,$(VERSION))
 
 .PHONY: install
 install:
-	bun upgrade || true
 	bun install -dd --frozen-lockfile
 
 .PHONY: clean
@@ -10,7 +9,7 @@ clean:
 	rm -rf fits
 
 .PHONY: build
-build: install
+build:
 ifeq ($(CI),true)
 	yq e -i -o=json ".version=\"$(VERSION_STRIPPED)\"" package.json &&\
 	yq e -o=json ".version" package.json
