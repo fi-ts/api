@@ -12,26 +12,36 @@ type (
 		Methods    Methods    `json:"methods"`
 		Visibility Visibility `json:"visibility"`
 		Auditable  Auditable  `json:"auditable,omitempty"`
-		Services   []string   `json:"services,omitempty"`
+		Resources  Resources  `json:"resources,omitempty"`
+		// RoleContext maps a method to the role context its roles apply in.
+		// Methods without an explicit role context are absent and therefore
+		// resolve to v1.RoleContext_ROLE_CONTEXT_UNSPECIFIED.
+		RoleContext RoleContext `json:"role_context,omitempty"`
+		Services    []string    `json:"services,omitempty"`
 	}
 
 	Methods map[string]struct{}
 
 	Auditable map[string]bool
 
-	Tenant  map[v1.TenantRole]Methods
-	Project map[v1.ProjectRole]Methods
+	Tenant      map[v1.TenantRole]Methods
+	Project     map[v1.ProjectRole]Methods
+	Resource    map[v1.ResourceRole]Methods
+	Resources   map[string]v1.ResourceType
+	RoleContext map[string]v1.RoleContext
 
 	// Roles
 	Roles struct {
-		Tenant  Tenant  `json:"tenant,omitempty"`
-		Project Project `json:"project,omitempty"`
+		Tenant   Tenant   `json:"tenant,omitempty"`
+		Project  Project  `json:"project,omitempty"`
+		Resource Resource `json:"resource,omitempty"`
 	}
 
 	Visibility struct {
-		Public  map[string]bool `json:"public,omitempty"`
-		Self    map[string]bool `json:"self,omitempty"`
-		Tenant  map[string]bool `json:"tenant,omitempty"`
-		Project map[string]bool `json:"project,omitempty"`
+		Public   map[string]bool `json:"public,omitempty"`
+		Self     map[string]bool `json:"self,omitempty"`
+		Tenant   map[string]bool `json:"tenant,omitempty"`
+		Project  map[string]bool `json:"project,omitempty"`
+		Resource map[string]bool `json:"resource,omitempty"`
 	}
 )

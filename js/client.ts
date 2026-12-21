@@ -5,6 +5,10 @@ import type { Client as ConnectClient } from "@connectrpc/connect";
 import { createConnectTransport } from "@connectrpc/connect-web";
 
 
+import { MVMCService as Apimvmcv1MVMCService } from "./fits/api/mvmc/v1/mvmc_pb";
+
+
+
 import { ContactService as Apimvmv1ContactService } from "./fits/api/mvm/v1/contact_pb";
 
 import { DomainService as Apimvmv1DomainService } from "./fits/api/mvm/v1/domain_pb";
@@ -39,6 +43,8 @@ import { ProjectService as Apiv1ProjectService } from "./fits/api/v1/project_pb"
 
 import { TenantService as Apiv1TenantService } from "./fits/api/v1/tenant_pb";
 
+import { ProviderTenantConfigService as Apiv1ProviderTenantConfigService } from "./fits/api/v1/tenant_config_provider_pb";
+
 import { TokenService as Apiv1TokenService } from "./fits/api/v1/token_pb";
 
 import { VersionService as Apiv1VersionService } from "./fits/api/v1/version_pb";
@@ -53,11 +59,20 @@ export interface ClientConfig {
 
 export interface Client {
 
+  apimvmcv1(): Apimvmcv1;
+
   apimvmv1(): Apimvmv1;
 
   apipcvmv1(): Apipcvmv1;
 
   apiv1(): Apiv1;
+
+}
+
+
+export interface Apimvmcv1 {
+
+  mvmc(): ConnectClient<typeof Apimvmcv1MVMCService>;
 
 }
 
@@ -104,6 +119,8 @@ export interface Apiv1 {
 
   tenant(): ConnectClient<typeof Apiv1TenantService>;
 
+  providerTenantConfig(): ConnectClient<typeof Apiv1ProviderTenantConfigService>;
+
   token(): ConnectClient<typeof Apiv1TokenService>;
 
   version(): ConnectClient<typeof Apiv1VersionService>;
@@ -146,6 +163,8 @@ class ClientImpl implements Client {
   private transport: Transport;
 
 
+  private _apimvmcv1?: Apimvmcv1Impl;
+
   private _apimvmv1?: Apimvmv1Impl;
 
   private _apipcvmv1?: Apipcvmv1Impl;
@@ -157,6 +176,13 @@ class ClientImpl implements Client {
     this.transport = transport;
   }
 
+
+  apimvmcv1(): Apimvmcv1 {
+    if (!this._apimvmcv1) {
+      this._apimvmcv1 = new Apimvmcv1Impl(this.transport);
+    }
+    return this._apimvmcv1;
+  }
 
   apimvmv1(): Apimvmv1 {
     if (!this._apimvmv1) {
@@ -177,6 +203,28 @@ class ClientImpl implements Client {
       this._apiv1 = new Apiv1Impl(this.transport);
     }
     return this._apiv1;
+  }
+
+}
+
+
+class Apimvmcv1Impl implements Apimvmcv1 {
+  private transport: Transport;
+
+
+  private _mvmc?: ConnectClient<typeof Apimvmcv1MVMCService>;
+
+
+  constructor(transport: Transport) {
+    this.transport = transport;
+  }
+
+
+  mvmc(): ConnectClient<typeof Apimvmcv1MVMCService> {
+    if (!this._mvmc) {
+      this._mvmc = createClient(Apimvmcv1MVMCService, this.transport);
+    }
+    return this._mvmc;
   }
 
 }
@@ -312,6 +360,8 @@ class Apiv1Impl implements Apiv1 {
 
   private _tenant?: ConnectClient<typeof Apiv1TenantService>;
 
+  private _providerTenantConfig?: ConnectClient<typeof Apiv1ProviderTenantConfigService>;
+
   private _token?: ConnectClient<typeof Apiv1TokenService>;
 
   private _version?: ConnectClient<typeof Apiv1VersionService>;
@@ -355,6 +405,13 @@ class Apiv1Impl implements Apiv1 {
       this._tenant = createClient(Apiv1TenantService, this.transport);
     }
     return this._tenant;
+  }
+
+  providerTenantConfig(): ConnectClient<typeof Apiv1ProviderTenantConfigService> {
+    if (!this._providerTenantConfig) {
+      this._providerTenantConfig = createClient(Apiv1ProviderTenantConfigService, this.transport);
+    }
+    return this._providerTenantConfig;
   }
 
   token(): ConnectClient<typeof Apiv1TokenService> {

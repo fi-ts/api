@@ -139,7 +139,13 @@ export declare enum Service {
      *
      * @generated from enum value: SERVICE_PCVM = 2;
      */
-    PCVM = 2
+    PCVM = 2,
+    /**
+     * SERVICE_MVMC the managed VM container service
+     *
+     * @generated from enum value: SERVICE_MVMC = 3;
+     */
+    MVMC = 3
 }
 /**
  * Describes the enum fits.api.v1.Service.

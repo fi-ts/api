@@ -23,21 +23,21 @@ TOKEN_TYPE_API: TokenType
 TOKEN_TYPE_USER: TokenType
 
 class Token(_message.Message):
-    __slots__ = ("uuid", "user", "meta", "description", "permissions", "expires", "issued_at", "token_type", "project_roles", "tenant_roles", "raw_roles", "name", "email", "first_name", "last_name")
+    __slots__ = ("uuid", "user", "meta", "description", "permissions", "expires", "issued_at", "token_type", "project_roles", "tenant_roles", "raw_roles", "name", "email", "first_name", "last_name", "resource_roles")
     class ProjectRolesEntry(_message.Message):
         __slots__ = ("key", "value")
         KEY_FIELD_NUMBER: _ClassVar[int]
         VALUE_FIELD_NUMBER: _ClassVar[int]
         key: str
-        value: _common_pb2.ProjectRole
-        def __init__(self, key: _Optional[str] = ..., value: _Optional[_Union[_common_pb2.ProjectRole, str]] = ...) -> None: ...
+        value: ProjectAssignment
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[_Union[ProjectAssignment, _Mapping]] = ...) -> None: ...
     class TenantRolesEntry(_message.Message):
         __slots__ = ("key", "value")
         KEY_FIELD_NUMBER: _ClassVar[int]
         VALUE_FIELD_NUMBER: _ClassVar[int]
         key: str
-        value: _common_pb2.TenantRole
-        def __init__(self, key: _Optional[str] = ..., value: _Optional[_Union[_common_pb2.TenantRole, str]] = ...) -> None: ...
+        value: TenantAssignment
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[_Union[TenantAssignment, _Mapping]] = ...) -> None: ...
     UUID_FIELD_NUMBER: _ClassVar[int]
     USER_FIELD_NUMBER: _ClassVar[int]
     META_FIELD_NUMBER: _ClassVar[int]
@@ -53,6 +53,7 @@ class Token(_message.Message):
     EMAIL_FIELD_NUMBER: _ClassVar[int]
     FIRST_NAME_FIELD_NUMBER: _ClassVar[int]
     LAST_NAME_FIELD_NUMBER: _ClassVar[int]
+    RESOURCE_ROLES_FIELD_NUMBER: _ClassVar[int]
     uuid: str
     user: str
     meta: _common_pb2.Meta
@@ -61,14 +62,31 @@ class Token(_message.Message):
     expires: _timestamp_pb2.Timestamp
     issued_at: _timestamp_pb2.Timestamp
     token_type: TokenType
-    project_roles: _containers.ScalarMap[str, _common_pb2.ProjectRole]
-    tenant_roles: _containers.ScalarMap[str, _common_pb2.TenantRole]
+    project_roles: _containers.MessageMap[str, ProjectAssignment]
+    tenant_roles: _containers.MessageMap[str, TenantAssignment]
     raw_roles: _containers.RepeatedScalarFieldContainer[str]
     name: str
     email: str
     first_name: str
     last_name: str
-    def __init__(self, uuid: _Optional[str] = ..., user: _Optional[str] = ..., meta: _Optional[_Union[_common_pb2.Meta, _Mapping]] = ..., description: _Optional[str] = ..., permissions: _Optional[_Iterable[_Union[PermissionsByVisibility, _Mapping]]] = ..., expires: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., issued_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., token_type: _Optional[_Union[TokenType, str]] = ..., project_roles: _Optional[_Mapping[str, _common_pb2.ProjectRole]] = ..., tenant_roles: _Optional[_Mapping[str, _common_pb2.TenantRole]] = ..., raw_roles: _Optional[_Iterable[str]] = ..., name: _Optional[str] = ..., email: _Optional[str] = ..., first_name: _Optional[str] = ..., last_name: _Optional[str] = ...) -> None: ...
+    resource_roles: _containers.RepeatedCompositeFieldContainer[_common_pb2.ResourceRoleAssignment]
+    def __init__(self, uuid: _Optional[str] = ..., user: _Optional[str] = ..., meta: _Optional[_Union[_common_pb2.Meta, _Mapping]] = ..., description: _Optional[str] = ..., permissions: _Optional[_Iterable[_Union[PermissionsByVisibility, _Mapping]]] = ..., expires: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., issued_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., token_type: _Optional[_Union[TokenType, str]] = ..., project_roles: _Optional[_Mapping[str, ProjectAssignment]] = ..., tenant_roles: _Optional[_Mapping[str, TenantAssignment]] = ..., raw_roles: _Optional[_Iterable[str]] = ..., name: _Optional[str] = ..., email: _Optional[str] = ..., first_name: _Optional[str] = ..., last_name: _Optional[str] = ..., resource_roles: _Optional[_Iterable[_Union[_common_pb2.ResourceRoleAssignment, _Mapping]]] = ...) -> None: ...
+
+class ProjectAssignment(_message.Message):
+    __slots__ = ("role", "context")
+    ROLE_FIELD_NUMBER: _ClassVar[int]
+    CONTEXT_FIELD_NUMBER: _ClassVar[int]
+    role: _common_pb2.ProjectRole
+    context: _common_pb2.RoleContext
+    def __init__(self, role: _Optional[_Union[_common_pb2.ProjectRole, str]] = ..., context: _Optional[_Union[_common_pb2.RoleContext, str]] = ...) -> None: ...
+
+class TenantAssignment(_message.Message):
+    __slots__ = ("role", "context")
+    ROLE_FIELD_NUMBER: _ClassVar[int]
+    CONTEXT_FIELD_NUMBER: _ClassVar[int]
+    role: _common_pb2.TenantRole
+    context: _common_pb2.RoleContext
+    def __init__(self, role: _Optional[_Union[_common_pb2.TenantRole, str]] = ..., context: _Optional[_Union[_common_pb2.RoleContext, str]] = ...) -> None: ...
 
 class MethodPermission(_message.Message):
     __slots__ = ("subject", "methods")
@@ -79,16 +97,18 @@ class MethodPermission(_message.Message):
     def __init__(self, subject: _Optional[str] = ..., methods: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class PermissionsByVisibility(_message.Message):
-    __slots__ = ("public", "self", "project", "tenant")
+    __slots__ = ("public", "self", "project", "tenant", "resource")
     PUBLIC_FIELD_NUMBER: _ClassVar[int]
     SELF_FIELD_NUMBER: _ClassVar[int]
     PROJECT_FIELD_NUMBER: _ClassVar[int]
     TENANT_FIELD_NUMBER: _ClassVar[int]
+    RESOURCE_FIELD_NUMBER: _ClassVar[int]
     public: PublicPermissions
     self: SelfPermissions
     project: ProjectPermissions
     tenant: TenantPermissions
-    def __init__(self_, public: _Optional[_Union[PublicPermissions, _Mapping]] = ..., self: _Optional[_Union[SelfPermissions, _Mapping]] = ..., project: _Optional[_Union[ProjectPermissions, _Mapping]] = ..., tenant: _Optional[_Union[TenantPermissions, _Mapping]] = ...) -> None: ...
+    resource: ResourcePermissions
+    def __init__(self_, public: _Optional[_Union[PublicPermissions, _Mapping]] = ..., self: _Optional[_Union[SelfPermissions, _Mapping]] = ..., project: _Optional[_Union[ProjectPermissions, _Mapping]] = ..., tenant: _Optional[_Union[TenantPermissions, _Mapping]] = ..., resource: _Optional[_Union[ResourcePermissions, _Mapping]] = ...) -> None: ...
 
 class PublicPermissions(_message.Message):
     __slots__ = ("methods",)
@@ -117,6 +137,22 @@ class TenantPermissions(_message.Message):
     login: str
     methods: _containers.RepeatedScalarFieldContainer[str]
     def __init__(self, login: _Optional[str] = ..., methods: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class ResourcePermissions(_message.Message):
+    __slots__ = ("resource_type", "resource_id", "project_uuid", "namespace", "methods", "tenant")
+    RESOURCE_TYPE_FIELD_NUMBER: _ClassVar[int]
+    RESOURCE_ID_FIELD_NUMBER: _ClassVar[int]
+    PROJECT_UUID_FIELD_NUMBER: _ClassVar[int]
+    NAMESPACE_FIELD_NUMBER: _ClassVar[int]
+    METHODS_FIELD_NUMBER: _ClassVar[int]
+    TENANT_FIELD_NUMBER: _ClassVar[int]
+    resource_type: _common_pb2.ResourceType
+    resource_id: str
+    project_uuid: str
+    namespace: str
+    methods: _containers.RepeatedScalarFieldContainer[str]
+    tenant: str
+    def __init__(self, resource_type: _Optional[_Union[_common_pb2.ResourceType, str]] = ..., resource_id: _Optional[str] = ..., project_uuid: _Optional[str] = ..., namespace: _Optional[str] = ..., methods: _Optional[_Iterable[str]] = ..., tenant: _Optional[str] = ...) -> None: ...
 
 class TokenServiceListRequest(_message.Message):
     __slots__ = ()

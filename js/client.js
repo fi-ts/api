@@ -10,6 +10,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 };
 import { createClient } from "@connectrpc/connect";
 import { createConnectTransport } from "@connectrpc/connect-web";
+import { MVMCService as Apimvmcv1MVMCService } from "./fits/api/mvmc/v1/mvmc_pb";
 import { ContactService as Apimvmv1ContactService } from "./fits/api/mvm/v1/contact_pb";
 import { DomainService as Apimvmv1DomainService } from "./fits/api/mvm/v1/domain_pb";
 import { LDAPService as Apimvmv1LDAPService } from "./fits/api/mvm/v1/ldap_pb";
@@ -25,6 +26,7 @@ import { HealthService as Apiv1HealthService } from "./fits/api/v1/health_pb";
 import { MethodService as Apiv1MethodService } from "./fits/api/v1/method_pb";
 import { ProjectService as Apiv1ProjectService } from "./fits/api/v1/project_pb";
 import { TenantService as Apiv1TenantService } from "./fits/api/v1/tenant_pb";
+import { ProviderTenantConfigService as Apiv1ProviderTenantConfigService } from "./fits/api/v1/tenant_config_provider_pb";
 import { TokenService as Apiv1TokenService } from "./fits/api/v1/token_pb";
 import { VersionService as Apiv1VersionService } from "./fits/api/v1/version_pb";
 function authInterceptor(token) {
@@ -55,6 +57,12 @@ class ClientImpl {
     constructor(transport) {
         this.transport = transport;
     }
+    apimvmcv1() {
+        if (!this._apimvmcv1) {
+            this._apimvmcv1 = new Apimvmcv1Impl(this.transport);
+        }
+        return this._apimvmcv1;
+    }
     apimvmv1() {
         if (!this._apimvmv1) {
             this._apimvmv1 = new Apimvmv1Impl(this.transport);
@@ -72,6 +80,17 @@ class ClientImpl {
             this._apiv1 = new Apiv1Impl(this.transport);
         }
         return this._apiv1;
+    }
+}
+class Apimvmcv1Impl {
+    constructor(transport) {
+        this.transport = transport;
+    }
+    mvmc() {
+        if (!this._mvmc) {
+            this._mvmc = createClient(Apimvmcv1MVMCService, this.transport);
+        }
+        return this._mvmc;
     }
 }
 class Apimvmv1Impl {
@@ -177,6 +196,12 @@ class Apiv1Impl {
             this._tenant = createClient(Apiv1TenantService, this.transport);
         }
         return this._tenant;
+    }
+    providerTenantConfig() {
+        if (!this._providerTenantConfig) {
+            this._providerTenantConfig = createClient(Apiv1ProviderTenantConfigService, this.transport);
+        }
+        return this._providerTenantConfig;
     }
     token() {
         if (!this._token) {

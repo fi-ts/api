@@ -9,6 +9,8 @@ import "fits/api/v1/predefined_rules.proto";
 
 // MVMService provides managed VM (MVM) operations.
 service MVMService {
+  option (fits.api.v1.resource_type) = RESOURCE_TYPE_MANAGED_VM;
+
   // Creates a new MVM.
   rpc Create(MVMServiceCreateRequest) returns (MVMServiceCreateResponse) {
     option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
@@ -23,128 +25,130 @@ service MVMService {
   }
   // Returns the MVM with the specified UUID.
   rpc Get(MVMServiceGetRequest) returns (MVMServiceGetResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_VIEWER;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_VIEWER;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Returns the list of all MVMs.
+  // Guests only get the MVMs they hold a resource role on.
   rpc List(MVMServiceListRequest) returns (MVMServiceListResponse) {
     option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
     option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
     option (fits.api.v1.project_roles) = PROJECT_ROLE_VIEWER;
+    option (fits.api.v1.project_roles) = PROJECT_ROLE_GUEST;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Updates a MVM.
   rpc Update(MVMServiceUpdateRequest) returns (MVMServiceUpdateResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Validates an Update request without changing anything.
   rpc ValidateUpdate(MVMServiceValidateUpdateRequest) returns (MVMServiceValidateUpdateResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Deprecated: Updates the service class of a MVM.
   rpc UpdateServiceClass(MVMServiceUpdateServiceClassRequest) returns (MVMServiceUpdateServiceClassResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Deprecated: Validates an UpdateServiceClass request without changing anything.
   rpc ValidateUpdateServiceClass(MVMServiceValidateUpdateServiceClassRequest) returns (MVMServiceValidateUpdateServiceClassResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Deletes a MVM.
   rpc Delete(MVMServiceDeleteRequest) returns (MVMServiceDeleteResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Orders additional data disks for a MVM. System disks are ordered at
   // MVM creation and cannot be added later.
   rpc AddDisks(MVMServiceAddDisksRequest) returns (MVMServiceAddDisksResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Validates an AddDisks request without ordering anything.
   rpc ValidateAddDisks(MVMServiceValidateAddDisksRequest) returns (MVMServiceValidateAddDisksResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Changes the size or auto-extend behavior of an existing disk; see
   // DiskType for which operations apply per disk kind.
   rpc UpdateDisk(MVMServiceUpdateDiskRequest) returns (MVMServiceUpdateDiskResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Validates an UpdateDisk request without changing anything.
   rpc ValidateUpdateDisk(MVMServiceValidateUpdateDiskRequest) returns (MVMServiceValidateUpdateDiskResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Cancels a data disk. OS and system disks cannot be deleted.
   rpc DeleteDisk(MVMServiceDeleteDiskRequest) returns (MVMServiceDeleteDiskResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Orders an additional IP address for a MVM.
   rpc AddIPAddress(MVMServiceAddIPAddressRequest) returns (MVMServiceAddIPAddressResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Moves an IP address from one MVM to another.
   // Only additional IP addresses (without a MAC address) can be moved.
   rpc MoveIPAddress(MVMServiceMoveIPAddressRequest) returns (MVMServiceMoveIPAddressResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Deletes an IP address from a MVM.
   // Only additional IP addresses (without a MAC address) can be deleted.
   rpc DeleteIPAddress(MVMServiceDeleteIPAddressRequest) returns (MVMServiceDeleteIPAddressResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Restarts a MVM.
   rpc Restart(MVMServiceRestartRequest) returns (MVMServiceRestartResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Reinstalls the operating system of a MVM.
   rpc Reinstall(MVMServiceReinstallRequest) returns (MVMServiceReinstallResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Validates a Reinstall request without reinstalling anything.
   rpc ValidateReinstall(MVMServiceValidateReinstallRequest) returns (MVMServiceValidateReinstallResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Creates a snapshot of a MVM.
   rpc AddSnapshot(MVMServiceAddSnapshotRequest) returns (MVMServiceAddSnapshotResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Deletes a snapshot of a MVM.
   rpc DeleteSnapshot(MVMServiceDeleteSnapshotRequest) returns (MVMServiceDeleteSnapshotResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Moves a MVM from one datacenter to another.
   rpc Move(MVMServiceMoveRequest) returns (MVMServiceMoveResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
 }
@@ -347,14 +351,6 @@ message Backup {
   bool enabled = 1;
 }
 
-// Encryption configuration of a MVM.
-// Modeled as a message so that encryption options (e.g. a key reference)
-// can be added later without breaking the API.
-message Encryption {
-  // Whether the disks of the MVM are encrypted.
-  bool enabled = 1;
-}
-
 // ManagedVM is a managed VM instance as returned by the API.
 message ManagedVM {
   // UUID of this MVM.
@@ -370,7 +366,8 @@ message ManagedVM {
   // UUID of the OS image installed on the MVM; resolve the title via the OS endpoint.
   string os_uuid = 6 [(buf.validate.field).string.uuid = true];
   // UUID of the datacenter location.
-  string location_uuid = 7 [(buf.validate.field).string.uuid = true];
+  // Unset while the MVM is in transition (e.g. being provisioned or moved).
+  optional string location_uuid = 7 [(buf.validate.field).string.uuid = true];
   // UUID of the contact person responsible for this MVM.
   string contact_uuid = 8 [(buf.validate.field).string.uuid = true];
   // Number of CPU cores.
@@ -379,17 +376,15 @@ message ManagedVM {
   uint32 ram_gb = 10 [(buf.validate.field).uint32.(fits.api.mvm.v1.is_ram_size) = true];
   // Backup configuration of the MVM.
   Backup backup = 11;
-  // Encryption configuration of the MVM.
-  Encryption encryption = 12;
   // Status of the MVM.
-  Status status = 13;
+  Status status = 12;
   // Availability level.
-  Availability availability = 14 [(buf.validate.field).enum = {
+  Availability availability = 13 [(buf.validate.field).enum = {
     defined_only: true
     not_in: [0]
   }];
   // Service class.
-  ServiceClass service_class = 15 [(buf.validate.field).enum = {
+  ServiceClass service_class = 14 [(buf.validate.field).enum = {
     defined_only: true
     not_in: [0]
   }];
@@ -397,22 +392,22 @@ message ManagedVM {
   oneof details {
     option (buf.validate.oneof).required = true;
     // Windows-specific settings (domain + disks).
-    WindowsDetails windows_details = 16;
+    WindowsDetails windows_details = 15;
     // Linux-specific settings (LDAP + disks).
-    LinuxDetails linux_details = 17;
+    LinuxDetails linux_details = 16;
   }
   // IP addresses attached to the MVM (IPv4 only).
   // At least one of them is bound to a network interface with its own MAC
   // address; additional IP addresses share an existing interface.
-  repeated IPAddress ip_addresses = 18 [(buf.validate.field).cel = {
+  repeated IPAddress ip_addresses = 17 [(buf.validate.field).cel = {
     id: "ip_addresses.network_interface"
     message: "must contain at least one IP address with a MAC address"
     expression: "this.exists(ip, has(ip.network_interface.mac_address))"
   }];
   // Customer reference provided by the user, e.g. a ticket ID.
-  string order_reference = 19 [(buf.validate.field).string.(fits.api.mvm.v1.is_order_reference) = true];
+  string order_reference = 18 [(buf.validate.field).string.(fits.api.mvm.v1.is_order_reference) = true];
   // Snapshots of the MVM.
-  repeated Snapshot snapshots = 20;
+  repeated Snapshot snapshots = 19;
 }
 
 // A snapshot of a MVM.
@@ -495,15 +490,13 @@ message MVMServiceCreateRequest {
   fits.api.v1.Labels labels = 9;
   // Backup configuration of the MVM.
   Backup backup = 10 [(buf.validate.field).required = true];
-  // Encryption configuration of the MVM.
-  Encryption encryption = 11 [(buf.validate.field).required = true];
   // Availability level.
-  Availability availability = 12 [(buf.validate.field).enum = {
+  Availability availability = 11 [(buf.validate.field).enum = {
     defined_only: true
     not_in: [0]
   }];
   // Service class; only certain combinations with availability are valid.
-  ServiceClass service_class = 13 [(buf.validate.field).enum = {
+  ServiceClass service_class = 12 [(buf.validate.field).enum = {
     defined_only: true
     not_in: [0]
   }];
@@ -511,12 +504,12 @@ message MVMServiceCreateRequest {
   oneof mvm_type {
     option (buf.validate.oneof).required = true;
     // Windows-specific settings (domain + disks).
-    MVMServiceCreateWindowsRequest windows = 14;
+    MVMServiceCreateWindowsRequest windows = 13;
     // Linux-specific settings (LDAP + disks).
-    MVMServiceCreateLinuxRequest linux = 15;
+    MVMServiceCreateLinuxRequest linux = 14;
   }
   // Provides the target VLAN for the initial IP address.
-  InitialIPAddress initial_ip_address = 16 [(buf.validate.field).required = true];
+  InitialIPAddress initial_ip_address = 15 [(buf.validate.field).required = true];
 }
 
 // Response for MVM create requests.
@@ -540,8 +533,8 @@ message MVMServiceUpdateRequest {
   string uuid = 1 [(buf.validate.field).string.uuid = true];
   // UUID of the project this MVM belongs to.
   string project_uuid = 2 [(buf.validate.field).string.uuid = true];
-  // Timestamp and strategy for this update.
-  fits.api.v1.UpdateMeta update_meta = 3 [(buf.validate.field).required = true];
+  reserved 3;
+  reserved "update_meta";
   // Customer reference for this operation, e.g. a ticket ID.
   string order_reference = 4 [(buf.validate.field).string.(fits.api.mvm.v1.is_order_reference) = true];
   // The labels to update.
@@ -775,8 +768,6 @@ message MVMServiceReinstallRequest {
   optional string os_uuid = 4 [(buf.validate.field).string.uuid = true];
   // Backup configuration after the reinstall; unset keeps the current value.
   optional Backup backup = 5;
-  // Encryption configuration after the reinstall; unset keeps the current value.
-  optional Encryption encryption = 6;
 }
 
 // Response for Reinstall; an empty response means the reinstall was accepted.

@@ -2,6 +2,8 @@
 
 import pyqwest
 
+import fits.api.mvmc.v1.mvmc_connect as fits_api_mvmc_v1_mvmc_connect
+
 import fits.api.mvm.v1.contact_connect as fits_api_mvm_v1_contact_connect
 import fits.api.mvm.v1.domain_connect as fits_api_mvm_v1_domain_connect
 import fits.api.mvm.v1.ldap_connect as fits_api_mvm_v1_ldap_connect
@@ -19,6 +21,7 @@ import fits.api.v1.health_connect as fits_api_v1_health_connect
 import fits.api.v1.method_connect as fits_api_v1_method_connect
 import fits.api.v1.project_connect as fits_api_v1_project_connect
 import fits.api.v1.tenant_connect as fits_api_v1_tenant_connect
+import fits.api.v1.tenant_config_provider_connect as fits_api_v1_tenant_config_provider_connect
 import fits.api.v1.token_connect as fits_api_v1_token_connect
 import fits.api.v1.version_connect as fits_api_v1_version_connect
 
@@ -38,6 +41,9 @@ class Client:
         self._client = pyqwest.SyncClient(transport=transport)
 
 
+    def apimvmcv1(self):
+        return self._Apimvmcv1(baseurl=self._baseurl, client=self._client, interceptors=self._interceptors)
+
     def apimvmv1(self):
         return self._Apimvmv1(baseurl=self._baseurl, client=self._client, interceptors=self._interceptors)
 
@@ -47,6 +53,17 @@ class Client:
     def apiv1(self):
         return self._Apiv1(baseurl=self._baseurl, client=self._client, interceptors=self._interceptors)
 
+
+
+    class _Apimvmcv1:
+        def __init__(self, baseurl: str, client: pyqwest.SyncClient = None, interceptors: list = []):
+            self._baseurl = baseurl
+            self._client = client
+            self._interceptors = list(interceptors)
+
+
+        def mvmc(self):
+            return fits_api_mvmc_v1_mvmc_connect.MVMCServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
 
 
     class _Apimvmv1:
@@ -116,6 +133,9 @@ class Client:
 
         def tenant(self):
             return fits_api_v1_tenant_connect.TenantServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
+
+        def tenant_config_provider(self):
+            return fits_api_v1_tenant_config_provider_connect.ProviderTenantConfigServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
 
         def token(self):
             return fits_api_v1_token_connect.TokenServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)

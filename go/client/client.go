@@ -8,6 +8,8 @@ import (
 
 	"github.com/fi-ts/api/go/fits/api/mvm/v1/mvmv1connect"
 	"github.com/fi-ts/api/go/fits/api/mvm/v1/mvmv1mcp"
+	"github.com/fi-ts/api/go/fits/api/mvmc/v1/mvmcv1connect"
+	"github.com/fi-ts/api/go/fits/api/mvmc/v1/mvmcv1mcp"
 	"github.com/fi-ts/api/go/fits/api/pcvm/v1/pcvmv1connect"
 	"github.com/fi-ts/api/go/fits/api/pcvm/v1/pcvmv1mcp"
 	"github.com/fi-ts/api/go/fits/api/v1/apiv1connect"
@@ -16,6 +18,7 @@ import (
 
 type (
 	Client interface {
+		Apimvmcv1() Apimvmcv1
 		Apimvmv1() Apimvmv1
 		Apipcvmv1() Apipcvmv1
 		Apiv1() Apiv1
@@ -25,6 +28,16 @@ type (
 
 		interceptors []connect.Interceptor
 	}
+	Apimvmcv1 interface {
+		MVMC() mvmcv1connect.MVMCServiceClient
+
+		EnableMCP(mcps runtime.MCPServer, opts ...runtime.Option)
+	}
+
+	apimvmcv1 struct {
+		mvmcservice mvmcv1connect.MVMCServiceClient
+	}
+
 	Apimvmv1 interface {
 		Contact() mvmv1connect.ContactServiceClient
 		Domain() mvmv1connect.DomainServiceClient
@@ -67,6 +80,7 @@ type (
 		Method() apiv1connect.MethodServiceClient
 		Project() apiv1connect.ProjectServiceClient
 		Tenant() apiv1connect.TenantServiceClient
+		ProviderTenantConfig() apiv1connect.ProviderTenantConfigServiceClient
 		Token() apiv1connect.TokenServiceClient
 		Version() apiv1connect.VersionServiceClient
 
@@ -74,15 +88,32 @@ type (
 	}
 
 	apiv1 struct {
-		apikeyservice  apiv1connect.ApiKeyServiceClient
-		healthservice  apiv1connect.HealthServiceClient
-		methodservice  apiv1connect.MethodServiceClient
-		projectservice apiv1connect.ProjectServiceClient
-		tenantservice  apiv1connect.TenantServiceClient
-		tokenservice   apiv1connect.TokenServiceClient
-		versionservice apiv1connect.VersionServiceClient
+		apikeyservice               apiv1connect.ApiKeyServiceClient
+		healthservice               apiv1connect.HealthServiceClient
+		methodservice               apiv1connect.MethodServiceClient
+		projectservice              apiv1connect.ProjectServiceClient
+		tenantservice               apiv1connect.TenantServiceClient
+		providertenantconfigservice apiv1connect.ProviderTenantConfigServiceClient
+		tokenservice                apiv1connect.TokenServiceClient
+		versionservice              apiv1connect.VersionServiceClient
 	}
 )
+
+func (c *client) Apimvmcv1() Apimvmcv1 {
+	a := &apimvmcv1{
+		mvmcservice: mvmcv1connect.NewMVMCServiceClient(
+			c.config.HttpClient(),
+			c.config.BaseURL,
+			connect.WithInterceptors(c.interceptors...),
+			compress.WithAll(compress.LevelBalanced),
+		),
+	}
+	return a
+}
+
+func (c *apimvmcv1) MVMC() mvmcv1connect.MVMCServiceClient {
+	return c.mvmcservice
+}
 
 func (c *client) Apimvmv1() Apimvmv1 {
 	a := &apimvmv1{
@@ -220,6 +251,12 @@ func (c *client) Apiv1() Apiv1 {
 			connect.WithInterceptors(c.interceptors...),
 			compress.WithAll(compress.LevelBalanced),
 		),
+		providertenantconfigservice: apiv1connect.NewProviderTenantConfigServiceClient(
+			c.config.HttpClient(),
+			c.config.BaseURL,
+			connect.WithInterceptors(c.interceptors...),
+			compress.WithAll(compress.LevelBalanced),
+		),
 		tokenservice: apiv1connect.NewTokenServiceClient(
 			c.config.HttpClient(),
 			c.config.BaseURL,
@@ -251,11 +288,18 @@ func (c *apiv1) Project() apiv1connect.ProjectServiceClient {
 func (c *apiv1) Tenant() apiv1connect.TenantServiceClient {
 	return c.tenantservice
 }
+func (c *apiv1) ProviderTenantConfig() apiv1connect.ProviderTenantConfigServiceClient {
+	return c.providertenantconfigservice
+}
 func (c *apiv1) Token() apiv1connect.TokenServiceClient {
 	return c.tokenservice
 }
 func (c *apiv1) Version() apiv1connect.VersionServiceClient {
 	return c.versionservice
+}
+
+func (c *apimvmcv1) EnableMCP(mcps runtime.MCPServer, opts ...runtime.Option) {
+	mvmcv1mcp.ForwardToMVMCServiceClient(mcps, c.MVMC(), opts...)
 }
 
 func (c *apimvmv1) EnableMCP(mcps runtime.MCPServer, opts ...runtime.Option) {
@@ -280,6 +324,7 @@ func (c *apiv1) EnableMCP(mcps runtime.MCPServer, opts ...runtime.Option) {
 	apiv1mcp.ForwardToMethodServiceClient(mcps, c.Method(), opts...)
 	apiv1mcp.ForwardToProjectServiceClient(mcps, c.Project(), opts...)
 	apiv1mcp.ForwardToTenantServiceClient(mcps, c.Tenant(), opts...)
+	apiv1mcp.ForwardToProviderTenantConfigServiceClient(mcps, c.ProviderTenantConfig(), opts...)
 	apiv1mcp.ForwardToTokenServiceClient(mcps, c.Token(), opts...)
 	apiv1mcp.ForwardToVersionServiceClient(mcps, c.Version(), opts...)
 }
