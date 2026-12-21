@@ -50,7 +50,7 @@ version = c.apiv1().version().get(version_pb2.VersionServiceGetRequest())
 Method options provide an intuitive and declarative way of providing annotations to service methods.
 These are used for scoping api-methods, which are getting utilized for authentication, authorization and auditing (mainly in interceptors).
 
-The permission model is described in [ADR-0004](https://github.com/fi-ts/fco-docs/blob/main/adr/adr-0004-Permission-Model.md): **role bindings on scope paths**.
+The permission model is described in [ADR-0012](https://github.com/fi-ts/fco-docs/blob/main/adr/adr-0012-Permission-Model.md): **role bindings on scope paths**.
 Every method declares one permission, a static role catalog says which role contains which permission,
 and a token carries bindings of roles to scope paths.
 

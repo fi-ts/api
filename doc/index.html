@@ -7638,7 +7638,7 @@ form pre-checks; the update endpoint validates again before executing.</p></td>
         
       
         <h3 id="fits.api.v1.RoleBinding">RoleBinding</h3>
-        <p>RoleBinding grants a role of the role catalog (roles.yaml) on a scope path and everything below it.</p><p>Bindings are computed by the api server from the groups of the identity provider at login,</p><p>they are never managed through the API. See ADR-0004 (permission model) for the group to binding mapping.</p><p>A scope path is built from the segments</p><p>tenants/<tenant></p><p>tenants/<tenant>/projects/<project uuid></p><p>tenants/<tenant>/projects/<project uuid>/<app>/<resource uuid></p><p>tenants/<tenant>/namespaces/<namespace>/configs/<key></p><p>A binding on a path applies to this path and to all paths below it. All segments are lowercase,</p><p>uuids are lowercase. The asterisk (*) is only allowed as the tenant segment of an on-behalf binding.</p>
+        <p>RoleBinding grants a role of the role catalog (roles.yaml) on a scope path and everything below it.</p><p>Bindings are computed by the api server from the groups of the identity provider at login,</p><p>they are never managed through the API. See ADR-0012 (permission model) for the group to binding mapping.</p><p>A scope path is built from the segments</p><p>tenants/<tenant></p><p>tenants/<tenant>/projects/<project uuid></p><p>tenants/<tenant>/projects/<project uuid>/<app>/<resource uuid></p><p>tenants/<tenant>/namespaces/<namespace>/configs/<key></p><p>A binding on a path applies to this path and to all paths below it. All segments are lowercase,</p><p>uuids are lowercase. The asterisk (*) is only allowed as the tenant segment of an on-behalf binding.</p>
 
         
           <table class="field-table">

@@ -9,7 +9,7 @@ export declare const file_fits_api_v1_role: GenFile;
  * RoleBinding grants a role of the role catalog (roles.yaml) on a scope path and everything below it.
  *
  * Bindings are computed by the api server from the groups of the identity provider at login,
- * they are never managed through the API. See ADR-0004 (permission model) for the group to binding mapping.
+ * they are never managed through the API. See ADR-0012 (permission model) for the group to binding mapping.
  *
  * A scope path is built from the segments
  *
