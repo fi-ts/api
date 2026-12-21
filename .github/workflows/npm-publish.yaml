@@ -57,7 +57,9 @@ jobs:
 
       - name: Pack
         working-directory: js
-        run: npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/package"
+        run: |
+          mkdir -p "$RUNNER_TEMP/package"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/package"
 
       - name: Upload package
         uses: actions/upload-artifact@v4
