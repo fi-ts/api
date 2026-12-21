@@ -199,8 +199,8 @@ message PublicCloudVMServiceUpdateRequest {
   string uuid = 1 [(buf.validate.field).string.uuid = true];
   // UUID of the project this VM belongs to.
   string project_uuid = 2 [(buf.validate.field).string.uuid = true];
-  // UpdateMeta contains the timestamp and strategy to be used in this update request.
-  fits.api.v1.UpdateMeta update_meta = 3 [(buf.validate.field).required = true];
+  reserved 3;
+  reserved "update_meta";
 
   // The labels to update.
   optional fits.api.v1.UpdateLabels labels = 4;

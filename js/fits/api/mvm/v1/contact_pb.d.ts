@@ -1,5 +1,4 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { UpdateMeta } from "../../v1/common_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file fits/api/mvm/v1/contact.proto.
@@ -179,12 +178,6 @@ export type ContactServiceUpdateRequest = Message<"fits.api.mvm.v1.ContactServic
      * @generated from field: string uuid = 2;
      */
     uuid: string;
-    /**
-     * UpdateMeta contains the timestamp and strategy to be used in this update request.
-     *
-     * @generated from field: fits.api.v1.UpdateMeta update_meta = 3;
-     */
-    updateMeta?: UpdateMeta | undefined;
     /**
      * First name of the contact.
      *

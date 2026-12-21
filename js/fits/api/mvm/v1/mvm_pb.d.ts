@@ -1,5 +1,5 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { Labels, Meta, UpdateLabels, UpdateMeta } from "../../v1/common_pb.js";
+import type { Labels, Meta, UpdateLabels } from "../../v1/common_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file fits/api/mvm/v1/mvm.proto.
@@ -801,12 +801,6 @@ export type MVMServiceUpdateRequest = Message<"fits.api.mvm.v1.MVMServiceUpdateR
      * @generated from field: string project_uuid = 2;
      */
     projectUuid: string;
-    /**
-     * Timestamp and strategy for this update.
-     *
-     * @generated from field: fits.api.v1.UpdateMeta update_meta = 3;
-     */
-    updateMeta?: UpdateMeta | undefined;
     /**
      * Customer reference for this operation, e.g. a ticket ID.
      *
