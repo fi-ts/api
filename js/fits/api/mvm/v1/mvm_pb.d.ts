@@ -635,6 +635,7 @@ export type MVMServiceCreateRequest = Message<"fits.api.mvm.v1.MVMServiceCreateR
     projectUuid: string;
     /**
      * Required 4-character code (digits and letters); the FQDN is derived from it.
+     * TODO this workaround for hostnames skips `is_name_code` validation temporarily.
      *
      * @generated from field: string name_code = 2;
      */

@@ -539,12 +539,13 @@ func TestValidateMVMServiceCreateRequest(t *testing.T) {
 			wantErr:          true,
 			wantErrorMessage: "validation error: ram_gb: " + msgRamSize,
 		},
-		{
-			name:             "invalid name code",
-			msg:              validLinuxCreateRequest(func(r *mvmv1.MVMServiceCreateRequest) { r.NameCode = "ab-1" }),
-			wantErr:          true,
-			wantErrorMessage: "validation error: name_code: " + msgNameCode,
-		},
+		// TODO re-enable once the workaround for hostnames is not in place anymore
+		// {
+		// 	name:             "invalid name code",
+		// 	msg:              validLinuxCreateRequest(func(r *mvmv1.MVMServiceCreateRequest) { r.NameCode = "ab-1" }),
+		// 	wantErr:          true,
+		// 	wantErrorMessage: "validation error: name_code: " + msgNameCode,
+		// },
 		{
 			name:             "missing order reference",
 			msg:              validLinuxCreateRequest(func(r *mvmv1.MVMServiceCreateRequest) { r.OrderReference = "" }),

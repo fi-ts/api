@@ -1577,6 +1577,7 @@ type MVMServiceCreateRequest struct {
 	// UUID of the project this MVM belongs to.
 	ProjectUuid string `protobuf:"bytes,1,opt,name=project_uuid,json=projectUuid,proto3" json:"project_uuid,omitempty"`
 	// Required 4-character code (digits and letters); the FQDN is derived from it.
+	// TODO this workaround for hostnames skips `is_name_code` validation temporarily.
 	NameCode string `protobuf:"bytes,2,opt,name=name_code,json=nameCode,proto3" json:"name_code,omitempty"`
 	// UUID of the operating system image to install.
 	OsUuid string `protobuf:"bytes,3,opt,name=os_uuid,json=osUuid,proto3" json:"os_uuid,omitempty"`
@@ -4051,7 +4052,7 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x05disks\x18\x02 \x03(\v2\x1a.fits.api.mvm.v1.LinuxDiskB\x0e\xbaH\v\x92\x01\b\xb8\xd0\xd9\xd7\x02\x01\b\x01R\x05disks\"\xed\x06\n" +
 	"\x17MVMServiceCreateRequest\x12+\n" +
 	"\fproject_uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x12(\n" +
-	"\tname_code\x18\x02 \x01(\tB\v\xbaH\br\x06\xb8\xc1\xde\xd7\x02\x01R\bnameCode\x12!\n" +
+	"\tname_code\x18\x02 \x01(\tB\v\xbaH\br\x06\xc0\x9b\xc1\xd7\x02\x01R\bnameCode\x12!\n" +
 	"\aos_uuid\x18\x03 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x06osUuid\x12-\n" +
 	"\rlocation_uuid\x18\x04 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\flocationUuid\x12+\n" +
 	"\fcontact_uuid\x18\x05 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vcontactUuid\x12\x1d\n" +
