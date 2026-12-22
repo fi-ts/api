@@ -59,8 +59,8 @@ roles:
 
   # Managed VM containers
   mvmc.viewer: [mvmc.*.get, mvmc.*.list, fco.tenants.get]
-  mvmc.editor: [mvmc.viewer, mvmc.hosts.create]
-  mvmc.admin: [mvmc.editor, mvmc.hosts.delete]
+  mvmc.editor: [mvmc.viewer, mvmc.vms.create]
+  mvmc.admin: [mvmc.editor, mvmc.vms.delete]
 
   # Tenant configs (provider)
   tcnf.viewer: [tcnf.*.get, tcnf.*.list, fco.tenants.get]

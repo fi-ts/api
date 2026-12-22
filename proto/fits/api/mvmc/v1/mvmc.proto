@@ -16,33 +16,33 @@ import "fits/api/v1/predefined_rules.proto";
 service MVMCService {
   // Creates a new MVMC.
   rpc Create(MVMCServiceCreateRequest) returns (MVMCServiceCreateResponse) {
-    option (fits.api.v1.permission) = "mvmc.hosts.create";
+    option (fits.api.v1.permission) = "mvmc.vms.create";
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Validates a MVMC create request without creating anything (dry-run).
   rpc ValidateCreate(MVMCServiceValidateCreateRequest) returns (MVMCServiceValidateCreateResponse) {
-    option (fits.api.v1.permission) = "mvmc.hosts.create";
+    option (fits.api.v1.permission) = "mvmc.vms.create";
     option (fits.api.v1.scope) = SCOPE_PROJECT;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Returns the MVMC with the specified UUID.
   rpc Get(MVMCServiceGetRequest) returns (MVMCServiceGetResponse) {
-    option (fits.api.v1.permission) = "mvmc.hosts.get";
+    option (fits.api.v1.permission) = "mvmc.vms.get";
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Returns the list of all MVMCs of a project.
   rpc List(MVMCServiceListRequest) returns (MVMCServiceListResponse) {
-    option (fits.api.v1.permission) = "mvmc.hosts.list";
+    option (fits.api.v1.permission) = "mvmc.vms.list";
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Deletes a MVMC.
   rpc Delete(MVMCServiceDeleteRequest) returns (MVMCServiceDeleteResponse) {
-    option (fits.api.v1.permission) = "mvmc.hosts.delete";
+    option (fits.api.v1.permission) = "mvmc.vms.delete";
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Validates a MVMC delete request without deleting anything (dry-run).
   rpc ValidateDelete(MVMCServiceValidateDeleteRequest) returns (MVMCServiceValidateDeleteResponse) {
-    option (fits.api.v1.permission) = "mvmc.hosts.delete";
+    option (fits.api.v1.permission) = "mvmc.vms.delete";
     option (fits.api.v1.scope) = SCOPE_RESOURCE;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }

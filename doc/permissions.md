@@ -130,21 +130,21 @@ Group prefix `mvmc`, e.g. `<tenant>_mvmc-all-all-view`.
 
 | Service | Method | Permission | Scope | Context | Visible from below | Deferred check |
 | ------- | ------ | ---------- | ----- | ------- | :----------------: | :------------: |
-| `fits.api.mvmc.v1.MVMCService` | `Create` | `mvmc.hosts.create` | project |  |  |  |
-| `fits.api.mvmc.v1.MVMCService` | `Delete` | `mvmc.hosts.delete` | resource |  |  |  |
-| `fits.api.mvmc.v1.MVMCService` | `Get` | `mvmc.hosts.get` | resource |  |  |  |
-| `fits.api.mvmc.v1.MVMCService` | `List` | `mvmc.hosts.list` | project |  |  |  |
-| `fits.api.mvmc.v1.MVMCService` | `ValidateCreate` | `mvmc.hosts.create` | project |  |  |  |
-| `fits.api.mvmc.v1.MVMCService` | `ValidateDelete` | `mvmc.hosts.delete` | resource |  |  |  |
+| `fits.api.mvmc.v1.MVMCService` | `Create` | `mvmc.vms.create` | project |  |  |  |
+| `fits.api.mvmc.v1.MVMCService` | `Delete` | `mvmc.vms.delete` | resource |  |  |  |
+| `fits.api.mvmc.v1.MVMCService` | `Get` | `mvmc.vms.get` | resource |  |  |  |
+| `fits.api.mvmc.v1.MVMCService` | `List` | `mvmc.vms.list` | project |  |  |  |
+| `fits.api.mvmc.v1.MVMCService` | `ValidateCreate` | `mvmc.vms.create` | project |  |  |  |
+| `fits.api.mvmc.v1.MVMCService` | `ValidateDelete` | `mvmc.vms.delete` | resource |  |  |  |
 
 ### Roles
 
 | Permission | `mvmc.viewer` | `mvmc.editor` | `mvmc.admin` | `fco.viewer` | `fco.editor` | `fco.admin` |
 | ---------- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `mvmc.hosts.create` |  | ✓ | ✓ |  | ✓ | ✓ |
-| `mvmc.hosts.delete` |  |  | ✓ |  |  | ✓ |
-| `mvmc.hosts.get` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| `mvmc.hosts.list` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `mvmc.vms.create` |  | ✓ | ✓ |  | ✓ | ✓ |
+| `mvmc.vms.delete` |  |  | ✓ |  |  | ✓ |
+| `mvmc.vms.get` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `mvmc.vms.list` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## pcvm
 
