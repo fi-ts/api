@@ -596,65 +596,65 @@ var file_fits_api_v1_common_proto_extTypes = []protoimpl.ExtensionInfo{
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: (*RoleContext)(nil),
-		Field:         51002,
+		Field:         61002,
 		Name:          "fits.api.v1.role_context",
-		Tag:           "varint,51002,opt,name=role_context,enum=fits.api.v1.RoleContext",
+		Tag:           "varint,61002,opt,name=role_context,enum=fits.api.v1.RoleContext",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: (*Visibility)(nil),
-		Field:         51003,
+		Field:         61003,
 		Name:          "fits.api.v1.visibility",
-		Tag:           "varint,51003,opt,name=visibility,enum=fits.api.v1.Visibility",
+		Tag:           "varint,61003,opt,name=visibility,enum=fits.api.v1.Visibility",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: (*Auditing)(nil),
-		Field:         51004,
+		Field:         61004,
 		Name:          "fits.api.v1.auditing",
-		Tag:           "varint,51004,opt,name=auditing,enum=fits.api.v1.Auditing",
+		Tag:           "varint,61004,opt,name=auditing,enum=fits.api.v1.Auditing",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: (*string)(nil),
-		Field:         51010,
+		Field:         61010,
 		Name:          "fits.api.v1.permission",
-		Tag:           "bytes,51010,opt,name=permission",
+		Tag:           "bytes,61010,opt,name=permission",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         51011,
+		Field:         61011,
 		Name:          "fits.api.v1.visible_from_below",
-		Tag:           "varint,51011,opt,name=visible_from_below",
+		Tag:           "varint,61011,opt,name=visible_from_below",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: (*Scope)(nil),
-		Field:         51012,
+		Field:         61012,
 		Name:          "fits.api.v1.scope",
-		Tag:           "varint,51012,opt,name=scope,enum=fits.api.v1.Scope",
+		Tag:           "varint,61012,opt,name=scope,enum=fits.api.v1.Scope",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         51013,
+		Field:         61013,
 		Name:          "fits.api.v1.deferred_check",
-		Tag:           "varint,51013,opt,name=deferred_check",
+		Tag:           "varint,61013,opt,name=deferred_check",
 		Filename:      "fits/api/v1/common.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.EnumValueOptions)(nil),
 		ExtensionType: (*string)(nil),
-		Field:         52000,
+		Field:         62000,
 		Name:          "fits.api.v1.enum_string_value",
-		Tag:           "bytes,52000,opt,name=enum_string_value",
+		Tag:           "bytes,62000,opt,name=enum_string_value",
 		Filename:      "fits/api/v1/common.proto",
 	},
 }
@@ -663,38 +663,38 @@ var file_fits_api_v1_common_proto_extTypes = []protoimpl.ExtensionInfo{
 var (
 	// RoleContext sets the context the permission applies in; only for provider or on-behalf services.
 	//
-	// optional fits.api.v1.RoleContext role_context = 51002;
+	// optional fits.api.v1.RoleContext role_context = 61002;
 	E_RoleContext = &file_fits_api_v1_common_proto_extTypes[0]
 	// Visibility defines the visibility of this method, this is used to have public or self visible methods
 	//
-	// optional fits.api.v1.Visibility visibility = 51003;
+	// optional fits.api.v1.Visibility visibility = 61003;
 	E_Visibility = &file_fits_api_v1_common_proto_extTypes[1]
 	// Auditing defines if calls to this method should be audited or not
 	//
-	// optional fits.api.v1.Auditing auditing = 51004;
+	// optional fits.api.v1.Auditing auditing = 61004;
 	E_Auditing = &file_fits_api_v1_common_proto_extTypes[2]
 	// Permission is the permission a caller needs to call this method, in the form "<app>.<resource>.<verb>", e.g. "mvm.vms.get".
 	// Every method which is neither public nor self visible declares exactly one permission.
 	// The permissions are granted by the roles of the role catalog (roles.yaml).
 	//
-	// optional string permission = 51010;
+	// optional string permission = 61010;
 	E_Permission = &file_fits_api_v1_common_proto_extTypes[3]
 	// VisibleFromBelow marks a read method (verb get or list) which is also granted if the caller has a binding
 	// anywhere below the scope of the request, e.g. a binding on a project grants the lookups of its tenant.
 	//
-	// optional bool visible_from_below = 51011;
+	// optional bool visible_from_below = 61011;
 	E_VisibleFromBelow = &file_fits_api_v1_common_proto_extTypes[4]
 	// Scope overrides the scope derived from the request message.
 	// It is needed where the scope can not be derived, e.g. for requests which only wrap another request (Validate*).
 	//
-	// optional fits.api.v1.Scope scope = 51012;
+	// optional fits.api.v1.Scope scope = 61012;
 	E_Scope = &file_fits_api_v1_common_proto_extTypes[5]
 	// DeferredCheck marks a method whose scope path can not be built from the request, because the service
 	// only knows it after loading the resource, e.g. tenant configs which are addressed by uuid but authorized by namespace and key.
 	// The interceptor can only require the permission on or below the tenant of the request (as for visible_from_below),
 	// the service must check the permission again against the scope path of the loaded resource.
 	//
-	// optional bool deferred_check = 51013;
+	// optional bool deferred_check = 61013;
 	E_DeferredCheck = &file_fits_api_v1_common_proto_extTypes[6]
 )
 
@@ -702,7 +702,7 @@ var (
 var (
 	// StringValue which can be set to a enum
 	//
-	// optional string enum_string_value = 52000;
+	// optional string enum_string_value = 62000;
 	E_EnumStringValue = &file_fits_api_v1_common_proto_extTypes[7]
 )
 
@@ -717,7 +717,7 @@ const file_fits_api_v1_common_proto_rawDesc = "" +
 	"\x05_pageB\b\n" +
 	"\x06_count\"\x9c\x01\n" +
 	"\x06Labels\x12W\n" +
-	"\x06labels\x18\x01 \x03(\v2\x1f.fits.api.v1.Labels.LabelsEntryB\x1e\xbaH\x1b\x9a\x01\x18\xb8\x95\xb8\xb1\x02\x01\"\ar\x05\x10\x01\x18\x80\x02*\ar\x05\x10\x00\x18\x80\x02R\x06labels\x1a9\n" +
+	"\x06labels\x18\x01 \x03(\v2\x1f.fits.api.v1.Labels.LabelsEntryB\x1e\xbaH\x1b\x9a\x01\x18\xb8\xfd\xca\xd7\x02\x01\"\ar\x05\x10\x01\x18\x80\x02*\ar\x05\x10\x00\x18\x80\x02R\x06labels\x1a9\n" +
 	"\vLabelsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xd9\x01\n" +
@@ -762,18 +762,18 @@ const file_fits_api_v1_common_proto_rawDesc = "" +
 	"'OPTIMISTIC_LOCKING_STRATEGY_UNSPECIFIED\x10\x00\x12&\n" +
 	"\"OPTIMISTIC_LOCKING_STRATEGY_CLIENT\x10\x01\x12&\n" +
 	"\"OPTIMISTIC_LOCKING_STRATEGY_SERVER\x10\x02:]\n" +
-	"\frole_context\x12\x1e.google.protobuf.MethodOptions\x18\xba\x8e\x03 \x01(\x0e2\x18.fits.api.v1.RoleContextR\vroleContext:Y\n" +
+	"\frole_context\x12\x1e.google.protobuf.MethodOptions\x18\xca\xdc\x03 \x01(\x0e2\x18.fits.api.v1.RoleContextR\vroleContext:Y\n" +
 	"\n" +
-	"visibility\x12\x1e.google.protobuf.MethodOptions\x18\xbb\x8e\x03 \x01(\x0e2\x17.fits.api.v1.VisibilityR\n" +
+	"visibility\x12\x1e.google.protobuf.MethodOptions\x18\xcb\xdc\x03 \x01(\x0e2\x17.fits.api.v1.VisibilityR\n" +
 	"visibility:S\n" +
-	"\bauditing\x12\x1e.google.protobuf.MethodOptions\x18\xbc\x8e\x03 \x01(\x0e2\x15.fits.api.v1.AuditingR\bauditing:@\n" +
+	"\bauditing\x12\x1e.google.protobuf.MethodOptions\x18\xcc\xdc\x03 \x01(\x0e2\x15.fits.api.v1.AuditingR\bauditing:@\n" +
 	"\n" +
-	"permission\x12\x1e.google.protobuf.MethodOptions\x18\u008e\x03 \x01(\tR\n" +
+	"permission\x12\x1e.google.protobuf.MethodOptions\x18\xd2\xdc\x03 \x01(\tR\n" +
 	"permission:N\n" +
-	"\x12visible_from_below\x12\x1e.google.protobuf.MethodOptions\x18Î\x03 \x01(\bR\x10visibleFromBelow:J\n" +
-	"\x05scope\x12\x1e.google.protobuf.MethodOptions\x18Ď\x03 \x01(\x0e2\x12.fits.api.v1.ScopeR\x05scope:G\n" +
-	"\x0edeferred_check\x12\x1e.google.protobuf.MethodOptions\x18Ŏ\x03 \x01(\bR\rdeferredCheck:O\n" +
-	"\x11enum_string_value\x12!.google.protobuf.EnumValueOptions\x18\xa0\x96\x03 \x01(\tR\x0fenumStringValueB\x97\x01\n" +
+	"\x12visible_from_below\x12\x1e.google.protobuf.MethodOptions\x18\xd3\xdc\x03 \x01(\bR\x10visibleFromBelow:J\n" +
+	"\x05scope\x12\x1e.google.protobuf.MethodOptions\x18\xd4\xdc\x03 \x01(\x0e2\x12.fits.api.v1.ScopeR\x05scope:G\n" +
+	"\x0edeferred_check\x12\x1e.google.protobuf.MethodOptions\x18\xd5\xdc\x03 \x01(\bR\rdeferredCheck:O\n" +
+	"\x11enum_string_value\x12!.google.protobuf.EnumValueOptions\x18\xb0\xe4\x03 \x01(\tR\x0fenumStringValueB\x97\x01\n" +
 	"\x0fcom.fits.api.v1B\vCommonProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
 var (

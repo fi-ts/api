@@ -28,3 +28,16 @@ func (x *MVMCServiceValidateDeleteRequest) GetProjectUuid() string {
 	}
 	return x.GetDelete().GetProjectUuid()
 }
+
+// Resource scoped requests are resolved via interface{ GetUuid() string } on
+// the top-level request message (see fits/api/permissions.GetResourceFromRequest).
+// The wrapping requests below expose the uuid of the wrapped request.
+
+// GetUuid returns the MVMC uuid of the wrapped delete request so the
+// request satisfies the resource-scope resolution used by authorization.
+func (x *MVMCServiceValidateDeleteRequest) GetUuid() string {
+	if x == nil {
+		return ""
+	}
+	return x.GetDelete().GetUuid()
+}

@@ -25,97 +25,97 @@ var file_fits_api_v1_predefined_rules_proto_extTypes = []protoimpl.ExtensionInfo
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80048951,
+		Field:         90048951,
 		Name:          "fits.api.v1.mac_address",
-		Tag:           "varint,80048951,opt,name=mac_address",
+		Tag:           "varint,90048951,opt,name=mac_address",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80048952,
+		Field:         90048952,
 		Name:          "fits.api.v1.is_name",
-		Tag:           "varint,80048952,opt,name=is_name",
+		Tag:           "varint,90048952,opt,name=is_name",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80048953,
+		Field:         90048953,
 		Name:          "fits.api.v1.is_description",
-		Tag:           "varint,80048953,opt,name=is_description",
+		Tag:           "varint,90048953,opt,name=is_description",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80048954,
+		Field:         90048954,
 		Name:          "fits.api.v1.is_partition",
-		Tag:           "varint,80048954,opt,name=is_partition",
+		Tag:           "varint,90048954,opt,name=is_partition",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80048955,
+		Field:         90048955,
 		Name:          "fits.api.v1.is_prefix",
-		Tag:           "varint,80048955,opt,name=is_prefix",
+		Tag:           "varint,90048955,opt,name=is_prefix",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80048956,
+		Field:         90048956,
 		Name:          "fits.api.v1.is_uri",
-		Tag:           "varint,80048956,opt,name=is_uri",
+		Tag:           "varint,90048956,opt,name=is_uri",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80048957,
+		Field:         90048957,
 		Name:          "fits.api.v1.is_ip_or_hostname",
-		Tag:           "varint,80048957,opt,name=is_ip_or_hostname",
+		Tag:           "varint,90048957,opt,name=is_ip_or_hostname",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80048958,
+		Field:         90048958,
 		Name:          "fits.api.v1.trimmed",
-		Tag:           "varint,80048958,opt,name=trimmed",
+		Tag:           "varint,90048958,opt,name=trimmed",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80048960,
+		Field:         90048960,
 		Name:          "fits.api.v1.is_ipv4_cidr",
-		Tag:           "varint,80048960,opt,name=is_ipv4_cidr",
+		Tag:           "varint,90048960,opt,name=is_ipv4_cidr",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80048961,
+		Field:         90048961,
 		Name:          "fits.api.v1.is_phone",
-		Tag:           "varint,80048961,opt,name=is_phone",
+		Tag:           "varint,90048961,opt,name=is_phone",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80048962,
+		Field:         90048962,
 		Name:          "fits.api.v1.is_tenant_subject_permission",
-		Tag:           "varint,80048962,opt,name=is_tenant_subject_permission",
+		Tag:           "varint,90048962,opt,name=is_tenant_subject_permission",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80048963,
+		Field:         90048963,
 		Name:          "fits.api.v1.is_project_subject_permission",
-		Tag:           "varint,80048963,opt,name=is_project_subject_permission",
+		Tag:           "varint,90048963,opt,name=is_project_subject_permission",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
@@ -129,57 +129,57 @@ var file_fits_api_v1_predefined_rules_proto_extTypes = []protoimpl.ExtensionInfo
 	{
 		ExtendedType:  (*validate.RepeatedRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80058951,
+		Field:         90058951,
 		Name:          "fits.api.v1.prefixes",
-		Tag:           "varint,80058951,opt,name=prefixes",
+		Tag:           "varint,90058951,opt,name=prefixes",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.RepeatedRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80058952,
+		Field:         90058952,
 		Name:          "fits.api.v1.ips",
-		Tag:           "varint,80058952,opt,name=ips",
+		Tag:           "varint,90058952,opt,name=ips",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.RepeatedRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80058953,
+		Field:         90058953,
 		Name:          "fits.api.v1.are_host_and_port",
-		Tag:           "varint,80058953,opt,name=are_host_and_port",
+		Tag:           "varint,90058953,opt,name=are_host_and_port",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.RepeatedRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80058954,
+		Field:         90058954,
 		Name:          "fits.api.v1.all_trimmed",
-		Tag:           "varint,80058954,opt,name=all_trimmed",
+		Tag:           "varint,90058954,opt,name=all_trimmed",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.RepeatedRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80058955,
+		Field:         90058955,
 		Name:          "fits.api.v1.are_names",
-		Tag:           "varint,80058955,opt,name=are_names",
+		Tag:           "varint,90058955,opt,name=are_names",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.MapRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80068951,
+		Field:         90068951,
 		Name:          "fits.api.v1.keys_and_values_trimmed",
-		Tag:           "varint,80068951,opt,name=keys_and_values_trimmed",
+		Tag:           "varint,90068951,opt,name=keys_and_values_trimmed",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 	{
 		ExtendedType:  (*validate.MapRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80068952,
+		Field:         90068952,
 		Name:          "fits.api.v1.keys_trimmed",
-		Tag:           "varint,80068952,opt,name=keys_trimmed",
+		Tag:           "varint,90068952,opt,name=keys_trimmed",
 		Filename:      "fits/api/v1/predefined_rules.proto",
 	},
 }
@@ -188,51 +188,51 @@ var file_fits_api_v1_predefined_rules_proto_extTypes = []protoimpl.ExtensionInfo
 var (
 	// MacAddress returns true if the given string is a valid mac address
 	//
-	// optional bool mac_address = 80048951;
+	// optional bool mac_address = 90048951;
 	E_MacAddress = &file_fits_api_v1_predefined_rules_proto_extTypes[0]
 	// IsName returns true if name field satisfies our requirements
 	//
-	// optional bool is_name = 80048952;
+	// optional bool is_name = 90048952;
 	E_IsName = &file_fits_api_v1_predefined_rules_proto_extTypes[1]
 	// IsDescription returns true if description field satisfies our requirements
 	//
-	// optional bool is_description = 80048953;
+	// optional bool is_description = 90048953;
 	E_IsDescription = &file_fits_api_v1_predefined_rules_proto_extTypes[2]
 	// IsPartition returns true if partition field satisfies our requirements
 	//
-	// optional bool is_partition = 80048954;
+	// optional bool is_partition = 90048954;
 	E_IsPartition = &file_fits_api_v1_predefined_rules_proto_extTypes[3]
 	// IsPrefix validates if the given string is a valid prefix
 	//
-	// optional bool is_prefix = 80048955;
+	// optional bool is_prefix = 90048955;
 	E_IsPrefix = &file_fits_api_v1_predefined_rules_proto_extTypes[4]
 	// IsUri validates if the given string is a valid URI
 	//
-	// optional bool is_uri = 80048956;
+	// optional bool is_uri = 90048956;
 	E_IsUri = &file_fits_api_v1_predefined_rules_proto_extTypes[5]
 	// IsIpOrHostname validates that the given string is either a ip or a hostname
 	//
-	// optional bool is_ip_or_hostname = 80048957;
+	// optional bool is_ip_or_hostname = 90048957;
 	E_IsIpOrHostname = &file_fits_api_v1_predefined_rules_proto_extTypes[6]
 	// Trimmed enforces the string to be trimmed, e.g. no whitespaces at the begin and end
 	//
-	// optional bool trimmed = 80048958;
+	// optional bool trimmed = 90048958;
 	E_Trimmed = &file_fits_api_v1_predefined_rules_proto_extTypes[7]
 	// IsIpv4Cidr validates if the given string is a valid IPv4 CIDR, e.g. 10.0.0.0/24
 	//
-	// optional bool is_ipv4_cidr = 80048960;
+	// optional bool is_ipv4_cidr = 90048960;
 	E_IsIpv4Cidr = &file_fits_api_v1_predefined_rules_proto_extTypes[8]
 	// IsPhone validates if the given string is a valid phone number in E.164 format, e.g. +4915123456789
 	//
-	// optional bool is_phone = 80048961;
+	// optional bool is_phone = 90048961;
 	E_IsPhone = &file_fits_api_v1_predefined_rules_proto_extTypes[9]
 	// IsTenantSubjectPermission returns true if name field satisfies our requirements.
 	//
-	// optional bool is_tenant_subject_permission = 80048962;
+	// optional bool is_tenant_subject_permission = 90048962;
 	E_IsTenantSubjectPermission = &file_fits_api_v1_predefined_rules_proto_extTypes[10]
 	// IsProjectSubjectPermission returns true if name field satisfies our requirements.
 	//
-	// optional bool is_project_subject_permission = 80048963;
+	// optional bool is_project_subject_permission = 90048963;
 	E_IsProjectSubjectPermission = &file_fits_api_v1_predefined_rules_proto_extTypes[11]
 	// IsScopePath returns true if the string is a valid scope path, checked per form of path.
 	// The asterisk (*) is only allowed as the whole tenant segment, whether it is granted is up to the message rules.
@@ -245,23 +245,23 @@ var (
 var (
 	// Prefixes validates if a slice of prefixes in string form are valid
 	//
-	// optional bool prefixes = 80058951;
+	// optional bool prefixes = 90058951;
 	E_Prefixes = &file_fits_api_v1_predefined_rules_proto_extTypes[13]
 	// Ips validates if a slice of ips in string form are valid
 	//
-	// optional bool ips = 80058952;
+	// optional bool ips = 90058952;
 	E_Ips = &file_fits_api_v1_predefined_rules_proto_extTypes[14]
 	// AreHostAndPort validates if a slice of strings are all in the form of <ip | host>:<port>
 	//
-	// optional bool are_host_and_port = 80058953;
+	// optional bool are_host_and_port = 90058953;
 	E_AreHostAndPort = &file_fits_api_v1_predefined_rules_proto_extTypes[15]
 	// All Trimmed enforces all strings to be trimmed, e.g. no whitespaces at the begin and end
 	//
-	// optional bool all_trimmed = 80058954;
+	// optional bool all_trimmed = 90058954;
 	E_AllTrimmed = &file_fits_api_v1_predefined_rules_proto_extTypes[16]
 	// Are Names returns true if all strings given are names
 	//
-	// optional bool are_names = 80058955;
+	// optional bool are_names = 90058955;
 	E_AreNames = &file_fits_api_v1_predefined_rules_proto_extTypes[17]
 )
 
@@ -269,11 +269,11 @@ var (
 var (
 	// Keys and Values trimmed enforces all map keys and values to be trimmed, e.g. no whitespaces at the begin and end
 	//
-	// optional bool keys_and_values_trimmed = 80068951;
+	// optional bool keys_and_values_trimmed = 90068951;
 	E_KeysAndValuesTrimmed = &file_fits_api_v1_predefined_rules_proto_extTypes[18]
 	// Keys trimmed enforces all map keys and values to be trimmed, e.g. no whitespaces at the begin and end
 	//
-	// optional bool keys_trimmed = 80068952;
+	// optional bool keys_trimmed = 90068952;
 	E_KeysTrimmed = &file_fits_api_v1_predefined_rules_proto_extTypes[19]
 )
 
@@ -282,68 +282,68 @@ var File_fits_api_v1_predefined_rules_proto protoreflect.FileDescriptor
 const file_fits_api_v1_predefined_rules_proto_rawDesc = "" +
 	"\n" +
 	"\"fits/api/v1/predefined_rules.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto:\xbb\x01\n" +
-	"\vmac_address\x12\x19.buf.validate.StringRules\x18\xb7\xe6\x95& \x01(\bB|\xc2Hy\n" +
+	"\vmac_address\x12\x19.buf.validate.StringRules\x18\xb7\x93\xf8* \x01(\bB|\xc2Hy\n" +
 	"w\n" +
 	"\x12string.mac_address\x12'this string must be a valid mac address\x1a8this.matches('^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$')R\n" +
 	"macAddress:\x99\x01\n" +
-	"\ais_name\x12\x19.buf.validate.StringRules\x18\xb8\xe6\x95& \x01(\bBb\xc2H_\n" +
+	"\ais_name\x12\x19.buf.validate.StringRules\x18\xb8\x93\xf8* \x01(\bBb\xc2H_\n" +
 	"]\n" +
 	"\x0estring.is_name\x12#must be within 2 and 128 characters\x1a&this.size() >= 2 && this.size() <= 128R\x06isName:\x9a\x01\n" +
-	"\x0eis_description\x12\x19.buf.validate.StringRules\x18\xb9\xe6\x95& \x01(\bBU\xc2HR\n" +
+	"\x0eis_description\x12\x19.buf.validate.StringRules\x18\xb9\x93\xf8* \x01(\bBU\xc2HR\n" +
 	"P\n" +
 	"\x15string.is_description\x12#must be shorter than 256 characters\x1a\x12this.size() <= 256R\risDescription:\xa8\x01\n" +
-	"\fis_partition\x12\x19.buf.validate.StringRules\x18\xba\xe6\x95& \x01(\bBg\xc2Hd\n" +
+	"\fis_partition\x12\x19.buf.validate.StringRules\x18\xba\x93\xf8* \x01(\bBg\xc2Hd\n" +
 	"b\n" +
 	"\x13string.is_partition\x12#must be within 2 and 128 characters\x1a&this.size() >= 2 && this.size() <= 128R\visPartition:\x82\x01\n" +
-	"\tis_prefix\x12\x19.buf.validate.StringRules\x18\xbb\xe6\x95& \x01(\bBG\xc2HD\n" +
+	"\tis_prefix\x12\x19.buf.validate.StringRules\x18\xbb\x93\xf8* \x01(\bBG\xc2HD\n" +
 	"B\n" +
 	"\x0fstring.prefixes\x12\x1cgiven prefixes must be valid\x1a\x11this.isIpPrefix()R\bisPrefix:m\n" +
-	"\x06is_uri\x12\x19.buf.validate.StringRules\x18\xbc\xe6\x95& \x01(\bB8\xc2H5\n" +
+	"\x06is_uri\x12\x19.buf.validate.StringRules\x18\xbc\x93\xf8* \x01(\bB8\xc2H5\n" +
 	"3\n" +
 	"\n" +
 	"string.uri\x12\x17given uri must be valid\x1a\fthis.isUri()R\x05isUri:\xa7\x01\n" +
-	"\x11is_ip_or_hostname\x12\x19.buf.validate.StringRules\x18\xbd\xe6\x95& \x01(\bB^\xc2H[\n" +
+	"\x11is_ip_or_hostname\x12\x19.buf.validate.StringRules\x18\xbd\x93\xf8* \x01(\bB^\xc2H[\n" +
 	"Y\n" +
 	"\rvalid_address\x12&must be a valid IP address or hostname\x1a this.isIp() || this.isHostname()R\x0eisIpOrHostname:\x9d\x01\n" +
-	"\atrimmed\x12\x19.buf.validate.StringRules\x18\xbe\xe6\x95& \x01(\bBe\xc2Hb\n" +
+	"\atrimmed\x12\x19.buf.validate.StringRules\x18\xbe\x93\xf8* \x01(\bBe\xc2Hb\n" +
 	"`\n" +
 	"\x0estring.trimmed\x12+value must not start or end with whitespace\x1a!this.trim().size() == this.size()R\atrimmed:\xb1\x01\n" +
-	"\fis_ipv4_cidr\x12\x19.buf.validate.StringRules\x18\xc0\xe6\x95& \x01(\bBq\xc2Hn\n" +
+	"\fis_ipv4_cidr\x12\x19.buf.validate.StringRules\x18\xc0\x93\xf8* \x01(\bBq\xc2Hn\n" +
 	"l\n" +
 	"\x13string.is_ipv4_cidr\x12+must be a valid IPv4 CIDR, e.g. 10.0.0.0/24\x1a(this.isIpPrefix() && !this.contains(':')R\n" +
 	"isIpv4Cidr:\xba\x01\n" +
-	"\bis_phone\x12\x19.buf.validate.StringRules\x18\xc1\xe6\x95& \x01(\bB\x80\x01\xc2H}\n" +
+	"\bis_phone\x12\x19.buf.validate.StringRules\x18\xc1\x93\xf8* \x01(\bB\x80\x01\xc2H}\n" +
 	"{\n" +
 	"\x0fstring.is_phone\x12Amust be a valid phone number in E.164 format, e.g. +4915123456789\x1a%this.matches('^[+][1-9][0-9]{1,14}$')R\aisPhone:\xef\x01\n" +
-	"\x1cis_tenant_subject_permission\x12\x19.buf.validate.StringRules\x18\xc2\xe6\x95& \x01(\bB\x8f\x01\xc2H\x8b\x01\n" +
+	"\x1cis_tenant_subject_permission\x12\x19.buf.validate.StringRules\x18\u0093\xf8* \x01(\bB\x8f\x01\xc2H\x8b\x01\n" +
 	"\x88\x01\n" +
 	"#string.is_tenant_subject_permission\x12*must be '*' or within 2 and 128 characters\x1a5this == '*' || this.size() >= 2 && this.size() <= 128R\x19isTenantSubjectPermission:\x94\x02\n" +
-	"\x1dis_project_subject_permission\x12\x19.buf.validate.StringRules\x18\xc3\xe6\x95& \x01(\bB\xb2\x01\xc2H\xae\x01\n" +
+	"\x1dis_project_subject_permission\x12\x19.buf.validate.StringRules\x18Ó\xf8* \x01(\bB\xb2\x01\xc2H\xae\x01\n" +
 	"\xab\x01\n" +
 	"$string.is_project_subject_permission\x12\x15must be '*' or a uuid\x1althis == '*' || this.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')R\x1aisProjectSubjectPermission:\xaa\x06\n" +
 	"\ris_scope_path\x12\x19.buf.validate.StringRules\x18\xc4\xe6\x95& \x01(\bB\xe7\x05\xc2H\xe3\x05\n" +
 	"\xe0\x05\n" +
 	"\x14string.is_scope_path\x12\xb0\x01must be a scope path: tenants/<tenant>, tenants/<tenant>/projects/<uuid>, tenants/<tenant>/projects/<uuid>/<app>/<uuid> or tenants/<tenant>/namespaces/<namespace>/configs/<key>\x1a\x94\x04this.matches('^tenants/([a-z0-9][a-z0-9.@-]{0,126}[a-z0-9]|[*])$') || this.matches('^tenants/([a-z0-9][a-z0-9.@-]{0,126}[a-z0-9]|[*])/projects/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') || this.matches('^tenants/([a-z0-9][a-z0-9.@-]{0,126}[a-z0-9]|[*])/projects/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[a-z]+/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') || this.matches('^tenants/([a-z0-9][a-z0-9.@-]{0,126}[a-z0-9]|[*])/namespaces/[a-z]{1,8}/configs/[a-zA-Z0-9]{1,31}$')R\visScopePath:\x8f\x01\n" +
-	"\bprefixes\x12\x1b.buf.validate.RepeatedRules\x18Ǵ\x96& \x01(\bBS\xc2HP\n" +
+	"\bprefixes\x12\x1b.buf.validate.RepeatedRules\x18\xc7\xe1\xf8* \x01(\bBS\xc2HP\n" +
 	"N\n" +
 	"\x11repeated.prefixes\x12\x1cgiven prefixes must be valid\x1a\x1bthis.all(m, m.isIpPrefix())R\bprefixes:u\n" +
-	"\x03ips\x12\x1b.buf.validate.RepeatedRules\x18ȴ\x96& \x01(\bBC\xc2H@\n" +
+	"\x03ips\x12\x1b.buf.validate.RepeatedRules\x18\xc8\xe1\xf8* \x01(\bBC\xc2H@\n" +
 	">\n" +
 	"\frepeated.ips\x12\x17given ips must be valid\x1a\x15this.all(m, m.isIp())R\x03ips:\xe6\x01\n" +
-	"\x11are_host_and_port\x12\x1b.buf.validate.RepeatedRules\x18ɴ\x96& \x01(\bB\x9a\x01\xc2H\x96\x01\n" +
+	"\x11are_host_and_port\x12\x1b.buf.validate.RepeatedRules\x18\xc9\xe1\xf8* \x01(\bB\x9a\x01\xc2H\x96\x01\n" +
 	"\x93\x01\n" +
 	"\x1arepeated.are_host_and_port\x12Pgiven entries must all be in the form of <ip | host>:<port> but port is optional\x1a#this.all(m, m.isHostAndPort(false))R\x0eareHostAndPort:\xba\x01\n" +
-	"\vall_trimmed\x12\x1b.buf.validate.RepeatedRules\x18ʴ\x96& \x01(\bBy\xc2Hv\n" +
+	"\vall_trimmed\x12\x1b.buf.validate.RepeatedRules\x18\xca\xe1\xf8* \x01(\bBy\xc2Hv\n" +
 	"t\n" +
 	"\x14repeated.all_trimmed\x122given values must not start or end with whitespace\x1a(this.all(m, m.trim().size() == m.size())R\n" +
 	"allTrimmed:\xa0\x01\n" +
-	"\tare_names\x12\x1b.buf.validate.RepeatedRules\x18˴\x96& \x01(\bBc\xc2H`\n" +
+	"\tare_names\x12\x1b.buf.validate.RepeatedRules\x18\xcb\xe1\xf8* \x01(\bBc\xc2H`\n" +
 	"^\n" +
 	"\x12repeated.are_names\x12\x19given names must be valid\x1a-this.all(m, m.size() >= 2 && m.size() <= 128)R\bareNames:\x84\x02\n" +
-	"\x17keys_and_values_trimmed\x12\x16.buf.validate.MapRules\x18ׂ\x97& \x01(\bB\xb1\x01\xc2H\xad\x01\n" +
+	"\x17keys_and_values_trimmed\x12\x16.buf.validate.MapRules\x18ׯ\xf9* \x01(\bB\xb1\x01\xc2H\xad\x01\n" +
 	"\xaa\x01\n" +
 	"\x1bmap.keys_and_values_trimmed\x125keys and values must not start or end with whitespace\x1aTthis.all(k, k.trim().size() == k.size()) && this.all(v, v.trim().size() == v.size())R\x14keysAndValuesTrimmed:\xab\x01\n" +
-	"\fkeys_trimmed\x12\x16.buf.validate.MapRules\x18\u0602\x97& \x01(\bBm\xc2Hj\n" +
+	"\fkeys_trimmed\x12\x16.buf.validate.MapRules\x18د\xf9* \x01(\bBm\xc2Hj\n" +
 	"h\n" +
 	"\x10map.keys_trimmed\x12*keys must not start or end with whitespace\x1a(this.all(k, k.trim().size() == k.size())R\vkeysTrimmedB\xa0\x01\n" +
 	"\x0fcom.fits.api.v1B\x14PredefinedRulesProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1"

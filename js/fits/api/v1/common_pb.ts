@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file fits/api/v1/common.proto.
  */
 export const file_fits_api_v1_common: GenFile = /*@__PURE__*/
-  fileDesc("ChhmaXRzL2FwaS92MS9jb21tb24ucHJvdG8SC2ZpdHMuYXBpLnYxIkIKBlBhZ2luZxIRCgRwYWdlGAEgASgESACIAQESEgoFY291bnQYAiABKARIAYgBAUIHCgVfcGFnZUIICgZfY291bnQiiAEKBkxhYmVscxJPCgZsYWJlbHMYASADKAsyHy5maXRzLmFwaS52MS5MYWJlbHMuTGFiZWxzRW50cnlCHrpIG5oBGLiVuLECASIHcgUQARiAAioHcgUQABiAAhotCgtMYWJlbHNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIq8BCgRNZXRhEigKBmxhYmVscxgBIAEoCzITLmZpdHMuYXBpLnYxLkxhYmVsc0gAiAEBEi4KCmNyZWF0ZWRfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi4KCnVwZGF0ZWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmdlbmVyYXRpb24YBCABKARCCQoHX2xhYmVscyJDCgxVcGRhdGVMYWJlbHMSIwoGdXBkYXRlGAEgASgLMhMuZml0cy5hcGkudjEuTGFiZWxzEg4KBnJlbW92ZRgCIAMoCSKIAQoKVXBkYXRlTWV0YRIuCgp1cGRhdGVkX2F0GAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBJKChBsb2NraW5nX3N0cmF0ZWd5GAIgASgOMiYuZml0cy5hcGkudjEuT3B0aW1pc3RpY0xvY2tpbmdTdHJhdGVneUIIukgFggECEAEqVAoKVmlzaWJpbGl0eRIaChZWSVNJQklMSVRZX1VOU1BFQ0lGSUVEEAASFQoRVklTSUJJTElUWV9QVUJMSUMQARITCg9WSVNJQklMSVRZX1NFTEYQAipSCghBdWRpdGluZxIYChRBVURJVElOR19VTlNQRUNJRklFRBAAEhUKEUFVRElUSU5HX0lOQ0xVREVEEAESFQoRQVVESVRJTkdfRVhDTFVERUQQAipiCgtSb2xlQ29udGV4dBIcChhST0xFX0NPTlRFWFRfVU5TUEVDSUZJRUQQABIZChVST0xFX0NPTlRFWFRfUFJPVklERVIQARIaChZST0xFX0NPTlRFWFRfT05fQkVIQUxGEAIqbAoFU2NvcGUSFQoRU0NPUEVfVU5TUEVDSUZJRUQQABIQCgxTQ09QRV9URU5BTlQQARIRCg1TQ09QRV9QUk9KRUNUEAISEgoOU0NPUEVfUkVTT1VSQ0UQAxITCg9TQ09QRV9OQU1FU1BBQ0UQBCqYAQoZT3B0aW1pc3RpY0xvY2tpbmdTdHJhdGVneRIrCidPUFRJTUlTVElDX0xPQ0tJTkdfU1RSQVRFR1lfVU5TUEVDSUZJRUQQABImCiJPUFRJTUlTVElDX0xPQ0tJTkdfU1RSQVRFR1lfQ0xJRU5UEAESJgoiT1BUSU1JU1RJQ19MT0NLSU5HX1NUUkFURUdZX1NFUlZFUhACOl0KDHJvbGVfY29udGV4dBIeLmdvb2dsZS5wcm90b2J1Zi5NZXRob2RPcHRpb25zGLqOAyABKA4yGC5maXRzLmFwaS52MS5Sb2xlQ29udGV4dFILcm9sZUNvbnRleHQ6WQoKdmlzaWJpbGl0eRIeLmdvb2dsZS5wcm90b2J1Zi5NZXRob2RPcHRpb25zGLuOAyABKA4yFy5maXRzLmFwaS52MS5WaXNpYmlsaXR5Ugp2aXNpYmlsaXR5OlMKCGF1ZGl0aW5nEh4uZ29vZ2xlLnByb3RvYnVmLk1ldGhvZE9wdGlvbnMYvI4DIAEoDjIVLmZpdHMuYXBpLnYxLkF1ZGl0aW5nUghhdWRpdGluZzpACgpwZXJtaXNzaW9uEh4uZ29vZ2xlLnByb3RvYnVmLk1ldGhvZE9wdGlvbnMYwo4DIAEoCVIKcGVybWlzc2lvbjpOChJ2aXNpYmxlX2Zyb21fYmVsb3cSHi5nb29nbGUucHJvdG9idWYuTWV0aG9kT3B0aW9ucxjDjgMgASgIUhB2aXNpYmxlRnJvbUJlbG93OkoKBXNjb3BlEh4uZ29vZ2xlLnByb3RvYnVmLk1ldGhvZE9wdGlvbnMYxI4DIAEoDjISLmZpdHMuYXBpLnYxLlNjb3BlUgVzY29wZTpHCg5kZWZlcnJlZF9jaGVjaxIeLmdvb2dsZS5wcm90b2J1Zi5NZXRob2RPcHRpb25zGMWOAyABKAhSDWRlZmVycmVkQ2hlY2s6TwoRZW51bV9zdHJpbmdfdmFsdWUSIS5nb29nbGUucHJvdG9idWYuRW51bVZhbHVlT3B0aW9ucxiglgMgASgJUg9lbnVtU3RyaW5nVmFsdWVClwEKD2NvbS5maXRzLmFwaS52MUILQ29tbW9uUHJvdG9QAVopZ2l0aHViLmNvbS9maS10cy9hcGkvZ28vZml0cy9hcGkvdjE7YXBpdjGiAgNGQViqAgtGaXRzLkFwaS5WMcoCC0ZpdHNcQXBpXFYx4gIXRml0c1xBcGlcVjFcR1BCTWV0YWRhdGHqAg1GaXRzOjpBcGk6OlYxYgZwcm90bzM", [file_buf_validate_validate, file_fits_api_v1_predefined_rules, file_google_protobuf_descriptor, file_google_protobuf_timestamp]);
+  fileDesc("ChhmaXRzL2FwaS92MS9jb21tb24ucHJvdG8SC2ZpdHMuYXBpLnYxIkIKBlBhZ2luZxIRCgRwYWdlGAEgASgESACIAQESEgoFY291bnQYAiABKARIAYgBAUIHCgVfcGFnZUIICgZfY291bnQiiAEKBkxhYmVscxJPCgZsYWJlbHMYASADKAsyHy5maXRzLmFwaS52MS5MYWJlbHMuTGFiZWxzRW50cnlCHrpIG5oBGLj9ytcCASIHcgUQARiAAioHcgUQABiAAhotCgtMYWJlbHNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIq8BCgRNZXRhEigKBmxhYmVscxgBIAEoCzITLmZpdHMuYXBpLnYxLkxhYmVsc0gAiAEBEi4KCmNyZWF0ZWRfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi4KCnVwZGF0ZWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmdlbmVyYXRpb24YBCABKARCCQoHX2xhYmVscyJDCgxVcGRhdGVMYWJlbHMSIwoGdXBkYXRlGAEgASgLMhMuZml0cy5hcGkudjEuTGFiZWxzEg4KBnJlbW92ZRgCIAMoCSKIAQoKVXBkYXRlTWV0YRIuCgp1cGRhdGVkX2F0GAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBJKChBsb2NraW5nX3N0cmF0ZWd5GAIgASgOMiYuZml0cy5hcGkudjEuT3B0aW1pc3RpY0xvY2tpbmdTdHJhdGVneUIIukgFggECEAEqVAoKVmlzaWJpbGl0eRIaChZWSVNJQklMSVRZX1VOU1BFQ0lGSUVEEAASFQoRVklTSUJJTElUWV9QVUJMSUMQARITCg9WSVNJQklMSVRZX1NFTEYQAipSCghBdWRpdGluZxIYChRBVURJVElOR19VTlNQRUNJRklFRBAAEhUKEUFVRElUSU5HX0lOQ0xVREVEEAESFQoRQVVESVRJTkdfRVhDTFVERUQQAipiCgtSb2xlQ29udGV4dBIcChhST0xFX0NPTlRFWFRfVU5TUEVDSUZJRUQQABIZChVST0xFX0NPTlRFWFRfUFJPVklERVIQARIaChZST0xFX0NPTlRFWFRfT05fQkVIQUxGEAIqbAoFU2NvcGUSFQoRU0NPUEVfVU5TUEVDSUZJRUQQABIQCgxTQ09QRV9URU5BTlQQARIRCg1TQ09QRV9QUk9KRUNUEAISEgoOU0NPUEVfUkVTT1VSQ0UQAxITCg9TQ09QRV9OQU1FU1BBQ0UQBCqYAQoZT3B0aW1pc3RpY0xvY2tpbmdTdHJhdGVneRIrCidPUFRJTUlTVElDX0xPQ0tJTkdfU1RSQVRFR1lfVU5TUEVDSUZJRUQQABImCiJPUFRJTUlTVElDX0xPQ0tJTkdfU1RSQVRFR1lfQ0xJRU5UEAESJgoiT1BUSU1JU1RJQ19MT0NLSU5HX1NUUkFURUdZX1NFUlZFUhACOl0KDHJvbGVfY29udGV4dBIeLmdvb2dsZS5wcm90b2J1Zi5NZXRob2RPcHRpb25zGMrcAyABKA4yGC5maXRzLmFwaS52MS5Sb2xlQ29udGV4dFILcm9sZUNvbnRleHQ6WQoKdmlzaWJpbGl0eRIeLmdvb2dsZS5wcm90b2J1Zi5NZXRob2RPcHRpb25zGMvcAyABKA4yFy5maXRzLmFwaS52MS5WaXNpYmlsaXR5Ugp2aXNpYmlsaXR5OlMKCGF1ZGl0aW5nEh4uZ29vZ2xlLnByb3RvYnVmLk1ldGhvZE9wdGlvbnMYzNwDIAEoDjIVLmZpdHMuYXBpLnYxLkF1ZGl0aW5nUghhdWRpdGluZzpACgpwZXJtaXNzaW9uEh4uZ29vZ2xlLnByb3RvYnVmLk1ldGhvZE9wdGlvbnMY0twDIAEoCVIKcGVybWlzc2lvbjpOChJ2aXNpYmxlX2Zyb21fYmVsb3cSHi5nb29nbGUucHJvdG9idWYuTWV0aG9kT3B0aW9ucxjT3AMgASgIUhB2aXNpYmxlRnJvbUJlbG93OkoKBXNjb3BlEh4uZ29vZ2xlLnByb3RvYnVmLk1ldGhvZE9wdGlvbnMY1NwDIAEoDjISLmZpdHMuYXBpLnYxLlNjb3BlUgVzY29wZTpHCg5kZWZlcnJlZF9jaGVjaxIeLmdvb2dsZS5wcm90b2J1Zi5NZXRob2RPcHRpb25zGNXcAyABKAhSDWRlZmVycmVkQ2hlY2s6TwoRZW51bV9zdHJpbmdfdmFsdWUSIS5nb29nbGUucHJvdG9idWYuRW51bVZhbHVlT3B0aW9ucxiw5AMgASgJUg9lbnVtU3RyaW5nVmFsdWVClwEKD2NvbS5maXRzLmFwaS52MUILQ29tbW9uUHJvdG9QAVopZ2l0aHViLmNvbS9maS10cy9hcGkvZ28vZml0cy9hcGkvdjE7YXBpdjGiAgNGQViqAgtGaXRzLkFwaS5WMcoCC0ZpdHNcQXBpXFYx4gIXRml0c1xBcGlcVjFcR1BCTWV0YWRhdGHqAg1GaXRzOjpBcGk6OlYxYgZwcm90bzM", [file_buf_validate_validate, file_fits_api_v1_predefined_rules, file_google_protobuf_descriptor, file_google_protobuf_timestamp]);
 
 /**
  * Paging defines paging for methods with a lot of results
@@ -361,7 +361,7 @@ export const OptimisticLockingStrategySchema: GenEnum<OptimisticLockingStrategy>
 /**
  * RoleContext sets the context the permission applies in; only for provider or on-behalf services.
  *
- * @generated from extension: fits.api.v1.RoleContext role_context = 51002;
+ * @generated from extension: fits.api.v1.RoleContext role_context = 61002;
  */
 export const role_context: GenExtension<MethodOptions, RoleContext> = /*@__PURE__*/
   extDesc(file_fits_api_v1_common, 0);
@@ -369,7 +369,7 @@ export const role_context: GenExtension<MethodOptions, RoleContext> = /*@__PURE_
 /**
  * Visibility defines the visibility of this method, this is used to have public or self visible methods
  *
- * @generated from extension: fits.api.v1.Visibility visibility = 51003;
+ * @generated from extension: fits.api.v1.Visibility visibility = 61003;
  */
 export const visibility: GenExtension<MethodOptions, Visibility> = /*@__PURE__*/
   extDesc(file_fits_api_v1_common, 1);
@@ -377,7 +377,7 @@ export const visibility: GenExtension<MethodOptions, Visibility> = /*@__PURE__*/
 /**
  * Auditing defines if calls to this method should be audited or not
  *
- * @generated from extension: fits.api.v1.Auditing auditing = 51004;
+ * @generated from extension: fits.api.v1.Auditing auditing = 61004;
  */
 export const auditing: GenExtension<MethodOptions, Auditing> = /*@__PURE__*/
   extDesc(file_fits_api_v1_common, 2);
@@ -387,7 +387,7 @@ export const auditing: GenExtension<MethodOptions, Auditing> = /*@__PURE__*/
  * Every method which is neither public nor self visible declares exactly one permission.
  * The permissions are granted by the roles of the role catalog (roles.yaml).
  *
- * @generated from extension: string permission = 51010;
+ * @generated from extension: string permission = 61010;
  */
 export const permission: GenExtension<MethodOptions, string> = /*@__PURE__*/
   extDesc(file_fits_api_v1_common, 3);
@@ -396,7 +396,7 @@ export const permission: GenExtension<MethodOptions, string> = /*@__PURE__*/
  * VisibleFromBelow marks a read method (verb get or list) which is also granted if the caller has a binding
  * anywhere below the scope of the request, e.g. a binding on a project grants the lookups of its tenant.
  *
- * @generated from extension: bool visible_from_below = 51011;
+ * @generated from extension: bool visible_from_below = 61011;
  */
 export const visible_from_below: GenExtension<MethodOptions, boolean> = /*@__PURE__*/
   extDesc(file_fits_api_v1_common, 4);
@@ -405,7 +405,7 @@ export const visible_from_below: GenExtension<MethodOptions, boolean> = /*@__PUR
  * Scope overrides the scope derived from the request message.
  * It is needed where the scope can not be derived, e.g. for requests which only wrap another request (Validate*).
  *
- * @generated from extension: fits.api.v1.Scope scope = 51012;
+ * @generated from extension: fits.api.v1.Scope scope = 61012;
  */
 export const scope: GenExtension<MethodOptions, Scope> = /*@__PURE__*/
   extDesc(file_fits_api_v1_common, 5);
@@ -416,7 +416,7 @@ export const scope: GenExtension<MethodOptions, Scope> = /*@__PURE__*/
  * The interceptor can only require the permission on or below the tenant of the request (as for visible_from_below),
  * the service must check the permission again against the scope path of the loaded resource.
  *
- * @generated from extension: bool deferred_check = 51013;
+ * @generated from extension: bool deferred_check = 61013;
  */
 export const deferred_check: GenExtension<MethodOptions, boolean> = /*@__PURE__*/
   extDesc(file_fits_api_v1_common, 6);
@@ -424,7 +424,7 @@ export const deferred_check: GenExtension<MethodOptions, boolean> = /*@__PURE__*
 /**
  * StringValue which can be set to a enum
  *
- * @generated from extension: string enum_string_value = 52000;
+ * @generated from extension: string enum_string_value = 62000;
  */
 export const enum_string_value: GenExtension<EnumValueOptions, string> = /*@__PURE__*/
   extDesc(file_fits_api_v1_common, 7);

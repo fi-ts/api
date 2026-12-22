@@ -146,33 +146,6 @@ func optionName(opt *descriptorpb.UninterpretedOption) string {
 	return name[strings.LastIndex(name, ".")+1:]
 }
 
-// hasNestedField reports whether the message, or a message it embeds, has a field of the given name.
-// messages is keyed by the fully qualified name with a leading dot.
-func hasNestedField(messages map[string][]*descriptorpb.FieldDescriptorProto, pkg, name, field string) bool {
-	visited := map[string]bool{}
-	var walk func(name string) bool
-	walk = func(name string) bool {
-		key := name
-		if !strings.HasPrefix(key, ".") {
-			key = "." + pkg + "." + name
-		}
-		if visited[key] {
-			return false
-		}
-		visited[key] = true
-		for _, f := range messages[key] {
-			if f.GetName() == field {
-				return true
-			}
-			if tn := f.GetTypeName(); tn != "" && walk(tn) {
-				return true
-			}
-		}
-		return false
-	}
-	return walk(name)
-}
-
 func validateProto(root string) error {
 	files, err := getProtos(root)
 	if err != nil {
@@ -182,6 +155,8 @@ func validateProto(root string) error {
 	// Parse every proto up front so cross-file type references resolve.
 	var fds []*descriptorpb.FileDescriptorProto
 	messages := map[string][]*descriptorpb.FieldDescriptorProto{}
+	// updateMetaReserved holds the messages which explicitly opt out of optimistic locking by reserving update_meta.
+	updateMetaReserved := map[string]bool{}
 	for _, filename := range files {
 		fd, err := protoparser.Parse(filename)
 		if err != nil {
@@ -190,6 +165,9 @@ func validateProto(root string) error {
 		fds = append(fds, fd)
 		for _, mt := range fd.GetMessageType() {
 			messages["."+fd.GetPackage()+"."+mt.GetName()] = mt.GetField()
+			if slices.Contains(mt.GetReservedName(), "update_meta") {
+				updateMetaReserved["."+fd.GetPackage()+"."+mt.GetName()] = true
+			}
 		}
 	}
 
@@ -226,6 +204,67 @@ func validateProto(root string) error {
 					}
 				}
 
+				// inputFields collects request payload fields including nested messages across files, so wrapped requests are checked too.
+				// updateMetaOptOut is set if the request or a nested message reserves update_meta.
+				var updateMetaOptOut bool
+				inputFields := func() (fields []*descriptorpb.FieldDescriptorProto) {
+					// fqn normalizes a type reference to a fully qualified name with a leading dot.
+					fqn := func(name string) string {
+						if strings.HasPrefix(name, ".") {
+							return name
+						}
+						return "." + fd.GetPackage() + "." + name
+					}
+					visited := map[string]bool{}
+					var walk func(name string)
+					walk = func(name string) {
+						key := fqn(name)
+						if visited[key] {
+							return
+						}
+						visited[key] = true
+						if updateMetaReserved[key] {
+							updateMetaOptOut = true
+						}
+						for _, f := range messages[key] {
+							fields = append(fields, f)
+							if tn := f.GetTypeName(); tn != "" {
+								walk(tn)
+							}
+						}
+					}
+					walk(method.GetInputType())
+					return fields
+				}()
+
+				for _, mt := range fd.GetMessageType() {
+					if mt.GetName() != method.GetInputType() {
+						continue
+					}
+					var (
+						updateRequest string
+					)
+					if strings.Contains(mt.GetName(), "UpdateRequest") && !updateMetaOptOut {
+						var (
+							hasUpdatedAtField bool
+						)
+						// Use inputFields (which walks nested messages) so that
+						// Validate*UpdateRequest wrappers that embed the real
+						// UpdateRequest are accepted as long as the nested message
+						// carries the update_meta field.
+						// Requests without optimistic locking support opt out by reserving update_meta.
+						for _, field := range inputFields {
+							if field.GetName() == "update_meta" {
+								hasUpdatedAtField = true
+							}
+						}
+						updateRequest = mt.GetName()
+						if !hasUpdatedAtField {
+							errs = append(errs, fmt.Errorf("api service method: %q does not have a update_meta field in %s", methodName, updateRequest))
+						}
+					}
+				}
+
 				if len(auditing) != 1 {
 					errs = append(errs, fmt.Errorf("api service method: %q must have exactly one auditing option", methodName))
 				}
@@ -237,11 +276,6 @@ func validateProto(root string) error {
 					errs = append(errs, fmt.Errorf("api service method: %q is %s and must not have a permission", methodName, visibility[0]))
 				case len(visibility) == 0 && permissions != 1:
 					errs = append(errs, fmt.Errorf("api service method: %q is neither public nor self and must have exactly one permission, has %d", methodName, permissions))
-				}
-
-				// Validate*UpdateRequest wrappers embed the real UpdateRequest, so the update_meta field may be nested.
-				if strings.Contains(method.GetInputType(), "UpdateRequest") && !hasNestedField(messages, fd.GetPackage(), method.GetInputType(), "update_meta") {
-					errs = append(errs, fmt.Errorf("api service method: %q does not have a update_meta field in %s", methodName, method.GetInputType()))
 				}
 			}
 		}

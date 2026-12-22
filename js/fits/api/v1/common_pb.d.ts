@@ -304,19 +304,19 @@ export declare const OptimisticLockingStrategySchema: GenEnum<OptimisticLockingS
 /**
  * RoleContext sets the context the permission applies in; only for provider or on-behalf services.
  *
- * @generated from extension: fits.api.v1.RoleContext role_context = 51002;
+ * @generated from extension: fits.api.v1.RoleContext role_context = 61002;
  */
 export declare const role_context: GenExtension<MethodOptions, RoleContext>;
 /**
  * Visibility defines the visibility of this method, this is used to have public or self visible methods
  *
- * @generated from extension: fits.api.v1.Visibility visibility = 51003;
+ * @generated from extension: fits.api.v1.Visibility visibility = 61003;
  */
 export declare const visibility: GenExtension<MethodOptions, Visibility>;
 /**
  * Auditing defines if calls to this method should be audited or not
  *
- * @generated from extension: fits.api.v1.Auditing auditing = 51004;
+ * @generated from extension: fits.api.v1.Auditing auditing = 61004;
  */
 export declare const auditing: GenExtension<MethodOptions, Auditing>;
 /**
@@ -324,21 +324,21 @@ export declare const auditing: GenExtension<MethodOptions, Auditing>;
  * Every method which is neither public nor self visible declares exactly one permission.
  * The permissions are granted by the roles of the role catalog (roles.yaml).
  *
- * @generated from extension: string permission = 51010;
+ * @generated from extension: string permission = 61010;
  */
 export declare const permission: GenExtension<MethodOptions, string>;
 /**
  * VisibleFromBelow marks a read method (verb get or list) which is also granted if the caller has a binding
  * anywhere below the scope of the request, e.g. a binding on a project grants the lookups of its tenant.
  *
- * @generated from extension: bool visible_from_below = 51011;
+ * @generated from extension: bool visible_from_below = 61011;
  */
 export declare const visible_from_below: GenExtension<MethodOptions, boolean>;
 /**
  * Scope overrides the scope derived from the request message.
  * It is needed where the scope can not be derived, e.g. for requests which only wrap another request (Validate*).
  *
- * @generated from extension: fits.api.v1.Scope scope = 51012;
+ * @generated from extension: fits.api.v1.Scope scope = 61012;
  */
 export declare const scope: GenExtension<MethodOptions, Scope>;
 /**
@@ -347,12 +347,12 @@ export declare const scope: GenExtension<MethodOptions, Scope>;
  * The interceptor can only require the permission on or below the tenant of the request (as for visible_from_below),
  * the service must check the permission again against the scope path of the loaded resource.
  *
- * @generated from extension: bool deferred_check = 51013;
+ * @generated from extension: bool deferred_check = 61013;
  */
 export declare const deferred_check: GenExtension<MethodOptions, boolean>;
 /**
  * StringValue which can be set to a enum
  *
- * @generated from extension: string enum_string_value = 52000;
+ * @generated from extension: string enum_string_value = 62000;
  */
 export declare const enum_string_value: GenExtension<EnumValueOptions, string>;

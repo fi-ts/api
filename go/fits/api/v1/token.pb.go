@@ -520,12 +520,12 @@ const file_fits_api_v1_token_proto_rawDesc = "" +
 	"\x04user\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x02\x18\x80\x04R\x04user\x12%\n" +
 	"\x04meta\x18\x03 \x01(\v2\x11.fits.api.v1.MetaR\x04meta\x12-\n" +
-	"\vdescription\x18\x04 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\vdescription\x124\n" +
+	"\vdescription\x18\x04 \x01(\tB\v\xbaH\br\x06ț\xc1\xd7\x02\x01R\vdescription\x124\n" +
 	"\aexpires\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\aexpires\x127\n" +
 	"\tissued_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\bissuedAt\x12?\n" +
 	"\n" +
 	"token_type\x18\b \x01(\x0e2\x16.fits.api.v1.TokenTypeB\b\xbaH\x05\x82\x01\x02\x10\x01R\ttokenType\x121\n" +
-	"\traw_roles\x18\v \x03(\tB\x14\xbaH\x11\x92\x01\x0eФ\xb3\xb1\x02\x01ؤ\xb3\xb1\x02\x01\x18\x01R\brawRoles\x12\x1c\n" +
+	"\traw_roles\x18\v \x03(\tB\x14\xbaH\x11\x92\x01\x0eЌ\xc6\xd7\x02\x01،\xc6\xd7\x02\x01\x18\x01R\brawRoles\x12\x1c\n" +
 	"\x04name\x18\f \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\x04name\x12\x1e\n" +
 	"\x05email\x18\r \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\x05email\x12'\n" +
 	"\n" +
@@ -551,9 +551,9 @@ const file_fits_api_v1_token_proto_rawDesc = "" +
 	"\x0eTOKEN_TYPE_API\x10\x01\x12\x13\n" +
 	"\x0fTOKEN_TYPE_USER\x10\x022\xae\x02\n" +
 	"\fTokenService\x12Z\n" +
-	"\x03Get\x12#.fits.api.v1.TokenServiceGetRequest\x1a$.fits.api.v1.TokenServiceGetResponse\"\b\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x12]\n" +
-	"\x04List\x12$.fits.api.v1.TokenServiceListRequest\x1a%.fits.api.v1.TokenServiceListResponse\"\b\xd8\xf3\x18\x02\xe0\xf3\x18\x01\x12c\n" +
-	"\x06Revoke\x12&.fits.api.v1.TokenServiceRevokeRequest\x1a'.fits.api.v1.TokenServiceRevokeResponse\"\b\xd8\xf3\x18\x02\xe0\xf3\x18\x01B\x96\x01\n" +
+	"\x03Get\x12#.fits.api.v1.TokenServiceGetRequest\x1a$.fits.api.v1.TokenServiceGetResponse\"\b\xd8\xe4\x1d\x02\xe0\xe4\x1d\x01\x12]\n" +
+	"\x04List\x12$.fits.api.v1.TokenServiceListRequest\x1a%.fits.api.v1.TokenServiceListResponse\"\b\xd8\xe4\x1d\x02\xe0\xe4\x1d\x01\x12c\n" +
+	"\x06Revoke\x12&.fits.api.v1.TokenServiceRevokeRequest\x1a'.fits.api.v1.TokenServiceRevokeResponse\"\b\xd8\xe4\x1d\x02\xe0\xe4\x1d\x01B\x96\x01\n" +
 	"\x0fcom.fits.api.v1B\n" +
 	"TokenProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 

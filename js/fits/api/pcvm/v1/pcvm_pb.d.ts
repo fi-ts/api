@@ -1,5 +1,5 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { Labels, Meta, Paging, UpdateLabels, UpdateMeta } from "../../v1/common_pb.js";
+import type { Labels, Meta, Paging, UpdateLabels } from "../../v1/common_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file fits/api/pcvm/v1/pcvm.proto.
@@ -275,12 +275,6 @@ export type PublicCloudVMServiceUpdateRequest = Message<"fits.api.pcvm.v1.Public
      * @generated from field: string project_uuid = 2;
      */
     projectUuid: string;
-    /**
-     * UpdateMeta contains the timestamp and strategy to be used in this update request.
-     *
-     * @generated from field: fits.api.v1.UpdateMeta update_meta = 3;
-     */
-    updateMeta?: UpdateMeta | undefined;
     /**
      * The labels to update.
      *

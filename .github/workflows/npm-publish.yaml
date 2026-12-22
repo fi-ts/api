@@ -4,55 +4,98 @@ on:
   release:
     types:
       - published
+  # Pre-release for debugging: only runs for PRs from this repository.
   pull_request:
     branches:
       - main
 
-permissions:
-  id-token: write # Required for OIDC
-  contents: read
-
-env:
-  REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
+# No permissions by default, each job opts in to what it needs.
+permissions: {}
 
 jobs:
-  js:
-    name: JavaScript
+  build:
+    name: Build package
+    if: >-
+      github.event_name == 'release' ||
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Check out code
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
+      - name: setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: setup bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      # Dependency lifecycle scripts must not run, they are unreviewed code.
+      - name: Install dependencies
+        working-directory: js
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      - name: Derive pre-release version
+        if: github.event_name == 'pull_request'
+        working-directory: js
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          base_version="$(node -p 'require("./package.json").version')"
+          echo "VERSION=${base_version}-pr.${PR_NUMBER}.${HEAD_SHA::8}" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: make build
+
+      - name: Pack
+        working-directory: js
+        run: |
+          mkdir -p "$RUNNER_TEMP/package"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/package"
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/package/*.tgz
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Publish to npm
+    needs: build
+    runs-on: ubuntu-latest
+    # The npm trusted publisher must be restricted to this workflow file only.
+    permissions:
+      id-token: write # Required for OIDC
+    steps:
       - name: setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org/
 
-      - name: setup bun
-        uses: oven-sh/setup-bun@v2
+      - name: Download package
+        uses: actions/download-artifact@v4
+        with:
+          name: npm-package
+          path: package
 
-      - name: Install dependencies
-        working-directory: js
-        run: bun install --frozen-lockfile
-
-      - name: Derive pre-release version
-        if: github.event_name == 'pull_request'
-        working-directory: js
-        run: |
-          base_version="$(node -p 'require("./package.json").version')"
-          echo "VERSION=${base_version}-pr.${{ github.event.pull_request.number }}.$(git rev-parse --short=8 HEAD)" >> "$GITHUB_ENV"
-
-      - name: build
-        run: make build
-
+      # Only the packed tarball is published, no repository code or dependencies run here.
       - name: Publish Pre-Release to npm
         if: github.event_name == 'pull_request'
-        working-directory: js
-        run: bunx npm@11.8.0 publish --provenance --access public --tag="pr-${{ github.event.pull_request.number }}" # workaround for bun not supporting trusted publishing of npm (https://github.com/oven-sh/bun/issues/15601)
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: npx --yes npm@11.8.0 publish ./package/*.tgz --provenance --access public --ignore-scripts --tag "pr-${PR_NUMBER}"
 
       - name: Publish Release to npm
         if: github.event_name == 'release'
-        working-directory: js
-        run: bunx npm@11.8.0 publish --provenance # workaround for bun not supporting trusted publishing of npm (https://github.com/oven-sh/bun/issues/15601)
+        run: npx --yes npm@11.8.0 publish ./package/*.tgz --provenance --access public --ignore-scripts

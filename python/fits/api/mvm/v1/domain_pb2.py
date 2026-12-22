@@ -27,7 +27,7 @@ from fits.api.v1 import common_pb2 as fits_dot_api_dot_v1_dot_common__pb2
 from fits.api.v1 import predefined_rules_pb2 as fits_dot_api_dot_v1_dot_predefined__rules__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1c\x66its/api/mvm/v1/domain.proto\x12\x0f\x66its.api.mvm.v1\x1a\x1b\x62uf/validate/validate.proto\x1a\x18\x66its/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\"l\n\x06\x44omain\x12\x1c\n\x04uuid\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12\x1f\n\x04\x66qdn\x18\x02 \x01(\tB\x0b\xbaH\x08r\x06\xc0\xb3\xae\xb1\x02\x01R\x04\x66qdn\x12#\n\x06tenant\x18\x03 \x01(\tB\x0b\xbaH\x08r\x06\xc0\xb3\xae\xb1\x02\x01R\x06tenant\"n\n\x18\x44omainServiceListRequest\x12#\n\x06tenant\x18\x01 \x01(\tB\x0b\xbaH\x08r\x06\xc0\xb3\xae\xb1\x02\x01R\x06tenant\x12-\n\rlocation_uuid\x18\x02 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x0clocationUuid\"N\n\x19\x44omainServiceListResponse\x12\x31\n\x07\x64omains\x18\x01 \x03(\x0b\x32\x17.fits.api.mvm.v1.DomainR\x07\x64omains2\x8c\x01\n\rDomainService\x12{\n\x04List\x12).fits.api.mvm.v1.DomainServiceListRequest\x1a*.fits.api.mvm.v1.DomainServiceListResponse\"\x1c\xe0\xf3\x18\x02\x92\xf4\x18\x10mvm.domains.list\x98\xf4\x18\x01\x42\xb0\x01\n\x13\x63om.fits.api.mvm.v1B\x0b\x44omainProtoP\x01Z-github.com/fi-ts/api/go/fits/api/mvm/v1;mvmv1\xa2\x02\x03\x46\x41M\xaa\x02\x0f\x46its.Api.Mvm.V1\xca\x02\x0f\x46its\\Api\\Mvm\\V1\xe2\x02\x1b\x46its\\Api\\Mvm\\V1\\GPBMetadata\xea\x02\x12\x46its::Api::Mvm::V1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1c\x66its/api/mvm/v1/domain.proto\x12\x0f\x66its.api.mvm.v1\x1a\x1b\x62uf/validate/validate.proto\x1a\x18\x66its/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\"l\n\x06\x44omain\x12\x1c\n\x04uuid\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12\x1f\n\x04\x66qdn\x18\x02 \x01(\tB\x0b\xbaH\x08r\x06\xc0\x9b\xc1\xd7\x02\x01R\x04\x66qdn\x12#\n\x06tenant\x18\x03 \x01(\tB\x0b\xbaH\x08r\x06\xc0\x9b\xc1\xd7\x02\x01R\x06tenant\"n\n\x18\x44omainServiceListRequest\x12#\n\x06tenant\x18\x01 \x01(\tB\x0b\xbaH\x08r\x06\xc0\x9b\xc1\xd7\x02\x01R\x06tenant\x12-\n\rlocation_uuid\x18\x02 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x0clocationUuid\"N\n\x19\x44omainServiceListResponse\x12\x31\n\x07\x64omains\x18\x01 \x03(\x0b\x32\x17.fits.api.mvm.v1.DomainR\x07\x64omains2\x8c\x01\n\rDomainService\x12{\n\x04List\x12).fits.api.mvm.v1.DomainServiceListRequest\x1a*.fits.api.mvm.v1.DomainServiceListResponse\"\x1c\xe0\xe4\x1d\x02\x92\xe5\x1d\x10mvm.domains.list\x98\xe5\x1d\x01\x42\xb0\x01\n\x13\x63om.fits.api.mvm.v1B\x0b\x44omainProtoP\x01Z-github.com/fi-ts/api/go/fits/api/mvm/v1;mvmv1\xa2\x02\x03\x46\x41M\xaa\x02\x0f\x46its.Api.Mvm.V1\xca\x02\x0f\x46its\\Api\\Mvm\\V1\xe2\x02\x1b\x46its\\Api\\Mvm\\V1\\GPBMetadata\xea\x02\x12\x46its::Api::Mvm::V1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -38,15 +38,15 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_DOMAIN'].fields_by_name['uuid']._loaded_options = None
   _globals['_DOMAIN'].fields_by_name['uuid']._serialized_options = b'\272H\005r\003\260\001\001'
   _globals['_DOMAIN'].fields_by_name['fqdn']._loaded_options = None
-  _globals['_DOMAIN'].fields_by_name['fqdn']._serialized_options = b'\272H\010r\006\300\263\256\261\002\001'
+  _globals['_DOMAIN'].fields_by_name['fqdn']._serialized_options = b'\272H\010r\006\300\233\301\327\002\001'
   _globals['_DOMAIN'].fields_by_name['tenant']._loaded_options = None
-  _globals['_DOMAIN'].fields_by_name['tenant']._serialized_options = b'\272H\010r\006\300\263\256\261\002\001'
+  _globals['_DOMAIN'].fields_by_name['tenant']._serialized_options = b'\272H\010r\006\300\233\301\327\002\001'
   _globals['_DOMAINSERVICELISTREQUEST'].fields_by_name['tenant']._loaded_options = None
-  _globals['_DOMAINSERVICELISTREQUEST'].fields_by_name['tenant']._serialized_options = b'\272H\010r\006\300\263\256\261\002\001'
+  _globals['_DOMAINSERVICELISTREQUEST'].fields_by_name['tenant']._serialized_options = b'\272H\010r\006\300\233\301\327\002\001'
   _globals['_DOMAINSERVICELISTREQUEST'].fields_by_name['location_uuid']._loaded_options = None
   _globals['_DOMAINSERVICELISTREQUEST'].fields_by_name['location_uuid']._serialized_options = b'\272H\005r\003\260\001\001'
   _globals['_DOMAINSERVICE'].methods_by_name['List']._loaded_options = None
-  _globals['_DOMAINSERVICE'].methods_by_name['List']._serialized_options = b'\340\363\030\002\222\364\030\020mvm.domains.list\230\364\030\001'
+  _globals['_DOMAINSERVICE'].methods_by_name['List']._serialized_options = b'\340\344\035\002\222\345\035\020mvm.domains.list\230\345\035\001'
   _globals['_DOMAIN']._serialized_start=140
   _globals['_DOMAIN']._serialized_end=248
   _globals['_DOMAINSERVICELISTREQUEST']._serialized_start=250

@@ -197,12 +197,12 @@ export const methods = {
     },
     "/fits.api.mvmc.v1.MVMCService/Delete": {
         permission: "mvmc.hosts.delete",
-        scope: Scope.PROJECT,
+        scope: Scope.RESOURCE,
         auditable: true,
     },
     "/fits.api.mvmc.v1.MVMCService/Get": {
         permission: "mvmc.hosts.get",
-        scope: Scope.PROJECT,
+        scope: Scope.RESOURCE,
         auditable: false,
     },
     "/fits.api.mvmc.v1.MVMCService/List": {

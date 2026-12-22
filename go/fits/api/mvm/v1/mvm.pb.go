@@ -1577,6 +1577,7 @@ type MVMServiceCreateRequest struct {
 	// UUID of the project this MVM belongs to.
 	ProjectUuid string `protobuf:"bytes,1,opt,name=project_uuid,json=projectUuid,proto3" json:"project_uuid,omitempty"`
 	// Required 4-character code (digits and letters); the FQDN is derived from it.
+	// TODO this workaround for hostnames skips `is_name_code` validation temporarily.
 	NameCode string `protobuf:"bytes,2,opt,name=name_code,json=nameCode,proto3" json:"name_code,omitempty"`
 	// UUID of the operating system image to install.
 	OsUuid string `protobuf:"bytes,3,opt,name=os_uuid,json=osUuid,proto3" json:"os_uuid,omitempty"`
@@ -1911,8 +1912,6 @@ type MVMServiceUpdateRequest struct {
 	Uuid string `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
 	// UUID of the project this MVM belongs to.
 	ProjectUuid string `protobuf:"bytes,2,opt,name=project_uuid,json=projectUuid,proto3" json:"project_uuid,omitempty"`
-	// Timestamp and strategy for this update.
-	UpdateMeta *v1.UpdateMeta `protobuf:"bytes,3,opt,name=update_meta,json=updateMeta,proto3" json:"update_meta,omitempty"`
 	// Customer reference for this operation, e.g. a ticket ID.
 	OrderReference string `protobuf:"bytes,4,opt,name=order_reference,json=orderReference,proto3" json:"order_reference,omitempty"`
 	// The labels to update.
@@ -1969,13 +1968,6 @@ func (x *MVMServiceUpdateRequest) GetProjectUuid() string {
 		return x.ProjectUuid
 	}
 	return ""
-}
-
-func (x *MVMServiceUpdateRequest) GetUpdateMeta() *v1.UpdateMeta {
-	if x != nil {
-		return x.UpdateMeta
-	}
-	return nil
 }
 
 func (x *MVMServiceUpdateRequest) GetOrderReference() string {
@@ -3957,11 +3949,11 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x19fits/api/mvm/v1/mvm.proto\x12\x0ffits.api.mvm.v1\x1a\x1bbuf/validate/validate.proto\x1a&fits/api/mvm/v1/predefined_rules.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\"\xcc\x02\n" +
 	"\tLinuxDisk\x12!\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\x04uuid\x88\x01\x01\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x04name\x12$\n" +
-	"\asize_gb\x18\x03 \x01(\x04B\v\xbaH\b2\x06\xb8\xf7\xc1\xb1\x02\x01R\x06sizeGb\x12$\n" +
+	"\x04name\x18\x02 \x01(\tB\v\xbaH\br\x06\xc0\x9b\xc1\xd7\x02\x01R\x04name\x12$\n" +
+	"\asize_gb\x18\x03 \x01(\x04B\v\xbaH\b2\x06\xb8\xdf\xd4\xd7\x02\x01R\x06sizeGb\x12$\n" +
 	"\vauto_extend\x18\x04 \x01(\bH\x01R\n" +
 	"autoExtend\x88\x01\x01\x121\n" +
-	"\vmount_point\x18\x05 \x01(\tB\v\xbaH\br\x06\xd0\xd9˱\x02\x01H\x02R\n" +
+	"\vmount_point\x18\x05 \x01(\tB\v\xbaH\br\x06\xd0\xc1\xde\xd7\x02\x01H\x02R\n" +
 	"mountPoint\x88\x01\x01\x12E\n" +
 	"\tdisk_type\x18\x06 \x01(\x0e2\x19.fits.api.mvm.v1.DiskTypeB\b\xbaH\x05\x82\x01\x02\x10\x01H\x03R\bdiskType\x88\x01\x01B\a\n" +
 	"\x05_uuidB\x0e\n" +
@@ -3971,11 +3963,11 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"_disk_type\"\xd1\x02\n" +
 	"\vWindowsDisk\x12!\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\x04uuid\x88\x01\x01\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x04name\x12$\n" +
-	"\asize_gb\x18\x03 \x01(\x04B\v\xbaH\b2\x06\xb8\xf7\xc1\xb1\x02\x01R\x06sizeGb\x12$\n" +
+	"\x04name\x18\x02 \x01(\tB\v\xbaH\br\x06\xc0\x9b\xc1\xd7\x02\x01R\x04name\x12$\n" +
+	"\asize_gb\x18\x03 \x01(\x04B\v\xbaH\b2\x06\xb8\xdf\xd4\xd7\x02\x01R\x06sizeGb\x12$\n" +
 	"\vauto_extend\x18\x04 \x01(\bH\x01R\n" +
 	"autoExtend\x88\x01\x01\x123\n" +
-	"\fdrive_letter\x18\x05 \x01(\tB\v\xbaH\br\x06\xd8\xd9˱\x02\x01H\x02R\vdriveLetter\x88\x01\x01\x12E\n" +
+	"\fdrive_letter\x18\x05 \x01(\tB\v\xbaH\br\x06\xd8\xc1\xde\xd7\x02\x01H\x02R\vdriveLetter\x88\x01\x01\x12E\n" +
 	"\tdisk_type\x18\x06 \x01(\x0e2\x19.fits.api.mvm.v1.DiskTypeB\b\xbaH\x05\x82\x01\x02\x10\x01H\x03R\bdiskType\x88\x01\x01B\a\n" +
 	"\x05_uuidB\x0e\n" +
 	"\f_auto_extendB\x0f\n" +
@@ -3989,12 +3981,12 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\fLinuxDetails\x120\n" +
 	"\x05disks\x18\x01 \x03(\v2\x1a.fits.api.mvm.v1.LinuxDiskR\x05disks\x12%\n" +
 	"\tldap_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\bldapUuid\x12(\n" +
-	"\tldap_fqdn\x18\x03 \x01(\tB\v\xbaH\br\x06\xc0\xd9˱\x02\x01R\bldapFqdn\"\x9d\x01\n" +
+	"\tldap_fqdn\x18\x03 \x01(\tB\v\xbaH\br\x06\xc0\xc1\xde\xd7\x02\x01R\bldapFqdn\"\x9d\x01\n" +
 	"\x0eWindowsDetails\x122\n" +
 	"\x05disks\x18\x01 \x03(\v2\x1c.fits.api.mvm.v1.WindowsDiskR\x05disks\x12)\n" +
 	"\vdomain_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\n" +
 	"domainUuid\x12,\n" +
-	"\vdomain_fqdn\x18\x03 \x01(\tB\v\xbaH\br\x06\xc0\xd9˱\x02\x01R\n" +
+	"\vdomain_fqdn\x18\x03 \x01(\tB\v\xbaH\br\x06\xc0\xc1\xde\xd7\x02\x01R\n" +
 	"domainFqdn\"\xa9\x01\n" +
 	"\tIPAddress\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12&\n" +
@@ -4003,28 +3995,28 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x11network_interface\x18\x03 \x01(\v2!.fits.api.mvm.v1.NetworkInterfaceB\x06\xbaH\x03\xc8\x01\x01R\x10networkInterface\"|\n" +
 	"\x10NetworkInterface\x12%\n" +
 	"\tvlan_uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\bvlanUuid\x121\n" +
-	"\vmac_address\x18\x02 \x01(\tB\v\xbaH\br\x06\xb8\xb3\xae\xb1\x02\x01H\x00R\n" +
+	"\vmac_address\x18\x02 \x01(\tB\v\xbaH\br\x06\xb8\x9b\xc1\xd7\x02\x01H\x00R\n" +
 	"macAddress\x88\x01\x01B\x0e\n" +
 	"\f_mac_address\"9\n" +
 	"\x10InitialIPAddress\x12%\n" +
 	"\tvlan_uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\bvlanUuid\"a\n" +
 	"\x06Status\x126\n" +
 	"\x05state\x18\x01 \x01(\x0e2\x16.fits.api.mvm.v1.StateB\b\xbaH\x05\x82\x01\x02\x10\x01R\x05state\x12\x1f\n" +
-	"\x04info\x18\x02 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\x04info\"\"\n" +
+	"\x04info\x18\x02 \x01(\tB\v\xbaH\br\x06ț\xc1\xd7\x02\x01R\x04info\"\"\n" +
 	"\x06Backup\x12\x18\n" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\"\x8c\t\n" +
 	"\tManagedVM\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12%\n" +
 	"\x04meta\x18\x02 \x01(\v2\x11.fits.api.v1.MetaR\x04meta\x12\x1f\n" +
-	"\x04fqdn\x18\x03 \x01(\tB\v\xbaH\br\x06\xc0\xd9˱\x02\x01R\x04fqdn\x12#\n" +
-	"\x06tenant\x18\x04 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x06tenant\x12+\n" +
+	"\x04fqdn\x18\x03 \x01(\tB\v\xbaH\br\x06\xc0\xc1\xde\xd7\x02\x01R\x04fqdn\x12#\n" +
+	"\x06tenant\x18\x04 \x01(\tB\v\xbaH\br\x06\xc0\x9b\xc1\xd7\x02\x01R\x06tenant\x12+\n" +
 	"\fproject_uuid\x18\x05 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x12!\n" +
 	"\aos_uuid\x18\x06 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x06osUuid\x122\n" +
 	"\rlocation_uuid\x18\a \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x01R\flocationUuid\x88\x01\x01\x12+\n" +
 	"\fcontact_uuid\x18\b \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vcontactUuid\x12\x1d\n" +
-	"\x03cpu\x18\t \x01(\rB\v\xbaH\b*\x06\xb8\x86\xbd\xb1\x02\x01R\x03cpu\x12\"\n" +
+	"\x03cpu\x18\t \x01(\rB\v\xbaH\b*\x06\xb8\xee\xcf\xd7\x02\x01R\x03cpu\x12\"\n" +
 	"\x06ram_gb\x18\n" +
-	" \x01(\rB\v\xbaH\b*\x06\xc0\x86\xbd\xb1\x02\x01R\x05ramGb\x12/\n" +
+	" \x01(\rB\v\xbaH\b*\x06\xc0\xee\xcf\xd7\x02\x01R\x05ramGb\x12/\n" +
 	"\x06backup\x18\v \x01(\v2\x17.fits.api.mvm.v1.BackupR\x06backup\x12/\n" +
 	"\x06status\x18\f \x01(\v2\x17.fits.api.mvm.v1.StatusR\x06status\x12M\n" +
 	"\favailability\x18\r \x01(\x0e2\x1d.fits.api.mvm.v1.AvailabilityB\n" +
@@ -4035,13 +4027,13 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\rlinux_details\x18\x10 \x01(\v2\x1d.fits.api.mvm.v1.LinuxDetailsH\x00R\flinuxDetails\x12\xd9\x01\n" +
 	"\fip_addresses\x18\x11 \x03(\v2\x1a.fits.api.mvm.v1.IPAddressB\x99\x01\xbaH\x95\x01\xba\x01\x91\x01\n" +
 	"\x1eip_addresses.network_interface\x127must contain at least one IP address with a MAC address\x1a6this.exists(ip, has(ip.network_interface.mac_address))R\vipAddresses\x124\n" +
-	"\x0forder_reference\x18\x12 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x127\n" +
+	"\x0forder_reference\x18\x12 \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\x127\n" +
 	"\tsnapshots\x18\x13 \x03(\v2\x19.fits.api.mvm.v1.SnapshotR\tsnapshotsB\x10\n" +
 	"\adetails\x12\x05\xbaH\x02\b\x01B\x10\n" +
 	"\x0e_location_uuid\"I\n" +
 	"\bSnapshot\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\v\xbaH\br\x06\xe0\xd9˱\x02\x01R\x04name\"a\n" +
+	"\x04name\x18\x02 \x01(\tB\v\xbaH\br\x06\xe0\xc1\xde\xd7\x02\x01R\x04name\"a\n" +
 	"\x14MVMServiceGetRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12+\n" +
 	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\"E\n" +
@@ -4054,19 +4046,19 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x1eMVMServiceCreateWindowsRequest\x12)\n" +
 	"\vdomain_uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\n" +
 	"domainUuid\x12B\n" +
-	"\x05disks\x18\x02 \x03(\v2\x1c.fits.api.mvm.v1.WindowsDiskB\x0e\xbaH\v\x92\x01\b\xb8\xe8Ʊ\x02\x01\b\x01R\x05disks\"\x87\x01\n" +
+	"\x05disks\x18\x02 \x03(\v2\x1c.fits.api.mvm.v1.WindowsDiskB\x0e\xbaH\v\x92\x01\b\xb8\xd0\xd9\xd7\x02\x01\b\x01R\x05disks\"\x87\x01\n" +
 	"\x1cMVMServiceCreateLinuxRequest\x12%\n" +
 	"\tldap_uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\bldapUuid\x12@\n" +
-	"\x05disks\x18\x02 \x03(\v2\x1a.fits.api.mvm.v1.LinuxDiskB\x0e\xbaH\v\x92\x01\b\xb8\xe8Ʊ\x02\x01\b\x01R\x05disks\"\xed\x06\n" +
+	"\x05disks\x18\x02 \x03(\v2\x1a.fits.api.mvm.v1.LinuxDiskB\x0e\xbaH\v\x92\x01\b\xb8\xd0\xd9\xd7\x02\x01\b\x01R\x05disks\"\xed\x06\n" +
 	"\x17MVMServiceCreateRequest\x12+\n" +
 	"\fproject_uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x12(\n" +
-	"\tname_code\x18\x02 \x01(\tB\v\xbaH\br\x06\xb8\xd9˱\x02\x01R\bnameCode\x12!\n" +
+	"\tname_code\x18\x02 \x01(\tB\v\xbaH\br\x06\xc0\x9b\xc1\xd7\x02\x01R\bnameCode\x12!\n" +
 	"\aos_uuid\x18\x03 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x06osUuid\x12-\n" +
 	"\rlocation_uuid\x18\x04 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\flocationUuid\x12+\n" +
 	"\fcontact_uuid\x18\x05 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vcontactUuid\x12\x1d\n" +
-	"\x03cpu\x18\x06 \x01(\rB\v\xbaH\b*\x06\xb8\x86\xbd\xb1\x02\x01R\x03cpu\x12\"\n" +
-	"\x06ram_gb\x18\a \x01(\rB\v\xbaH\b*\x06\xc0\x86\xbd\xb1\x02\x01R\x05ramGb\x124\n" +
-	"\x0forder_reference\x18\b \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x12+\n" +
+	"\x03cpu\x18\x06 \x01(\rB\v\xbaH\b*\x06\xb8\xee\xcf\xd7\x02\x01R\x03cpu\x12\"\n" +
+	"\x06ram_gb\x18\a \x01(\rB\v\xbaH\b*\x06\xc0\xee\xcf\xd7\x02\x01R\x05ramGb\x124\n" +
+	"\x0forder_reference\x18\b \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\x12+\n" +
 	"\x06labels\x18\t \x01(\v2\x13.fits.api.v1.LabelsR\x06labels\x127\n" +
 	"\x06backup\x18\n" +
 	" \x01(\v2\x17.fits.api.mvm.v1.BackupB\x06\xbaH\x03\xc8\x01\x01R\x06backup\x12M\n" +
@@ -4082,23 +4074,21 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"k\n" +
 	"\x1fMVMServiceValidateCreateRequest\x12H\n" +
 	"\x06create\x18\x01 \x01(\v2(.fits.api.mvm.v1.MVMServiceCreateRequestB\x06\xbaH\x03\xc8\x01\x01R\x06create\"\"\n" +
-	" MVMServiceValidateCreateResponse\"\xeb\x03\n" +
+	" MVMServiceValidateCreateResponse\"\xbc\x03\n" +
 	"\x17MVMServiceUpdateRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12+\n" +
-	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x12@\n" +
-	"\vupdate_meta\x18\x03 \x01(\v2\x17.fits.api.v1.UpdateMetaB\x06\xbaH\x03\xc8\x01\x01R\n" +
-	"updateMeta\x124\n" +
-	"\x0forder_reference\x18\x04 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x126\n" +
+	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
+	"\x0forder_reference\x18\x04 \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\x126\n" +
 	"\x06labels\x18\x05 \x01(\v2\x19.fits.api.v1.UpdateLabelsH\x00R\x06labels\x88\x01\x01\x120\n" +
 	"\fcontact_uuid\x18\x06 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x01R\vcontactUuid\x88\x01\x01\x12\"\n" +
-	"\x03cpu\x18\a \x01(\rB\v\xbaH\b*\x06\xb8\x86\xbd\xb1\x02\x01H\x02R\x03cpu\x88\x01\x01\x12'\n" +
-	"\x06ram_gb\x18\b \x01(\rB\v\xbaH\b*\x06\xc0\x86\xbd\xb1\x02\x01H\x03R\x05ramGb\x88\x01\x01B\t\n" +
+	"\x03cpu\x18\a \x01(\rB\v\xbaH\b*\x06\xb8\xee\xcf\xd7\x02\x01H\x02R\x03cpu\x88\x01\x01\x12'\n" +
+	"\x06ram_gb\x18\b \x01(\rB\v\xbaH\b*\x06\xc0\xee\xcf\xd7\x02\x01H\x03R\x05ramGb\x88\x01\x01B\t\n" +
 	"\a_labelsB\x0f\n" +
 	"\r_contact_uuidB\x06\n" +
 	"\x04_cpuB\t\n" +
-	"\a_ram_gbJ\x04\b\t\x10\n" +
+	"\a_ram_gbJ\x04\b\x03\x10\x04J\x04\b\t\x10\n" +
 	"J\x04\b\n" +
-	"\x10\vR\rservice_classR\favailability\"\x1a\n" +
+	"\x10\vR\vupdate_metaR\rservice_classR\favailability\"\x1a\n" +
 	"\x18MVMServiceUpdateResponse\"k\n" +
 	"\x1fMVMServiceValidateUpdateRequest\x12H\n" +
 	"\x06update\x18\x01 \x01(\v2(.fits.api.mvm.v1.MVMServiceUpdateRequestB\x06\xbaH\x03\xc8\x01\x01R\x06update\"\"\n" +
@@ -4106,7 +4096,7 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"#MVMServiceUpdateServiceClassRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12+\n" +
 	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
-	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x12S\n" +
+	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\x12S\n" +
 	"\rservice_class\x18\x04 \x01(\x0e2\x1d.fits.api.mvm.v1.ServiceClassB\n" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00H\x00R\fserviceClass\x88\x01\x01\x12R\n" +
 	"\favailability\x18\x05 \x01(\x0e2\x1d.fits.api.mvm.v1.AvailabilityB\n" +
@@ -4120,13 +4110,13 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x17MVMServiceDeleteRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12+\n" +
 	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
-	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\"\x1a\n" +
+	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\"\x1a\n" +
 	"\x18MVMServiceDeleteResponse\"\xdf\x01\n" +
 	"\x19MVMServiceAddDisksRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12+\n" +
 	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
-	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x12A\n" +
-	"\x05disks\x18\x04 \x03(\v2\x15.fits.api.mvm.v1.DiskB\x14\xbaH\x11\x92\x01\x0e\xb8\xe8Ʊ\x02\x01\xc0\xe8Ʊ\x02\x01\b\x01R\x05disks\"C\n" +
+	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\x12A\n" +
+	"\x05disks\x18\x04 \x03(\v2\x15.fits.api.mvm.v1.DiskB\x14\xbaH\x11\x92\x01\x0e\xb8\xd0\xd9\xd7\x02\x01\xc0\xd0\xd9\xd7\x02\x01\b\x01R\x05disks\"C\n" +
 	"\x1aMVMServiceAddDisksResponse\x12%\n" +
 	"\x05uuids\x18\x01 \x03(\tB\x0f\xbaH\f\x92\x01\t\b\x01\"\x05r\x03\xb0\x01\x01R\x05uuids\"t\n" +
 	"!MVMServiceValidateAddDisksRequest\x12O\n" +
@@ -4136,8 +4126,8 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12%\n" +
 	"\tdisk_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\bdiskUuid\x12+\n" +
 	"\fproject_uuid\x18\x03 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
-	"\x0forder_reference\x18\x04 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x12)\n" +
-	"\asize_gb\x18\x05 \x01(\x04B\v\xbaH\b2\x06\xb8\xf7\xc1\xb1\x02\x01H\x00R\x06sizeGb\x88\x01\x01\x12$\n" +
+	"\x0forder_reference\x18\x04 \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\x12)\n" +
+	"\asize_gb\x18\x05 \x01(\x04B\v\xbaH\b2\x06\xb8\xdf\xd4\xd7\x02\x01H\x00R\x06sizeGb\x88\x01\x01\x12$\n" +
 	"\vauto_extend\x18\x06 \x01(\bH\x01R\n" +
 	"autoExtend\x88\x01\x01B\n" +
 	"\n" +
@@ -4152,36 +4142,36 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12%\n" +
 	"\tdisk_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\bdiskUuid\x12+\n" +
 	"\fproject_uuid\x18\x03 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
-	"\x0forder_reference\x18\x04 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\"\x1e\n" +
+	"\x0forder_reference\x18\x04 \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\"\x1e\n" +
 	"\x1cMVMServiceDeleteDiskResponse\"\xa0\x01\n" +
 	"\x1dMVMServiceAddIPAddressRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12+\n" +
 	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
-	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\">\n" +
+	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\">\n" +
 	"\x1eMVMServiceAddIPAddressResponse\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"\x85\x02\n" +
 	"\x1eMVMServiceMoveIPAddressRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x120\n" +
 	"\x0fip_address_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\ripAddressUuid\x12+\n" +
 	"\fproject_uuid\x18\x03 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
-	"\x0forder_reference\x18\x04 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x120\n" +
+	"\x0forder_reference\x18\x04 \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\x120\n" +
 	"\x0ftarget_mvm_uuid\x18\x05 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\rtargetMvmUuid\"!\n" +
 	"\x1fMVMServiceMoveIPAddressResponse\"\xd5\x01\n" +
 	" MVMServiceDeleteIPAddressRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x120\n" +
 	"\x0fip_address_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\ripAddressUuid\x12+\n" +
 	"\fproject_uuid\x18\x03 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
-	"\x0forder_reference\x18\x04 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\"#\n" +
+	"\x0forder_reference\x18\x04 \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\"#\n" +
 	"!MVMServiceDeleteIPAddressResponse\"\x9b\x01\n" +
 	"\x18MVMServiceRestartRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12+\n" +
 	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
-	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\"\x1b\n" +
+	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\"\x1b\n" +
 	"\x19MVMServiceRestartResponse\"\x92\x02\n" +
 	"\x1aMVMServiceReinstallRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12+\n" +
 	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
-	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x12&\n" +
+	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\x12&\n" +
 	"\aos_uuid\x18\x04 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\x06osUuid\x88\x01\x01\x124\n" +
 	"\x06backup\x18\x05 \x01(\v2\x17.fits.api.mvm.v1.BackupH\x01R\x06backup\x88\x01\x01B\n" +
 	"\n" +
@@ -4194,75 +4184,75 @@ const file_fits_api_mvm_v1_mvm_proto_rawDesc = "" +
 	"\x1cMVMServiceAddSnapshotRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12+\n" +
 	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
-	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x12\x1f\n" +
-	"\x04name\x18\x04 \x01(\tB\v\xbaH\br\x06\xe0\xd9˱\x02\x01R\x04name\"=\n" +
+	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\x12\x1f\n" +
+	"\x04name\x18\x04 \x01(\tB\v\xbaH\br\x06\xe0\xc1\xde\xd7\x02\x01R\x04name\"=\n" +
 	"\x1dMVMServiceAddSnapshotResponse\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"\xd1\x01\n" +
 	"\x1fMVMServiceDeleteSnapshotRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12-\n" +
 	"\rsnapshot_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\fsnapshotUuid\x12+\n" +
 	"\fproject_uuid\x18\x03 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
-	"\x0forder_reference\x18\x04 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\"\"\n" +
+	"\x0forder_reference\x18\x04 \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\"\"\n" +
 	" MVMServiceDeleteSnapshotResponse\"\xde\x01\n" +
 	"\x15MVMServiceMoveRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12+\n" +
 	"\fproject_uuid\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprojectUuid\x124\n" +
-	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xd9˱\x02\x01R\x0eorderReference\x122\n" +
+	"\x0forder_reference\x18\x03 \x01(\tB\v\xbaH\br\x06\xc8\xc1\xde\xd7\x02\x01R\x0eorderReference\x122\n" +
 	"\rlocation_uuid\x18\x04 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\flocationUuid\x88\x01\x01B\x10\n" +
 	"\x0e_location_uuid\"\x18\n" +
 	"\x16MVMServiceMoveResponse*\xa6\x01\n" +
 	"\fAvailability\x12\"\n" +
-	"\x18AVAILABILITY_UNSPECIFIED\x10\x00\x1a\x04\x82\xb2\x19\x00\x12\x1b\n" +
-	"\x0fAVAILABILITY_V0\x10\x01\x1a\x06\x82\xb2\x19\x02v0\x12\x1b\n" +
-	"\x0fAVAILABILITY_V1\x10\x02\x1a\x06\x82\xb2\x19\x02v1\x12\x1b\n" +
-	"\x0fAVAILABILITY_V2\x10\x03\x1a\x06\x82\xb2\x19\x02v2\x12\x1b\n" +
-	"\x0fAVAILABILITY_V3\x10\x04\x1a\x06\x82\xb2\x19\x02v3*\x93\x01\n" +
+	"\x18AVAILABILITY_UNSPECIFIED\x10\x00\x1a\x04\x82\xa3\x1e\x00\x12\x1b\n" +
+	"\x0fAVAILABILITY_V0\x10\x01\x1a\x06\x82\xa3\x1e\x02v0\x12\x1b\n" +
+	"\x0fAVAILABILITY_V1\x10\x02\x1a\x06\x82\xa3\x1e\x02v1\x12\x1b\n" +
+	"\x0fAVAILABILITY_V2\x10\x03\x1a\x06\x82\xa3\x1e\x02v2\x12\x1b\n" +
+	"\x0fAVAILABILITY_V3\x10\x04\x1a\x06\x82\xa3\x1e\x02v3*\x93\x01\n" +
 	"\fServiceClass\x12#\n" +
-	"\x19SERVICE_CLASS_UNSPECIFIED\x10\x00\x1a\x04\x82\xb2\x19\x00\x12\x1e\n" +
-	"\x11SERVICE_CLASS_SZ1\x10\x01\x1a\a\x82\xb2\x19\x03sz1\x12\x1e\n" +
-	"\x11SERVICE_CLASS_SZ2\x10\x02\x1a\a\x82\xb2\x19\x03sz2\x12\x1e\n" +
-	"\x11SERVICE_CLASS_SZ3\x10\x03\x1a\a\x82\xb2\x19\x03sz3*\xc2\x01\n" +
+	"\x19SERVICE_CLASS_UNSPECIFIED\x10\x00\x1a\x04\x82\xa3\x1e\x00\x12\x1e\n" +
+	"\x11SERVICE_CLASS_SZ1\x10\x01\x1a\a\x82\xa3\x1e\x03sz1\x12\x1e\n" +
+	"\x11SERVICE_CLASS_SZ2\x10\x02\x1a\a\x82\xa3\x1e\x03sz2\x12\x1e\n" +
+	"\x11SERVICE_CLASS_SZ3\x10\x03\x1a\a\x82\xa3\x1e\x03sz3*\xc2\x01\n" +
 	"\x05State\x12\x1b\n" +
-	"\x11STATE_UNSPECIFIED\x10\x00\x1a\x04\x82\xb2\x19\x00\x12 \n" +
-	"\x0eSTATE_CREATING\x10\x01\x1a\f\x82\xb2\x19\bcreating\x12\x1c\n" +
+	"\x11STATE_UNSPECIFIED\x10\x00\x1a\x04\x82\xa3\x1e\x00\x12 \n" +
+	"\x0eSTATE_CREATING\x10\x01\x1a\f\x82\xa3\x1e\bcreating\x12\x1c\n" +
 	"\fSTATE_ACTIVE\x10\x02\x1a\n" +
-	"\x82\xb2\x19\x06active\x12 \n" +
-	"\x0eSTATE_UPDATING\x10\x03\x1a\f\x82\xb2\x19\bupdating\x12\x1e\n" +
-	"\rSTATE_DELETED\x10\x04\x1a\v\x82\xb2\x19\adeleted\x12\x1a\n" +
-	"\vSTATE_ERROR\x10\x05\x1a\t\x82\xb2\x19\x05error*\x85\x01\n" +
+	"\x82\xa3\x1e\x06active\x12 \n" +
+	"\x0eSTATE_UPDATING\x10\x03\x1a\f\x82\xa3\x1e\bupdating\x12\x1e\n" +
+	"\rSTATE_DELETED\x10\x04\x1a\v\x82\xa3\x1e\adeleted\x12\x1a\n" +
+	"\vSTATE_ERROR\x10\x05\x1a\t\x82\xa3\x1e\x05error*\x85\x01\n" +
 	"\bDiskType\x12\x1f\n" +
-	"\x15DISK_TYPE_UNSPECIFIED\x10\x00\x1a\x04\x82\xb2\x19\x00\x12\x18\n" +
-	"\fDISK_TYPE_OS\x10\x01\x1a\x06\x82\xb2\x19\x02os\x12 \n" +
+	"\x15DISK_TYPE_UNSPECIFIED\x10\x00\x1a\x04\x82\xa3\x1e\x00\x12\x18\n" +
+	"\fDISK_TYPE_OS\x10\x01\x1a\x06\x82\xa3\x1e\x02os\x12 \n" +
 	"\x10DISK_TYPE_SYSTEM\x10\x02\x1a\n" +
-	"\x82\xb2\x19\x06system\x12\x1c\n" +
-	"\x0eDISK_TYPE_DATA\x10\x03\x1a\b\x82\xb2\x19\x04data2\xe1\x18\n" +
+	"\x82\xa3\x1e\x06system\x12\x1c\n" +
+	"\x0eDISK_TYPE_DATA\x10\x03\x1a\b\x82\xa3\x1e\x04data2\xe1\x18\n" +
 	"\n" +
 	"MVMService\x12u\n" +
-	"\x06Create\x12(.fits.api.mvm.v1.MVMServiceCreateRequest\x1a).fits.api.mvm.v1.MVMServiceCreateResponse\"\x16\xe0\xf3\x18\x01\x92\xf4\x18\x0emvm.vms.create\x12\x91\x01\n" +
-	"\x0eValidateCreate\x120.fits.api.mvm.v1.MVMServiceValidateCreateRequest\x1a1.fits.api.mvm.v1.MVMServiceValidateCreateResponse\"\x1a\xe0\xf3\x18\x02\x92\xf4\x18\x0emvm.vms.create\xa0\xf4\x18\x02\x12i\n" +
-	"\x03Get\x12%.fits.api.mvm.v1.MVMServiceGetRequest\x1a&.fits.api.mvm.v1.MVMServiceGetResponse\"\x13\xe0\xf3\x18\x02\x92\xf4\x18\vmvm.vms.get\x12q\n" +
-	"\x04List\x12&.fits.api.mvm.v1.MVMServiceListRequest\x1a'.fits.api.mvm.v1.MVMServiceListResponse\"\x18\xe0\xf3\x18\x02\x92\xf4\x18\fmvm.vms.list\x98\xf4\x18\x01\x12u\n" +
-	"\x06Update\x12(.fits.api.mvm.v1.MVMServiceUpdateRequest\x1a).fits.api.mvm.v1.MVMServiceUpdateResponse\"\x16\xe0\xf3\x18\x01\x92\xf4\x18\x0emvm.vms.update\x12\x91\x01\n" +
-	"\x0eValidateUpdate\x120.fits.api.mvm.v1.MVMServiceValidateUpdateRequest\x1a1.fits.api.mvm.v1.MVMServiceValidateUpdateResponse\"\x1a\xe0\xf3\x18\x02\x92\xf4\x18\x0emvm.vms.update\xa0\xf4\x18\x03\x12\x99\x01\n" +
-	"\x12UpdateServiceClass\x124.fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest\x1a5.fits.api.mvm.v1.MVMServiceUpdateServiceClassResponse\"\x16\xe0\xf3\x18\x01\x92\xf4\x18\x0emvm.vms.update\x12\xb5\x01\n" +
-	"\x1aValidateUpdateServiceClass\x12<.fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest\x1a=.fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassResponse\"\x1a\xe0\xf3\x18\x02\x92\xf4\x18\x0emvm.vms.update\xa0\xf4\x18\x03\x12u\n" +
-	"\x06Delete\x12(.fits.api.mvm.v1.MVMServiceDeleteRequest\x1a).fits.api.mvm.v1.MVMServiceDeleteResponse\"\x16\xe0\xf3\x18\x01\x92\xf4\x18\x0emvm.vms.delete\x12z\n" +
-	"\bAddDisks\x12*.fits.api.mvm.v1.MVMServiceAddDisksRequest\x1a+.fits.api.mvm.v1.MVMServiceAddDisksResponse\"\x15\xe0\xf3\x18\x01\x92\xf4\x18\rmvm.disks.add\x12\x96\x01\n" +
-	"\x10ValidateAddDisks\x122.fits.api.mvm.v1.MVMServiceValidateAddDisksRequest\x1a3.fits.api.mvm.v1.MVMServiceValidateAddDisksResponse\"\x19\xe0\xf3\x18\x02\x92\xf4\x18\rmvm.disks.add\xa0\xf4\x18\x03\x12\x83\x01\n" +
+	"\x06Create\x12(.fits.api.mvm.v1.MVMServiceCreateRequest\x1a).fits.api.mvm.v1.MVMServiceCreateResponse\"\x16\xe0\xe4\x1d\x01\x92\xe5\x1d\x0emvm.vms.create\x12\x91\x01\n" +
+	"\x0eValidateCreate\x120.fits.api.mvm.v1.MVMServiceValidateCreateRequest\x1a1.fits.api.mvm.v1.MVMServiceValidateCreateResponse\"\x1a\xe0\xe4\x1d\x02\x92\xe5\x1d\x0emvm.vms.create\xa0\xe5\x1d\x02\x12i\n" +
+	"\x03Get\x12%.fits.api.mvm.v1.MVMServiceGetRequest\x1a&.fits.api.mvm.v1.MVMServiceGetResponse\"\x13\xe0\xe4\x1d\x02\x92\xe5\x1d\vmvm.vms.get\x12q\n" +
+	"\x04List\x12&.fits.api.mvm.v1.MVMServiceListRequest\x1a'.fits.api.mvm.v1.MVMServiceListResponse\"\x18\xe0\xe4\x1d\x02\x92\xe5\x1d\fmvm.vms.list\x98\xe5\x1d\x01\x12u\n" +
+	"\x06Update\x12(.fits.api.mvm.v1.MVMServiceUpdateRequest\x1a).fits.api.mvm.v1.MVMServiceUpdateResponse\"\x16\xe0\xe4\x1d\x01\x92\xe5\x1d\x0emvm.vms.update\x12\x91\x01\n" +
+	"\x0eValidateUpdate\x120.fits.api.mvm.v1.MVMServiceValidateUpdateRequest\x1a1.fits.api.mvm.v1.MVMServiceValidateUpdateResponse\"\x1a\xe0\xe4\x1d\x02\x92\xe5\x1d\x0emvm.vms.update\xa0\xe5\x1d\x03\x12\x99\x01\n" +
+	"\x12UpdateServiceClass\x124.fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest\x1a5.fits.api.mvm.v1.MVMServiceUpdateServiceClassResponse\"\x16\xe0\xe4\x1d\x01\x92\xe5\x1d\x0emvm.vms.update\x12\xb5\x01\n" +
+	"\x1aValidateUpdateServiceClass\x12<.fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest\x1a=.fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassResponse\"\x1a\xe0\xe4\x1d\x02\x92\xe5\x1d\x0emvm.vms.update\xa0\xe5\x1d\x03\x12u\n" +
+	"\x06Delete\x12(.fits.api.mvm.v1.MVMServiceDeleteRequest\x1a).fits.api.mvm.v1.MVMServiceDeleteResponse\"\x16\xe0\xe4\x1d\x01\x92\xe5\x1d\x0emvm.vms.delete\x12z\n" +
+	"\bAddDisks\x12*.fits.api.mvm.v1.MVMServiceAddDisksRequest\x1a+.fits.api.mvm.v1.MVMServiceAddDisksResponse\"\x15\xe0\xe4\x1d\x01\x92\xe5\x1d\rmvm.disks.add\x12\x96\x01\n" +
+	"\x10ValidateAddDisks\x122.fits.api.mvm.v1.MVMServiceValidateAddDisksRequest\x1a3.fits.api.mvm.v1.MVMServiceValidateAddDisksResponse\"\x19\xe0\xe4\x1d\x02\x92\xe5\x1d\rmvm.disks.add\xa0\xe5\x1d\x03\x12\x83\x01\n" +
 	"\n" +
-	"UpdateDisk\x12,.fits.api.mvm.v1.MVMServiceUpdateDiskRequest\x1a-.fits.api.mvm.v1.MVMServiceUpdateDiskResponse\"\x18\xe0\xf3\x18\x01\x92\xf4\x18\x10mvm.disks.update\x12\x9f\x01\n" +
-	"\x12ValidateUpdateDisk\x124.fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest\x1a5.fits.api.mvm.v1.MVMServiceValidateUpdateDiskResponse\"\x1c\xe0\xf3\x18\x02\x92\xf4\x18\x10mvm.disks.update\xa0\xf4\x18\x03\x12\x83\x01\n" +
+	"UpdateDisk\x12,.fits.api.mvm.v1.MVMServiceUpdateDiskRequest\x1a-.fits.api.mvm.v1.MVMServiceUpdateDiskResponse\"\x18\xe0\xe4\x1d\x01\x92\xe5\x1d\x10mvm.disks.update\x12\x9f\x01\n" +
+	"\x12ValidateUpdateDisk\x124.fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest\x1a5.fits.api.mvm.v1.MVMServiceValidateUpdateDiskResponse\"\x1c\xe0\xe4\x1d\x02\x92\xe5\x1d\x10mvm.disks.update\xa0\xe5\x1d\x03\x12\x83\x01\n" +
 	"\n" +
-	"DeleteDisk\x12,.fits.api.mvm.v1.MVMServiceDeleteDiskRequest\x1a-.fits.api.mvm.v1.MVMServiceDeleteDiskResponse\"\x18\xe0\xf3\x18\x01\x92\xf4\x18\x10mvm.disks.delete\x12\x84\x01\n" +
-	"\fAddIPAddress\x12..fits.api.mvm.v1.MVMServiceAddIPAddressRequest\x1a/.fits.api.mvm.v1.MVMServiceAddIPAddressResponse\"\x13\xe0\xf3\x18\x01\x92\xf4\x18\vmvm.ips.add\x12\x88\x01\n" +
-	"\rMoveIPAddress\x12/.fits.api.mvm.v1.MVMServiceMoveIPAddressRequest\x1a0.fits.api.mvm.v1.MVMServiceMoveIPAddressResponse\"\x14\xe0\xf3\x18\x01\x92\xf4\x18\fmvm.ips.move\x12\x90\x01\n" +
-	"\x0fDeleteIPAddress\x121.fits.api.mvm.v1.MVMServiceDeleteIPAddressRequest\x1a2.fits.api.mvm.v1.MVMServiceDeleteIPAddressResponse\"\x16\xe0\xf3\x18\x01\x92\xf4\x18\x0emvm.ips.delete\x12y\n" +
-	"\aRestart\x12).fits.api.mvm.v1.MVMServiceRestartRequest\x1a*.fits.api.mvm.v1.MVMServiceRestartResponse\"\x17\xe0\xf3\x18\x01\x92\xf4\x18\x0fmvm.vms.restart\x12\x81\x01\n" +
-	"\tReinstall\x12+.fits.api.mvm.v1.MVMServiceReinstallRequest\x1a,.fits.api.mvm.v1.MVMServiceReinstallResponse\"\x19\xe0\xf3\x18\x01\x92\xf4\x18\x11mvm.vms.reinstall\x12\x9d\x01\n" +
-	"\x11ValidateReinstall\x123.fits.api.mvm.v1.MVMServiceValidateReinstallRequest\x1a4.fits.api.mvm.v1.MVMServiceValidateReinstallResponse\"\x1d\xe0\xf3\x18\x02\x92\xf4\x18\x11mvm.vms.reinstall\xa0\xf4\x18\x03\x12\x87\x01\n" +
-	"\vAddSnapshot\x12-.fits.api.mvm.v1.MVMServiceAddSnapshotRequest\x1a..fits.api.mvm.v1.MVMServiceAddSnapshotResponse\"\x19\xe0\xf3\x18\x01\x92\xf4\x18\x11mvm.snapshots.add\x12\x93\x01\n" +
-	"\x0eDeleteSnapshot\x120.fits.api.mvm.v1.MVMServiceDeleteSnapshotRequest\x1a1.fits.api.mvm.v1.MVMServiceDeleteSnapshotResponse\"\x1c\xe0\xf3\x18\x01\x92\xf4\x18\x14mvm.snapshots.delete\x12m\n" +
-	"\x04Move\x12&.fits.api.mvm.v1.MVMServiceMoveRequest\x1a'.fits.api.mvm.v1.MVMServiceMoveResponse\"\x14\xe0\xf3\x18\x01\x92\xf4\x18\fmvm.vms.moveB\xad\x01\n" +
+	"DeleteDisk\x12,.fits.api.mvm.v1.MVMServiceDeleteDiskRequest\x1a-.fits.api.mvm.v1.MVMServiceDeleteDiskResponse\"\x18\xe0\xe4\x1d\x01\x92\xe5\x1d\x10mvm.disks.delete\x12\x84\x01\n" +
+	"\fAddIPAddress\x12..fits.api.mvm.v1.MVMServiceAddIPAddressRequest\x1a/.fits.api.mvm.v1.MVMServiceAddIPAddressResponse\"\x13\xe0\xe4\x1d\x01\x92\xe5\x1d\vmvm.ips.add\x12\x88\x01\n" +
+	"\rMoveIPAddress\x12/.fits.api.mvm.v1.MVMServiceMoveIPAddressRequest\x1a0.fits.api.mvm.v1.MVMServiceMoveIPAddressResponse\"\x14\xe0\xe4\x1d\x01\x92\xe5\x1d\fmvm.ips.move\x12\x90\x01\n" +
+	"\x0fDeleteIPAddress\x121.fits.api.mvm.v1.MVMServiceDeleteIPAddressRequest\x1a2.fits.api.mvm.v1.MVMServiceDeleteIPAddressResponse\"\x16\xe0\xe4\x1d\x01\x92\xe5\x1d\x0emvm.ips.delete\x12y\n" +
+	"\aRestart\x12).fits.api.mvm.v1.MVMServiceRestartRequest\x1a*.fits.api.mvm.v1.MVMServiceRestartResponse\"\x17\xe0\xe4\x1d\x01\x92\xe5\x1d\x0fmvm.vms.restart\x12\x81\x01\n" +
+	"\tReinstall\x12+.fits.api.mvm.v1.MVMServiceReinstallRequest\x1a,.fits.api.mvm.v1.MVMServiceReinstallResponse\"\x19\xe0\xe4\x1d\x01\x92\xe5\x1d\x11mvm.vms.reinstall\x12\x9d\x01\n" +
+	"\x11ValidateReinstall\x123.fits.api.mvm.v1.MVMServiceValidateReinstallRequest\x1a4.fits.api.mvm.v1.MVMServiceValidateReinstallResponse\"\x1d\xe0\xe4\x1d\x02\x92\xe5\x1d\x11mvm.vms.reinstall\xa0\xe5\x1d\x03\x12\x87\x01\n" +
+	"\vAddSnapshot\x12-.fits.api.mvm.v1.MVMServiceAddSnapshotRequest\x1a..fits.api.mvm.v1.MVMServiceAddSnapshotResponse\"\x19\xe0\xe4\x1d\x01\x92\xe5\x1d\x11mvm.snapshots.add\x12\x93\x01\n" +
+	"\x0eDeleteSnapshot\x120.fits.api.mvm.v1.MVMServiceDeleteSnapshotRequest\x1a1.fits.api.mvm.v1.MVMServiceDeleteSnapshotResponse\"\x1c\xe0\xe4\x1d\x01\x92\xe5\x1d\x14mvm.snapshots.delete\x12m\n" +
+	"\x04Move\x12&.fits.api.mvm.v1.MVMServiceMoveRequest\x1a'.fits.api.mvm.v1.MVMServiceMoveResponse\"\x14\xe0\xe4\x1d\x01\x92\xe5\x1d\fmvm.vms.moveB\xad\x01\n" +
 	"\x13com.fits.api.mvm.v1B\bMvmProtoP\x01Z-github.com/fi-ts/api/go/fits/api/mvm/v1;mvmv1\xa2\x02\x03FAM\xaa\x02\x0fFits.Api.Mvm.V1\xca\x02\x0fFits\\Api\\Mvm\\V1\xe2\x02\x1bFits\\Api\\Mvm\\V1\\GPBMetadata\xea\x02\x12Fits::Api::Mvm::V1b\x06proto3"
 
 var (
@@ -4346,8 +4336,7 @@ var file_fits_api_mvm_v1_mvm_proto_goTypes = []any{
 	(*MVMServiceMoveResponse)(nil),                       // 63: fits.api.mvm.v1.MVMServiceMoveResponse
 	(*v1.Meta)(nil),                                      // 64: fits.api.v1.Meta
 	(*v1.Labels)(nil),                                    // 65: fits.api.v1.Labels
-	(*v1.UpdateMeta)(nil),                                // 66: fits.api.v1.UpdateMeta
-	(*v1.UpdateLabels)(nil),                              // 67: fits.api.v1.UpdateLabels
+	(*v1.UpdateLabels)(nil),                              // 66: fits.api.v1.UpdateLabels
 }
 var file_fits_api_mvm_v1_mvm_proto_depIdxs = []int32{
 	3,  // 0: fits.api.mvm.v1.LinuxDisk.disk_type:type_name -> fits.api.mvm.v1.DiskType
@@ -4379,68 +4368,67 @@ var file_fits_api_mvm_v1_mvm_proto_depIdxs = []int32{
 	21, // 26: fits.api.mvm.v1.MVMServiceCreateRequest.linux:type_name -> fits.api.mvm.v1.MVMServiceCreateLinuxRequest
 	11, // 27: fits.api.mvm.v1.MVMServiceCreateRequest.initial_ip_address:type_name -> fits.api.mvm.v1.InitialIPAddress
 	22, // 28: fits.api.mvm.v1.MVMServiceValidateCreateRequest.create:type_name -> fits.api.mvm.v1.MVMServiceCreateRequest
-	66, // 29: fits.api.mvm.v1.MVMServiceUpdateRequest.update_meta:type_name -> fits.api.v1.UpdateMeta
-	67, // 30: fits.api.mvm.v1.MVMServiceUpdateRequest.labels:type_name -> fits.api.v1.UpdateLabels
-	26, // 31: fits.api.mvm.v1.MVMServiceValidateUpdateRequest.update:type_name -> fits.api.mvm.v1.MVMServiceUpdateRequest
-	1,  // 32: fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest.service_class:type_name -> fits.api.mvm.v1.ServiceClass
-	0,  // 33: fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest.availability:type_name -> fits.api.mvm.v1.Availability
-	30, // 34: fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest.update_service_class:type_name -> fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest
-	6,  // 35: fits.api.mvm.v1.MVMServiceAddDisksRequest.disks:type_name -> fits.api.mvm.v1.Disk
-	36, // 36: fits.api.mvm.v1.MVMServiceValidateAddDisksRequest.add_disks:type_name -> fits.api.mvm.v1.MVMServiceAddDisksRequest
-	40, // 37: fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest.update_disk:type_name -> fits.api.mvm.v1.MVMServiceUpdateDiskRequest
-	13, // 38: fits.api.mvm.v1.MVMServiceReinstallRequest.backup:type_name -> fits.api.mvm.v1.Backup
-	54, // 39: fits.api.mvm.v1.MVMServiceValidateReinstallRequest.reinstall:type_name -> fits.api.mvm.v1.MVMServiceReinstallRequest
-	22, // 40: fits.api.mvm.v1.MVMService.Create:input_type -> fits.api.mvm.v1.MVMServiceCreateRequest
-	24, // 41: fits.api.mvm.v1.MVMService.ValidateCreate:input_type -> fits.api.mvm.v1.MVMServiceValidateCreateRequest
-	16, // 42: fits.api.mvm.v1.MVMService.Get:input_type -> fits.api.mvm.v1.MVMServiceGetRequest
-	18, // 43: fits.api.mvm.v1.MVMService.List:input_type -> fits.api.mvm.v1.MVMServiceListRequest
-	26, // 44: fits.api.mvm.v1.MVMService.Update:input_type -> fits.api.mvm.v1.MVMServiceUpdateRequest
-	28, // 45: fits.api.mvm.v1.MVMService.ValidateUpdate:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateRequest
-	30, // 46: fits.api.mvm.v1.MVMService.UpdateServiceClass:input_type -> fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest
-	32, // 47: fits.api.mvm.v1.MVMService.ValidateUpdateServiceClass:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest
-	34, // 48: fits.api.mvm.v1.MVMService.Delete:input_type -> fits.api.mvm.v1.MVMServiceDeleteRequest
-	36, // 49: fits.api.mvm.v1.MVMService.AddDisks:input_type -> fits.api.mvm.v1.MVMServiceAddDisksRequest
-	38, // 50: fits.api.mvm.v1.MVMService.ValidateAddDisks:input_type -> fits.api.mvm.v1.MVMServiceValidateAddDisksRequest
-	40, // 51: fits.api.mvm.v1.MVMService.UpdateDisk:input_type -> fits.api.mvm.v1.MVMServiceUpdateDiskRequest
-	42, // 52: fits.api.mvm.v1.MVMService.ValidateUpdateDisk:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest
-	44, // 53: fits.api.mvm.v1.MVMService.DeleteDisk:input_type -> fits.api.mvm.v1.MVMServiceDeleteDiskRequest
-	46, // 54: fits.api.mvm.v1.MVMService.AddIPAddress:input_type -> fits.api.mvm.v1.MVMServiceAddIPAddressRequest
-	48, // 55: fits.api.mvm.v1.MVMService.MoveIPAddress:input_type -> fits.api.mvm.v1.MVMServiceMoveIPAddressRequest
-	50, // 56: fits.api.mvm.v1.MVMService.DeleteIPAddress:input_type -> fits.api.mvm.v1.MVMServiceDeleteIPAddressRequest
-	52, // 57: fits.api.mvm.v1.MVMService.Restart:input_type -> fits.api.mvm.v1.MVMServiceRestartRequest
-	54, // 58: fits.api.mvm.v1.MVMService.Reinstall:input_type -> fits.api.mvm.v1.MVMServiceReinstallRequest
-	56, // 59: fits.api.mvm.v1.MVMService.ValidateReinstall:input_type -> fits.api.mvm.v1.MVMServiceValidateReinstallRequest
-	58, // 60: fits.api.mvm.v1.MVMService.AddSnapshot:input_type -> fits.api.mvm.v1.MVMServiceAddSnapshotRequest
-	60, // 61: fits.api.mvm.v1.MVMService.DeleteSnapshot:input_type -> fits.api.mvm.v1.MVMServiceDeleteSnapshotRequest
-	62, // 62: fits.api.mvm.v1.MVMService.Move:input_type -> fits.api.mvm.v1.MVMServiceMoveRequest
-	23, // 63: fits.api.mvm.v1.MVMService.Create:output_type -> fits.api.mvm.v1.MVMServiceCreateResponse
-	25, // 64: fits.api.mvm.v1.MVMService.ValidateCreate:output_type -> fits.api.mvm.v1.MVMServiceValidateCreateResponse
-	17, // 65: fits.api.mvm.v1.MVMService.Get:output_type -> fits.api.mvm.v1.MVMServiceGetResponse
-	19, // 66: fits.api.mvm.v1.MVMService.List:output_type -> fits.api.mvm.v1.MVMServiceListResponse
-	27, // 67: fits.api.mvm.v1.MVMService.Update:output_type -> fits.api.mvm.v1.MVMServiceUpdateResponse
-	29, // 68: fits.api.mvm.v1.MVMService.ValidateUpdate:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateResponse
-	31, // 69: fits.api.mvm.v1.MVMService.UpdateServiceClass:output_type -> fits.api.mvm.v1.MVMServiceUpdateServiceClassResponse
-	33, // 70: fits.api.mvm.v1.MVMService.ValidateUpdateServiceClass:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassResponse
-	35, // 71: fits.api.mvm.v1.MVMService.Delete:output_type -> fits.api.mvm.v1.MVMServiceDeleteResponse
-	37, // 72: fits.api.mvm.v1.MVMService.AddDisks:output_type -> fits.api.mvm.v1.MVMServiceAddDisksResponse
-	39, // 73: fits.api.mvm.v1.MVMService.ValidateAddDisks:output_type -> fits.api.mvm.v1.MVMServiceValidateAddDisksResponse
-	41, // 74: fits.api.mvm.v1.MVMService.UpdateDisk:output_type -> fits.api.mvm.v1.MVMServiceUpdateDiskResponse
-	43, // 75: fits.api.mvm.v1.MVMService.ValidateUpdateDisk:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateDiskResponse
-	45, // 76: fits.api.mvm.v1.MVMService.DeleteDisk:output_type -> fits.api.mvm.v1.MVMServiceDeleteDiskResponse
-	47, // 77: fits.api.mvm.v1.MVMService.AddIPAddress:output_type -> fits.api.mvm.v1.MVMServiceAddIPAddressResponse
-	49, // 78: fits.api.mvm.v1.MVMService.MoveIPAddress:output_type -> fits.api.mvm.v1.MVMServiceMoveIPAddressResponse
-	51, // 79: fits.api.mvm.v1.MVMService.DeleteIPAddress:output_type -> fits.api.mvm.v1.MVMServiceDeleteIPAddressResponse
-	53, // 80: fits.api.mvm.v1.MVMService.Restart:output_type -> fits.api.mvm.v1.MVMServiceRestartResponse
-	55, // 81: fits.api.mvm.v1.MVMService.Reinstall:output_type -> fits.api.mvm.v1.MVMServiceReinstallResponse
-	57, // 82: fits.api.mvm.v1.MVMService.ValidateReinstall:output_type -> fits.api.mvm.v1.MVMServiceValidateReinstallResponse
-	59, // 83: fits.api.mvm.v1.MVMService.AddSnapshot:output_type -> fits.api.mvm.v1.MVMServiceAddSnapshotResponse
-	61, // 84: fits.api.mvm.v1.MVMService.DeleteSnapshot:output_type -> fits.api.mvm.v1.MVMServiceDeleteSnapshotResponse
-	63, // 85: fits.api.mvm.v1.MVMService.Move:output_type -> fits.api.mvm.v1.MVMServiceMoveResponse
-	63, // [63:86] is the sub-list for method output_type
-	40, // [40:63] is the sub-list for method input_type
-	40, // [40:40] is the sub-list for extension type_name
-	40, // [40:40] is the sub-list for extension extendee
-	0,  // [0:40] is the sub-list for field type_name
+	66, // 29: fits.api.mvm.v1.MVMServiceUpdateRequest.labels:type_name -> fits.api.v1.UpdateLabels
+	26, // 30: fits.api.mvm.v1.MVMServiceValidateUpdateRequest.update:type_name -> fits.api.mvm.v1.MVMServiceUpdateRequest
+	1,  // 31: fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest.service_class:type_name -> fits.api.mvm.v1.ServiceClass
+	0,  // 32: fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest.availability:type_name -> fits.api.mvm.v1.Availability
+	30, // 33: fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest.update_service_class:type_name -> fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest
+	6,  // 34: fits.api.mvm.v1.MVMServiceAddDisksRequest.disks:type_name -> fits.api.mvm.v1.Disk
+	36, // 35: fits.api.mvm.v1.MVMServiceValidateAddDisksRequest.add_disks:type_name -> fits.api.mvm.v1.MVMServiceAddDisksRequest
+	40, // 36: fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest.update_disk:type_name -> fits.api.mvm.v1.MVMServiceUpdateDiskRequest
+	13, // 37: fits.api.mvm.v1.MVMServiceReinstallRequest.backup:type_name -> fits.api.mvm.v1.Backup
+	54, // 38: fits.api.mvm.v1.MVMServiceValidateReinstallRequest.reinstall:type_name -> fits.api.mvm.v1.MVMServiceReinstallRequest
+	22, // 39: fits.api.mvm.v1.MVMService.Create:input_type -> fits.api.mvm.v1.MVMServiceCreateRequest
+	24, // 40: fits.api.mvm.v1.MVMService.ValidateCreate:input_type -> fits.api.mvm.v1.MVMServiceValidateCreateRequest
+	16, // 41: fits.api.mvm.v1.MVMService.Get:input_type -> fits.api.mvm.v1.MVMServiceGetRequest
+	18, // 42: fits.api.mvm.v1.MVMService.List:input_type -> fits.api.mvm.v1.MVMServiceListRequest
+	26, // 43: fits.api.mvm.v1.MVMService.Update:input_type -> fits.api.mvm.v1.MVMServiceUpdateRequest
+	28, // 44: fits.api.mvm.v1.MVMService.ValidateUpdate:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateRequest
+	30, // 45: fits.api.mvm.v1.MVMService.UpdateServiceClass:input_type -> fits.api.mvm.v1.MVMServiceUpdateServiceClassRequest
+	32, // 46: fits.api.mvm.v1.MVMService.ValidateUpdateServiceClass:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassRequest
+	34, // 47: fits.api.mvm.v1.MVMService.Delete:input_type -> fits.api.mvm.v1.MVMServiceDeleteRequest
+	36, // 48: fits.api.mvm.v1.MVMService.AddDisks:input_type -> fits.api.mvm.v1.MVMServiceAddDisksRequest
+	38, // 49: fits.api.mvm.v1.MVMService.ValidateAddDisks:input_type -> fits.api.mvm.v1.MVMServiceValidateAddDisksRequest
+	40, // 50: fits.api.mvm.v1.MVMService.UpdateDisk:input_type -> fits.api.mvm.v1.MVMServiceUpdateDiskRequest
+	42, // 51: fits.api.mvm.v1.MVMService.ValidateUpdateDisk:input_type -> fits.api.mvm.v1.MVMServiceValidateUpdateDiskRequest
+	44, // 52: fits.api.mvm.v1.MVMService.DeleteDisk:input_type -> fits.api.mvm.v1.MVMServiceDeleteDiskRequest
+	46, // 53: fits.api.mvm.v1.MVMService.AddIPAddress:input_type -> fits.api.mvm.v1.MVMServiceAddIPAddressRequest
+	48, // 54: fits.api.mvm.v1.MVMService.MoveIPAddress:input_type -> fits.api.mvm.v1.MVMServiceMoveIPAddressRequest
+	50, // 55: fits.api.mvm.v1.MVMService.DeleteIPAddress:input_type -> fits.api.mvm.v1.MVMServiceDeleteIPAddressRequest
+	52, // 56: fits.api.mvm.v1.MVMService.Restart:input_type -> fits.api.mvm.v1.MVMServiceRestartRequest
+	54, // 57: fits.api.mvm.v1.MVMService.Reinstall:input_type -> fits.api.mvm.v1.MVMServiceReinstallRequest
+	56, // 58: fits.api.mvm.v1.MVMService.ValidateReinstall:input_type -> fits.api.mvm.v1.MVMServiceValidateReinstallRequest
+	58, // 59: fits.api.mvm.v1.MVMService.AddSnapshot:input_type -> fits.api.mvm.v1.MVMServiceAddSnapshotRequest
+	60, // 60: fits.api.mvm.v1.MVMService.DeleteSnapshot:input_type -> fits.api.mvm.v1.MVMServiceDeleteSnapshotRequest
+	62, // 61: fits.api.mvm.v1.MVMService.Move:input_type -> fits.api.mvm.v1.MVMServiceMoveRequest
+	23, // 62: fits.api.mvm.v1.MVMService.Create:output_type -> fits.api.mvm.v1.MVMServiceCreateResponse
+	25, // 63: fits.api.mvm.v1.MVMService.ValidateCreate:output_type -> fits.api.mvm.v1.MVMServiceValidateCreateResponse
+	17, // 64: fits.api.mvm.v1.MVMService.Get:output_type -> fits.api.mvm.v1.MVMServiceGetResponse
+	19, // 65: fits.api.mvm.v1.MVMService.List:output_type -> fits.api.mvm.v1.MVMServiceListResponse
+	27, // 66: fits.api.mvm.v1.MVMService.Update:output_type -> fits.api.mvm.v1.MVMServiceUpdateResponse
+	29, // 67: fits.api.mvm.v1.MVMService.ValidateUpdate:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateResponse
+	31, // 68: fits.api.mvm.v1.MVMService.UpdateServiceClass:output_type -> fits.api.mvm.v1.MVMServiceUpdateServiceClassResponse
+	33, // 69: fits.api.mvm.v1.MVMService.ValidateUpdateServiceClass:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateServiceClassResponse
+	35, // 70: fits.api.mvm.v1.MVMService.Delete:output_type -> fits.api.mvm.v1.MVMServiceDeleteResponse
+	37, // 71: fits.api.mvm.v1.MVMService.AddDisks:output_type -> fits.api.mvm.v1.MVMServiceAddDisksResponse
+	39, // 72: fits.api.mvm.v1.MVMService.ValidateAddDisks:output_type -> fits.api.mvm.v1.MVMServiceValidateAddDisksResponse
+	41, // 73: fits.api.mvm.v1.MVMService.UpdateDisk:output_type -> fits.api.mvm.v1.MVMServiceUpdateDiskResponse
+	43, // 74: fits.api.mvm.v1.MVMService.ValidateUpdateDisk:output_type -> fits.api.mvm.v1.MVMServiceValidateUpdateDiskResponse
+	45, // 75: fits.api.mvm.v1.MVMService.DeleteDisk:output_type -> fits.api.mvm.v1.MVMServiceDeleteDiskResponse
+	47, // 76: fits.api.mvm.v1.MVMService.AddIPAddress:output_type -> fits.api.mvm.v1.MVMServiceAddIPAddressResponse
+	49, // 77: fits.api.mvm.v1.MVMService.MoveIPAddress:output_type -> fits.api.mvm.v1.MVMServiceMoveIPAddressResponse
+	51, // 78: fits.api.mvm.v1.MVMService.DeleteIPAddress:output_type -> fits.api.mvm.v1.MVMServiceDeleteIPAddressResponse
+	53, // 79: fits.api.mvm.v1.MVMService.Restart:output_type -> fits.api.mvm.v1.MVMServiceRestartResponse
+	55, // 80: fits.api.mvm.v1.MVMService.Reinstall:output_type -> fits.api.mvm.v1.MVMServiceReinstallResponse
+	57, // 81: fits.api.mvm.v1.MVMService.ValidateReinstall:output_type -> fits.api.mvm.v1.MVMServiceValidateReinstallResponse
+	59, // 82: fits.api.mvm.v1.MVMService.AddSnapshot:output_type -> fits.api.mvm.v1.MVMServiceAddSnapshotResponse
+	61, // 83: fits.api.mvm.v1.MVMService.DeleteSnapshot:output_type -> fits.api.mvm.v1.MVMServiceDeleteSnapshotResponse
+	63, // 84: fits.api.mvm.v1.MVMService.Move:output_type -> fits.api.mvm.v1.MVMServiceMoveResponse
+	62, // [62:85] is the sub-list for method output_type
+	39, // [39:62] is the sub-list for method input_type
+	39, // [39:39] is the sub-list for extension type_name
+	39, // [39:39] is the sub-list for extension extendee
+	0,  // [0:39] is the sub-list for field type_name
 }
 
 func init() { file_fits_api_mvm_v1_mvm_proto_init() }

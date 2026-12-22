@@ -211,8 +211,8 @@ const file_fits_api_v1_method_proto_rawDesc = "" +
 	"\x06grants\x18\x06 \x03(\v2\x12.fits.api.v1.GrantR\x06grants\x12\x18\n" +
 	"\amethods\x18\a \x03(\tR\amethodsJ\x04\b\x01\x10\x02J\x04\b\x02\x10\x03J\x04\b\x03\x10\x04J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06R\vpermissionsR\rproject_rolesR\ftenant_rolesR\x0eresource_rolesR\rproduct_roles2\xf3\x01\n" +
 	"\rMethodService\x12_\n" +
-	"\x04List\x12%.fits.api.v1.MethodServiceListRequest\x1a&.fits.api.v1.MethodServiceListResponse\"\b\xd8\xf3\x18\x01\xe0\xf3\x18\x02\x12\x80\x01\n" +
-	"\x0fTokenScopedList\x120.fits.api.v1.MethodServiceTokenScopedListRequest\x1a1.fits.api.v1.MethodServiceTokenScopedListResponse\"\b\xd8\xf3\x18\x02\xe0\xf3\x18\x02B\x97\x01\n" +
+	"\x04List\x12%.fits.api.v1.MethodServiceListRequest\x1a&.fits.api.v1.MethodServiceListResponse\"\b\xd8\xe4\x1d\x01\xe0\xe4\x1d\x02\x12\x80\x01\n" +
+	"\x0fTokenScopedList\x120.fits.api.v1.MethodServiceTokenScopedListRequest\x1a1.fits.api.v1.MethodServiceTokenScopedListResponse\"\b\xd8\xe4\x1d\x02\xe0\xe4\x1d\x02B\x97\x01\n" +
 	"\x0fcom.fits.api.v1B\vMethodProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
 var (

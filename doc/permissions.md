@@ -131,8 +131,8 @@ Group prefix `mvmc`, e.g. `<tenant>_mvmc-all-all-view`.
 | Service | Method | Permission | Scope | Context | Visible from below | Deferred check |
 | ------- | ------ | ---------- | ----- | ------- | :----------------: | :------------: |
 | `fits.api.mvmc.v1.MVMCService` | `Create` | `mvmc.hosts.create` | project |  |  |  |
-| `fits.api.mvmc.v1.MVMCService` | `Delete` | `mvmc.hosts.delete` | project |  |  |  |
-| `fits.api.mvmc.v1.MVMCService` | `Get` | `mvmc.hosts.get` | project |  |  |  |
+| `fits.api.mvmc.v1.MVMCService` | `Delete` | `mvmc.hosts.delete` | resource |  |  |  |
+| `fits.api.mvmc.v1.MVMCService` | `Get` | `mvmc.hosts.get` | resource |  |  |  |
 | `fits.api.mvmc.v1.MVMCService` | `List` | `mvmc.hosts.list` | project |  |  |  |
 | `fits.api.mvmc.v1.MVMCService` | `ValidateCreate` | `mvmc.hosts.create` | project |  |  |  |
 | `fits.api.mvmc.v1.MVMCService` | `ValidateDelete` | `mvmc.hosts.delete` | project |  |  |  |

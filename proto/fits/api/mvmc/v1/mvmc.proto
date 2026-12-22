@@ -28,10 +28,10 @@ service MVMCService {
   // Returns the MVMC with the specified UUID.
   rpc Get(MVMCServiceGetRequest) returns (MVMCServiceGetResponse) {
     option (fits.api.v1.permission) = "mvmc.hosts.get";
-    option (fits.api.v1.scope) = SCOPE_PROJECT;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Returns the list of all MVMCs of a project.
+  // Guests only get the MVMCs they hold a resource role on.
   rpc List(MVMCServiceListRequest) returns (MVMCServiceListResponse) {
     option (fits.api.v1.permission) = "mvmc.hosts.list";
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
@@ -39,7 +39,6 @@ service MVMCService {
   // Deletes a MVMC.
   rpc Delete(MVMCServiceDeleteRequest) returns (MVMCServiceDeleteResponse) {
     option (fits.api.v1.permission) = "mvmc.hosts.delete";
-    option (fits.api.v1.scope) = SCOPE_PROJECT;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Validates a MVMC delete request without deleting anything (dry-run).

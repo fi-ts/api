@@ -184,16 +184,16 @@ const file_fits_api_v1_version_proto_rawDesc = "" +
 	"\n" +
 	"\x19fits/api/v1/version.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\"\xad\x01\n" +
 	"\aVersion\x12%\n" +
-	"\aversion\x18\x01 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\aversion\x12'\n" +
-	"\brevision\x18\x02 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\brevision\x12&\n" +
-	"\bgit_sha1\x18\x03 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\agitSha1\x12*\n" +
+	"\aversion\x18\x01 \x01(\tB\v\xbaH\br\x06ț\xc1\xd7\x02\x01R\aversion\x12'\n" +
+	"\brevision\x18\x02 \x01(\tB\v\xbaH\br\x06ț\xc1\xd7\x02\x01R\brevision\x12&\n" +
+	"\bgit_sha1\x18\x03 \x01(\tB\v\xbaH\br\x06ț\xc1\xd7\x02\x01R\agitSha1\x12*\n" +
 	"\n" +
-	"build_date\x18\x04 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\tbuildDate\"\x1a\n" +
+	"build_date\x18\x04 \x01(\tB\v\xbaH\br\x06ț\xc1\xd7\x02\x01R\tbuildDate\"\x1a\n" +
 	"\x18VersionServiceGetRequest\"K\n" +
 	"\x19VersionServiceGetResponse\x12.\n" +
 	"\aversion\x18\x01 \x01(\v2\x14.fits.api.v1.VersionR\aversion2p\n" +
 	"\x0eVersionService\x12^\n" +
-	"\x03Get\x12%.fits.api.v1.VersionServiceGetRequest\x1a&.fits.api.v1.VersionServiceGetResponse\"\b\xd8\xf3\x18\x01\xe0\xf3\x18\x02B\x98\x01\n" +
+	"\x03Get\x12%.fits.api.v1.VersionServiceGetRequest\x1a&.fits.api.v1.VersionServiceGetResponse\"\b\xd8\xe4\x1d\x01\xe0\xe4\x1d\x02B\x98\x01\n" +
 	"\x0fcom.fits.api.v1B\fVersionProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
 var (

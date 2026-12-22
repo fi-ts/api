@@ -412,10 +412,13 @@ func servicePermissions(protoRoot, catalogFile string) (*permissions.ServicePerm
 		scope            = map[string]v1.Scope{}
 		visibleFromBelow = map[string]bool{}
 		deferredCheck    = map[string]bool{}
-		auditable        = permissions.Auditable{}
-		roleContext      = permissions.RoleContext{}
-		services         = []string{}
-		declared         = map[string]bool{}
+		auditable        = permissions.Auditable{
+			serverReflectionInfov1alpha1: false,
+			serverReflectionInfo:         false,
+		}
+		roleContext = permissions.RoleContext{}
+		services    = []string{}
+		declared    = map[string]bool{}
 	)
 
 	for _, fd := range fds {

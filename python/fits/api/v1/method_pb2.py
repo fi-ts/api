@@ -26,7 +26,7 @@ from fits.api.v1 import common_pb2 as fits_dot_api_dot_v1_dot_common__pb2
 from fits.api.v1 import role_pb2 as fits_dot_api_dot_v1_dot_role__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x18\x66its/api/v1/method.proto\x12\x0b\x66its.api.v1\x1a\x18\x66its/api/v1/common.proto\x1a\x16\x66its/api/v1/role.proto\"\x1a\n\x18MethodServiceListRequest\"5\n\x19MethodServiceListResponse\x12\x18\n\x07methods\x18\x01 \x03(\tR\x07methods\"%\n#MethodServiceTokenScopedListRequest\"\xd3\x01\n$MethodServiceTokenScopedListResponse\x12*\n\x06grants\x18\x06 \x03(\x0b\x32\x12.fits.api.v1.GrantR\x06grants\x12\x18\n\x07methods\x18\x07 \x03(\tR\x07methodsJ\x04\x08\x01\x10\x02J\x04\x08\x02\x10\x03J\x04\x08\x03\x10\x04J\x04\x08\x04\x10\x05J\x04\x08\x05\x10\x06R\x0bpermissionsR\rproject_rolesR\x0ctenant_rolesR\x0eresource_rolesR\rproduct_roles2\xf3\x01\n\rMethodService\x12_\n\x04List\x12%.fits.api.v1.MethodServiceListRequest\x1a&.fits.api.v1.MethodServiceListResponse\"\x08\xd8\xf3\x18\x01\xe0\xf3\x18\x02\x12\x80\x01\n\x0fTokenScopedList\x12\x30.fits.api.v1.MethodServiceTokenScopedListRequest\x1a\x31.fits.api.v1.MethodServiceTokenScopedListResponse\"\x08\xd8\xf3\x18\x02\xe0\xf3\x18\x02\x42\x97\x01\n\x0f\x63om.fits.api.v1B\x0bMethodProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03\x46\x41X\xaa\x02\x0b\x46its.Api.V1\xca\x02\x0b\x46its\\Api\\V1\xe2\x02\x17\x46its\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x18\x66its/api/v1/method.proto\x12\x0b\x66its.api.v1\x1a\x18\x66its/api/v1/common.proto\x1a\x16\x66its/api/v1/role.proto\"\x1a\n\x18MethodServiceListRequest\"5\n\x19MethodServiceListResponse\x12\x18\n\x07methods\x18\x01 \x03(\tR\x07methods\"%\n#MethodServiceTokenScopedListRequest\"\xd3\x01\n$MethodServiceTokenScopedListResponse\x12*\n\x06grants\x18\x06 \x03(\x0b\x32\x12.fits.api.v1.GrantR\x06grants\x12\x18\n\x07methods\x18\x07 \x03(\tR\x07methodsJ\x04\x08\x01\x10\x02J\x04\x08\x02\x10\x03J\x04\x08\x03\x10\x04J\x04\x08\x04\x10\x05J\x04\x08\x05\x10\x06R\x0bpermissionsR\rproject_rolesR\x0ctenant_rolesR\x0eresource_rolesR\rproduct_roles2\xf3\x01\n\rMethodService\x12_\n\x04List\x12%.fits.api.v1.MethodServiceListRequest\x1a&.fits.api.v1.MethodServiceListResponse\"\x08\xd8\xe4\x1d\x01\xe0\xe4\x1d\x02\x12\x80\x01\n\x0fTokenScopedList\x12\x30.fits.api.v1.MethodServiceTokenScopedListRequest\x1a\x31.fits.api.v1.MethodServiceTokenScopedListResponse\"\x08\xd8\xe4\x1d\x02\xe0\xe4\x1d\x02\x42\x97\x01\n\x0f\x63om.fits.api.v1B\x0bMethodProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03\x46\x41X\xaa\x02\x0b\x46its.Api.V1\xca\x02\x0b\x46its\\Api\\V1\xe2\x02\x17\x46its\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -35,9 +35,9 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\017com.fits.api.v1B\013MethodProtoP\001Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\242\002\003FAX\252\002\013Fits.Api.V1\312\002\013Fits\\Api\\V1\342\002\027Fits\\Api\\V1\\GPBMetadata\352\002\rFits::Api::V1'
   _globals['_METHODSERVICE'].methods_by_name['List']._loaded_options = None
-  _globals['_METHODSERVICE'].methods_by_name['List']._serialized_options = b'\330\363\030\001\340\363\030\002'
+  _globals['_METHODSERVICE'].methods_by_name['List']._serialized_options = b'\330\344\035\001\340\344\035\002'
   _globals['_METHODSERVICE'].methods_by_name['TokenScopedList']._loaded_options = None
-  _globals['_METHODSERVICE'].methods_by_name['TokenScopedList']._serialized_options = b'\330\363\030\002\340\363\030\002'
+  _globals['_METHODSERVICE'].methods_by_name['TokenScopedList']._serialized_options = b'\330\344\035\002\340\344\035\002'
   _globals['_METHODSERVICELISTREQUEST']._serialized_start=91
   _globals['_METHODSERVICELISTREQUEST']._serialized_end=117
   _globals['_METHODSERVICELISTRESPONSE']._serialized_start=119

@@ -349,11 +349,11 @@ const file_fits_api_v1_health_proto_rawDesc = "" +
 	"\x16SERVICE_STATUS_HEALTHY\x10\x03*t\n" +
 	"\aService\x12\x17\n" +
 	"\x13SERVICE_UNSPECIFIED\x10\x00\x12\x18\n" +
-	"\vSERVICE_MVM\x10\x01\x1a\a\x82\xb2\x19\x03mvm\x12\x1a\n" +
-	"\fSERVICE_PCVM\x10\x02\x1a\b\x82\xb2\x19\x04pcvm\x12\x1a\n" +
-	"\fSERVICE_MVMC\x10\x03\x1a\b\x82\xb2\x19\x04mvmc2m\n" +
+	"\vSERVICE_MVM\x10\x01\x1a\a\x82\xa3\x1e\x03mvm\x12\x1a\n" +
+	"\fSERVICE_PCVM\x10\x02\x1a\b\x82\xa3\x1e\x04pcvm\x12\x1a\n" +
+	"\fSERVICE_MVMC\x10\x03\x1a\b\x82\xa3\x1e\x04mvmc2m\n" +
 	"\rHealthService\x12\\\n" +
-	"\x03Get\x12$.fits.api.v1.HealthServiceGetRequest\x1a%.fits.api.v1.HealthServiceGetResponse\"\b\xd8\xf3\x18\x01\xe0\xf3\x18\x02B\x97\x01\n" +
+	"\x03Get\x12$.fits.api.v1.HealthServiceGetRequest\x1a%.fits.api.v1.HealthServiceGetResponse\"\b\xd8\xe4\x1d\x01\xe0\xe4\x1d\x02B\x97\x01\n" +
 	"\x0fcom.fits.api.v1B\vHealthProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
 var (

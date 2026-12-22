@@ -64,32 +64,32 @@ enum Scope {
 // and are retired. Proto3 can not reserve extension numbers, they must never be reused.
 extend google.protobuf.MethodOptions {
   // RoleContext sets the context the permission applies in; only for provider or on-behalf services.
-  RoleContext role_context = 51002;
+  RoleContext role_context = 61002;
   // Visibility defines the visibility of this method, this is used to have public or self visible methods
-  Visibility visibility = 51003;
+  Visibility visibility = 61003;
   // Auditing defines if calls to this method should be audited or not
-  Auditing auditing = 51004;
+  Auditing auditing = 61004;
   // Permission is the permission a caller needs to call this method, in the form "<app>.<resource>.<verb>", e.g. "mvm.vms.get".
   // Every method which is neither public nor self visible declares exactly one permission.
   // The permissions are granted by the roles of the role catalog (roles.yaml).
-  string permission = 51010;
+  string permission = 61010;
   // VisibleFromBelow marks a read method (verb get or list) which is also granted if the caller has a binding
   // anywhere below the scope of the request, e.g. a binding on a project grants the lookups of its tenant.
-  bool visible_from_below = 51011;
+  bool visible_from_below = 61011;
   // Scope overrides the scope derived from the request message.
   // It is needed where the scope can not be derived, e.g. for requests which only wrap another request (Validate*).
-  Scope scope = 51012;
+  Scope scope = 61012;
   // DeferredCheck marks a method whose scope path can not be built from the request, because the service
   // only knows it after loading the resource, e.g. tenant configs which are addressed by uuid but authorized by namespace and key.
   // The interceptor can only require the permission on or below the tenant of the request (as for visible_from_below),
   // the service must check the permission again against the scope path of the loaded resource.
-  bool deferred_check = 51013;
+  bool deferred_check = 61013;
 }
 
 // EnumValueOptions, can be accessed with go/enum/GetFormatStringValue
 extend google.protobuf.EnumValueOptions {
   // StringValue which can be set to a enum
-  string enum_string_value = 52000;
+  string enum_string_value = 62000;
 }
 
 // Paging defines paging for methods with a lot of results
