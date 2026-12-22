@@ -208,16 +208,16 @@ declare `visible_from_below`: a binding anywhere below the tenant (e.g. on a pro
 So the role `mvm.viewer` on one project lets the user load the contacts of the tenant, but `pcvm.viewer` does not.
 `fco.tenants.get` is the navigation permission contained in the viewer role of every app, so everybody with a binding in a tenant can load the tenant.
 
-### Shared permission check
+### Permission check
 
-The check is implemented once per language, with identical semantics, so the api server and the console cannot drift apart:
+The api server decides with the Go package `go/permissions` (`ServicePermissions.Allowed`, `GrantsFor`, `Intersect`, `Covers`, `ContextMatches`, path builders).
+All rules are tested there, one test per rule, see [`check_test.go`](go/permissions/check_test.go).
 
-| Language   | Location                                                              |
-| ---------- | --------------------------------------------------------------------- |
-| Go         | package `go/permissions` (`ServicePermissions.Allowed`, `GrantsFor`, `Intersect`, `Covers`, `ContextMatches`, path builders) |
-| TypeScript | `js/permissions-check.ts` with the generated tables in `js/permissions.ts` |
+The console uses a smaller TypeScript version, [`js/permissions-check.ts`](js/permissions-check.ts) with the generated tables in `js/permissions.ts`,
+only to decide which actions it shows. It follows the same rules, so a rule that changes in Go has to be changed there too.
+The server checks every request again, a difference can show a wrong button but never grants access.
 
-Both are tested with the same test vectors in [`testdata/permission_check.json`](testdata/permission_check.json), among them the personas of the permission model.
+The tests cover the concept with a small invented api. What a real role may do is configuration, see [`roles.yaml`](roles.yaml) and the [permission matrix](doc/permissions.md).
 
 The api does not build the scope path of a request, this needs the Tenant API (project to tenant) and for resources the project the loaded resource really belongs to.
 The path builders (`TenantPath`, `ProjectPath`, `ResourcePath`, `ConfigPath`) validate every segment and fail instead of returning a path, a request with an invalid path is denied.

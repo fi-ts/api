@@ -1,144 +1,97 @@
 import { describe, it, expect } from "bun:test";
-import { readFileSync } from "node:fs";
-import { RoleContext } from "./fits/api/v1/common_pb.js";
-import { methods, permissions as allPermissions, roles } from "./permissions.js";
-import {
-  allowed,
-  configPath,
-  contextMatches,
-  covers,
-  coversFromBelow,
-  formatPath,
-  grantsFor,
-  intersect,
-  parseScope,
-  projectPath,
-  resourcePath,
-  tenantPath,
-  type Binding,
-  type Grant,
-} from "./permissions-check.js";
+import { RoleContext, Scope } from "./fits/api/v1/common_pb.js";
+import type { MethodPermissions } from "./permissions.js";
+import { allowed, parseScope, projectPath, resourcePath, tenantPath } from "./permissions-check.js";
 
-// The test vectors are shared with go/permissions/check_test.go, both implementations must pass the same ones.
-const vectors = JSON.parse(readFileSync(new URL("../testdata/permission_check.json", import.meta.url), "utf8")) as {
-  cases: any[];
+// The console only uses the check to show or hide actions, the server checks every request again.
+// So these tests only cover what the console needs, all rules are tested in go/permissions/check_test.go.
+// They use a small invented api, never real methods.
+
+const projectId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+const vmId = "11111111-1111-4111-8111-111111111111";
+
+const tenant = "tenants/abc";
+const projectA = `tenants/abc/projects/${projectId}`;
+const projectB = "tenants/abc/projects/bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+const vm1 = `${projectA}/vm/${vmId}`;
+
+const methods: Record<string, MethodPermissions> = {
+  GetVM: { permission: "vm.items.get", scope: Scope.RESOURCE, auditable: true },
+  CreateVM: { permission: "vm.items.create", scope: Scope.PROJECT, auditable: true },
+  ListContacts: { permission: "vm.contacts.list", scope: Scope.TENANT, visibleFromBelow: true, auditable: true },
+  CreateContact: { permission: "vm.contacts.create", scope: Scope.TENANT, auditable: true },
+  OnBehalfCreateVM: {
+    permission: "vm.items.create",
+    scope: Scope.PROJECT,
+    roleContext: RoleContext.ON_BEHALF,
+    auditable: true,
+  },
+  UpdateConfig: {
+    permission: "cfg.items.update",
+    scope: Scope.NAMESPACE,
+    roleContext: RoleContext.PROVIDER,
+    deferredCheck: true,
+    auditable: true,
+  },
+  Whoami: { visibility: "self", auditable: true },
 };
 
-function context(name: string): RoleContext {
-  const value = (RoleContext as any)[name];
-  if (typeof value !== "number") throw new Error(`unknown context ${name}`);
-  return value;
+/** can reports whether somebody with this permission on this scope may call the method on the path. */
+function can(method: string, path: string, scope: string, permission: string, context = RoleContext.UNSPECIFIED) {
+  return allowed([{ scope, permissions: [permission], context }], method, path, methods);
 }
 
-const toGrant = (g: any): Grant => ({ scope: g.scope, permissions: g.permissions, context: context(g.context) });
-const toBinding = (b: any): Binding => ({
-  role: b.role,
-  scope: b.scope,
-  context: context(b.context),
-  grantedBy: b.granted_by,
-});
-const normalize = (grants: Grant[]) =>
-  grants.map((g) => ({ scope: g.scope, permissions: [...g.permissions].sort(), context: g.context }));
-
-describe("permission check vectors", () => {
-  it("has vectors", () => {
-    expect(vectors.cases.length).toBeGreaterThan(0);
+describe("allowed", () => {
+  it("accepts a grant on the path or above it", () => {
+    expect(can("CreateVM", projectA, projectA, "vm.items.create")).toBe(true);
+    expect(can("GetVM", vm1, tenant, "vm.items.get")).toBe(true);
   });
 
-  for (const tt of vectors.cases) {
-    it(`${tt.type}/${tt.name}`, () => {
-      switch (tt.type) {
-        case "allowed": {
-          let grants = grantsFor(tt.bindings.map(toBinding));
-          if (tt.restrictions) grants = intersect(grants, tt.restrictions.map(toGrant));
-          expect(allowed(grants, tt.method, tt.path)).toBe(tt.want);
-          break;
-        }
-        case "path": {
-          const build = () => {
-            const a = tt.args as [string, string, string, string];
-            switch (tt.builder) {
-              case "tenant":
-                return tenantPath(a[0]);
-              case "project":
-                return projectPath(a[0], a[1]);
-              case "resource":
-                return resourcePath(a[0], a[1], a[2], a[3]);
-              case "config":
-                return configPath(a[0], a[1], a[2]);
-            }
-            throw new Error(`unknown builder ${tt.builder}`);
-          };
-          if (tt.want === null) {
-            expect(build).toThrow();
-          } else {
-            expect(build()).toBe(tt.want);
-          }
-          break;
-        }
-        case "parse": {
-          if (tt.want) {
-            expect(formatPath(parseScope(tt.path))).toBe(tt.path);
-          } else {
-            expect(() => parseScope(tt.path)).toThrow();
-          }
-          break;
-        }
-        case "covers":
-          expect(covers(tt.binding_scope, context(tt.context), tt.path)).toBe(tt.want);
-          break;
-        case "covers_from_below":
-          expect(coversFromBelow(tt.binding_scope, context(tt.context), tt.path)).toBe(tt.want);
-          break;
-        case "context":
-          expect(
-            contextMatches(
-              context(tt.binding_context),
-              tt.granted_by,
-              context(tt.method_context),
-              tt.provider_tenant,
-              tt.visible_from_below,
-            ),
-          ).toBe(tt.want);
-          break;
-        case "intersect":
-          expect(normalize(intersect(tt.grants.map(toGrant), tt.restrictions.map(toGrant)))).toEqual(
-            normalize(tt.want.map(toGrant)),
-          );
-          break;
-        case "grants_for":
-          expect(normalize(grantsFor(tt.bindings.map(toBinding)))).toEqual(normalize(tt.want.map(toGrant)));
-          break;
-        default:
-          throw new Error(`unknown vector type ${tt.type}`);
-      }
-    });
-  }
+  it("denies a grant on another project or tenant", () => {
+    expect(can("CreateVM", projectA, projectB, "vm.items.create")).toBe(false);
+    expect(can("CreateVM", projectA, "tenants/ab", "vm.items.create")).toBe(false);
+  });
+
+  it("denies a grant without the permission", () => {
+    expect(can("CreateVM", projectA, tenant, "vm.items.get")).toBe(false);
+  });
+
+  it("accepts a grant below the path only for methods visible from below", () => {
+    expect(can("ListContacts", tenant, projectA, "vm.contacts.list")).toBe(true);
+    expect(can("CreateContact", tenant, projectA, "vm.contacts.create")).toBe(false);
+  });
+
+  it("keeps on-behalf and customer methods apart", () => {
+    expect(can("OnBehalfCreateVM", projectA, "tenants/*", "vm.items.create", RoleContext.ON_BEHALF)).toBe(true);
+    expect(can("OnBehalfCreateVM", projectA, tenant, "vm.items.create")).toBe(false);
+    expect(can("CreateVM", projectA, tenant, "vm.items.create", RoleContext.ON_BEHALF)).toBe(false);
+    expect(can("CreateVM", projectA, "tenants/*", "vm.items.create")).toBe(false);
+  });
+
+  it("accepts the tenant for provider methods with a deferred check", () => {
+    const config = "tenants/abc/namespaces/fce/configs/settings";
+    expect(can("UpdateConfig", tenant, config, "cfg.items.update", RoleContext.ON_BEHALF)).toBe(true);
+    expect(can("UpdateConfig", tenant, config, "cfg.items.update")).toBe(false);
+  });
+
+  it("needs no grant for self methods and denies what it does not know", () => {
+    expect(allowed([], "Whoami", "", methods)).toBe(true);
+    expect(can("Unknown", tenant, tenant, "vm.items.get")).toBe(false);
+    expect(can("CreateVM", tenant, tenant, "vm.items.create")).toBe(false);
+  });
 });
 
-describe("generated permissions", () => {
-  it("has a permission for every method which is neither public nor self", () => {
-    for (const [name, method] of Object.entries(methods)) {
-      if (method.visibility) {
-        expect(method.permission).toBeUndefined();
-      } else {
-        expect(method.permission, name).toBeDefined();
-        expect(method.scope, name).toBeDefined();
-      }
-    }
+describe("paths", () => {
+  it("are built and parsed", () => {
+    expect(tenantPath("abc")).toBe(tenant);
+    expect(projectPath("abc", projectId)).toBe(projectA);
+    expect(resourcePath("abc", projectId, "vm", vmId)).toBe(vm1);
+    expect(parseScope(vm1)).toEqual({ tenant: "abc", project: projectId, app: "vm", resource: vmId });
   });
 
-  it("has all permissions in fco.admin", () => {
-    expect([...(roles["fco.admin"] ?? [])].sort()).toEqual([...allPermissions].sort());
-  });
-
-  it("is fail closed for inputs the vectors do not express", () => {
-    const grant: Grant = { scope: "tenants/abc", permissions: allPermissions, context: RoleContext.UNSPECIFIED };
-    expect(allowed([grant], "/fits.api.v1.ProjectService/Get", "tenants/abc")).toBe(false);
-    expect(
-      allowed([grant], "/fits.api.v1.ProjectService/Get", "tenants/abc/projects/1a1a1a1a-1111-4111-8111-11111111111a"),
-    ).toBe(true);
-    expect(allowed([grant], "constructor", "tenants/abc")).toBe(false);
-    expect(grantsFor([{ role: "constructor", scope: "tenants/abc", context: RoleContext.UNSPECIFIED }])).toEqual([]);
+  it("are rejected if they are invalid", () => {
+    expect(() => tenantPath("*")).toThrow();
+    expect(() => projectPath("abc", "staging")).toThrow();
+    expect(() => parseScope("tenants/abc/")).toThrow();
   });
 });

@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	v1 "github.com/fi-ts/api/go/fits/api/v1"
+	"github.com/fi-ts/api/go/permissions"
 	"github.com/stretchr/testify/require"
 )
 
@@ -435,107 +436,60 @@ func Test_checkApp(t *testing.T) {
 	require.ErrorContains(t, checkApp("fits.api.foo.v1", "FooService", "foo.bars.get"), "package fits.api.foo.v1 has no app")
 }
 
-// Test_servicePermissions_realProtos runs the generator on the real protos and the real catalog.
+// Test_servicePermissions_realProtos checks that the real protos and the real catalog follow the rules of the generator.
+// Which permissions they contain is configuration and not tested, see doc/permissions.md.
 func Test_servicePermissions_realProtos(t *testing.T) {
-	sp, err := servicePermissions("../proto", "../roles.yaml")
+	_, err := servicePermissions("../proto", "../roles.yaml")
 	require.NoError(t, err)
-
-	// every method which is neither public nor self has a permission and a scope
-	for method := range sp.Methods {
-		if sp.Visibility.Public[method] || sp.Visibility.Self[method] {
-			require.NotContains(t, sp.Permission, method)
-			continue
-		}
-		require.NotEmpty(t, sp.Permission[method], method)
-		require.NotEqual(t, v1.Scope_SCOPE_UNSPECIFIED, sp.Scope[method], method)
-	}
-
-	require.Equal(t, "mvm.vms.delete", sp.Permission["/fits.api.mvm.v1.MVMService/Delete"])
-	require.Equal(t, "mvm.vms.delete", sp.Permission["/fits.api.mvm.v1.OnBehalfMVMService/Delete"], "on-behalf methods share the permission of the customer surface")
-	require.Equal(t, v1.Scope_SCOPE_PROJECT, sp.Scope["/fits.api.mvm.v1.MVMService/ValidateCreate"])
-	require.Equal(t, v1.Scope_SCOPE_RESOURCE, sp.Scope["/fits.api.mvm.v1.OnBehalfMVMService/Get"])
-	require.Equal(t, v1.Scope_SCOPE_RESOURCE, sp.Scope["/fits.api.mvmc.v1.MVMCService/Get"], "mvmc methods with a uuid are resource scoped")
-	require.Equal(t, v1.Scope_SCOPE_RESOURCE, sp.Scope["/fits.api.mvmc.v1.MVMCService/ValidateDelete"], "a wrapping request has the scope of the wrapped request")
-	require.Equal(t, v1.Scope_SCOPE_NAMESPACE, sp.Scope["/fits.api.v1.ProviderTenantConfigService/Update"])
-	require.True(t, sp.DeferredCheck["/fits.api.v1.ProviderTenantConfigService/Update"])
-
-	// the globs of the product roles stay in their app
-	for _, permission := range sp.Roles["mvm.viewer"] {
-		if permission != "fco.tenants.get" {
-			require.True(t, strings.HasPrefix(permission, "mvm."), permission)
-		}
-	}
-	require.Equal(t, sp.Permissions, sp.Roles["fco.admin"])
 }
 
-// Test_permissionMatrix checks the generated permission matrix on the real protos.
+// outputPermissions returns the tables of a small service, to test what is generated from them.
+func outputPermissions(t *testing.T) *permissions.ServicePermissions {
+	t.Helper()
+	protoRoot, catalogFile := setup(t, map[string]string{"vm.proto": strings.Replace(testProto, "%s", strings.Join([]string{
+		rpcGet,
+		rpc("List", "VMServiceTenantRequest", `option (fits.api.v1.permission) = "mvm.vms.list"; option (fits.api.v1.visible_from_below) = true;`),
+		rpc("Create", "VMServiceCreateRequest", `option (fits.api.v1.permission) = "mvm.vms.create"; option (fits.api.v1.role_context) = ROLE_CONTEXT_ON_BEHALF;`),
+		rpc("Self", "VMServiceEmptyRequest", `option (fits.api.v1.visibility) = VISIBILITY_SELF;`),
+	}, "\n"), 1)}, testCatalog)
+
+	sp, err := servicePermissions(protoRoot, catalogFile)
+	require.NoError(t, err)
+	return sp
+}
+
 func Test_permissionMatrix(t *testing.T) {
-	sp, err := servicePermissions("../proto", "../roles.yaml")
-	require.NoError(t, err)
+	const svc = "fits.api.mvm.v1.VMService"
 
-	matrix := permissionMatrix(sp)
+	matrix := permissionMatrix(outputPermissions(t))
 
-	var names []string
-	methods := 0
-	for _, app := range matrix.Apps {
-		names = append(names, app.Name)
-		methods += len(app.Methods)
-
-		require.Len(t, app.Permissions, len(permissionsOfApp(sp.Permissions, app.Name)))
-		for _, p := range app.Permissions {
-			require.Len(t, p.Roles, len(app.Roles))
-		}
-	}
-	require.Equal(t, []string{"fco", "mvm", "mvmc", "pcvm", "tcnf"}, names, "core first, then the apps sorted")
-	require.Equal(t, len(sp.Permission), methods, "every method with a permission is listed exactly once")
-	require.Equal(t, len(sp.Methods)-len(sp.Permission), len(matrix.Scopeless))
-
-	for _, app := range matrix.Apps {
-		if app.Name != "mvm" {
-			continue
-		}
-		require.Equal(t, []string{"mvm"}, app.Groups)
-		require.Equal(t, []string{"mvm.viewer", "mvm.editor", "mvm.admin", "fco.viewer", "fco.editor", "fco.admin"}, app.Roles)
-		for _, p := range app.Permissions {
-			if p.Permission == "mvm.vms.delete" {
-				require.Equal(t, []bool{false, false, true, false, false, true}, p.Roles)
-			}
-		}
-		for _, m := range app.Methods {
-			if m.Service == "fits.api.mvm.v1.OnBehalfMVMService" {
-				require.Equal(t, "ON_BEHALF", m.Context)
-			}
-			if m.Service == "fits.api.mvm.v1.ContactService" && m.Method == "List" {
-				require.True(t, m.VisibleFromBelow)
-				require.Equal(t, "tenant", m.Scope)
-			}
-		}
-	}
-}
-
-func permissionsOfApp(permissions []string, app string) []string {
-	var result []string
-	for _, permission := range permissions {
-		if strings.HasPrefix(permission, app+".") {
-			result = append(result, permission)
-		}
-	}
-	return result
+	require.Equal(t, []permissionMatrixApp{{
+		Name:   "mvm",
+		Groups: []string{"mvm"},
+		Methods: []permissionMatrixMethod{
+			{Service: svc, Method: "Create", Permission: "mvm.vms.create", Scope: "project", Context: "ON_BEHALF"},
+			{Service: svc, Method: "Get", Permission: "mvm.vms.get", Scope: "resource"},
+			{Service: svc, Method: "List", Permission: "mvm.vms.list", Scope: "tenant", VisibleFromBelow: true},
+		},
+		Roles: []string{"mvm.viewer", "mvm.editor", "mvm.admin", "fco.viewer", "fco.editor", "fco.admin"},
+		Permissions: []permissionMatrixPermission{
+			{Permission: "mvm.vms.create", Roles: []bool{false, false, true, false, false, true}},
+			{Permission: "mvm.vms.get", Roles: []bool{true, true, true, true, true, true}},
+			{Permission: "mvm.vms.list", Roles: []bool{false, false, true, false, false, true}},
+		},
+	}}, matrix.Apps)
+	require.Contains(t, matrix.Scopeless, permissionMatrixMethod{Service: svc, Method: "Self", Scope: "self"})
 }
 
 func Test_tsPermissions(t *testing.T) {
-	sp, err := servicePermissions("../proto", "../roles.yaml")
-	require.NoError(t, err)
+	const svc = "/fits.api.mvm.v1.VMService/"
 
-	data := tsPermissions(sp)
-	require.Len(t, data.Methods, len(sp.Methods))
+	data := tsPermissions(outputPermissions(t))
 
-	byName := map[string]tsMethod{}
-	for _, m := range data.Methods {
-		byName[m.Name] = m
-	}
-	require.Equal(t, tsMethod{Name: "/fits.api.mvm.v1.OnBehalfMVMService/Create", Permission: "mvm.vms.create", Scope: "PROJECT", RoleContext: "ON_BEHALF", Auditable: true}, byName["/fits.api.mvm.v1.OnBehalfMVMService/Create"])
-	require.Equal(t, "self", byName["/fits.api.v1.TokenService/Get"].Visibility)
-	require.Empty(t, byName["/fits.api.v1.TokenService/Get"].Scope)
-	require.True(t, byName["/fits.api.v1.TenantService/Get"].VisibleFromBelow)
+	require.Subset(t, data.Methods, []tsMethod{
+		{Name: svc + "Create", Permission: "mvm.vms.create", Scope: "PROJECT", RoleContext: "ON_BEHALF", Auditable: true},
+		{Name: svc + "Get", Permission: "mvm.vms.get", Scope: "RESOURCE"},
+		{Name: svc + "List", Permission: "mvm.vms.list", Scope: "TENANT", VisibleFromBelow: true, Auditable: true},
+		{Name: svc + "Self", Visibility: "self", Auditable: true},
+	})
 }

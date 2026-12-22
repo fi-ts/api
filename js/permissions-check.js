@@ -1,22 +1,22 @@
 /**
- * The permission check of the api, the typescript counterpart of the go package github.com/fi-ts/api/go/permissions.
+ * The permission check for the console, to decide which actions it shows. The server checks every request again.
  *
  * Model: every method which is neither public nor self visible declares exactly one permission. A role binding grants
  * a role of the catalog on a scope path and everything below it. A request is allowed if a binding on the scope path of
  * the request or on one of its ancestors contains the permission of the method and the context of the binding matches
  * the context of the method. See ADR-0012 and doc/permissions.md.
  *
- * The semantics are identical to the go implementation, both run the test vectors of testdata/permission_check.json.
- * Change both implementations and the vectors together.
+ * It follows the same rules as the go package github.com/fi-ts/api/go/permissions, which the server uses. If a rule changes
+ * there, change it here too. Resolving roles and restricting api keys is left to the server, it returns the resulting grants.
  *
- * Request paths are built with the builders (tenantPath, projectPath, resourcePath, configPath), they validate every
+ * Request paths are built with the builders (tenantPath, projectPath, resourcePath), they validate every
  * segment and throw instead of returning a path. Building the path of a resource needs the project the resource really
  * belongs to, not the project field of a request.
  */
 import { RoleContext, Scope } from "./fits/api/v1/common_pb.js";
-import { methods as generatedMethods, roles as generatedRoles } from "./permissions.js";
+import { methods as generatedMethods } from "./permissions.js";
 /** AllTenants is the tenant segment of on-behalf bindings which apply to all tenants. */
-export const AllTenants = "*";
+const AllTenants = "*";
 // The segment rules must stay identical to is_scope_path in predefined_rules.proto and to the go implementation.
 const tenantRegex = /^[a-z0-9][a-z0-9.@-]{0,126}[a-z0-9]$/;
 const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -47,7 +47,7 @@ function segments(path) {
     return result;
 }
 /** formatPath returns the scope path in canonical form. */
-export function formatPath(path) {
+function formatPath(path) {
     return segments(path).join("/");
 }
 function checkTenant(tenant, wildcard) {
@@ -86,15 +86,6 @@ export function resourcePath(tenant, project, app, resource) {
     if (!uuidRegex.test(resource))
         throw new Error(`invalid resource uuid "${resource}", it must be a lowercase uuid`);
     return formatPath({ tenant, project, app, resource });
-}
-/** configPath returns the scope path of a tenant config, e.g. "tenants/abc/namespaces/fce/configs/settings". Throws if a segment is invalid. */
-export function configPath(tenant, namespace, key) {
-    checkTenant(tenant, false);
-    if (!namespaceRegex.test(namespace))
-        throw new Error(`invalid namespace "${namespace}"`);
-    if (!keyRegex.test(key))
-        throw new Error(`invalid key "${key}"`);
-    return formatPath({ tenant, namespace, key });
 }
 /**
  * parseScope parses a scope path of a binding, grant or request and validates every segment.
@@ -211,66 +202,11 @@ export function contextMatches(bindingContext, grantedBy, methodContext, provide
             return bindingContext !== RoleContext.ON_BEHALF || visibleFromBelow;
     }
 }
-/** grantsFor resolves the bindings with the role catalog, one grant per binding. Bindings with an unknown role grant nothing. */
-export function grantsFor(bindings, roles = generatedRoles) {
-    const grants = [];
-    for (const binding of bindings) {
-        const permissions = has(roles, binding.role) ? roles[binding.role] : undefined;
-        if (!permissions)
-            continue;
-        grants.push({ scope: binding.scope, permissions: [...permissions], context: binding.context });
-    }
-    return grants;
-}
 function has(record, key) {
     return Object.prototype.hasOwnProperty.call(record, key);
 }
-function wildcardWithoutOnBehalf(grant) {
-    const parsed = tryParse(grant.scope, false);
-    return !parsed || (parsed.tenant === AllTenants && grant.context !== RoleContext.ON_BEHALF);
-}
-function overlap(a, b) {
-    const pa = tryParse(a, false);
-    const pb = tryParse(b, false);
-    if (!pa || !pb)
-        return undefined;
-    const sa = segments(pa);
-    const sb = segments(pb);
-    if (isPrefix(sa, sb, true, false))
-        return b;
-    if (isPrefix(sb, sa, true, false))
-        return a;
-    return undefined;
-}
 /**
- * intersect returns the grants which are allowed by both grants and restrictions, it is used for scoped api keys.
- * Where a grant and a restriction overlap, the result has the deeper scope and the permissions both contain.
- * Grant and restriction must have the same context. The permissions are concrete, globs are not supported.
- *
- * The result is empty if nothing overlaps. The caller must then reject the request,
- * a scoped api key never falls back to the grants of the user.
- */
-export function intersect(grants, restrictions) {
-    const result = [];
-    for (const grant of grants) {
-        for (const restriction of restrictions) {
-            if (grant.context !== restriction.context)
-                continue;
-            if (wildcardWithoutOnBehalf(grant) || wildcardWithoutOnBehalf(restriction))
-                continue;
-            const scope = overlap(grant.scope, restriction.scope);
-            if (scope === undefined)
-                continue;
-            const permissions = grant.permissions.filter((permission) => restriction.permissions.includes(permission));
-            if (permissions.length === 0)
-                continue;
-            result.push({ scope, permissions, context: grant.context });
-        }
-    }
-    return result;
-}
-/**
- * allowed is the check of the api server and the console: it reports whether the grants allow the method on the scope path.
+ * allowed is the check: it reports whether the grants allow the method on the scope path.
  *
  * - public and self methods need no grant and are always allowed here
  * - unknown methods, invalid paths and paths of another kind than the method's scope are denied

@@ -1,5 +1,5 @@
 // Package permissions contains the permission tables generated from the protos and the role catalog (roles.yaml)
-// and the one shared implementation of the permission check.
+// and the permission check.
 //
 // # Model
 //
@@ -9,8 +9,8 @@
 // or on one of its ancestors contains the permission of the method and the context of the binding matches
 // the context of the method. See ADR-0012.
 //
-// The check is implemented here (Go) and in js/permissions-check.ts (TypeScript, for the console) with identical
-// semantics, both are tested with the same test vectors (testdata/permission_check.json).
+// The api server decides with this package. The console has a smaller TypeScript version (js/permissions-check.ts)
+// to decide which actions it shows, it follows the same rules: if a rule changes here, change it there too.
 //
 // # Contract with the api server
 //
