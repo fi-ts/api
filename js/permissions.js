@@ -217,7 +217,7 @@ export const methods = {
     },
     "/fits.api.mvmc.v1.MVMCService/ValidateDelete": {
         permission: "mvmc.hosts.delete",
-        scope: Scope.PROJECT,
+        scope: Scope.RESOURCE,
         auditable: false,
     },
     "/fits.api.pcvm.v1.PublicCloudVMService/Create": {

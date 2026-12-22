@@ -234,7 +234,7 @@ func GetServicePermissions() *ServicePermissions {
 			"/fits.api.mvmc.v1.MVMCService/Get":                      v1.Scope_SCOPE_RESOURCE,
 			"/fits.api.mvmc.v1.MVMCService/List":                     v1.Scope_SCOPE_PROJECT,
 			"/fits.api.mvmc.v1.MVMCService/ValidateCreate":           v1.Scope_SCOPE_PROJECT,
-			"/fits.api.mvmc.v1.MVMCService/ValidateDelete":           v1.Scope_SCOPE_PROJECT,
+			"/fits.api.mvmc.v1.MVMCService/ValidateDelete":           v1.Scope_SCOPE_RESOURCE,
 			"/fits.api.pcvm.v1.PublicCloudVMService/Create":          v1.Scope_SCOPE_PROJECT,
 			"/fits.api.pcvm.v1.PublicCloudVMService/Delete":          v1.Scope_SCOPE_RESOURCE,
 			"/fits.api.pcvm.v1.PublicCloudVMService/Get":             v1.Scope_SCOPE_RESOURCE,

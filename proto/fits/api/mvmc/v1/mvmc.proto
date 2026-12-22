@@ -44,7 +44,7 @@ service MVMCService {
   // Validates a MVMC delete request without deleting anything (dry-run).
   rpc ValidateDelete(MVMCServiceValidateDeleteRequest) returns (MVMCServiceValidateDeleteResponse) {
     option (fits.api.v1.permission) = "mvmc.hosts.delete";
-    option (fits.api.v1.scope) = SCOPE_PROJECT;
+    option (fits.api.v1.scope) = SCOPE_RESOURCE;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
 }

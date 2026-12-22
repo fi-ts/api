@@ -1673,7 +1673,7 @@ const file_fits_api_mvmc_v1_mvmc_proto_rawDesc = "" +
 	"\x03Get\x12'.fits.api.mvmc.v1.MVMCServiceGetRequest\x1a(.fits.api.mvmc.v1.MVMCServiceGetResponse\"\x16\xe0\xe4\x1d\x02\x92\xe5\x1d\x0emvmc.hosts.get\x12t\n" +
 	"\x04List\x12(.fits.api.mvmc.v1.MVMCServiceListRequest\x1a).fits.api.mvmc.v1.MVMCServiceListResponse\"\x17\xe0\xe4\x1d\x02\x92\xe5\x1d\x0fmvmc.hosts.list\x12|\n" +
 	"\x06Delete\x12*.fits.api.mvmc.v1.MVMCServiceDeleteRequest\x1a+.fits.api.mvmc.v1.MVMCServiceDeleteResponse\"\x19\xe0\xe4\x1d\x01\x92\xe5\x1d\x11mvmc.hosts.delete\x12\x98\x01\n" +
-	"\x0eValidateDelete\x122.fits.api.mvmc.v1.MVMCServiceValidateDeleteRequest\x1a3.fits.api.mvmc.v1.MVMCServiceValidateDeleteResponse\"\x1d\xe0\xe4\x1d\x02\x92\xe5\x1d\x11mvmc.hosts.delete\xa0\xe5\x1d\x02B\xb5\x01\n" +
+	"\x0eValidateDelete\x122.fits.api.mvmc.v1.MVMCServiceValidateDeleteRequest\x1a3.fits.api.mvmc.v1.MVMCServiceValidateDeleteResponse\"\x1d\xe0\xe4\x1d\x02\x92\xe5\x1d\x11mvmc.hosts.delete\xa0\xe5\x1d\x03B\xb5\x01\n" +
 	"\x14com.fits.api.mvmc.v1B\tMvmcProtoP\x01Z/github.com/fi-ts/api/go/fits/api/mvmc/v1;mvmcv1\xa2\x02\x03FAM\xaa\x02\x10Fits.Api.Mvmc.V1\xca\x02\x10Fits\\Api\\Mvmc\\V1\xe2\x02\x1cFits\\Api\\Mvmc\\V1\\GPBMetadata\xea\x02\x13Fits::Api::Mvmc::V1b\x06proto3"
 
 var (

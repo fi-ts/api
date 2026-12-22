@@ -135,7 +135,7 @@ Group prefix `mvmc`, e.g. `<tenant>_mvmc-all-all-view`.
 | `fits.api.mvmc.v1.MVMCService` | `Get` | `mvmc.hosts.get` | resource |  |  |  |
 | `fits.api.mvmc.v1.MVMCService` | `List` | `mvmc.hosts.list` | project |  |  |  |
 | `fits.api.mvmc.v1.MVMCService` | `ValidateCreate` | `mvmc.hosts.create` | project |  |  |  |
-| `fits.api.mvmc.v1.MVMCService` | `ValidateDelete` | `mvmc.hosts.delete` | project |  |  |  |
+| `fits.api.mvmc.v1.MVMCService` | `ValidateDelete` | `mvmc.hosts.delete` | resource |  |  |  |
 
 ### Roles
 
