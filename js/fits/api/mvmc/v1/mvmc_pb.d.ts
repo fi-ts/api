@@ -824,7 +824,6 @@ export declare const MVMCService: GenService<{
     };
     /**
      * Returns the list of all MVMCs of a project.
-     * Guests only get the MVMCs they hold a resource role on.
      *
      * @generated from rpc fits.api.mvmc.v1.MVMCService.List
      */

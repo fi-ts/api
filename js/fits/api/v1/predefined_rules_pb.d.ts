@@ -65,22 +65,10 @@ export declare const is_ipv4_cidr: GenExtension<StringRules, boolean>;
  */
 export declare const is_phone: GenExtension<StringRules, boolean>;
 /**
- * IsTenantSubjectPermission returns true if name field satisfies our requirements.
- *
- * @generated from extension: optional bool is_tenant_subject_permission = 90048962;
- */
-export declare const is_tenant_subject_permission: GenExtension<StringRules, boolean>;
-/**
- * IsProjectSubjectPermission returns true if name field satisfies our requirements.
- *
- * @generated from extension: optional bool is_project_subject_permission = 90048963;
- */
-export declare const is_project_subject_permission: GenExtension<StringRules, boolean>;
-/**
  * IsScopePath returns true if the string is a valid scope path, checked per form of path.
  * The asterisk (*) is only allowed as the whole tenant segment, whether it is granted is up to the message rules.
  *
- * @generated from extension: optional bool is_scope_path = 80048964;
+ * @generated from extension: optional bool is_scope_path = 90048964;
  */
 export declare const is_scope_path: GenExtension<StringRules, boolean>;
 /**

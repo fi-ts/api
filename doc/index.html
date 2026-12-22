@@ -252,14 +252,6 @@
                   <a href="#fits%2fapi%2fv1%2fpredefined_rules.proto-extensions"><span class="badge">X</span>File-level Extensions</a>
                 </li>
               
-                <li>
-                  <a href="#fits%2fapi%2fv1%2fpredefined_rules.proto-extensions"><span class="badge">X</span>File-level Extensions</a>
-                </li>
-              
-                <li>
-                  <a href="#fits%2fapi%2fv1%2fpredefined_rules.proto-extensions"><span class="badge">X</span>File-level Extensions</a>
-                </li>
-              
               
             </ul>
           </li>
@@ -1666,28 +1658,12 @@
               </tr>
             
               <tr>
-                <td>is_project_subject_permission</td>
-                <td><a href="#bool">bool</a></td>
-                <td><a href="#buf.validate.StringRules">.buf.validate.StringRules</a></td>
-                <td>90048963</td>
-                <td><p>IsProjectSubjectPermission returns true if name field satisfies our requirements.</p></td>
-              </tr>
-            
-              <tr>
                 <td>is_scope_path</td>
                 <td><a href="#bool">bool</a></td>
                 <td><a href="#buf.validate.StringRules">.buf.validate.StringRules</a></td>
-                <td>80048964</td>
+                <td>90048964</td>
                 <td><p>IsScopePath returns true if the string is a valid scope path, checked per form of path.
 The asterisk (*) is only allowed as the whole tenant segment, whether it is granted is up to the message rules.</p></td>
-              </tr>
-            
-              <tr>
-                <td>is_tenant_subject_permission</td>
-                <td><a href="#bool">bool</a></td>
-                <td><a href="#buf.validate.StringRules">.buf.validate.StringRules</a></td>
-                <td>90048962</td>
-                <td><p>IsTenantSubjectPermission returns true if name field satisfies our requirements.</p></td>
               </tr>
             
               <tr>
@@ -6857,8 +6833,7 @@ point is fixed, never deletable.</p></td>
                 <td>List</td>
                 <td><a href="#fits.api.mvmc.v1.MVMCServiceListRequest">MVMCServiceListRequest</a></td>
                 <td><a href="#fits.api.mvmc.v1.MVMCServiceListResponse">MVMCServiceListResponse</a></td>
-                <td><p>Returns the list of all MVMCs of a project.
-Guests only get the MVMCs they hold a resource role on.</p></td>
+                <td><p>Returns the list of all MVMCs of a project.</p></td>
               </tr>
             
               <tr>

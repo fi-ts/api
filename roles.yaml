@@ -1,4 +1,4 @@
-# Role catalog, see ADR-0004 (permission model).
+# Role catalog, see ADR-0012 (permission model).
 #
 # The catalog is the only place which defines what a role may do. It is checked and expanded by generate/ into
 #   - go/permissions/servicepermissions.go
@@ -52,7 +52,7 @@ roles:
     - mvm.ips.delete
     - mvm.snapshots.delete
 
-  # Public cloud VMs, editors may delete (exception to mvm)
+  # Public cloud VMs, only admins may delete
   pcvm.viewer: [pcvm.*.get, pcvm.*.list, fco.tenants.get]
   pcvm.editor: [pcvm.viewer, pcvm.vms.create, pcvm.vms.update]
   pcvm.admin: [pcvm.editor, pcvm.vms.delete]

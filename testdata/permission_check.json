@@ -2015,6 +2015,21 @@
       "want": true
     },
     {
+      "name": "persona Core project editor: PCVM delete in staging",
+      "type": "allowed",
+      "bindings": [
+        {
+          "role": "fco.editor",
+          "scope": "tenants/abc/projects/1a1a1a1a-1111-4111-8111-11111111111a",
+          "context": "UNSPECIFIED",
+          "granted_by": "abc"
+        }
+      ],
+      "method": "/fits.api.pcvm.v1.PublicCloudVMService/Delete",
+      "path": "tenants/abc/projects/1a1a1a1a-1111-4111-8111-11111111111a/pcvm/5e5e5e5e-5555-4555-8555-55555555555e",
+      "want": false
+    },
+    {
       "name": "persona MVM tenant viewer: PCVM delete in staging",
       "type": "allowed",
       "bindings": [
@@ -2079,6 +2094,36 @@
       "method": "/fits.api.pcvm.v1.PublicCloudVMService/Delete",
       "path": "tenants/abc/projects/1a1a1a1a-1111-4111-8111-11111111111a/pcvm/5e5e5e5e-5555-4555-8555-55555555555e",
       "want": false
+    },
+    {
+      "name": "persona PCVM project editor: PCVM delete in staging",
+      "type": "allowed",
+      "bindings": [
+        {
+          "role": "pcvm.editor",
+          "scope": "tenants/abc/projects/1a1a1a1a-1111-4111-8111-11111111111a",
+          "context": "UNSPECIFIED",
+          "granted_by": "abc"
+        }
+      ],
+      "method": "/fits.api.pcvm.v1.PublicCloudVMService/Delete",
+      "path": "tenants/abc/projects/1a1a1a1a-1111-4111-8111-11111111111a/pcvm/5e5e5e5e-5555-4555-8555-55555555555e",
+      "want": false
+    },
+    {
+      "name": "persona PCVM project admin: PCVM delete in staging",
+      "type": "allowed",
+      "bindings": [
+        {
+          "role": "pcvm.admin",
+          "scope": "tenants/abc/projects/1a1a1a1a-1111-4111-8111-11111111111a",
+          "context": "UNSPECIFIED",
+          "granted_by": "abc"
+        }
+      ],
+      "method": "/fits.api.pcvm.v1.PublicCloudVMService/Delete",
+      "path": "tenants/abc/projects/1a1a1a1a-1111-4111-8111-11111111111a/pcvm/5e5e5e5e-5555-4555-8555-55555555555e",
+      "want": true
     },
     {
       "name": "on-behalf: create on behalf",

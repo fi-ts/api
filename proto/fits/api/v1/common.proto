@@ -59,8 +59,8 @@ enum Scope {
 
 // MethodOptions to specify specific annotations to methods.
 //
-// The extension numbers 51000, 51001 and 51005 (tenant_roles, project_roles, resource_roles) and
-// the service option numbers 51100 and 51101 (resource_type, product) were used by the typed role model
+// The extension numbers 61000, 61001 and 61005 (tenant_roles, project_roles, resource_roles) and
+// the service option number 61100 (resource_type) were used by the typed role model
 // and are retired. Proto3 can not reserve extension numbers, they must never be reused.
 extend google.protobuf.MethodOptions {
   // RoleContext sets the context the permission applies in; only for provider or on-behalf services.

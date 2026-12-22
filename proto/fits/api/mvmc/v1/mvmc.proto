@@ -31,7 +31,6 @@ service MVMCService {
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Returns the list of all MVMCs of a project.
-  // Guests only get the MVMCs they hold a resource role on.
   rpc List(MVMCServiceListRequest) returns (MVMCServiceListResponse) {
     option (fits.api.v1.permission) = "mvmc.hosts.list";
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;

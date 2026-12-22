@@ -188,14 +188,14 @@ const file_fits_api_v1_role_proto_rawDesc = "" +
 	"\x16fits/api/v1/role.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\"\xb7\x05\n" +
 	"\vRoleBinding\x12;\n" +
 	"\x04role\x18\x01 \x01(\tB'\xbaH$r\"2 ^[a-z]+[.](viewer|editor|admin)$R\x04role\x12!\n" +
-	"\x05scope\x18\x02 \x01(\tB\v\xbaH\br\x06\xa0\xb4\xae\xb1\x02\x01R\x05scope\x12<\n" +
+	"\x05scope\x18\x02 \x01(\tB\v\xbaH\br\x06\xa0\x9c\xc1\xd7\x02\x01R\x05scope\x12<\n" +
 	"\acontext\x18\x03 \x01(\x0e2\x18.fits.api.v1.RoleContextB\b\xbaH\x05\x82\x01\x02\x10\x01R\acontext\x12I\n" +
 	"\n" +
 	"granted_by\x18\x04 \x01(\tB*\xbaH'r%\x10\x02\x18\x80\x012\x1e^[a-z0-9][a-z0-9.@-]*[a-z0-9]$R\tgrantedBy:\xbe\x03\xbaH\xba\x03\x1a\x95\x01\n" +
 	"\"role_binding.all_tenants.on_behalf\x125only on-behalf bindings may be granted on all tenants\x1a8!this.scope.startsWith('tenants/*') || this.context == 2\x1a\x9f\x02\n" +
 	"\x17role_binding.granted_by\x12\x80\x01on-behalf bindings are granted by the provider tenant for another tenant, plain and provider bindings by the tenant of the scope\x1a\x80\x01(this.scope == 'tenants/' + this.granted_by || this.scope.startsWith('tenants/' + this.granted_by + '/')) != (this.context == 2)\"\xc9\x02\n" +
 	"\x05Grant\x12!\n" +
-	"\x05scope\x18\x01 \x01(\tB\v\xbaH\br\x06\xa0\xb4\xae\xb1\x02\x01R\x05scope\x12I\n" +
+	"\x05scope\x18\x01 \x01(\tB\v\xbaH\br\x06\xa0\x9c\xc1\xd7\x02\x01R\x05scope\x12I\n" +
 	"\vpermissions\x18\x02 \x03(\tB'\xbaH$\x92\x01!\x10\xf4\x03\x18\x01\"\x1ar\x182\x16^[a-z]+([.][a-z]+){2}$R\vpermissions\x12<\n" +
 	"\acontext\x18\x03 \x01(\x0e2\x18.fits.api.v1.RoleContextB\b\xbaH\x05\x82\x01\x02\x10\x01R\acontext:\x93\x01\xbaH\x8f\x01\x1a\x8c\x01\n" +
 	"\x1bgrant.all_tenants.on_behalf\x123only on-behalf grants may be granted on all tenants\x1a8!this.scope.startsWith('tenants/*') || this.context == 2B\x95\x01\n" +
