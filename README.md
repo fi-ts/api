@@ -137,7 +137,7 @@ These options specify the authorization of the api-endpoint. Every method needs 
 >
 > The generator fails if no scope can be derived or if the request is ambiguous (e.g. `uuid` and `id`).
 > Requests which only wrap another request (`Validate*`, `OnBehalf*`) and requests which are authorized differently than their fields suggest
-> (the MVMC methods are project scoped although they have a `uuid`) declare the scope with the `scope` option.
+> (tenant configs addressed by `uuid`, with `deferred_check`) declare the scope with the `scope` option.
 > The fields of the scope must be part of the request, possibly nested in the wrapped request.
 
 > [!NOTE]

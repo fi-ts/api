@@ -454,7 +454,8 @@ func Test_servicePermissions_realProtos(t *testing.T) {
 	require.Equal(t, "mvm.vms.delete", sp.Permission["/fits.api.mvm.v1.OnBehalfMVMService/Delete"], "on-behalf methods share the permission of the customer surface")
 	require.Equal(t, v1.Scope_SCOPE_PROJECT, sp.Scope["/fits.api.mvm.v1.MVMService/ValidateCreate"])
 	require.Equal(t, v1.Scope_SCOPE_RESOURCE, sp.Scope["/fits.api.mvm.v1.OnBehalfMVMService/Get"])
-	require.Equal(t, v1.Scope_SCOPE_PROJECT, sp.Scope["/fits.api.mvmc.v1.MVMCService/Get"], "mvmc is project scoped")
+	require.Equal(t, v1.Scope_SCOPE_RESOURCE, sp.Scope["/fits.api.mvmc.v1.MVMCService/Get"], "mvmc methods with a uuid are resource scoped")
+	require.Equal(t, v1.Scope_SCOPE_RESOURCE, sp.Scope["/fits.api.mvmc.v1.MVMCService/ValidateDelete"], "a wrapping request has the scope of the wrapped request")
 	require.Equal(t, v1.Scope_SCOPE_NAMESPACE, sp.Scope["/fits.api.v1.ProviderTenantConfigService/Update"])
 	require.True(t, sp.DeferredCheck["/fits.api.v1.ProviderTenantConfigService/Update"])
 
