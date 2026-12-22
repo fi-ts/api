@@ -1,3 +1,7 @@
 openapi.json
 node_modules
 proto/protoc-gen-go-mcp
+
+# compiled from the .ts files, run: make -C js generate-js
+/js/**/*.js
+/js/**/*.d.ts
