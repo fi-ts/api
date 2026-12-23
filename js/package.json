@@ -19,7 +19,11 @@
   },
   "files": [
     "fits",
-    "buf"
+    "buf",
+    "permissions.js",
+    "permissions.d.ts",
+    "permissions-check.js",
+    "permissions-check.d.ts"
   ],
   "version": "0.0.0"
 }

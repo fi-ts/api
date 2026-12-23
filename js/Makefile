@@ -22,4 +22,4 @@ generate-js: install
 
 .PHONY: test
 test:
-	bun test ./client-test.ts
+	bun test ./client-test.ts ./permissions-check-test.ts

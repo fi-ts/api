@@ -10,45 +10,43 @@ import "google/protobuf/struct.proto";
 // TenantConfigService provides CRUD operations for tenant-scoped configuration entries.
 // Configs are for technical use only (e.g. service-specific settings per tenant) and are not meant to be exposed directly to end users.
 service ProviderTenantConfigService {
-  option (resource_type) = RESOURCE_TYPE_TENANT_CONFIG;
-
   // List returns the configs belonging to a tenant.
-  // Guests only get the configs they hold a resource role on.
+  // Callers whose bindings only cover single configs get these configs only.
   rpc List(ProviderTenantConfigServiceListRequest) returns (ProviderTenantConfigServiceListResponse) {
+    option (permission) = "tcnf.configs.list";
+    option (visible_from_below) = true;
     option (role_context) = ROLE_CONTEXT_PROVIDER;
-    option (tenant_roles) = TENANT_ROLE_ADMIN;
-    option (tenant_roles) = TENANT_ROLE_EDITOR;
-    option (tenant_roles) = TENANT_ROLE_VIEWER;
-    option (tenant_roles) = TENANT_ROLE_GUEST;
     option (auditing) = AUDITING_EXCLUDED;
   }
   // Get returns a single tenant config by uuid.
   rpc Get(ProviderTenantConfigServiceGetRequest) returns (ProviderTenantConfigServiceGetResponse) {
+    option (permission) = "tcnf.configs.get";
+    option (scope) = SCOPE_NAMESPACE;
+    option (deferred_check) = true;
     option (role_context) = ROLE_CONTEXT_PROVIDER;
-    option (resource_roles) = RESOURCE_ROLE_ADMIN;
-    option (resource_roles) = RESOURCE_ROLE_EDITOR;
-    option (resource_roles) = RESOURCE_ROLE_VIEWER;
     option (auditing) = AUDITING_EXCLUDED;
   }
   // Create creates a new config for a tenant.
   // The config name must match the format {namespace}.fits.cloud/{key}.
   rpc Create(ProviderTenantConfigServiceCreateRequest) returns (ProviderTenantConfigServiceCreateResponse) {
+    option (permission) = "tcnf.configs.create";
     option (role_context) = ROLE_CONTEXT_PROVIDER;
-    option (tenant_roles) = TENANT_ROLE_ADMIN;
-    option (tenant_roles) = TENANT_ROLE_EDITOR;
     option (auditing) = AUDITING_INCLUDED;
   }
   // Update replaces the data of an existing tenant config.
   rpc Update(ProviderTenantConfigServiceUpdateRequest) returns (ProviderTenantConfigServiceUpdateResponse) {
+    option (permission) = "tcnf.configs.update";
+    option (scope) = SCOPE_NAMESPACE;
+    option (deferred_check) = true;
     option (role_context) = ROLE_CONTEXT_PROVIDER;
-    option (resource_roles) = RESOURCE_ROLE_ADMIN;
-    option (resource_roles) = RESOURCE_ROLE_EDITOR;
     option (auditing) = AUDITING_INCLUDED;
   }
   // Delete removes a tenant config by uuid.
   rpc Delete(ProviderTenantConfigServiceDeleteRequest) returns (ProviderTenantConfigServiceDeleteResponse) {
+    option (permission) = "tcnf.configs.delete";
+    option (scope) = SCOPE_NAMESPACE;
+    option (deferred_check) = true;
     option (role_context) = ROLE_CONTEXT_PROVIDER;
-    option (resource_roles) = RESOURCE_ROLE_ADMIN;
     option (auditing) = AUDITING_INCLUDED;
   }
 }

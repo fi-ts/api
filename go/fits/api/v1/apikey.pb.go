@@ -56,21 +56,22 @@ type ApiKey struct {
 	// LastUsedAt is the date when this api key was last successfully used for authentication.
 	// If unset the api key was never used.
 	LastUsedAt *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=last_used_at,json=lastUsedAt,proto3,oneof" json:"last_used_at,omitempty"`
-	// Permissions limit the methods this api key can call.
-	// If unset the api key inherits the full permissions of the user it belongs to.
-	// If set, the api key can only call the intersection of these permissions and
-	// the permissions of the user it belongs to, see ApiKeyServiceCreateRequest.permissions.
-	Permissions []*PermissionsByVisibility `protobuf:"bytes,11,rep,name=permissions,proto3" json:"permissions,omitempty"`
 	// Login is the user handle of the user this api key belongs to.
 	// It is used to resolve the user's realm through the realm-lookup service,
 	// which resolves by the login handle and not by the user id. It is set at
 	// creation and read-only afterwards.
 	Login string `protobuf:"bytes,12,opt,name=login,proto3" json:"login,omitempty"`
 	// Scoped marks the api key as restricted to the intersection of its
-	// permissions and the user's permissions. A scoped api key whose
+	// restrictions and the user's current bindings. A scoped api key whose
 	// intersection is empty is rejected on use; it never authenticates with
 	// full user permissions.
-	Scoped        bool `protobuf:"varint,13,opt,name=scoped,proto3" json:"scoped,omitempty"`
+	Scoped bool `protobuf:"varint,13,opt,name=scoped,proto3" json:"scoped,omitempty"`
+	// Restrictions limit what this api key can do.
+	// An unscoped api key uses the bindings of the user it belongs to.
+	// A scoped api key may only use what both its restrictions and the current bindings of the user allow,
+	// grants the user lost since the creation are not usable any more.
+	// An empty intersection fails, it never falls back to the full permissions of the user.
+	Restrictions  []*Grant `protobuf:"bytes,14,rep,name=restrictions,proto3" json:"restrictions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -175,13 +176,6 @@ func (x *ApiKey) GetLastUsedAt() *timestamppb.Timestamp {
 	return nil
 }
 
-func (x *ApiKey) GetPermissions() []*PermissionsByVisibility {
-	if x != nil {
-		return x.Permissions
-	}
-	return nil
-}
-
 func (x *ApiKey) GetLogin() string {
 	if x != nil {
 		return x.Login
@@ -196,6 +190,13 @@ func (x *ApiKey) GetScoped() bool {
 	return false
 }
 
+func (x *ApiKey) GetRestrictions() []*Grant {
+	if x != nil {
+		return x.Restrictions
+	}
+	return nil
+}
+
 // ApiKeyServiceCreateRequest is the request payload to create an api key
 type ApiKeyServiceCreateRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -204,11 +205,10 @@ type ApiKeyServiceCreateRequest struct {
 	// ExpiresAt is the date after which this api key can not be used anymore.
 	// If unset the api key does not expire.
 	ExpiresAt *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=expires_at,json=expiresAt,proto3,oneof" json:"expires_at,omitempty"`
-	// Permissions limit the methods this api key can call.
-	// If unset the api key inherits the full permissions of the user it belongs to.
-	// If set, the api key can only call the intersection of these permissions and
-	// the permissions of the user it belongs to.
-	Permissions   []*PermissionsByVisibility `protobuf:"bytes,3,rep,name=permissions,proto3" json:"permissions,omitempty"`
+	// Restrictions limit what the api key can do. If unset the api key uses the bindings of the user it belongs to.
+	// If set, the api key is scoped and can only use the intersection of these grants and
+	// the current bindings of the user it belongs to. The grants contain concrete permissions, no globs.
+	Restrictions  []*Grant `protobuf:"bytes,4,rep,name=restrictions,proto3" json:"restrictions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -257,9 +257,9 @@ func (x *ApiKeyServiceCreateRequest) GetExpiresAt() *timestamppb.Timestamp {
 	return nil
 }
 
-func (x *ApiKeyServiceCreateRequest) GetPermissions() []*PermissionsByVisibility {
+func (x *ApiKeyServiceCreateRequest) GetRestrictions() []*Grant {
 	if x != nil {
-		return x.Permissions
+		return x.Restrictions
 	}
 	return nil
 }
@@ -665,7 +665,7 @@ var File_fits_api_v1_apikey_proto protoreflect.FileDescriptor
 
 const file_fits_api_v1_apikey_proto_rawDesc = "" +
 	"\n" +
-	"\x18fits/api/v1/apikey.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x17fits/api/v1/token.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf9\x04\n" +
+	"\x18fits/api/v1/apikey.proto\x12\vfits.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18fits/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x16fits/api/v1/role.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x87\x05\n" +
 	"\x06ApiKey\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x12!\n" +
 	"\auser_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x06userId\x12!\n" +
@@ -681,19 +681,19 @@ const file_fits_api_v1_apikey_proto_rawDesc = "" +
 	"revoked_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampH\x01R\trevokedAt\x88\x01\x01\x12A\n" +
 	"\flast_used_at\x18\n" +
 	" \x01(\v2\x1a.google.protobuf.TimestampH\x02R\n" +
-	"lastUsedAt\x88\x01\x01\x12F\n" +
-	"\vpermissions\x18\v \x03(\v2$.fits.api.v1.PermissionsByVisibilityR\vpermissions\x12\x14\n" +
+	"lastUsedAt\x88\x01\x01\x12\x14\n" +
 	"\x05login\x18\f \x01(\tR\x05login\x12\x16\n" +
-	"\x06scoped\x18\r \x01(\bR\x06scopedB\r\n" +
+	"\x06scoped\x18\r \x01(\bR\x06scoped\x12A\n" +
+	"\frestrictions\x18\x0e \x03(\v2\x12.fits.api.v1.GrantB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\frestrictionsB\r\n" +
 	"\v_expires_atB\r\n" +
 	"\v_revoked_atB\x0f\n" +
-	"\r_last_used_at\"\xd4\x01\n" +
+	"\r_last_used_atJ\x04\b\v\x10\fR\vpermissions\"\xe2\x01\n" +
 	"\x1aApiKeyServiceCreateRequest\x12\x1f\n" +
 	"\x04name\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\x9b\xc1\xd7\x02\x01R\x04name\x12>\n" +
 	"\n" +
-	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampH\x00R\texpiresAt\x88\x01\x01\x12F\n" +
-	"\vpermissions\x18\x03 \x03(\v2$.fits.api.v1.PermissionsByVisibilityR\vpermissionsB\r\n" +
-	"\v_expires_at\"c\n" +
+	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampH\x00R\texpiresAt\x88\x01\x01\x12A\n" +
+	"\frestrictions\x18\x04 \x03(\v2\x12.fits.api.v1.GrantB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\frestrictionsB\r\n" +
+	"\v_expires_atJ\x04\b\x03\x10\x04R\vpermissions\"c\n" +
 	"\x1bApiKeyServiceCreateResponse\x12\x16\n" +
 	"\x06secret\x18\x01 \x01(\tR\x06secret\x12,\n" +
 	"\aapi_key\x18\x02 \x01(\v2\x13.fits.api.v1.ApiKeyR\x06apiKey\"\x1a\n" +
@@ -744,16 +744,16 @@ var file_fits_api_v1_apikey_proto_goTypes = []any{
 	(*ApiKeyServiceDeleteRequest)(nil),  // 9: fits.api.v1.ApiKeyServiceDeleteRequest
 	(*ApiKeyServiceDeleteResponse)(nil), // 10: fits.api.v1.ApiKeyServiceDeleteResponse
 	(*timestamppb.Timestamp)(nil),       // 11: google.protobuf.Timestamp
-	(*PermissionsByVisibility)(nil),     // 12: fits.api.v1.PermissionsByVisibility
+	(*Grant)(nil),                       // 12: fits.api.v1.Grant
 }
 var file_fits_api_v1_apikey_proto_depIdxs = []int32{
 	11, // 0: fits.api.v1.ApiKey.created_at:type_name -> google.protobuf.Timestamp
 	11, // 1: fits.api.v1.ApiKey.expires_at:type_name -> google.protobuf.Timestamp
 	11, // 2: fits.api.v1.ApiKey.revoked_at:type_name -> google.protobuf.Timestamp
 	11, // 3: fits.api.v1.ApiKey.last_used_at:type_name -> google.protobuf.Timestamp
-	12, // 4: fits.api.v1.ApiKey.permissions:type_name -> fits.api.v1.PermissionsByVisibility
+	12, // 4: fits.api.v1.ApiKey.restrictions:type_name -> fits.api.v1.Grant
 	11, // 5: fits.api.v1.ApiKeyServiceCreateRequest.expires_at:type_name -> google.protobuf.Timestamp
-	12, // 6: fits.api.v1.ApiKeyServiceCreateRequest.permissions:type_name -> fits.api.v1.PermissionsByVisibility
+	12, // 6: fits.api.v1.ApiKeyServiceCreateRequest.restrictions:type_name -> fits.api.v1.Grant
 	0,  // 7: fits.api.v1.ApiKeyServiceCreateResponse.api_key:type_name -> fits.api.v1.ApiKey
 	0,  // 8: fits.api.v1.ApiKeyServiceListResponse.api_keys:type_name -> fits.api.v1.ApiKey
 	0,  // 9: fits.api.v1.ApiKeyServiceGetResponse.api_key:type_name -> fits.api.v1.ApiKey
@@ -781,7 +781,7 @@ func file_fits_api_v1_apikey_proto_init() {
 	}
 	file_fits_api_v1_common_proto_init()
 	file_fits_api_v1_predefined_rules_proto_init()
-	file_fits_api_v1_token_proto_init()
+	file_fits_api_v1_role_proto_init()
 	file_fits_api_v1_apikey_proto_msgTypes[0].OneofWrappers = []any{}
 	file_fits_api_v1_apikey_proto_msgTypes[1].OneofWrappers = []any{}
 	type x struct{}

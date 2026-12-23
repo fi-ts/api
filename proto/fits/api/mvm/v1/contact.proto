@@ -10,21 +10,18 @@ import "fits/api/v1/predefined_rules.proto";
 service ContactService {
   // Returns a list of all contact persons available for a tenant.
   rpc List(ContactServiceListRequest) returns (ContactServiceListResponse) {
-    option (fits.api.v1.tenant_roles) = TENANT_ROLE_ADMIN;
-    option (fits.api.v1.tenant_roles) = TENANT_ROLE_EDITOR;
-    option (fits.api.v1.tenant_roles) = TENANT_ROLE_VIEWER;
+    option (fits.api.v1.permission) = "mvm.contacts.list";
+    option (fits.api.v1.visible_from_below) = true;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Creates a new contact person.
   rpc Create(ContactServiceCreateRequest) returns (ContactServiceCreateResponse) {
-    option (fits.api.v1.tenant_roles) = TENANT_ROLE_ADMIN;
-    option (fits.api.v1.tenant_roles) = TENANT_ROLE_EDITOR;
+    option (fits.api.v1.permission) = "mvm.contacts.create";
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Updates an existing contact person.
   rpc Update(ContactServiceUpdateRequest) returns (ContactServiceUpdateResponse) {
-    option (fits.api.v1.tenant_roles) = TENANT_ROLE_ADMIN;
-    option (fits.api.v1.tenant_roles) = TENANT_ROLE_EDITOR;
+    option (fits.api.v1.permission) = "mvm.contacts.update";
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
 }

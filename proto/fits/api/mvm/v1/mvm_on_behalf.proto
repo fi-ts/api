@@ -8,37 +8,34 @@ import "google/protobuf/timestamp.proto";
 
 // OnBehalfMVMService offers MVM operations on behalf of a customer tenant.
 service OnBehalfMVMService {
-  option (fits.api.v1.resource_type) = RESOURCE_TYPE_MANAGED_VM;
-
   // Get returns an MVM with additional fields.
   rpc Get(OnBehalfMVMServiceGetRequest) returns (OnBehalfMVMServiceGetResponse) {
-    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
-    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
-    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_VIEWER;
+    option (fits.api.v1.permission) = "mvm.vms.get";
+    option (fits.api.v1.scope) = SCOPE_RESOURCE;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
     option (fits.api.v1.role_context) = ROLE_CONTEXT_ON_BEHALF;
   }
 
   // List returns all MVMs with additional fields.
   rpc List(OnBehalfMVMServiceListRequest) returns (OnBehalfMVMServiceListResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_VIEWER;
+    option (fits.api.v1.permission) = "mvm.vms.list";
+    option (fits.api.v1.scope) = SCOPE_PROJECT;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
     option (fits.api.v1.role_context) = ROLE_CONTEXT_ON_BEHALF;
   }
 
   // Create makes a new MVM and lets the operator set additional fields.
   rpc Create(OnBehalfMVMServiceCreateRequest) returns (OnBehalfMVMServiceCreateResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.permission) = "mvm.vms.create";
+    option (fits.api.v1.scope) = SCOPE_PROJECT;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
     option (fits.api.v1.role_context) = ROLE_CONTEXT_ON_BEHALF;
   }
 
   // Delete removes an MVM on behalf of a customer tenant.
   rpc Delete(OnBehalfMVMServiceDeleteRequest) returns (OnBehalfMVMServiceDeleteResponse) {
-    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.permission) = "mvm.vms.delete";
+    option (fits.api.v1.scope) = SCOPE_RESOURCE;
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
     option (fits.api.v1.role_context) = ROLE_CONTEXT_ON_BEHALF;
   }

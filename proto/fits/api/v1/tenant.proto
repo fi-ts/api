@@ -15,16 +15,13 @@ service TenantService {
   }
   // Get a tenant
   rpc Get(TenantServiceGetRequest) returns (TenantServiceGetResponse) {
-    option (tenant_roles) = TENANT_ROLE_ADMIN;
-    option (tenant_roles) = TENANT_ROLE_EDITOR;
-    option (tenant_roles) = TENANT_ROLE_VIEWER;
-    option (tenant_roles) = TENANT_ROLE_GUEST;
+    option (permission) = "fco.tenants.get";
+    option (visible_from_below) = true;
     option (auditing) = AUDITING_EXCLUDED;
   }
   // Update a tenant
   rpc Update(TenantServiceUpdateRequest) returns (TenantServiceUpdateResponse) {
-    option (tenant_roles) = TENANT_ROLE_ADMIN;
-    option (tenant_roles) = TENANT_ROLE_EDITOR;
+    option (permission) = "fco.tenants.update";
     option (auditing) = AUDITING_INCLUDED;
   }
 }

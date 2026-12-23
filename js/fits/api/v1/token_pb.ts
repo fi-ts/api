@@ -5,9 +5,11 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../../buf/validate/validate_pb.js";
-import type { Meta, ProjectRole, ResourceRoleAssignment, ResourceType, RoleContext, TenantRole } from "./common_pb.js";
+import type { Meta } from "./common_pb.js";
 import { file_fits_api_v1_common } from "./common_pb.js";
 import { file_fits_api_v1_predefined_rules } from "./predefined_rules_pb.js";
+import type { Grant, RoleBinding } from "./role_pb.js";
+import { file_fits_api_v1_role } from "./role_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
@@ -16,21 +18,22 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file fits/api/v1/token.proto.
  */
 export const file_fits_api_v1_token: GenFile = /*@__PURE__*/
-  fileDesc("ChdmaXRzL2FwaS92MS90b2tlbi5wcm90bxILZml0cy5hcGkudjEikAgKBVRva2VuEhYKBHV1aWQYASABKAlCCLpIBXIDsAEBEhgKBHVzZXIYAiABKAlCCrpIB3IFEAIYgAQSHwoEbWV0YRgDIAEoCzIRLmZpdHMuYXBpLnYxLk1ldGESIAoLZGVzY3JpcHRpb24YBCABKAlCC7pICHIGyJvB1wIBEkQKC3Blcm1pc3Npb25zGAUgAygLMiQuZml0cy5hcGkudjEuUGVybWlzc2lvbnNCeVZpc2liaWxpdHlCCbpIBpIBAxD0AxIrCgdleHBpcmVzGAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBItCglpc3N1ZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjQKCnRva2VuX3R5cGUYCCABKA4yFi5maXRzLmFwaS52MS5Ub2tlblR5cGVCCLpIBYIBAhABEk8KDXByb2plY3Rfcm9sZXMYCSADKAsyJC5maXRzLmFwaS52MS5Ub2tlbi5Qcm9qZWN0Um9sZXNFbnRyeUISukgPmgEMwP3K1wIByP3K1wIBEk0KDHRlbmFudF9yb2xlcxgKIAMoCzIjLmZpdHMuYXBpLnYxLlRva2VuLlRlbmFudFJvbGVzRW50cnlCErpID5oBDMD9ytcCAdD9ytcCARInCglyYXdfcm9sZXMYCyADKAlCFLpIEZIBDtCMxtcCAdiMxtcCARgBEhYKBG5hbWUYDCABKAlCCLpIBXIDGIACEhcKBWVtYWlsGA0gASgJQgi6SAVyAxiAAhIcCgpmaXJzdF9uYW1lGA4gASgJQgi6SAVyAxiAAhIbCglsYXN0X25hbWUYDyABKAlCCLpIBXIDGIACEjsKDnJlc291cmNlX3JvbGVzGBAgAygLMiMuZml0cy5hcGkudjEuUmVzb3VyY2VSb2xlQXNzaWdubWVudBpTChFQcm9qZWN0Um9sZXNFbnRyeRILCgNrZXkYASABKAkSLQoFdmFsdWUYAiABKAsyHi5maXRzLmFwaS52MS5Qcm9qZWN0QXNzaWdubWVudDoCOAEaUQoQVGVuYW50Um9sZXNFbnRyeRILCgNrZXkYASABKAkSLAoFdmFsdWUYAiABKAsyHS5maXRzLmFwaS52MS5UZW5hbnRBc3NpZ25tZW50OgI4ATqfAbpImwEamAEKG3Rva2VuLnBlcm1pc3Npb25zLnVzZXJ0b2tlbhIpdG9rZW4gdHlwZSB1c2VyIG11c3Qgbm90IGhhdmUgcGVybWlzc2lvbnMaTih0aGlzLnRva2VuX3R5cGUgPT0gMiAmJiB0aGlzLnBlcm1pc3Npb25zLnNpemUoKSA9PSAwKSB8fCB0aGlzLnRva2VuX3R5cGUgIT0gMiJ6ChFQcm9qZWN0QXNzaWdubWVudBIwCgRyb2xlGAEgASgOMhguZml0cy5hcGkudjEuUHJvamVjdFJvbGVCCLpIBYIBAhABEjMKB2NvbnRleHQYAiABKA4yGC5maXRzLmFwaS52MS5Sb2xlQ29udGV4dEIIukgFggECEAEieAoQVGVuYW50QXNzaWdubWVudBIvCgRyb2xlGAEgASgOMhcuZml0cy5hcGkudjEuVGVuYW50Um9sZUIIukgFggECEAESMwoHY29udGV4dBgCIAEoDjIYLmZpdHMuYXBpLnYxLlJvbGVDb250ZXh0Qgi6SAWCAQIQASJJChBNZXRob2RQZXJtaXNzaW9uEhkKB3N1YmplY3QYASABKAlCCLpIBXIDGIACEhoKB21ldGhvZHMYAiADKAlCCbpIBpIBAxD0AyKjAgoXUGVybWlzc2lvbnNCeVZpc2liaWxpdHkSMAoGcHVibGljGAEgASgLMh4uZml0cy5hcGkudjEuUHVibGljUGVybWlzc2lvbnNIABIsCgRzZWxmGAIgASgLMhwuZml0cy5hcGkudjEuU2VsZlBlcm1pc3Npb25zSAASMgoHcHJvamVjdBgDIAEoCzIfLmZpdHMuYXBpLnYxLlByb2plY3RQZXJtaXNzaW9uc0gAEjAKBnRlbmFudBgEIAEoCzIeLmZpdHMuYXBpLnYxLlRlbmFudFBlcm1pc3Npb25zSAASNAoIcmVzb3VyY2UYBSABKAsyIC5maXRzLmFwaS52MS5SZXNvdXJjZVBlcm1pc3Npb25zSABCDAoKdmlzaWJpbGl0eSIvChFQdWJsaWNQZXJtaXNzaW9ucxIaCgdtZXRob2RzGAEgAygJQgm6SAaSAQMQ9AMiLQoPU2VsZlBlcm1pc3Npb25zEhoKB21ldGhvZHMYASADKAlCCbpIBpIBAxD0AyJOChJQcm9qZWN0UGVybWlzc2lvbnMSHAoHcHJvamVjdBgBIAEoCUILukgIcgaYnMHXAgESGgoHbWV0aG9kcxgCIAMoCUIJukgGkgEDEPQDIksKEVRlbmFudFBlcm1pc3Npb25zEhoKBWxvZ2luGAEgASgJQgu6SAhyBpCcwdcCARIaCgdtZXRob2RzGAIgAygJQgm6SAaSAQMQ9AMiggIKE1Jlc291cmNlUGVybWlzc2lvbnMSPAoNcmVzb3VyY2VfdHlwZRgBIAEoDjIZLmZpdHMuYXBpLnYxLlJlc291cmNlVHlwZUIKukgHggEEEAEgABIfCgtyZXNvdXJjZV9pZBgCIAEoCUIKukgHcgUQARiAAhIjCgxwcm9qZWN0X3V1aWQYAyABKAlCC7pICHIGmJzB1wIBSAASHgoJbmFtZXNwYWNlGAQgASgJQgm6SAZyBBABGC1IABIaCgdtZXRob2RzGAUgAygJQgm6SAaSAQMQ9AMSGwoGdGVuYW50GAYgASgJQgu6SAhyBpCcwdcCAUIOCgVzY29wZRIFukgCCAEiGQoXVG9rZW5TZXJ2aWNlTGlzdFJlcXVlc3QiPgoYVG9rZW5TZXJ2aWNlTGlzdFJlc3BvbnNlEiIKBnRva2VucxgBIAMoCzISLmZpdHMuYXBpLnYxLlRva2VuIjMKGVRva2VuU2VydmljZVJldm9rZVJlcXVlc3QSFgoEdXVpZBgBIAEoCUIIukgFcgOwAQEiHAoaVG9rZW5TZXJ2aWNlUmV2b2tlUmVzcG9uc2UiMAoWVG9rZW5TZXJ2aWNlR2V0UmVxdWVzdBIWCgR1dWlkGAEgASgJQgi6SAVyA7ABASI8ChdUb2tlblNlcnZpY2VHZXRSZXNwb25zZRIhCgV0b2tlbhgBIAEoCzISLmZpdHMuYXBpLnYxLlRva2VuKlAKCVRva2VuVHlwZRIaChZUT0tFTl9UWVBFX1VOU1BFQ0lGSUVEEAASEgoOVE9LRU5fVFlQRV9BUEkQARITCg9UT0tFTl9UWVBFX1VTRVIQAjKuAgoMVG9rZW5TZXJ2aWNlEloKA0dldBIjLmZpdHMuYXBpLnYxLlRva2VuU2VydmljZUdldFJlcXVlc3QaJC5maXRzLmFwaS52MS5Ub2tlblNlcnZpY2VHZXRSZXNwb25zZSII2OQdAuDkHQESXQoETGlzdBIkLmZpdHMuYXBpLnYxLlRva2VuU2VydmljZUxpc3RSZXF1ZXN0GiUuZml0cy5hcGkudjEuVG9rZW5TZXJ2aWNlTGlzdFJlc3BvbnNlIgjY5B0C4OQdARJjCgZSZXZva2USJi5maXRzLmFwaS52MS5Ub2tlblNlcnZpY2VSZXZva2VSZXF1ZXN0GicuZml0cy5hcGkudjEuVG9rZW5TZXJ2aWNlUmV2b2tlUmVzcG9uc2UiCNjkHQLg5B0BQpYBCg9jb20uZml0cy5hcGkudjFCClRva2VuUHJvdG9QAVopZ2l0aHViLmNvbS9maS10cy9hcGkvZ28vZml0cy9hcGkvdjE7YXBpdjGiAgNGQViqAgtGaXRzLkFwaS5WMcoCC0ZpdHNcQXBpXFYx4gIXRml0c1xBcGlcVjFcR1BCTWV0YWRhdGHqAg1GaXRzOjpBcGk6OlYxYgZwcm90bzM", [file_buf_validate_validate, file_fits_api_v1_common, file_fits_api_v1_predefined_rules, file_google_protobuf_timestamp]);
+  fileDesc("ChdmaXRzL2FwaS92MS90b2tlbi5wcm90bxILZml0cy5hcGkudjEikAYKBVRva2VuEhYKBHV1aWQYASABKAlCCLpIBXIDsAEBEhgKBHVzZXIYAiABKAlCCrpIB3IFEAIYgAQSHwoEbWV0YRgDIAEoCzIRLmZpdHMuYXBpLnYxLk1ldGESIAoLZGVzY3JpcHRpb24YBCABKAlCC7pICHIGyJvB1wIBEisKB2V4cGlyZXMYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi0KCWlzc3VlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASNAoKdG9rZW5fdHlwZRgIIAEoDjIWLmZpdHMuYXBpLnYxLlRva2VuVHlwZUIIukgFggECEAESJwoJcmF3X3JvbGVzGAsgAygJQhS6SBGSAQ7QjMbXAgHYjMbXAgEYARIWCgRuYW1lGAwgASgJQgi6SAVyAxiAAhIXCgVlbWFpbBgNIAEoCUIIukgFcgMYgAISHAoKZmlyc3RfbmFtZRgOIAEoCUIIukgFcgMYgAISGwoJbGFzdF9uYW1lGA8gASgJQgi6SAVyAxiAAhIqCghiaW5kaW5ncxgSIAMoCzIYLmZpdHMuYXBpLnYxLlJvbGVCaW5kaW5nEjMKDHJlc3RyaWN0aW9ucxgTIAMoCzISLmZpdHMuYXBpLnYxLkdyYW50Qgm6SAaSAQMQ9AM6ogG6SJ4BGpsBChx0b2tlbi5yZXN0cmljdGlvbnMudXNlcnRva2VuEip0b2tlbiB0eXBlIHVzZXIgbXVzdCBub3QgaGF2ZSByZXN0cmljdGlvbnMaTyh0aGlzLnRva2VuX3R5cGUgPT0gMiAmJiB0aGlzLnJlc3RyaWN0aW9ucy5zaXplKCkgPT0gMCkgfHwgdGhpcy50b2tlbl90eXBlICE9IDJKBAgFEAZKBAgJEApKBAgKEAtKBAgQEBFKBAgREBJSC3Blcm1pc3Npb25zUg1wcm9qZWN0X3JvbGVzUgx0ZW5hbnRfcm9sZXNSDnJlc291cmNlX3JvbGVzUg1wcm9kdWN0X3JvbGVzIhkKF1Rva2VuU2VydmljZUxpc3RSZXF1ZXN0Ij4KGFRva2VuU2VydmljZUxpc3RSZXNwb25zZRIiCgZ0b2tlbnMYASADKAsyEi5maXRzLmFwaS52MS5Ub2tlbiIzChlUb2tlblNlcnZpY2VSZXZva2VSZXF1ZXN0EhYKBHV1aWQYASABKAlCCLpIBXIDsAEBIhwKGlRva2VuU2VydmljZVJldm9rZVJlc3BvbnNlIjAKFlRva2VuU2VydmljZUdldFJlcXVlc3QSFgoEdXVpZBgBIAEoCUIIukgFcgOwAQEiPAoXVG9rZW5TZXJ2aWNlR2V0UmVzcG9uc2USIQoFdG9rZW4YASABKAsyEi5maXRzLmFwaS52MS5Ub2tlbipQCglUb2tlblR5cGUSGgoWVE9LRU5fVFlQRV9VTlNQRUNJRklFRBAAEhIKDlRPS0VOX1RZUEVfQVBJEAESEwoPVE9LRU5fVFlQRV9VU0VSEAIyrgIKDFRva2VuU2VydmljZRJaCgNHZXQSIy5maXRzLmFwaS52MS5Ub2tlblNlcnZpY2VHZXRSZXF1ZXN0GiQuZml0cy5hcGkudjEuVG9rZW5TZXJ2aWNlR2V0UmVzcG9uc2UiCNjkHQLg5B0BEl0KBExpc3QSJC5maXRzLmFwaS52MS5Ub2tlblNlcnZpY2VMaXN0UmVxdWVzdBolLmZpdHMuYXBpLnYxLlRva2VuU2VydmljZUxpc3RSZXNwb25zZSII2OQdAuDkHQESYwoGUmV2b2tlEiYuZml0cy5hcGkudjEuVG9rZW5TZXJ2aWNlUmV2b2tlUmVxdWVzdBonLmZpdHMuYXBpLnYxLlRva2VuU2VydmljZVJldm9rZVJlc3BvbnNlIgjY5B0C4OQdAUKWAQoPY29tLmZpdHMuYXBpLnYxQgpUb2tlblByb3RvUAFaKWdpdGh1Yi5jb20vZmktdHMvYXBpL2dvL2ZpdHMvYXBpL3YxO2FwaXYxogIDRkFYqgILRml0cy5BcGkuVjHKAgtGaXRzXEFwaVxWMeICF0ZpdHNcQXBpXFYxXEdQQk1ldGFkYXRh6gINRml0czo6QXBpOjpWMWIGcHJvdG8z", [file_buf_validate_validate, file_fits_api_v1_common, file_fits_api_v1_predefined_rules, file_fits_api_v1_role, file_google_protobuf_timestamp]);
 
 /**
  * Token generates a jwt authentication token to access the api
  *
  * There are two different types of tokens, api- and user- tokens
  *
+ * The permissions of a token are given by its role bindings. A binding grants a role of the role catalog
+ * on a scope path, a request is allowed if a binding on the scope path of the request or on one of its
+ * ancestors contains the permission of the method. The bindings are computed from the groups of the identity provider.
+ *
  * A user token is used to authenticate end user requests for example from a cli.
- * The configured roles in a user token are expanded in the api server
- * based on the memberships in other projects and tenants based on the role granted there.
- * User tokens will never contain permissions.
- * Permissions are always derived from the tenant and project roles and memberships.
+ * User tokens never contain restrictions, the permissions are always derived from the bindings.
  *
  * The api token should be used to authenticate services.
- * In contrast to a user token, the api token permissions and roles apply as configured during the token create process.
+ * An api token may carry restrictions, it can then only use what both the restrictions and the bindings allow.
  *
  * @generated from message fits.api.v1.Token
  */
@@ -64,13 +67,6 @@ export type Token = Message<"fits.api.v1.Token"> & {
   description: string;
 
   /**
-   * Permissions is a list of service methods this token can be used for
-   *
-   * @generated from field: repeated fits.api.v1.PermissionsByVisibility permissions = 5;
-   */
-  permissions: PermissionsByVisibility[];
-
-  /**
    * Expires gives the date in the future after which this token can not be used anymore
    *
    * @generated from field: google.protobuf.Timestamp expires = 6;
@@ -90,20 +86,6 @@ export type Token = Message<"fits.api.v1.Token"> & {
    * @generated from field: fits.api.v1.TokenType token_type = 8;
    */
   tokenType: TokenType;
-
-  /**
-   * ProjectRoles associates a project id with the corresponding role of the token owner
-   *
-   * @generated from field: map<string, fits.api.v1.ProjectAssignment> project_roles = 9;
-   */
-  projectRoles: { [key: string]: ProjectAssignment };
-
-  /**
-   * TenantRoles associates a tenant id with the corresponding role of the token owner.
-   *
-   * @generated from field: map<string, fits.api.v1.TenantAssignment> tenant_roles = 10;
-   */
-  tenantRoles: { [key: string]: TenantAssignment };
 
   /**
    * RawRoles are the normalized roles transmitted by the OIDC provider.
@@ -141,11 +123,19 @@ export type Token = Message<"fits.api.v1.Token"> & {
   lastName: string;
 
   /**
-   * ResourceRoles lists each resource instance together with its assigned roles.
+   * Bindings are the role bindings computed from the groups at login.
    *
-   * @generated from field: repeated fits.api.v1.ResourceRoleAssignment resource_roles = 16;
+   * @generated from field: repeated fits.api.v1.RoleBinding bindings = 18;
    */
-  resourceRoles: ResourceRoleAssignment[];
+  bindings: RoleBinding[];
+
+  /**
+   * Restrictions limit an api token, it may only use these grants intersected with the bindings.
+   * An empty list does not restrict the token.
+   *
+   * @generated from field: repeated fits.api.v1.Grant restrictions = 19;
+   */
+  restrictions: Grant[];
 };
 
 /**
@@ -154,332 +144,6 @@ export type Token = Message<"fits.api.v1.Token"> & {
  */
 export const TokenSchema: GenMessage<Token> = /*@__PURE__*/
   messageDesc(file_fits_api_v1_token, 0);
-
-/**
- * ProjectAssignment is the role a token owner has in a project and the context it was granted in.
- *
- * @generated from message fits.api.v1.ProjectAssignment
- */
-export type ProjectAssignment = Message<"fits.api.v1.ProjectAssignment"> & {
-  /**
-   * Role that the user has in this project.
-   *
-   * @generated from field: fits.api.v1.ProjectRole role = 1;
-   */
-  role: ProjectRole;
-
-  /**
-   * Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
-   * tenant role without provider or on-behalf context and is the least
-   * privileged value: it never satisfies a method that requires
-   * ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
-   *
-   * @generated from field: fits.api.v1.RoleContext context = 2;
-   */
-  context: RoleContext;
-};
-
-/**
- * Describes the message fits.api.v1.ProjectAssignment.
- * Use `create(ProjectAssignmentSchema)` to create a new message.
- */
-export const ProjectAssignmentSchema: GenMessage<ProjectAssignment> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 1);
-
-/**
- * TenantAssignment is the role a token owner has in a tenant and the context it was granted in.
- *
- * @generated from message fits.api.v1.TenantAssignment
- */
-export type TenantAssignment = Message<"fits.api.v1.TenantAssignment"> & {
-  /**
-   * Role that the user has in this tenant.
-   *
-   * @generated from field: fits.api.v1.TenantRole role = 1;
-   */
-  role: TenantRole;
-
-  /**
-   * Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
-   * tenant role without provider or on-behalf context and is the least
-   * privileged value: it never satisfies a method that requires
-   * ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
-   *
-   * @generated from field: fits.api.v1.RoleContext context = 2;
-   */
-  context: RoleContext;
-};
-
-/**
- * Describes the message fits.api.v1.TenantAssignment.
- * Use `create(TenantAssignmentSchema)` to create a new message.
- */
-export const TenantAssignmentSchema: GenMessage<TenantAssignment> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 2);
-
-/**
- * MethodPermission is a mapping from a subject/project to a service method
- *
- * @generated from message fits.api.v1.MethodPermission
- */
-export type MethodPermission = Message<"fits.api.v1.MethodPermission"> & {
-  /**
-   * Subject maybe either the project or the tenant
-   * for which the methods should be allowed
-   *
-   * asterisk (*) can be specified to match any subject
-   * empty string ("") can be specified for requests that do not require a subject, e.g. partition list
-   * otherwise either a projectid or a tenant login should be specified
-   *
-   * @generated from field: string subject = 1;
-   */
-  subject: string;
-
-  /**
-   * Methods which should be accessible
-   *
-   * @generated from field: repeated string methods = 2;
-   */
-  methods: string[];
-};
-
-/**
- * Describes the message fits.api.v1.MethodPermission.
- * Use `create(MethodPermissionSchema)` to create a new message.
- */
-export const MethodPermissionSchema: GenMessage<MethodPermission> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 3);
-
-/**
- * PermissionsByVisibility contains method permissions by visibility.
- *
- * @generated from message fits.api.v1.PermissionsByVisibility
- */
-export type PermissionsByVisibility = Message<"fits.api.v1.PermissionsByVisibility"> & {
-  /**
-   * Visibility defines the visibility of the requested method permissions.
-   *
-   * @generated from oneof fits.api.v1.PermissionsByVisibility.visibility
-   */
-  visibility: {
-    /**
-     * PublicPermissions carries public method permissions.
-     *
-     * @generated from field: fits.api.v1.PublicPermissions public = 1;
-     */
-    value: PublicPermissions;
-    case: "public";
-  } | {
-    /**
-     * SelfPermissions carries self method permissions.
-     *
-     * @generated from field: fits.api.v1.SelfPermissions self = 2;
-     */
-    value: SelfPermissions;
-    case: "self";
-  } | {
-    /**
-     * ProjectPermissions carries project method permissions.
-     *
-     * @generated from field: fits.api.v1.ProjectPermissions project = 3;
-     */
-    value: ProjectPermissions;
-    case: "project";
-  } | {
-    /**
-     * TenantPermissions carries tenant method permissions.
-     *
-     * @generated from field: fits.api.v1.TenantPermissions tenant = 4;
-     */
-    value: TenantPermissions;
-    case: "tenant";
-  } | {
-    /**
-     * ResourcePermissions carries resource method permissions.
-     *
-     * @generated from field: fits.api.v1.ResourcePermissions resource = 5;
-     */
-    value: ResourcePermissions;
-    case: "resource";
-  } | { case: undefined; value?: undefined };
-};
-
-/**
- * Describes the message fits.api.v1.PermissionsByVisibility.
- * Use `create(PermissionsByVisibilitySchema)` to create a new message.
- */
-export const PermissionsByVisibilitySchema: GenMessage<PermissionsByVisibility> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 4);
-
-/**
- * PublicPermissions carries public method permissions.
- *
- * @generated from message fits.api.v1.PublicPermissions
- */
-export type PublicPermissions = Message<"fits.api.v1.PublicPermissions"> & {
-  /**
-   * Methods which should be accessible.
-   *
-   * @generated from field: repeated string methods = 1;
-   */
-  methods: string[];
-};
-
-/**
- * Describes the message fits.api.v1.PublicPermissions.
- * Use `create(PublicPermissionsSchema)` to create a new message.
- */
-export const PublicPermissionsSchema: GenMessage<PublicPermissions> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 5);
-
-/**
- * SelfPermissions carries self method permissions.
- *
- * @generated from message fits.api.v1.SelfPermissions
- */
-export type SelfPermissions = Message<"fits.api.v1.SelfPermissions"> & {
-  /**
-   * Methods which should be accessible.
-   *
-   * @generated from field: repeated string methods = 1;
-   */
-  methods: string[];
-};
-
-/**
- * Describes the message fits.api.v1.SelfPermissions.
- * Use `create(SelfPermissionsSchema)` to create a new message.
- */
-export const SelfPermissionsSchema: GenMessage<SelfPermissions> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 6);
-
-/**
- * ProjectPermissions carries project method permissions.
- *
- * @generated from message fits.api.v1.ProjectPermissions
- */
-export type ProjectPermissions = Message<"fits.api.v1.ProjectPermissions"> & {
-  /**
-   * Project scope for the permissions.
-   * Asterisk (*) can be specified to match any subject.
-   *
-   * @generated from field: string project = 1;
-   */
-  project: string;
-
-  /**
-   * Methods which should be accessible.
-   *
-   * @generated from field: repeated string methods = 2;
-   */
-  methods: string[];
-};
-
-/**
- * Describes the message fits.api.v1.ProjectPermissions.
- * Use `create(ProjectPermissionsSchema)` to create a new message.
- */
-export const ProjectPermissionsSchema: GenMessage<ProjectPermissions> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 7);
-
-/**
- * TenantPermissions carries tenant method permissions.
- *
- * @generated from message fits.api.v1.TenantPermissions
- */
-export type TenantPermissions = Message<"fits.api.v1.TenantPermissions"> & {
-  /**
-   * Login of the tenant.
-   * Asterisk (*) can be specified to match any subject.
-   *
-   * @generated from field: string login = 1;
-   */
-  login: string;
-
-  /**
-   * Methods which should be accessible.
-   *
-   * @generated from field: repeated string methods = 2;
-   */
-  methods: string[];
-};
-
-/**
- * Describes the message fits.api.v1.TenantPermissions.
- * Use `create(TenantPermissionsSchema)` to create a new message.
- */
-export const TenantPermissionsSchema: GenMessage<TenantPermissions> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 8);
-
-/**
- * ResourcePermissions carries resource method permissions.
- * The caller still needs a resource role on the resource, which project and tenant roles grant on all resources underneath.
- *
- * @generated from message fits.api.v1.ResourcePermissions
- */
-export type ResourcePermissions = Message<"fits.api.v1.ResourcePermissions"> & {
-  /**
-   * ResourceType of the resources the methods act on, must match the resource_type of the methods' service.
-   *
-   * @generated from field: fits.api.v1.ResourceType resource_type = 1;
-   */
-  resourceType: ResourceType;
-
-  /**
-   * ResourceId of the resource.
-   * Asterisk (*) can be specified to match any resource within the scope.
-   *
-   * @generated from field: string resource_id = 2;
-   */
-  resourceId: string;
-
-  /**
-   * Scope of the resources.
-   *
-   * @generated from oneof fits.api.v1.ResourcePermissions.scope
-   */
-  scope: {
-    /**
-     * ProjectUuid of the project the resources belong to.
-     * Asterisk (*) can be specified to match any project.
-     *
-     * @generated from field: string project_uuid = 3;
-     */
-    value: string;
-    case: "projectUuid";
-  } | {
-    /**
-     * Namespace the resources belong to, for resources not scoped to a project.
-     * Asterisk (*) can be specified to match any namespace.
-     *
-     * @generated from field: string namespace = 4;
-     */
-    value: string;
-    case: "namespace";
-  } | { case: undefined; value?: undefined };
-
-  /**
-   * Methods which should be accessible.
-   *
-   * @generated from field: repeated string methods = 5;
-   */
-  methods: string[];
-
-  /**
-   * Tenant the resources belong to.
-   * Asterisk (*) can be specified to match any tenant.
-   *
-   * @generated from field: string tenant = 6;
-   */
-  tenant: string;
-};
-
-/**
- * Describes the message fits.api.v1.ResourcePermissions.
- * Use `create(ResourcePermissionsSchema)` to create a new message.
- */
-export const ResourcePermissionsSchema: GenMessage<ResourcePermissions> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 9);
 
 /**
  * TokenServiceListRequest is the request payload to list tokens
@@ -494,7 +158,7 @@ export type TokenServiceListRequest = Message<"fits.api.v1.TokenServiceListReque
  * Use `create(TokenServiceListRequestSchema)` to create a new message.
  */
 export const TokenServiceListRequestSchema: GenMessage<TokenServiceListRequest> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 10);
+  messageDesc(file_fits_api_v1_token, 1);
 
 /**
  * TokenServiceListResponse is the response payload of a token list request
@@ -515,7 +179,7 @@ export type TokenServiceListResponse = Message<"fits.api.v1.TokenServiceListResp
  * Use `create(TokenServiceListResponseSchema)` to create a new message.
  */
 export const TokenServiceListResponseSchema: GenMessage<TokenServiceListResponse> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 11);
+  messageDesc(file_fits_api_v1_token, 2);
 
 /**
  * TokenServiceRevokeRequest is the request payload of a token revoke request
@@ -536,7 +200,7 @@ export type TokenServiceRevokeRequest = Message<"fits.api.v1.TokenServiceRevokeR
  * Use `create(TokenServiceRevokeRequestSchema)` to create a new message.
  */
 export const TokenServiceRevokeRequestSchema: GenMessage<TokenServiceRevokeRequest> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 12);
+  messageDesc(file_fits_api_v1_token, 3);
 
 /**
  * TokenServiceRevokeResponse is the response payload of a token revoke request
@@ -551,7 +215,7 @@ export type TokenServiceRevokeResponse = Message<"fits.api.v1.TokenServiceRevoke
  * Use `create(TokenServiceRevokeResponseSchema)` to create a new message.
  */
 export const TokenServiceRevokeResponseSchema: GenMessage<TokenServiceRevokeResponse> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 13);
+  messageDesc(file_fits_api_v1_token, 4);
 
 /**
  * TokenServiceGetRequest is the request payload of a token get request
@@ -572,7 +236,7 @@ export type TokenServiceGetRequest = Message<"fits.api.v1.TokenServiceGetRequest
  * Use `create(TokenServiceGetRequestSchema)` to create a new message.
  */
 export const TokenServiceGetRequestSchema: GenMessage<TokenServiceGetRequest> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 14);
+  messageDesc(file_fits_api_v1_token, 5);
 
 /**
  * TokenServiceGetResponse is the response payload of a token get request
@@ -593,7 +257,7 @@ export type TokenServiceGetResponse = Message<"fits.api.v1.TokenServiceGetRespon
  * Use `create(TokenServiceGetResponseSchema)` to create a new message.
  */
 export const TokenServiceGetResponseSchema: GenMessage<TokenServiceGetResponse> = /*@__PURE__*/
-  messageDesc(file_fits_api_v1_token, 15);
+  messageDesc(file_fits_api_v1_token, 6);
 
 /**
  * TokenType specifies different use cases of tokens

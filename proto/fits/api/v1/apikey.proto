@@ -5,7 +5,7 @@ package fits.api.v1;
 import "buf/validate/validate.proto";
 import "fits/api/v1/common.proto";
 import "fits/api/v1/predefined_rules.proto";
-import "fits/api/v1/token.proto";
+import "fits/api/v1/role.proto";
 import "google/protobuf/timestamp.proto";
 
 // ApiKeyService provides api key (personal access token) management operations.
@@ -80,21 +80,25 @@ message ApiKey {
   // LastUsedAt is the date when this api key was last successfully used for authentication.
   // If unset the api key was never used.
   optional google.protobuf.Timestamp last_used_at = 10;
-  // Permissions limit the methods this api key can call.
-  // If unset the api key inherits the full permissions of the user it belongs to.
-  // If set, the api key can only call the intersection of these permissions and
-  // the permissions of the user it belongs to, see ApiKeyServiceCreateRequest.permissions.
-  repeated PermissionsByVisibility permissions = 11;
   // Login is the user handle of the user this api key belongs to.
   // It is used to resolve the user's realm through the realm-lookup service,
   // which resolves by the login handle and not by the user id. It is set at
   // creation and read-only afterwards.
   string login = 12;
   // Scoped marks the api key as restricted to the intersection of its
-  // permissions and the user's permissions. A scoped api key whose
+  // restrictions and the user's current bindings. A scoped api key whose
   // intersection is empty is rejected on use; it never authenticates with
   // full user permissions.
   bool scoped = 13;
+  // Retired field number of the typed role model, it must not be reused.
+  reserved 11;
+  reserved "permissions";
+  // Restrictions limit what this api key can do.
+  // An unscoped api key uses the bindings of the user it belongs to.
+  // A scoped api key may only use what both its restrictions and the current bindings of the user allow,
+  // grants the user lost since the creation are not usable any more.
+  // An empty intersection fails, it never falls back to the full permissions of the user.
+  repeated Grant restrictions = 14 [(buf.validate.field).repeated.max_items = 500];
 }
 
 // ApiKeyServiceCreateRequest is the request payload to create an api key
@@ -104,11 +108,13 @@ message ApiKeyServiceCreateRequest {
   // ExpiresAt is the date after which this api key can not be used anymore.
   // If unset the api key does not expire.
   optional google.protobuf.Timestamp expires_at = 2;
-  // Permissions limit the methods this api key can call.
-  // If unset the api key inherits the full permissions of the user it belongs to.
-  // If set, the api key can only call the intersection of these permissions and
-  // the permissions of the user it belongs to.
-  repeated PermissionsByVisibility permissions = 3;
+  // Retired field number of the typed role model, it must not be reused.
+  reserved 3;
+  reserved "permissions";
+  // Restrictions limit what the api key can do. If unset the api key uses the bindings of the user it belongs to.
+  // If set, the api key is scoped and can only use the intersection of these grants and
+  // the current bindings of the user it belongs to. The grants contain concrete permissions, no globs.
+  repeated Grant restrictions = 4 [(buf.validate.field).repeated.max_items = 500];
 }
 
 // ApiKeyServiceCreateResponse is the response payload of an api key create request

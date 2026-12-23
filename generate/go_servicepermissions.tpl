@@ -16,36 +16,7 @@ func GetServices() []string {
 
 func GetServicePermissions() *ServicePermissions {
 	return &ServicePermissions{
-		Roles:      Roles{
-			Tenant:  Tenant{
-				{{- range $role, $methods := .Roles.Tenant }}
-					v1.TenantRole_{{ $role }}: map[string]struct{}{
-						{{- range $method,$v := $methods }}
-							"{{ $method }}":{{ $v }},
-						{{- end }}
-					},
-				{{- end }}
-			},
-			Project: Project{
-				{{- range $role, $methods := .Roles.Project }}
-					v1.ProjectRole_{{ $role }}: map[string]struct{}{
-						{{- range $method,$v := $methods }}
-							"{{ $method }}":{{ $v }},
-						{{- end }}
-					},
-				{{- end }}
-			},
-			Resource: Resource{
-				{{- range $role, $methods := .Roles.Resource }}
-					v1.ResourceRole_{{ $role }}: map[string]struct{}{
-						{{- range $method,$v := $methods }}
-							"{{ $method }}":{{ $v }},
-						{{- end }}
-					},
-				{{- end }}
-			},
-		},
-		Methods:    map[string]struct{}{
+		Methods: map[string]struct{}{
 {{- range $key, $value := .Methods }}
 	"{{ $key }}": {{ $value }} ,
 {{- end }}
@@ -61,30 +32,30 @@ func GetServicePermissions() *ServicePermissions {
 	"{{ $key }}": {{ $value }} ,
 {{- end }}
 			},
-			Tenant:    map[string]bool{
-{{- range $key, $value := .Visibility.Tenant }}
-	"{{ $key }}": {{ $value }} ,
+		},
+		Permission: map[string]string{
+{{- range $key, $value := .Permission }}
+	"{{ $key }}": "{{ $value }}",
 {{- end }}
-			},
-			Project:    map[string]bool{
-{{- range $key, $value := .Visibility.Project }}
-	"{{ $key }}": {{ $value }} ,
+		},
+		Scope: map[string]v1.Scope{
+{{- range $key, $value := .Scope }}
+	"{{ $key }}": v1.Scope_{{ $value }},
 {{- end }}
-			},
-			Resource:    map[string]bool{
-{{- range $key, $value := .Visibility.Resource }}
-	"{{ $key }}": {{ $value }} ,
+		},
+		VisibleFromBelow: map[string]bool{
+{{- range $key, $value := .VisibleFromBelow }}
+	"{{ $key }}": {{ $value }},
 {{- end }}
-			},
+		},
+		DeferredCheck: map[string]bool{
+{{- range $key, $value := .DeferredCheck }}
+	"{{ $key }}": {{ $value }},
+{{- end }}
 		},
 		Auditable:  map[string]bool{
 {{- range $key, $value := .Auditable }}
 	"{{ $key }}": {{ $value }} ,
-{{- end }}
-		},
-		Resources:  map[string]v1.ResourceType{
-{{- range $key, $value := .Resources }}
-	"{{ $key }}": v1.ResourceType_{{ $value }} ,
 {{- end }}
 		},
 		RoleContext: map[string]v1.RoleContext{
@@ -92,6 +63,26 @@ func GetServicePermissions() *ServicePermissions {
 	"{{ $key }}": v1.RoleContext_{{ $value }},
 {{- end }}
 		},
+		Roles: map[string][]string{
+{{- range $role, $permissions := .Roles }}
+	"{{ $role }}": {
+{{- range $permission := $permissions }}
+		"{{ $permission }}",
+{{- end }}
+	},
+{{- end }}
+		},
+		Apps: map[string]string{
+{{- range $key, $value := .Apps }}
+	"{{ $key }}": "{{ $value }}",
+{{- end }}
+		},
+		Permissions: []string{
+{{- range $permission := .Permissions }}
+	"{{ $permission }}",
+{{- end }}
+		},
+		Services: GetServices(),
 	}
 }
 
@@ -106,24 +97,25 @@ func IsSelfScope(req connect.AnyRequest) bool {
 }
 
 func IsTenantScope(req connect.AnyRequest) bool {
-	_, ok := GetServicePermissions().Visibility.Tenant[req.Spec().Procedure]
-	return ok
+	return GetServicePermissions().Scope[req.Spec().Procedure] == v1.Scope_SCOPE_TENANT
 }
 
 func IsProjectScope(req connect.AnyRequest) bool {
-	_, ok := GetServicePermissions().Visibility.Project[req.Spec().Procedure]
-	return ok
+	return GetServicePermissions().Scope[req.Spec().Procedure] == v1.Scope_SCOPE_PROJECT
 }
 
 func IsResourceScope(req connect.AnyRequest) bool {
-	_, ok := GetServicePermissions().Visibility.Resource[req.Spec().Procedure]
-	return ok
+	return GetServicePermissions().Scope[req.Spec().Procedure] == v1.Scope_SCOPE_RESOURCE
 }
 
-// GetResourceType returns the resource a resource scoped method acts on.
-func GetResourceType(req connect.AnyRequest) (v1.ResourceType, bool) {
-	resource, ok := GetServicePermissions().Resources[req.Spec().Procedure]
-	return resource, ok
+func IsNamespaceScope(req connect.AnyRequest) bool {
+	return GetServicePermissions().Scope[req.Spec().Procedure] == v1.Scope_SCOPE_NAMESPACE
+}
+
+// GetPermission returns the permission the method requires, public and self methods have none.
+func GetPermission(req connect.AnyRequest) (string, bool) {
+	permission, ok := GetServicePermissions().Permission[req.Spec().Procedure]
+	return permission, ok
 }
 
 // IsAuditable reports whether calls to the method should be audited.
@@ -139,10 +131,10 @@ func GetRoleContext(req connect.AnyRequest) v1.RoleContext {
 	return GetServicePermissions().RoleContext[req.Spec().Procedure]
 }
 
-// GetTenantFromRequest returns the tenant of a tenant, project or resource scoped request.
+// GetTenantFromRequest returns the tenant of a tenant, project, resource or namespace scoped request.
 // For project and resource scoped requests it is only found if the request carries a tenant.
 func GetTenantFromRequest(req connect.AnyRequest) (string, bool) {
-	if !IsTenantScope(req) && !IsProjectScope(req) && !IsResourceScope(req) {
+	if !IsTenantScope(req) && !IsProjectScope(req) && !IsResourceScope(req) && !IsNamespaceScope(req) {
 		return "", false
 	}
 	return getTenantFromMessage(req.Any())

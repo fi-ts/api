@@ -1,0 +1,79 @@
+# The catalog is the only place which defines what a role may do. It is checked and expanded by generate/ into
+#   - go/permissions/servicepermissions.go
+#   - js/permissions.ts
+#   - doc/permissions.md
+#
+# Permissions have the form <app>.<resource>.<verb> and are declared on the rpcs of the protos with the
+# permission method option. Entries of a role are one of
+#   - a permission, e.g. mvm.vms.create
+#   - a glob, "*" matches exactly one segment, e.g. mvm.*.get, and a "*" on its own matches everything
+#   - another role, e.g. mvm.viewer
+# Globs and role includes are expanded at generation time, generated code and grants only contain concrete permissions.
+#
+# fco.tenants.get is the navigation permission: every role of every app contains it through its viewer role,
+# so everybody with a binding in a tenant can load the tenant (the method is visible from below).
+# It is the only permission a role of an app may contain which belongs to another app.
+#
+# Every app has exactly the roles viewer, editor and admin, the group grammar of the identity provider
+# (<tenant>_<app>-<scope 1>-<scope 2>-<view|edit|admin>) knows nothing else.
+
+# apps maps the app of a group (<tenant>_<app>-...) to the app, the prefix of the roles and permissions.
+# fco is the core platform and includes all products.
+apps:
+  fco: fco
+  mvm: mvm
+  pcvm: pcvm
+  mvmc: mvmc
+  tcnf: tcnf
+
+roles:
+  # Managed VMs
+  mvm.viewer: [mvm.*.get, mvm.*.list, fco.tenants.get]
+  mvm.editor:
+    - mvm.viewer
+    - mvm.contacts.create
+    - mvm.contacts.update
+    - mvm.vms.create
+    - mvm.vms.update
+    - mvm.vms.restart
+    - mvm.vms.move
+    - mvm.disks.add
+    - mvm.disks.update
+    - mvm.ips.add
+    - mvm.ips.move
+    - mvm.snapshots.add
+  mvm.admin:
+    - mvm.editor
+    - mvm.vms.delete
+    - mvm.vms.reinstall
+    - mvm.disks.delete
+    - mvm.ips.delete
+    - mvm.snapshots.delete
+
+  # Public cloud VMs, only admins may delete
+  pcvm.viewer: [pcvm.*.get, pcvm.*.list, fco.tenants.get]
+  pcvm.editor: [pcvm.viewer, pcvm.vms.create, pcvm.vms.update]
+  pcvm.admin: [pcvm.editor, pcvm.vms.delete]
+
+  # Managed VM containers
+  mvmc.viewer: [mvmc.*.get, mvmc.*.list, fco.tenants.get]
+  mvmc.editor: [mvmc.viewer, mvmc.vms.create]
+  mvmc.admin: [mvmc.editor, mvmc.vms.delete]
+
+  # Tenant configs (provider)
+  tcnf.viewer: [tcnf.*.get, tcnf.*.list, fco.tenants.get]
+  tcnf.editor: [tcnf.viewer, tcnf.configs.create, tcnf.configs.update]
+  tcnf.admin: [tcnf.editor, tcnf.configs.delete]
+
+  # Core platform, includes the roles of all products on the same level
+  fco.viewer: [fco.*.get, mvm.viewer, pcvm.viewer, mvmc.viewer, tcnf.viewer]
+  fco.editor:
+    - fco.viewer
+    - fco.projects.create
+    - fco.projects.update
+    - fco.tenants.update
+    - mvm.editor
+    - pcvm.editor
+    - mvmc.editor
+    - tcnf.editor
+  fco.admin: ["*"]

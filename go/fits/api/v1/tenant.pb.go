@@ -492,12 +492,11 @@ const file_fits_api_v1_tenant_proto_rawDesc = "" +
 	"\x19TenantServiceListResponse\x12-\n" +
 	"\atenants\x18\x01 \x03(\v2\x13.fits.api.v1.TenantR\atenants\"J\n" +
 	"\x1bTenantServiceUpdateResponse\x12+\n" +
-	"\x06tenant\x18\x01 \x01(\v2\x13.fits.api.v1.TenantR\x06tenant2\xbb\x02\n" +
+	"\x06tenant\x18\x01 \x01(\v2\x13.fits.api.v1.TenantR\x06tenant2\xda\x02\n" +
 	"\rTenantService\x12_\n" +
-	"\x04List\x12%.fits.api.v1.TenantServiceListRequest\x1a&.fits.api.v1.TenantServiceListResponse\"\b\xd8\xe4\x1d\x02\xe0\xe4\x1d\x02\x12`\n" +
-	"\x03Get\x12$.fits.api.v1.TenantServiceGetRequest\x1a%.fits.api.v1.TenantServiceGetResponse\"\f\xc2\xe4\x1d\x04\x01\x02\x03\x04\xe0\xe4\x1d\x02\x12g\n" +
-	"\x06Update\x12'.fits.api.v1.TenantServiceUpdateRequest\x1a(.fits.api.v1.TenantServiceUpdateResponse\"\n" +
-	"\xc2\xe4\x1d\x02\x01\x02\xe0\xe4\x1d\x01B\x97\x01\n" +
+	"\x04List\x12%.fits.api.v1.TenantServiceListRequest\x1a&.fits.api.v1.TenantServiceListResponse\"\b\xd8\xe4\x1d\x02\xe0\xe4\x1d\x02\x12o\n" +
+	"\x03Get\x12$.fits.api.v1.TenantServiceGetRequest\x1a%.fits.api.v1.TenantServiceGetResponse\"\x1b\xe0\xe4\x1d\x02\x92\xe5\x1d\x0ffco.tenants.get\x98\xe5\x1d\x01\x12w\n" +
+	"\x06Update\x12'.fits.api.v1.TenantServiceUpdateRequest\x1a(.fits.api.v1.TenantServiceUpdateResponse\"\x1a\xe0\xe4\x1d\x01\x92\xe5\x1d\x12fco.tenants.updateB\x97\x01\n" +
 	"\x0fcom.fits.api.v1B\vTenantProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03FAX\xaa\x02\vFits.Api.V1\xca\x02\vFits\\Api\\V1\xe2\x02\x17Fits\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3"
 
 var (

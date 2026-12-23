@@ -5,6 +5,7 @@ package fits.api.v1;
 import "buf/validate/validate.proto";
 import "fits/api/v1/common.proto";
 import "fits/api/v1/predefined_rules.proto";
+import "fits/api/v1/role.proto";
 import "google/protobuf/timestamp.proto";
 
 // TokenService provides token management operations.
@@ -30,20 +31,21 @@ service TokenService {
 //
 // There are two different types of tokens, api- and user- tokens
 //
+// The permissions of a token are given by its role bindings. A binding grants a role of the role catalog
+// on a scope path, a request is allowed if a binding on the scope path of the request or on one of its
+// ancestors contains the permission of the method. The bindings are computed from the groups of the identity provider.
+//
 // A user token is used to authenticate end user requests for example from a cli.
-// The configured roles in a user token are expanded in the api server
-// based on the memberships in other projects and tenants based on the role granted there.
-// User tokens will never contain permissions.
-// Permissions are always derived from the tenant and project roles and memberships.
+// User tokens never contain restrictions, the permissions are always derived from the bindings.
 //
 // The api token should be used to authenticate services.
-// In contrast to a user token, the api token permissions and roles apply as configured during the token create process.
+// An api token may carry restrictions, it can then only use what both the restrictions and the bindings allow.
 message Token {
   // Message level validation, can be developed using https://protovalidate.com/playground
   option (buf.validate.message).cel = {
-    id: "token.permissions.usertoken"
-    message: "token type user must not have permissions"
-    expression: "(this.token_type == 2 && this.permissions.size() == 0) || this.token_type != 2"
+    id: "token.restrictions.usertoken"
+    message: "token type user must not have restrictions"
+    expression: "(this.token_type == 2 && this.restrictions.size() == 0) || this.token_type != 2"
   };
   // Uuid of the jwt token, used to reference it by revoke
   string uuid = 1 [(buf.validate.field).string.uuid = true];
@@ -56,24 +58,12 @@ message Token {
   Meta meta = 3;
   // Description is a user given description of this token.
   string description = 4 [(buf.validate.field).string.(fits.api.v1.is_description) = true];
-  // Permissions is a list of service methods this token can be used for
-  repeated PermissionsByVisibility permissions = 5 [(buf.validate.field).repeated.max_items = 500];
   // Expires gives the date in the future after which this token can not be used anymore
   google.protobuf.Timestamp expires = 6;
   // IssuedAt gives the date when this token was created
   google.protobuf.Timestamp issued_at = 7;
   // TokenType describes the type of this token
   TokenType token_type = 8 [(buf.validate.field).enum.defined_only = true];
-  // ProjectRoles associates a project id with the corresponding role of the token owner
-  map<string, ProjectAssignment> project_roles = 9 [
-    (buf.validate.field).map.(fits.api.v1.project_roles_keys_valid) = true,
-    (buf.validate.field).map.(fits.api.v1.keys_trimmed) = true
-  ];
-  // TenantRoles associates a tenant id with the corresponding role of the token owner.
-  map<string, TenantAssignment> tenant_roles = 10 [
-    (buf.validate.field).map.(fits.api.v1.tenant_roles_keys_valid) = true,
-    (buf.validate.field).map.(fits.api.v1.keys_trimmed) = true
-  ];
   // RawRoles are the normalized roles transmitted by the OIDC provider.
   repeated string raw_roles = 11 [
     (buf.validate.field).repeated.unique = true,
@@ -88,30 +78,14 @@ message Token {
   string first_name = 14 [(buf.validate.field).string = {max_len: 256}];
   // LastName is the family name of the user the token was issued for.
   string last_name = 15 [(buf.validate.field).string = {max_len: 256}];
-  // ResourceRoles lists each resource instance together with its assigned roles.
-  repeated ResourceRoleAssignment resource_roles = 16;
-}
-
-// ProjectAssignment is the role a token owner has in a project and the context it was granted in.
-message ProjectAssignment {
-  // Role that the user has in this project.
-  ProjectRole role = 1 [(buf.validate.field).enum = {defined_only: true}];
-  // Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
-  // tenant role without provider or on-behalf context and is the least
-  // privileged value: it never satisfies a method that requires
-  // ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
-  RoleContext context = 2 [(buf.validate.field).enum = {defined_only: true}];
-}
-
-// TenantAssignment is the role a token owner has in a tenant and the context it was granted in.
-message TenantAssignment {
-  // Role that the user has in this tenant.
-  TenantRole role = 1 [(buf.validate.field).enum = {defined_only: true}];
-  // Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
-  // tenant role without provider or on-behalf context and is the least
-  // privileged value: it never satisfies a method that requires
-  // ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
-  RoleContext context = 2 [(buf.validate.field).enum = {defined_only: true}];
+  // Retired field numbers of the typed role model, they must not be reused.
+  reserved 5, 9, 10, 16, 17;
+  reserved "permissions", "project_roles", "tenant_roles", "resource_roles", "product_roles";
+  // Bindings are the role bindings computed from the groups at login.
+  repeated RoleBinding bindings = 18;
+  // Restrictions limit an api token, it may only use these grants intersected with the bindings.
+  // An empty list does not restrict the token.
+  repeated Grant restrictions = 19 [(buf.validate.field).repeated.max_items = 500];
 }
 
 // TokenType specifies different use cases of tokens
@@ -122,101 +96,6 @@ enum TokenType {
   TOKEN_TYPE_API = 1;
   // TOKEN_TYPE_USER is a token to access the api with cli, a web application or other user induced actions.
   TOKEN_TYPE_USER = 2;
-}
-
-// MethodPermission is a mapping from a subject/project to a service method
-message MethodPermission {
-  // Subject maybe either the project or the tenant
-  // for which the methods should be allowed
-  //
-  // asterisk (*) can be specified to match any subject
-  // empty string ("") can be specified for requests that do not require a subject, e.g. partition list
-  // otherwise either a projectid or a tenant login should be specified
-  string subject = 1 [(buf.validate.field).string = {max_len: 256}];
-  // Methods which should be accessible
-  repeated string methods = 2 [(buf.validate.field).repeated.max_items = 500];
-}
-
-// PermissionsByVisibility contains method permissions by visibility.
-message PermissionsByVisibility {
-  // Visibility defines the visibility of the requested method permissions.
-  oneof visibility {
-    // PublicPermissions carries public method permissions.
-    PublicPermissions public = 1;
-    // SelfPermissions carries self method permissions.
-    SelfPermissions self = 2;
-    // ProjectPermissions carries project method permissions.
-    ProjectPermissions project = 3;
-    // TenantPermissions carries tenant method permissions.
-    TenantPermissions tenant = 4;
-    // ResourcePermissions carries resource method permissions.
-    ResourcePermissions resource = 5;
-  }
-}
-
-// PublicPermissions carries public method permissions.
-message PublicPermissions {
-  // Methods which should be accessible.
-  repeated string methods = 1 [(buf.validate.field).repeated.max_items = 500];
-}
-
-// SelfPermissions carries self method permissions.
-message SelfPermissions {
-  // Methods which should be accessible.
-  repeated string methods = 1 [(buf.validate.field).repeated.max_items = 500];
-}
-
-// ProjectPermissions carries project method permissions.
-message ProjectPermissions {
-  // Project scope for the permissions.
-  // Asterisk (*) can be specified to match any subject.
-  string project = 1 [(buf.validate.field).string.(fits.api.v1.is_project_subject_permission) = true];
-  // Methods which should be accessible.
-  repeated string methods = 2 [(buf.validate.field).repeated.max_items = 500];
-}
-
-// TenantPermissions carries tenant method permissions.
-message TenantPermissions {
-  // Login of the tenant.
-  // Asterisk (*) can be specified to match any subject.
-  string login = 1 [(buf.validate.field).string.(fits.api.v1.is_tenant_subject_permission) = true];
-
-  // Methods which should be accessible.
-  repeated string methods = 2 [(buf.validate.field).repeated.max_items = 500];
-}
-
-// ResourcePermissions carries resource method permissions.
-// The caller still needs a resource role on the resource, which project and tenant roles grant on all resources underneath.
-message ResourcePermissions {
-  // ResourceType of the resources the methods act on, must match the resource_type of the methods' service.
-  ResourceType resource_type = 1 [(buf.validate.field).enum = {
-    defined_only: true
-    not_in: [0]
-  }];
-  // ResourceId of the resource.
-  // Asterisk (*) can be specified to match any resource within the scope.
-  string resource_id = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 256
-  }];
-  // Scope of the resources.
-  oneof scope {
-    option (buf.validate.oneof).required = true;
-    // ProjectUuid of the project the resources belong to.
-    // Asterisk (*) can be specified to match any project.
-    string project_uuid = 3 [(buf.validate.field).string.(fits.api.v1.is_project_subject_permission) = true];
-    // Namespace the resources belong to, for resources not scoped to a project.
-    // Asterisk (*) can be specified to match any namespace.
-    string namespace = 4 [(buf.validate.field).string = {
-      min_len: 1
-      max_len: 45
-    }];
-  }
-  // Methods which should be accessible.
-  repeated string methods = 5 [(buf.validate.field).repeated.max_items = 500];
-  // Tenant the resources belong to.
-  // Asterisk (*) can be specified to match any tenant.
-  string tenant = 6 [(buf.validate.field).string.(fits.api.v1.is_tenant_subject_permission) = true];
 }
 
 // TokenServiceListRequest is the request payload to list tokens

@@ -7,66 +7,6 @@ import "fits/api/v1/predefined_rules.proto";
 import "google/protobuf/descriptor.proto";
 import "google/protobuf/timestamp.proto";
 
-// TenantRole specifies what role a logged in user needs to call this tenant scoped service
-enum TenantRole {
-  // TENANT_ROLE_UNSPECIFIED is not specified
-  TENANT_ROLE_UNSPECIFIED = 0;
-  // TENANT_ROLE_ADMIN the logged in user needs at least admin role to call this method
-  TENANT_ROLE_ADMIN = 1;
-  // TENANT_ROLE_EDITOR the logged in user needs at least editor role to call this method
-  TENANT_ROLE_EDITOR = 2;
-  // TENANT_ROLE_VIEWER the logged in user needs at least viewer role to call this method
-  TENANT_ROLE_VIEWER = 3;
-  // TENANT_ROLE_GUEST the logged in user needs at least guest role to call this method
-  // The guest role is assumed by users who are invited to a tenant's project without them
-  // having a direct membership within the tenant, or who only hold resource roles on resources of the tenant.
-  TENANT_ROLE_GUEST = 4;
-}
-
-// ProjectRole specifies what role a logged in user needs to call this project scoped service
-enum ProjectRole {
-  // PROJECT_ROLE_UNSPECIFIED is not specified
-  PROJECT_ROLE_UNSPECIFIED = 0;
-  // PROJECT_ROLE_ADMIN the logged in user needs at least admin role to call this method
-  PROJECT_ROLE_ADMIN = 1;
-  // PROJECT_ROLE_EDITOR the logged in user needs at least editor role to call this method
-  PROJECT_ROLE_EDITOR = 2;
-  // PROJECT_ROLE_VIEWER the logged in user needs at least viewer role to call this method
-  PROJECT_ROLE_VIEWER = 3;
-  // PROJECT_ROLE_GUEST the logged in user needs at least guest role to call this method
-  // The guest role is assumed by users who only hold resource roles on resources of the project,
-  // methods allowing guests only return the resources the user has a resource role on.
-  PROJECT_ROLE_GUEST = 4;
-}
-
-// ResourceType identifies the resource type a resource scoped service acts on.
-// The resource instance id is carried by the request as `uuid`, or `id` when it is not a uuid.
-enum ResourceType {
-  // RESOURCE_TYPE_UNSPECIFIED is not specified
-  RESOURCE_TYPE_UNSPECIFIED = 0;
-  // RESOURCE_TYPE_MANAGED_VM identifies a ManagedVM (fits.api.mvm.v1.ManagedVM)
-  RESOURCE_TYPE_MANAGED_VM = 1;
-  // RESOURCE_TYPE_PUBLIC_CLOUD_VM identifies a VM (fits.api.pcvm.v1.PublicCloudVM)
-  RESOURCE_TYPE_PUBLIC_CLOUD_VM = 2;
-  // RESOURCE_TYPE_TENANT_CONFIG contains custom configs for a tenant (fits.api.v1.TenantConfig)
-  RESOURCE_TYPE_TENANT_CONFIG = 3;
-  // RESOURCE_TYPE_MANAGED_VM_CONTAINER identifies a ManagedVMContainer (fits.api.mvmc.v1.ManagedVMContainer)
-  RESOURCE_TYPE_MANAGED_VM_CONTAINER = 4;
-}
-
-// ResourceRole defines the role required of a logged-in user to invoke this resource-scoped service.
-// Resource roles are independent of project roles.
-enum ResourceRole {
-  // RESOURCE_ROLE_UNSPECIFIED is not specified
-  RESOURCE_ROLE_UNSPECIFIED = 0;
-  // RESOURCE_ROLE_ADMIN the logged in user needs at least admin role to call this method
-  RESOURCE_ROLE_ADMIN = 1;
-  // RESOURCE_ROLE_EDITOR the logged in user needs at least editor role to call this method
-  RESOURCE_ROLE_EDITOR = 2;
-  // RESOURCE_ROLE_VIEWER the logged in user needs at least viewer role to call this method
-  RESOURCE_ROLE_VIEWER = 3;
-}
-
 // Visibility of a method
 enum Visibility {
   // VISIBILITY_UNSPECIFIED is not defined
@@ -89,7 +29,8 @@ enum Auditing {
   AUDITING_EXCLUDED = 2;
 }
 
-// RoleContext declares in which context a method's roles apply; only for provider or on-behalf services.
+// RoleContext declares in which context a method's permission applies and in which context a role binding was granted;
+// only for provider or on-behalf services.
 enum RoleContext {
   // ROLE_CONTEXT_UNSPECIFIED is the default and accepts any context.
   ROLE_CONTEXT_UNSPECIFIED = 0;
@@ -99,64 +40,50 @@ enum RoleContext {
   ROLE_CONTEXT_ON_BEHALF = 2;
 }
 
-// MethodOptions to specify specific annotations to methods
+// Scope is the kind of scope path a method acts on, see Grant and RoleBinding for the paths.
+// It is derived from the fields of the request message by the generator:
+// namespace (namespace), uuid or id together with project_uuid (resource), project_uuid or project (project), tenant (tenant).
+// The scope method option overrides the derived scope for requests the generator cannot derive it from.
+enum Scope {
+  // SCOPE_UNSPECIFIED is not specified, the scope is derived from the request.
+  SCOPE_UNSPECIFIED = 0;
+  // SCOPE_TENANT is a tenant, path "tenants/<tenant>".
+  SCOPE_TENANT = 1;
+  // SCOPE_PROJECT is a project, path "tenants/<tenant>/projects/<project uuid>".
+  SCOPE_PROJECT = 2;
+  // SCOPE_RESOURCE is a single resource in a project, path "tenants/<tenant>/projects/<project uuid>/<app>/<uuid>".
+  SCOPE_RESOURCE = 3;
+  // SCOPE_NAMESPACE is a config of a namespace, path "tenants/<tenant>/namespaces/<namespace>/configs/<key>".
+  SCOPE_NAMESPACE = 4;
+}
+
+// MethodOptions to specify specific annotations to methods.
+//
+// The extension numbers 61000, 61001 and 61005 (tenant_roles, project_roles, resource_roles) and
+// the service option number 61100 (resource_type) were used by the typed role model
+// and are retired. Proto3 can not reserve extension numbers, they must never be reused.
 extend google.protobuf.MethodOptions {
-  // TenantRoles are used to define which tenant role a logged in user must provide to call this method
-  repeated TenantRole tenant_roles = 61000;
-  // ProjectRoles are used to define which project role a logged in user must provide to call this method
-  repeated ProjectRole project_roles = 61001;
-  // RoleContext sets the context the roles above apply in; only for provider or on-behalf services.
+  // RoleContext sets the context the permission applies in; only for provider or on-behalf services.
   RoleContext role_context = 61002;
   // Visibility defines the visibility of this method, this is used to have public or self visible methods
   Visibility visibility = 61003;
   // Auditing defines if calls to this method should be audited or not
   Auditing auditing = 61004;
-  // ResourceRoles are used to define which resource role a logged in user must provide to call this method
-  repeated ResourceRole resource_roles = 61005;
-}
-
-// ServiceOptions to specify specific annotations to services
-extend google.protobuf.ServiceOptions {
-  // ResourceType defines the resource all resource scoped methods of this service act on.
-  // Required whenever a method of this service sets resource_roles.
-  ResourceType resource_type = 61100;
-}
-
-// ResourceRoleAssignment grants a resource role on a single resource instance.
-message ResourceRoleAssignment {
-  // ResourceType the role applies to.
-  ResourceType resource_type = 1 [(buf.validate.field).enum = {
-    defined_only: true
-    not_in: [0]
-  }];
-  // ID of the resource instance. Actual format differs by resource type.
-  string resource_id = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 256
-  }];
-  // Role granted on the resource.
-  ResourceRole role = 3 [(buf.validate.field).enum = {
-    defined_only: true
-    not_in: [0]
-  }];
-  // Scope of the resource role.
-  oneof scope {
-    option (buf.validate.oneof).required = true;
-    // UUID of the project this resource belongs to. May be empty for resource types that are not scoped to a project.
-    string project_uuid = 4 [(buf.validate.field).string.(fits.api.v1.is_project_subject_permission) = true];
-    // Namespace is used when the resource has a different scope than a project.
-    string namespace = 5 [(buf.validate.field).string = {
-      min_len: 1
-      max_len: 45
-    }];
-  }
-  // Tenant the resource belongs to.
-  // Asterisk (*) matches any tenant, it is only granted on behalf of all tenants by the provider tenant.
-  string tenant = 6 [(buf.validate.field).string.(fits.api.v1.is_tenant_subject_permission) = true];
-  // Context the role was granted in. ROLE_CONTEXT_UNSPECIFIED marks a plain
-  // role without provider or on-behalf context and is the least privileged value:
-  // it never satisfies a method that requires ROLE_CONTEXT_PROVIDER or ROLE_CONTEXT_ON_BEHALF.
-  RoleContext context = 7 [(buf.validate.field).enum = {defined_only: true}];
+  // Permission is the permission a caller needs to call this method, in the form "<app>.<resource>.<verb>", e.g. "mvm.vms.get".
+  // Every method which is neither public nor self visible declares exactly one permission.
+  // The permissions are granted by the roles of the role catalog (roles.yaml).
+  string permission = 61010;
+  // VisibleFromBelow marks a read method (verb get or list) which is also granted if the caller has a binding
+  // anywhere below the scope of the request, e.g. a binding on a project grants the lookups of its tenant.
+  bool visible_from_below = 61011;
+  // Scope overrides the scope derived from the request message.
+  // It is needed where the scope can not be derived, e.g. for requests which only wrap another request (Validate*).
+  Scope scope = 61012;
+  // DeferredCheck marks a method whose scope path can not be built from the request, because the service
+  // only knows it after loading the resource, e.g. tenant configs which are addressed by uuid but authorized by namespace and key.
+  // The interceptor can only require the permission on or below the tenant of the request (as for visible_from_below),
+  // the service must check the permission again against the scope path of the loaded resource.
+  bool deferred_check = 61013;
 }
 
 // EnumValueOptions, can be accessed with go/enum/GetFormatStringValue

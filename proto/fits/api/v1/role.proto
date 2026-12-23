@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+package fits.api.v1;
+
+import "buf/validate/validate.proto";
+import "fits/api/v1/common.proto";
+import "fits/api/v1/predefined_rules.proto";
+
+// RoleBinding grants a role of the role catalog (roles.yaml) on a scope path and everything below it.
+//
+// Bindings are computed by the api server from the groups of the identity provider at login,
+// they are never managed through the API.
+//
+// A scope path is built from the segments
+//
+//	tenants/<tenant>
+//	tenants/<tenant>/projects/<project uuid>
+//	tenants/<tenant>/projects/<project uuid>/<app>/<resource uuid>
+//	tenants/<tenant>/namespaces/<namespace>/configs/<key>
+//
+// A binding on a path applies to this path and to all paths below it. All segments are lowercase,
+// uuids are lowercase. The asterisk (*) is only allowed as the tenant segment of an on-behalf binding.
+message RoleBinding {
+  option (buf.validate.message).cel = {
+    id: "role_binding.all_tenants.on_behalf"
+    message: "only on-behalf bindings may be granted on all tenants"
+    expression: "!this.scope.startsWith('tenants/*') || this.context == 2"
+  };
+  option (buf.validate.message).cel = {
+    id: "role_binding.granted_by"
+    message: "on-behalf bindings are granted by the provider tenant for another tenant, plain and provider bindings by the tenant of the scope"
+    expression: "(this.scope == 'tenants/' + this.granted_by || this.scope.startsWith('tenants/' + this.granted_by + '/')) != (this.context == 2)"
+  };
+
+  // Role of the catalog, e.g. "mvm.admin". The role must exist in the catalog of the api version in use.
+  string role = 1 [(buf.validate.field).string.pattern = "^[a-z]+[.](viewer|editor|admin)$"];
+  // Scope path the role applies to, e.g. "tenants/abc/projects/<uuid>".
+  // For on-behalf bindings the path starts at the target tenant ("tenants/ftap", or "tenants/*" for all tenants).
+  string scope = 2 [(buf.validate.field).string.(fits.api.v1.is_scope_path) = true];
+  // Context the binding was granted in:
+  //   ROLE_CONTEXT_UNSPECIFIED  plain binding of the user's own tenant
+  //   ROLE_CONTEXT_PROVIDER     binding of a group of the provider tenant on its own tenant
+  //   ROLE_CONTEXT_ON_BEHALF    binding of a provider tenant group for another tenant ("<target>#..." in the group)
+  RoleContext context = 3 [(buf.validate.field).enum = {defined_only: true}];
+  // GrantedBy is the tenant of the group that granted the binding.
+  // It equals the tenant of the scope, except for on-behalf bindings where it is the provider tenant.
+  // It is used for audit and to tell provider operators from customers.
+  string granted_by = 4 [(buf.validate.field).string = {
+    min_len: 2
+    max_len: 128
+    pattern: "^[a-z0-9][a-z0-9.@-]*[a-z0-9]$"
+  }];
+}
+
+// Grant is a set of concrete permissions on a scope path and everything below it, in a context.
+// Grants are the result of resolving role bindings with the role catalog,
+// scoped api keys use them to restrict what the key may do.
+message Grant {
+  option (buf.validate.message).cel = {
+    id: "grant.all_tenants.on_behalf"
+    message: "only on-behalf grants may be granted on all tenants"
+    expression: "!this.scope.startsWith('tenants/*') || this.context == 2"
+  };
+
+  // Scope path the permissions apply to, see RoleBinding.
+  string scope = 1 [(buf.validate.field).string.(fits.api.v1.is_scope_path) = true];
+  // Permissions are concrete permissions in the form "<app>.<resource>.<verb>", e.g. "mvm.vms.get". Globs are not allowed.
+  repeated string permissions = 2 [(buf.validate.field).repeated = {
+    max_items: 500
+    unique: true
+    items: {
+      string: {pattern: "^[a-z]+([.][a-z]+){2}$"}
+    }
+  }];
+  // Context of the binding the grant was derived from, the console needs it to tell on-behalf actions apart.
+  RoleContext context = 3 [(buf.validate.field).enum = {defined_only: true}];
+}

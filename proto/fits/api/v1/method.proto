@@ -3,7 +3,7 @@ syntax = "proto3";
 package fits.api.v1;
 
 import "fits/api/v1/common.proto";
-import "fits/api/v1/token.proto";
+import "fits/api/v1/role.proto";
 
 // MethodService provides method discovery operations.
 // Methods are functions in services.
@@ -32,14 +32,15 @@ message MethodServiceListResponse {
 // MethodServiceTokenScopedListRequest is the request payload for listing all methods callable with the token present in the request.
 message MethodServiceTokenScopedListRequest {}
 
-// MethodServiceTokenScopedListResponse is the response payload which contains all methods which are callable with the given token.
+// MethodServiceTokenScopedListResponse is the response payload which contains the permissions of the given token.
+// The caller evaluates a method on a scope path with the shared permission check of the api, see the permissions package.
 message MethodServiceTokenScopedListResponse {
-  // Permissions contains a list of methods which can be called
-  repeated MethodPermission permissions = 1;
-  // ProjectRoles associates a project ID with the corresponding role of the token owner
-  map<string, ProjectRole> project_roles = 2;
-  // TenantRoles associates a tenant ID with the corresponding role of the token owner
-  map<string, TenantRole> tenant_roles = 3;
-  // ResourceRoles lists the resource roles of the token owner
-  repeated ResourceRoleAssignment resource_roles = 4;
+  // Retired field numbers of the typed role model, they must not be reused.
+  reserved 1, 2, 3, 4, 5;
+  reserved "permissions", "project_roles", "tenant_roles", "resource_roles", "product_roles";
+  // Grants are the permissions of the token owner per scope path, each binding resolved from the role catalog
+  // and intersected with the restrictions of a scoped api key.
+  repeated Grant grants = 6;
+  // Methods are the public and self visible methods, callable without a scope.
+  repeated string methods = 7;
 }

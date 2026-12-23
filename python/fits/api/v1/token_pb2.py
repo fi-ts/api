@@ -25,10 +25,11 @@ _sym_db = _symbol_database.Default()
 from buf.validate import validate_pb2 as buf_dot_validate_dot_validate__pb2
 from fits.api.v1 import common_pb2 as fits_dot_api_dot_v1_dot_common__pb2
 from fits.api.v1 import predefined_rules_pb2 as fits_dot_api_dot_v1_dot_predefined__rules__pb2
+from fits.api.v1 import role_pb2 as fits_dot_api_dot_v1_dot_role__pb2
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x17\x66its/api/v1/token.proto\x12\x0b\x66its.api.v1\x1a\x1b\x62uf/validate/validate.proto\x1a\x18\x66its/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc8\t\n\x05Token\x12\x1c\n\x04uuid\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12\x1e\n\x04user\x18\x02 \x01(\tB\n\xbaH\x07r\x05\x10\x02\x18\x80\x04R\x04user\x12%\n\x04meta\x18\x03 \x01(\x0b\x32\x11.fits.api.v1.MetaR\x04meta\x12-\n\x0b\x64\x65scription\x18\x04 \x01(\tB\x0b\xbaH\x08r\x06\xc8\x9b\xc1\xd7\x02\x01R\x0b\x64\x65scription\x12Q\n\x0bpermissions\x18\x05 \x03(\x0b\x32$.fits.api.v1.PermissionsByVisibilityB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\x0bpermissions\x12\x34\n\x07\x65xpires\x18\x06 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x07\x65xpires\x12\x37\n\tissued_at\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x08issuedAt\x12?\n\ntoken_type\x18\x08 \x01(\x0e\x32\x16.fits.api.v1.TokenTypeB\x08\xbaH\x05\x82\x01\x02\x10\x01R\ttokenType\x12]\n\rproject_roles\x18\t \x03(\x0b\x32$.fits.api.v1.Token.ProjectRolesEntryB\x12\xbaH\x0f\x9a\x01\x0c\xc0\xfd\xca\xd7\x02\x01\xc8\xfd\xca\xd7\x02\x01R\x0cprojectRoles\x12Z\n\x0ctenant_roles\x18\n \x03(\x0b\x32#.fits.api.v1.Token.TenantRolesEntryB\x12\xbaH\x0f\x9a\x01\x0c\xc0\xfd\xca\xd7\x02\x01\xd0\xfd\xca\xd7\x02\x01R\x0btenantRoles\x12\x31\n\traw_roles\x18\x0b \x03(\tB\x14\xbaH\x11\x92\x01\x0e\x18\x01\xd0\x8c\xc6\xd7\x02\x01\xd8\x8c\xc6\xd7\x02\x01R\x08rawRoles\x12\x1c\n\x04name\x18\x0c \x01(\tB\x08\xbaH\x05r\x03\x18\x80\x02R\x04name\x12\x1e\n\x05\x65mail\x18\r \x01(\tB\x08\xbaH\x05r\x03\x18\x80\x02R\x05\x65mail\x12\'\n\nfirst_name\x18\x0e \x01(\tB\x08\xbaH\x05r\x03\x18\x80\x02R\tfirstName\x12%\n\tlast_name\x18\x0f \x01(\tB\x08\xbaH\x05r\x03\x18\x80\x02R\x08lastName\x12J\n\x0eresource_roles\x18\x10 \x03(\x0b\x32#.fits.api.v1.ResourceRoleAssignmentR\rresourceRoles\x1a_\n\x11ProjectRolesEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x34\n\x05value\x18\x02 \x01(\x0b\x32\x1e.fits.api.v1.ProjectAssignmentR\x05value:\x02\x38\x01\x1a]\n\x10TenantRolesEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x33\n\x05value\x18\x02 \x01(\x0b\x32\x1d.fits.api.v1.TenantAssignmentR\x05value:\x02\x38\x01:\x9f\x01\xbaH\x9b\x01\x1a\x98\x01\n\x1btoken.permissions.usertoken\x12)token type user must not have permissions\x1aN(this.token_type == 2 && this.permissions.size() == 0) || this.token_type != 2\"\x89\x01\n\x11ProjectAssignment\x12\x36\n\x04role\x18\x01 \x01(\x0e\x32\x18.fits.api.v1.ProjectRoleB\x08\xbaH\x05\x82\x01\x02\x10\x01R\x04role\x12<\n\x07\x63ontext\x18\x02 \x01(\x0e\x32\x18.fits.api.v1.RoleContextB\x08\xbaH\x05\x82\x01\x02\x10\x01R\x07\x63ontext\"\x87\x01\n\x10TenantAssignment\x12\x35\n\x04role\x18\x01 \x01(\x0e\x32\x17.fits.api.v1.TenantRoleB\x08\xbaH\x05\x82\x01\x02\x10\x01R\x04role\x12<\n\x07\x63ontext\x18\x02 \x01(\x0e\x32\x18.fits.api.v1.RoleContextB\x08\xbaH\x05\x82\x01\x02\x10\x01R\x07\x63ontext\"[\n\x10MethodPermission\x12\"\n\x07subject\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\x18\x80\x02R\x07subject\x12#\n\x07methods\x18\x02 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\x07methods\"\xcc\x02\n\x17PermissionsByVisibility\x12\x38\n\x06public\x18\x01 \x01(\x0b\x32\x1e.fits.api.v1.PublicPermissionsH\x00R\x06public\x12\x32\n\x04self\x18\x02 \x01(\x0b\x32\x1c.fits.api.v1.SelfPermissionsH\x00R\x04self\x12;\n\x07project\x18\x03 \x01(\x0b\x32\x1f.fits.api.v1.ProjectPermissionsH\x00R\x07project\x12\x38\n\x06tenant\x18\x04 \x01(\x0b\x32\x1e.fits.api.v1.TenantPermissionsH\x00R\x06tenant\x12>\n\x08resource\x18\x05 \x01(\x0b\x32 .fits.api.v1.ResourcePermissionsH\x00R\x08resourceB\x0c\n\nvisibility\"8\n\x11PublicPermissions\x12#\n\x07methods\x18\x01 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\x07methods\"6\n\x0fSelfPermissions\x12#\n\x07methods\x18\x01 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\x07methods\"`\n\x12ProjectPermissions\x12%\n\x07project\x18\x01 \x01(\tB\x0b\xbaH\x08r\x06\x98\x9c\xc1\xd7\x02\x01R\x07project\x12#\n\x07methods\x18\x02 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\x07methods\"[\n\x11TenantPermissions\x12!\n\x05login\x18\x01 \x01(\tB\x0b\xbaH\x08r\x06\x90\x9c\xc1\xd7\x02\x01R\x05login\x12#\n\x07methods\x18\x02 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\x07methods\"\xc5\x02\n\x13ResourcePermissions\x12J\n\rresource_type\x18\x01 \x01(\x0e\x32\x19.fits.api.v1.ResourceTypeB\n\xbaH\x07\x82\x01\x04\x10\x01 \x00R\x0cresourceType\x12+\n\x0bresource_id\x18\x02 \x01(\tB\n\xbaH\x07r\x05\x10\x01\x18\x80\x02R\nresourceId\x12\x30\n\x0cproject_uuid\x18\x03 \x01(\tB\x0b\xbaH\x08r\x06\x98\x9c\xc1\xd7\x02\x01H\x00R\x0bprojectUuid\x12)\n\tnamespace\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18-H\x00R\tnamespace\x12#\n\x07methods\x18\x05 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\x07methods\x12#\n\x06tenant\x18\x06 \x01(\tB\x0b\xbaH\x08r\x06\x90\x9c\xc1\xd7\x02\x01R\x06tenantB\x0e\n\x05scope\x12\x05\xbaH\x02\x08\x01\"\x19\n\x17TokenServiceListRequest\"F\n\x18TokenServiceListResponse\x12*\n\x06tokens\x18\x01 \x03(\x0b\x32\x12.fits.api.v1.TokenR\x06tokens\"9\n\x19TokenServiceRevokeRequest\x12\x1c\n\x04uuid\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"\x1c\n\x1aTokenServiceRevokeResponse\"6\n\x16TokenServiceGetRequest\x12\x1c\n\x04uuid\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"C\n\x17TokenServiceGetResponse\x12(\n\x05token\x18\x01 \x01(\x0b\x32\x12.fits.api.v1.TokenR\x05token*P\n\tTokenType\x12\x1a\n\x16TOKEN_TYPE_UNSPECIFIED\x10\x00\x12\x12\n\x0eTOKEN_TYPE_API\x10\x01\x12\x13\n\x0fTOKEN_TYPE_USER\x10\x02\x32\xae\x02\n\x0cTokenService\x12Z\n\x03Get\x12#.fits.api.v1.TokenServiceGetRequest\x1a$.fits.api.v1.TokenServiceGetResponse\"\x08\xd8\xe4\x1d\x02\xe0\xe4\x1d\x01\x12]\n\x04List\x12$.fits.api.v1.TokenServiceListRequest\x1a%.fits.api.v1.TokenServiceListResponse\"\x08\xd8\xe4\x1d\x02\xe0\xe4\x1d\x01\x12\x63\n\x06Revoke\x12&.fits.api.v1.TokenServiceRevokeRequest\x1a\'.fits.api.v1.TokenServiceRevokeResponse\"\x08\xd8\xe4\x1d\x02\xe0\xe4\x1d\x01\x42\x96\x01\n\x0f\x63om.fits.api.v1B\nTokenProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03\x46\x41X\xaa\x02\x0b\x46its.Api.V1\xca\x02\x0b\x46its\\Api\\V1\xe2\x02\x17\x46its\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x17\x66its/api/v1/token.proto\x12\x0b\x66its.api.v1\x1a\x1b\x62uf/validate/validate.proto\x1a\x18\x66its/api/v1/common.proto\x1a\"fits/api/v1/predefined_rules.proto\x1a\x16\x66its/api/v1/role.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x91\x07\n\x05Token\x12\x1c\n\x04uuid\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12\x1e\n\x04user\x18\x02 \x01(\tB\n\xbaH\x07r\x05\x10\x02\x18\x80\x04R\x04user\x12%\n\x04meta\x18\x03 \x01(\x0b\x32\x11.fits.api.v1.MetaR\x04meta\x12-\n\x0b\x64\x65scription\x18\x04 \x01(\tB\x0b\xbaH\x08r\x06\xc8\x9b\xc1\xd7\x02\x01R\x0b\x64\x65scription\x12\x34\n\x07\x65xpires\x18\x06 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x07\x65xpires\x12\x37\n\tissued_at\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x08issuedAt\x12?\n\ntoken_type\x18\x08 \x01(\x0e\x32\x16.fits.api.v1.TokenTypeB\x08\xbaH\x05\x82\x01\x02\x10\x01R\ttokenType\x12\x31\n\traw_roles\x18\x0b \x03(\tB\x14\xbaH\x11\x92\x01\x0e\x18\x01\xd0\x8c\xc6\xd7\x02\x01\xd8\x8c\xc6\xd7\x02\x01R\x08rawRoles\x12\x1c\n\x04name\x18\x0c \x01(\tB\x08\xbaH\x05r\x03\x18\x80\x02R\x04name\x12\x1e\n\x05\x65mail\x18\r \x01(\tB\x08\xbaH\x05r\x03\x18\x80\x02R\x05\x65mail\x12\'\n\nfirst_name\x18\x0e \x01(\tB\x08\xbaH\x05r\x03\x18\x80\x02R\tfirstName\x12%\n\tlast_name\x18\x0f \x01(\tB\x08\xbaH\x05r\x03\x18\x80\x02R\x08lastName\x12\x34\n\x08\x62indings\x18\x12 \x03(\x0b\x32\x18.fits.api.v1.RoleBindingR\x08\x62indings\x12\x41\n\x0crestrictions\x18\x13 \x03(\x0b\x32\x12.fits.api.v1.GrantB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\x0crestrictions:\xa2\x01\xbaH\x9e\x01\x1a\x9b\x01\n\x1ctoken.restrictions.usertoken\x12*token type user must not have restrictions\x1aO(this.token_type == 2 && this.restrictions.size() == 0) || this.token_type != 2J\x04\x08\x05\x10\x06J\x04\x08\t\x10\nJ\x04\x08\n\x10\x0bJ\x04\x08\x10\x10\x11J\x04\x08\x11\x10\x12R\x0bpermissionsR\rproject_rolesR\x0ctenant_rolesR\x0eresource_rolesR\rproduct_roles\"\x19\n\x17TokenServiceListRequest\"F\n\x18TokenServiceListResponse\x12*\n\x06tokens\x18\x01 \x03(\x0b\x32\x12.fits.api.v1.TokenR\x06tokens\"9\n\x19TokenServiceRevokeRequest\x12\x1c\n\x04uuid\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"\x1c\n\x1aTokenServiceRevokeResponse\"6\n\x16TokenServiceGetRequest\x12\x1c\n\x04uuid\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"C\n\x17TokenServiceGetResponse\x12(\n\x05token\x18\x01 \x01(\x0b\x32\x12.fits.api.v1.TokenR\x05token*P\n\tTokenType\x12\x1a\n\x16TOKEN_TYPE_UNSPECIFIED\x10\x00\x12\x12\n\x0eTOKEN_TYPE_API\x10\x01\x12\x13\n\x0fTOKEN_TYPE_USER\x10\x02\x32\xae\x02\n\x0cTokenService\x12Z\n\x03Get\x12#.fits.api.v1.TokenServiceGetRequest\x1a$.fits.api.v1.TokenServiceGetResponse\"\x08\xd8\xe4\x1d\x02\xe0\xe4\x1d\x01\x12]\n\x04List\x12$.fits.api.v1.TokenServiceListRequest\x1a%.fits.api.v1.TokenServiceListResponse\"\x08\xd8\xe4\x1d\x02\xe0\xe4\x1d\x01\x12\x63\n\x06Revoke\x12&.fits.api.v1.TokenServiceRevokeRequest\x1a\'.fits.api.v1.TokenServiceRevokeResponse\"\x08\xd8\xe4\x1d\x02\xe0\xe4\x1d\x01\x42\x96\x01\n\x0f\x63om.fits.api.v1B\nTokenProtoP\x01Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\xa2\x02\x03\x46\x41X\xaa\x02\x0b\x46its.Api.V1\xca\x02\x0b\x46its\\Api\\V1\xe2\x02\x17\x46its\\Api\\V1\\GPBMetadata\xea\x02\rFits::Api::V1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -36,24 +37,14 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'fits.api.v1.token_pb2', _gl
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\017com.fits.api.v1B\nTokenProtoP\001Z)github.com/fi-ts/api/go/fits/api/v1;apiv1\242\002\003FAX\252\002\013Fits.Api.V1\312\002\013Fits\\Api\\V1\342\002\027Fits\\Api\\V1\\GPBMetadata\352\002\rFits::Api::V1'
-  _globals['_TOKEN_PROJECTROLESENTRY']._loaded_options = None
-  _globals['_TOKEN_PROJECTROLESENTRY']._serialized_options = b'8\001'
-  _globals['_TOKEN_TENANTROLESENTRY']._loaded_options = None
-  _globals['_TOKEN_TENANTROLESENTRY']._serialized_options = b'8\001'
   _globals['_TOKEN'].fields_by_name['uuid']._loaded_options = None
   _globals['_TOKEN'].fields_by_name['uuid']._serialized_options = b'\272H\005r\003\260\001\001'
   _globals['_TOKEN'].fields_by_name['user']._loaded_options = None
   _globals['_TOKEN'].fields_by_name['user']._serialized_options = b'\272H\007r\005\020\002\030\200\004'
   _globals['_TOKEN'].fields_by_name['description']._loaded_options = None
   _globals['_TOKEN'].fields_by_name['description']._serialized_options = b'\272H\010r\006\310\233\301\327\002\001'
-  _globals['_TOKEN'].fields_by_name['permissions']._loaded_options = None
-  _globals['_TOKEN'].fields_by_name['permissions']._serialized_options = b'\272H\006\222\001\003\020\364\003'
   _globals['_TOKEN'].fields_by_name['token_type']._loaded_options = None
   _globals['_TOKEN'].fields_by_name['token_type']._serialized_options = b'\272H\005\202\001\002\020\001'
-  _globals['_TOKEN'].fields_by_name['project_roles']._loaded_options = None
-  _globals['_TOKEN'].fields_by_name['project_roles']._serialized_options = b'\272H\017\232\001\014\300\375\312\327\002\001\310\375\312\327\002\001'
-  _globals['_TOKEN'].fields_by_name['tenant_roles']._loaded_options = None
-  _globals['_TOKEN'].fields_by_name['tenant_roles']._serialized_options = b'\272H\017\232\001\014\300\375\312\327\002\001\320\375\312\327\002\001'
   _globals['_TOKEN'].fields_by_name['raw_roles']._loaded_options = None
   _globals['_TOKEN'].fields_by_name['raw_roles']._serialized_options = b'\272H\021\222\001\016\030\001\320\214\306\327\002\001\330\214\306\327\002\001'
   _globals['_TOKEN'].fields_by_name['name']._loaded_options = None
@@ -64,46 +55,10 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_TOKEN'].fields_by_name['first_name']._serialized_options = b'\272H\005r\003\030\200\002'
   _globals['_TOKEN'].fields_by_name['last_name']._loaded_options = None
   _globals['_TOKEN'].fields_by_name['last_name']._serialized_options = b'\272H\005r\003\030\200\002'
+  _globals['_TOKEN'].fields_by_name['restrictions']._loaded_options = None
+  _globals['_TOKEN'].fields_by_name['restrictions']._serialized_options = b'\272H\006\222\001\003\020\364\003'
   _globals['_TOKEN']._loaded_options = None
-  _globals['_TOKEN']._serialized_options = b'\272H\233\001\032\230\001\n\033token.permissions.usertoken\022)token type user must not have permissions\032N(this.token_type == 2 && this.permissions.size() == 0) || this.token_type != 2'
-  _globals['_PROJECTASSIGNMENT'].fields_by_name['role']._loaded_options = None
-  _globals['_PROJECTASSIGNMENT'].fields_by_name['role']._serialized_options = b'\272H\005\202\001\002\020\001'
-  _globals['_PROJECTASSIGNMENT'].fields_by_name['context']._loaded_options = None
-  _globals['_PROJECTASSIGNMENT'].fields_by_name['context']._serialized_options = b'\272H\005\202\001\002\020\001'
-  _globals['_TENANTASSIGNMENT'].fields_by_name['role']._loaded_options = None
-  _globals['_TENANTASSIGNMENT'].fields_by_name['role']._serialized_options = b'\272H\005\202\001\002\020\001'
-  _globals['_TENANTASSIGNMENT'].fields_by_name['context']._loaded_options = None
-  _globals['_TENANTASSIGNMENT'].fields_by_name['context']._serialized_options = b'\272H\005\202\001\002\020\001'
-  _globals['_METHODPERMISSION'].fields_by_name['subject']._loaded_options = None
-  _globals['_METHODPERMISSION'].fields_by_name['subject']._serialized_options = b'\272H\005r\003\030\200\002'
-  _globals['_METHODPERMISSION'].fields_by_name['methods']._loaded_options = None
-  _globals['_METHODPERMISSION'].fields_by_name['methods']._serialized_options = b'\272H\006\222\001\003\020\364\003'
-  _globals['_PUBLICPERMISSIONS'].fields_by_name['methods']._loaded_options = None
-  _globals['_PUBLICPERMISSIONS'].fields_by_name['methods']._serialized_options = b'\272H\006\222\001\003\020\364\003'
-  _globals['_SELFPERMISSIONS'].fields_by_name['methods']._loaded_options = None
-  _globals['_SELFPERMISSIONS'].fields_by_name['methods']._serialized_options = b'\272H\006\222\001\003\020\364\003'
-  _globals['_PROJECTPERMISSIONS'].fields_by_name['project']._loaded_options = None
-  _globals['_PROJECTPERMISSIONS'].fields_by_name['project']._serialized_options = b'\272H\010r\006\230\234\301\327\002\001'
-  _globals['_PROJECTPERMISSIONS'].fields_by_name['methods']._loaded_options = None
-  _globals['_PROJECTPERMISSIONS'].fields_by_name['methods']._serialized_options = b'\272H\006\222\001\003\020\364\003'
-  _globals['_TENANTPERMISSIONS'].fields_by_name['login']._loaded_options = None
-  _globals['_TENANTPERMISSIONS'].fields_by_name['login']._serialized_options = b'\272H\010r\006\220\234\301\327\002\001'
-  _globals['_TENANTPERMISSIONS'].fields_by_name['methods']._loaded_options = None
-  _globals['_TENANTPERMISSIONS'].fields_by_name['methods']._serialized_options = b'\272H\006\222\001\003\020\364\003'
-  _globals['_RESOURCEPERMISSIONS'].oneofs_by_name['scope']._loaded_options = None
-  _globals['_RESOURCEPERMISSIONS'].oneofs_by_name['scope']._serialized_options = b'\272H\002\010\001'
-  _globals['_RESOURCEPERMISSIONS'].fields_by_name['resource_type']._loaded_options = None
-  _globals['_RESOURCEPERMISSIONS'].fields_by_name['resource_type']._serialized_options = b'\272H\007\202\001\004\020\001 \000'
-  _globals['_RESOURCEPERMISSIONS'].fields_by_name['resource_id']._loaded_options = None
-  _globals['_RESOURCEPERMISSIONS'].fields_by_name['resource_id']._serialized_options = b'\272H\007r\005\020\001\030\200\002'
-  _globals['_RESOURCEPERMISSIONS'].fields_by_name['project_uuid']._loaded_options = None
-  _globals['_RESOURCEPERMISSIONS'].fields_by_name['project_uuid']._serialized_options = b'\272H\010r\006\230\234\301\327\002\001'
-  _globals['_RESOURCEPERMISSIONS'].fields_by_name['namespace']._loaded_options = None
-  _globals['_RESOURCEPERMISSIONS'].fields_by_name['namespace']._serialized_options = b'\272H\006r\004\020\001\030-'
-  _globals['_RESOURCEPERMISSIONS'].fields_by_name['methods']._loaded_options = None
-  _globals['_RESOURCEPERMISSIONS'].fields_by_name['methods']._serialized_options = b'\272H\006\222\001\003\020\364\003'
-  _globals['_RESOURCEPERMISSIONS'].fields_by_name['tenant']._loaded_options = None
-  _globals['_RESOURCEPERMISSIONS'].fields_by_name['tenant']._serialized_options = b'\272H\010r\006\220\234\301\327\002\001'
+  _globals['_TOKEN']._serialized_options = b'\272H\236\001\032\233\001\n\034token.restrictions.usertoken\022*token type user must not have restrictions\032O(this.token_type == 2 && this.restrictions.size() == 0) || this.token_type != 2'
   _globals['_TOKENSERVICEREVOKEREQUEST'].fields_by_name['uuid']._loaded_options = None
   _globals['_TOKENSERVICEREVOKEREQUEST'].fields_by_name['uuid']._serialized_options = b'\272H\005r\003\260\001\001'
   _globals['_TOKENSERVICEGETREQUEST'].fields_by_name['uuid']._loaded_options = None
@@ -114,44 +69,22 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_TOKENSERVICE'].methods_by_name['List']._serialized_options = b'\330\344\035\002\340\344\035\001'
   _globals['_TOKENSERVICE'].methods_by_name['Revoke']._loaded_options = None
   _globals['_TOKENSERVICE'].methods_by_name['Revoke']._serialized_options = b'\330\344\035\002\340\344\035\001'
-  _globals['_TOKENTYPE']._serialized_start=3043
-  _globals['_TOKENTYPE']._serialized_end=3123
-  _globals['_TOKEN']._serialized_start=165
-  _globals['_TOKEN']._serialized_end=1389
-  _globals['_TOKEN_PROJECTROLESENTRY']._serialized_start=1037
-  _globals['_TOKEN_PROJECTROLESENTRY']._serialized_end=1132
-  _globals['_TOKEN_TENANTROLESENTRY']._serialized_start=1134
-  _globals['_TOKEN_TENANTROLESENTRY']._serialized_end=1227
-  _globals['_PROJECTASSIGNMENT']._serialized_start=1392
-  _globals['_PROJECTASSIGNMENT']._serialized_end=1529
-  _globals['_TENANTASSIGNMENT']._serialized_start=1532
-  _globals['_TENANTASSIGNMENT']._serialized_end=1667
-  _globals['_METHODPERMISSION']._serialized_start=1669
-  _globals['_METHODPERMISSION']._serialized_end=1760
-  _globals['_PERMISSIONSBYVISIBILITY']._serialized_start=1763
-  _globals['_PERMISSIONSBYVISIBILITY']._serialized_end=2095
-  _globals['_PUBLICPERMISSIONS']._serialized_start=2097
-  _globals['_PUBLICPERMISSIONS']._serialized_end=2153
-  _globals['_SELFPERMISSIONS']._serialized_start=2155
-  _globals['_SELFPERMISSIONS']._serialized_end=2209
-  _globals['_PROJECTPERMISSIONS']._serialized_start=2211
-  _globals['_PROJECTPERMISSIONS']._serialized_end=2307
-  _globals['_TENANTPERMISSIONS']._serialized_start=2309
-  _globals['_TENANTPERMISSIONS']._serialized_end=2400
-  _globals['_RESOURCEPERMISSIONS']._serialized_start=2403
-  _globals['_RESOURCEPERMISSIONS']._serialized_end=2728
-  _globals['_TOKENSERVICELISTREQUEST']._serialized_start=2730
-  _globals['_TOKENSERVICELISTREQUEST']._serialized_end=2755
-  _globals['_TOKENSERVICELISTRESPONSE']._serialized_start=2757
-  _globals['_TOKENSERVICELISTRESPONSE']._serialized_end=2827
-  _globals['_TOKENSERVICEREVOKEREQUEST']._serialized_start=2829
-  _globals['_TOKENSERVICEREVOKEREQUEST']._serialized_end=2886
-  _globals['_TOKENSERVICEREVOKERESPONSE']._serialized_start=2888
-  _globals['_TOKENSERVICEREVOKERESPONSE']._serialized_end=2916
-  _globals['_TOKENSERVICEGETREQUEST']._serialized_start=2918
-  _globals['_TOKENSERVICEGETREQUEST']._serialized_end=2972
-  _globals['_TOKENSERVICEGETRESPONSE']._serialized_start=2974
-  _globals['_TOKENSERVICEGETRESPONSE']._serialized_end=3041
-  _globals['_TOKENSERVICE']._serialized_start=3126
-  _globals['_TOKENSERVICE']._serialized_end=3428
+  _globals['_TOKENTYPE']._serialized_start=1417
+  _globals['_TOKENTYPE']._serialized_end=1497
+  _globals['_TOKEN']._serialized_start=189
+  _globals['_TOKEN']._serialized_end=1102
+  _globals['_TOKENSERVICELISTREQUEST']._serialized_start=1104
+  _globals['_TOKENSERVICELISTREQUEST']._serialized_end=1129
+  _globals['_TOKENSERVICELISTRESPONSE']._serialized_start=1131
+  _globals['_TOKENSERVICELISTRESPONSE']._serialized_end=1201
+  _globals['_TOKENSERVICEREVOKEREQUEST']._serialized_start=1203
+  _globals['_TOKENSERVICEREVOKEREQUEST']._serialized_end=1260
+  _globals['_TOKENSERVICEREVOKERESPONSE']._serialized_start=1262
+  _globals['_TOKENSERVICEREVOKERESPONSE']._serialized_end=1290
+  _globals['_TOKENSERVICEGETREQUEST']._serialized_start=1292
+  _globals['_TOKENSERVICEGETREQUEST']._serialized_end=1346
+  _globals['_TOKENSERVICEGETRESPONSE']._serialized_start=1348
+  _globals['_TOKENSERVICEGETRESPONSE']._serialized_end=1415
+  _globals['_TOKENSERVICE']._serialized_start=1500
+  _globals['_TOKENSERVICE']._serialized_end=1802
 # @@protoc_insertion_point(module_scope)

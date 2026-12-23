@@ -58,7 +58,6 @@ type MVMCServiceClient interface {
 	// Returns the MVMC with the specified UUID.
 	Get(context.Context, *v1.MVMCServiceGetRequest) (*v1.MVMCServiceGetResponse, error)
 	// Returns the list of all MVMCs of a project.
-	// Guests only get the MVMCs they hold a resource role on.
 	List(context.Context, *v1.MVMCServiceListRequest) (*v1.MVMCServiceListResponse, error)
 	// Deletes a MVMC.
 	Delete(context.Context, *v1.MVMCServiceDeleteRequest) (*v1.MVMCServiceDeleteResponse, error)
@@ -189,7 +188,6 @@ type MVMCServiceHandler interface {
 	// Returns the MVMC with the specified UUID.
 	Get(context.Context, *v1.MVMCServiceGetRequest) (*v1.MVMCServiceGetResponse, error)
 	// Returns the list of all MVMCs of a project.
-	// Guests only get the MVMCs they hold a resource role on.
 	List(context.Context, *v1.MVMCServiceListRequest) (*v1.MVMCServiceListResponse, error)
 	// Deletes a MVMC.
 	Delete(context.Context, *v1.MVMCServiceDeleteRequest) (*v1.MVMCServiceDeleteResponse, error)

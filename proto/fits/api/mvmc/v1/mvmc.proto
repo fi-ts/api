@@ -14,44 +14,36 @@ import "fits/api/v1/predefined_rules.proto";
 // LDAP directories and contacts are shared with the managed VM (MVM) API in
 // fits.api.mvm.v1, and so are its predefined validation rules.
 service MVMCService {
-  option (fits.api.v1.resource_type) = RESOURCE_TYPE_MANAGED_VM_CONTAINER;
-
   // Creates a new MVMC.
   rpc Create(MVMCServiceCreateRequest) returns (MVMCServiceCreateResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.permission) = "mvmc.vms.create";
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Validates a MVMC create request without creating anything (dry-run).
   rpc ValidateCreate(MVMCServiceValidateCreateRequest) returns (MVMCServiceValidateCreateResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
+    option (fits.api.v1.permission) = "mvmc.vms.create";
+    option (fits.api.v1.scope) = SCOPE_PROJECT;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Returns the MVMC with the specified UUID.
   rpc Get(MVMCServiceGetRequest) returns (MVMCServiceGetResponse) {
-    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
-    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_EDITOR;
-    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_VIEWER;
+    option (fits.api.v1.permission) = "mvmc.vms.get";
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Returns the list of all MVMCs of a project.
-  // Guests only get the MVMCs they hold a resource role on.
   rpc List(MVMCServiceListRequest) returns (MVMCServiceListResponse) {
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_ADMIN;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_EDITOR;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_VIEWER;
-    option (fits.api.v1.project_roles) = PROJECT_ROLE_GUEST;
+    option (fits.api.v1.permission) = "mvmc.vms.list";
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
   // Deletes a MVMC.
   rpc Delete(MVMCServiceDeleteRequest) returns (MVMCServiceDeleteResponse) {
-    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.permission) = "mvmc.vms.delete";
     option (fits.api.v1.auditing) = AUDITING_INCLUDED;
   }
   // Validates a MVMC delete request without deleting anything (dry-run).
   rpc ValidateDelete(MVMCServiceValidateDeleteRequest) returns (MVMCServiceValidateDeleteResponse) {
-    option (fits.api.v1.resource_roles) = RESOURCE_ROLE_ADMIN;
+    option (fits.api.v1.permission) = "mvmc.vms.delete";
+    option (fits.api.v1.scope) = SCOPE_RESOURCE;
     option (fits.api.v1.auditing) = AUDITING_EXCLUDED;
   }
 }
