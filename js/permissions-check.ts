@@ -4,7 +4,7 @@
  * Model: every method which is neither public nor self visible declares exactly one permission. A role binding grants
  * a role of the catalog on a scope path and everything below it. A request is allowed if a binding on the scope path of
  * the request or on one of its ancestors contains the permission of the method and the context of the binding matches
- * the context of the method. See ADR-0012 and doc/permissions.md.
+ * the context of the method.
  *
  * It follows the same rules as the go package github.com/fi-ts/api/go/permissions, which the server uses. If a rule changes
  * there, change it here too. Resolving roles and restricting api keys is left to the server, it returns the resulting grants.

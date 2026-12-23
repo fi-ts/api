@@ -1,5 +1,3 @@
-# Role catalog, see ADR-0012 (permission model).
-#
 # The catalog is the only place which defines what a role may do. It is checked and expanded by generate/ into
 #   - go/permissions/servicepermissions.go
 #   - js/permissions.ts
