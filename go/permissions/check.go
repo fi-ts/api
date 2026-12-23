@@ -271,21 +271,18 @@ func CoversFromBelow(bindingScope string, bindingContext v1.RoleContext, request
 // ContextMatches reports whether a binding of bindingContext may be used for a method of methodContext:
 //
 //	method ON_BEHALF   only on-behalf bindings
-//	method PROVIDER    provider bindings, and on-behalf bindings granted by the provider tenant
+//	method PROVIDER    provider bindings and on-behalf bindings
 //	otherwise          every binding except on-behalf bindings, which only satisfy read methods
 //	                   marked visible_from_below, so that operators can load the lookups of the target tenant
 //
-// grantedBy and providerTenant are only compared if grantedBy is known: Grants do not carry it.
-// Bindings are only created with the provider tenant as grantedBy of provider and on-behalf context at login.
-func ContextMatches(bindingContext v1.RoleContext, grantedBy string, methodContext v1.RoleContext, providerTenant string, visibleFromBelow bool) bool {
+// Grants do not carry who granted them. Bindings only get the provider and on-behalf context at login, if the group
+// belongs to the provider tenant, so the origin is not checked again here.
+func ContextMatches(bindingContext v1.RoleContext, methodContext v1.RoleContext, visibleFromBelow bool) bool {
 	switch methodContext {
 	case v1.RoleContext_ROLE_CONTEXT_ON_BEHALF:
 		return bindingContext == v1.RoleContext_ROLE_CONTEXT_ON_BEHALF
 	case v1.RoleContext_ROLE_CONTEXT_PROVIDER:
-		if bindingContext != v1.RoleContext_ROLE_CONTEXT_PROVIDER && bindingContext != v1.RoleContext_ROLE_CONTEXT_ON_BEHALF {
-			return false
-		}
-		return grantedBy == "" || grantedBy == providerTenant
+		return bindingContext == v1.RoleContext_ROLE_CONTEXT_PROVIDER || bindingContext == v1.RoleContext_ROLE_CONTEXT_ON_BEHALF
 	default:
 		return bindingContext != v1.RoleContext_ROLE_CONTEXT_ON_BEHALF || visibleFromBelow
 	}
@@ -392,7 +389,9 @@ func (sp *ServicePermissions) Allowed(grants []*v1.Grant, method, requestPath st
 		return true
 	}
 
-	permission, ok := sp.Permission[method]
+	// fits.v1.MVMService/Create
+
+	permission, ok := sp.Permission[method] // -> mvm.vms.create
 	if !ok {
 		return false
 	}
@@ -421,7 +420,7 @@ func (sp *ServicePermissions) Allowed(grants []*v1.Grant, method, requestPath st
 		if !slices.Contains(grant.GetPermissions(), permission) {
 			continue
 		}
-		if !ContextMatches(grant.GetContext(), "", methodContext, "", visibleFromBelow) {
+		if !ContextMatches(grant.GetContext(), methodContext, visibleFromBelow) {
 			continue
 		}
 		if Covers(grant.GetScope(), grant.GetContext(), requestPath) {

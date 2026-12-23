@@ -200,25 +200,19 @@ export function coversFromBelow(bindingScope: string, bindingContext: RoleContex
  * contextMatches reports whether a binding of bindingContext may be used for a method of methodContext:
  *
  * - method ON_BEHALF: only on-behalf bindings
- * - method PROVIDER: provider bindings, and on-behalf bindings granted by the provider tenant
+ * - method PROVIDER: provider bindings and on-behalf bindings
  * - otherwise: every binding except on-behalf bindings, which only satisfy read methods marked visible_from_below,
  *   so operators can load the lookups of the target tenant
  *
- * grantedBy and providerTenant are only compared if grantedBy is known, grants do not carry it.
+ * Grants do not carry who granted them. Bindings only get the provider and on-behalf context at login, if the group
+ * belongs to the provider tenant, so the origin is not checked again here.
  */
-export function contextMatches(
-  bindingContext: RoleContext,
-  grantedBy: string | undefined,
-  methodContext: RoleContext,
-  providerTenant: string | undefined,
-  visibleFromBelow: boolean,
-): boolean {
+export function contextMatches(bindingContext: RoleContext, methodContext: RoleContext, visibleFromBelow: boolean): boolean {
   switch (methodContext) {
     case RoleContext.ON_BEHALF:
       return bindingContext === RoleContext.ON_BEHALF;
     case RoleContext.PROVIDER:
-      if (bindingContext !== RoleContext.PROVIDER && bindingContext !== RoleContext.ON_BEHALF) return false;
-      return !grantedBy || grantedBy === providerTenant;
+      return bindingContext === RoleContext.PROVIDER || bindingContext === RoleContext.ON_BEHALF;
     default:
       return bindingContext !== RoleContext.ON_BEHALF || visibleFromBelow;
   }
@@ -267,7 +261,7 @@ export function allowed(
   const methodContext = info.roleContext ?? RoleContext.UNSPECIFIED;
   for (const grant of grants) {
     if (!grant.permissions.includes(info.permission)) continue;
-    if (!contextMatches(grant.context, undefined, methodContext, undefined, visibleFromBelow)) continue;
+    if (!contextMatches(grant.context, methodContext, visibleFromBelow)) continue;
     if (covers(grant.scope, grant.context, requestPath)) return true;
     if (visibleFromBelow && coversFromBelow(grant.scope, grant.context, requestPath)) return true;
   }

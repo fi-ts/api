@@ -144,14 +144,6 @@ func TestProviderMethodsNeedAGrantOfTheProvider(t *testing.T) {
 	require.False(t, can("CreateConfig", config, grant(tenant, "cfg.items.create")))
 }
 
-func TestProviderMethodsCompareWhoGrantedTheBinding(t *testing.T) {
-	const provider = v1.RoleContext_ROLE_CONTEXT_PROVIDER
-
-	require.True(t, ContextMatches(provider, "fits", provider, "fits", false))
-	require.False(t, ContextMatches(provider, "evil", provider, "fits", false))
-	require.True(t, ContextMatches(provider, "", provider, "fits", false), "grants do not know who granted them")
-}
-
 func TestOnlyOnBehalfGrantsMayUseAllTenants(t *testing.T) {
 	require.True(t, can("OnBehalfCreateVM", projectA, onBehalfGrant(allTenants, "vm.items.create")))
 	require.False(t, can("CreateVM", projectA, grant(allTenants, "vm.items.create")))
