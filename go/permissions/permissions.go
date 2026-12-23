@@ -7,7 +7,7 @@
 // ("<app>.<resource>.<verb>"). A role of the catalog is a named set of permissions. A role binding grants a role
 // on a scope path and everything below it. A request is allowed if a binding on the scope path of the request
 // or on one of its ancestors contains the permission of the method and the context of the binding matches
-// the context of the method. See ADR-0012.
+// the context of the method.
 //
 // The api server decides with this package. The console has a smaller TypeScript version (js/permissions-check.ts)
 // to decide which actions it shows, it follows the same rules: if a rule changes here, change it there too.

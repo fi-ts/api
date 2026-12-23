@@ -2,7 +2,7 @@
 
 # Permission matrix
 
-Which permission a method needs and which role contains it, generated from the method options (`permission`, `visible_from_below`, `scope`, `deferred_check`, `role_context`, `visibility`) and the role catalog [roles.yaml](../roles.yaml). See ADR-0012 (permission model).
+Which permission a method needs and which role contains it, generated from the method options (`permission`, `visible_from_below`, `scope`, `deferred_check`, `role_context`, `visibility`) and the role catalog [roles.yaml](../roles.yaml).
 
 ## How to read the matrix
 
