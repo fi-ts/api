@@ -28,6 +28,8 @@ version, err := c.Apiv1().Version().Get(ctx, &apiv1.VersionServiceGetRequest{})
 
 **TypeScript** ([`js/client.ts`](js/client.ts)):
 
+In order to import this client locally (e.g.: for development purposes) you still need to run `make -C js generate-js` in order to create the transpiled js files.
+
 ```ts
 import { newClient } from "@fi-ts/api/client";
 
